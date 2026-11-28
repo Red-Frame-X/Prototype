@@ -2024,12 +2024,6 @@ DNSユーザーフィルタによる個別例外は維持します。以下のAd
   ```
   * TIFのmedium版です。AdGuard for AndroidではAdblock形式を使用し、「DNS通信を保護 > DNSフィルタ」から追加します。DNSレイヤーのマルウェア・フィッシング対策を補う追加候補として維持し、コンテンツブロックフィルタの一本化を理由に無効化しません。Multi NORMALはTIF全体を含むわけではありません（ [HaGeZi公式FAQ](https://github.com/hagezi/dns-blocklists/blob/e681da879e1b4aaed4962170d0e278d6817542df/FAQ.md#whatshouldiuse) ）。
 
-**DNSサーバー & ChromeOS追加設定**
-
-AdGuard内のDNSとChromeOS本体のネームサーバーは、別々の設定です。Google Public DNSは選択肢の1つですが、全環境での最速・最適を保証するものではありません。使う場合は、暗号化方式とDNS保護のログを確認します。
-
-ChromeOSでGoogle Public DNSを選ぶ例：設定 > ネットワーク > Wi-Fi > 接続中のネットワーク > ネットワーク > ネームサーバー > **Google ネームサーバー**。UIはVersionで変わります。これはDNSサーバーの選択であり、この項目を選ぶだけでDoH / DoTが有効になるとは判断しません。元の設定を控え、管理対象・社内DNS・認証が必要なネットワークでは影響を確認してください（[Google公式の手順・戻し方](https://developers.google.com/speed/public-dns/docs/using?hl=ja#chromeos)）。
-
 ### AdGuard for Android「最新のアクティビティ」設定例
 
 フィルタによる誤ブロックの発見・原因切り分けを優先した設定です。
