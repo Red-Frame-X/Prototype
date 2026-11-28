@@ -2174,6 +2174,8 @@ Android 9以降の「プライベートDNS」で、フィルタリング対応�
   3. **プライベート DNS** をタップする。
   4. **「プライベートDNSプロバイダのホスト名」** を選択する。
 
+設定項目が見つからない場合は、 [AndroidヘルプのプライベートDNS設定](https://support.google.com/android/answer/9654714?hl=ja) を参照してください。
+
 **設定するホスト名**
   * 入力欄には公式案内の`dns.adguard-dns.com`を入力して保存します。これは公開Defaultサーバーのホスト名で、アプリの新旧Versionを表すものではありません。旧ホスト名との安定性比較は本ガイドでは検証していません（[公式の接続先](https://adguard-dns.io/en/public-dns.html)）。
 
@@ -2224,6 +2226,7 @@ Android の「プライベート DNS」でプロバイダのホスト名を指�
 * **特徴**：malware、phishing、exploit kitなどの悪性ドメインをブロック。DNSSEC、DoT、DoH、DNSCryptに対応し、エンドユーザーのIPアドレスを保存しない方針です。
 * **カスタマイズ性**：低い
 * **AndroidのプライベートDNS**：`dns.quad9.net`
+  * 設定手順と接続確認は [Quad9のAndroid向け公式ガイド](https://docs.quad9.net/Setup_Guides/Android/Android_9%2B_(Encrypted)/) を参照してください。
 * **注意点**：一般的な広告・トラッカーブロック用のコンテンツフィルターではありません。
 
 **OpenDNS**
@@ -2286,6 +2289,8 @@ DNSブロックは、DNS問い合わせに対してドメイン名単位で応�
 * アプリやブラウザが独自のDNSリゾルバー、VPN、Secure DNSなどを使用する場合、OS側のPrivate DNS設定を経由しないことがあります。
 
 このため、DNSブロックは端末全体のドメイン単位ブロックに向き、Webページ上の広告枠や細かな要素非表示が必要な場合はブラウザ側のコンテンツブロッカーと役割を分けて併用します。
+
+ドメイン単位のブロックで扱える範囲は [AdGuardのDNSフィルタリング解説](https://adguard-dns.io/kb/general/dns-filtering/) を参照してください。
 
 **公式・一次情報**
 
