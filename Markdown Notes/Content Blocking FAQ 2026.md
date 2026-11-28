@@ -69,7 +69,7 @@ uBOLでは、サイト権限とフィルタリングモードを確認して使�
 
 **参照**
 
-- [uBlockOrigin/uBOL-home](https://github.com/uBlockOrigin/uBOL-home)
+- [uBlockOrigin / uBOL-home](https://github.com/uBlockOrigin/uBOL-home)
 - [uBO Liteのフィルタリングモード](https://github.com/uBlockOrigin/uBOL-home/wiki/Filtering-mode)
 
 ---
