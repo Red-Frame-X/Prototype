@@ -2199,6 +2199,7 @@ Android の「プライベート DNS」でプロバイダのホスト名を指�
 | :--- | :--- | :--- |
 | シンプルに広告・トラッカーをブロックしたい | [DNSBunker](https://dnsbunker.org/) / [dnsforge](https://dnsforge.de/) / [パブリックAdGuard DNS](https://adguard-dns.io/en/public-dns.html) | アカウント作成や細かな設定をせず、Private DNSへホスト名を入れて使いたい |
 | マルウェア・フィッシング対策を重視したい | [Quad9](https://quad9.net/) | 広告ブロックよりも悪性ドメイン対策を優先したい |
+| フィッシング対策や成人向けサイトのブロックを手軽に使いたい | [OpenDNS](https://www.opendns.com/) | アカウント登録なしで、用途に合うフィルタを選びたい |
 | ブロックリストやAllowlist / Denylistを細かく調整したい | [NextDNS](https://nextdns.io/) / [Control D](https://controld.com/) / [Private AdGuard DNS](https://adguard-dns.io/) | 端末ごとの設定、ログ、カスタムルールなどを管理したい |
 | 多数のブロックリストから選びたい | [RethinkDNS](https://rethinkdns.com/) | 多数のリストを組み合わせたい。※Android標準Private DNS用DoTホスト名は一次情報で未確認 |
 
@@ -2224,6 +2225,13 @@ Android の「プライベート DNS」でプロバイダのホスト名を指�
 * **カスタマイズ性**：低い
 * **AndroidのプライベートDNS**：`dns.quad9.net`
 * **注意点**：一般的な広告・トラッカーブロック用のコンテンツフィルターではありません。
+
+**OpenDNS**
+* **用途**：フィッシング対策 / 成人向けサイトのブロック
+* **特徴**：OpenDNS Public Serviceは基本的なDNS保護を提供し、FamilyShieldは成人向けサイトをブロックする設定があらかじめ有効です。どちらもアカウント登録なしで利用できます。 [OpenDNSのサービス一覧](https://www.opendns.com/home-internet-security/)
+* **カスタマイズ性**：低い（Public Service / FamilyShield）。フィルタを個別に調整する場合は、アカウント登録が必要なOpenDNS Homeを使用します。
+* **AndroidのプライベートDNS**：`dns.opendns.com`（Public Service） / `familyshield.opendns.com`（FamilyShield）。 [DoT設定の案内（Cisco Community）](https://community.cisco.com/t5/opendns/dns-not-working/td-p/5561961)
+* **注意点**：Android 9以降では、ホスト名を保存したあとにブラウザで接続を確認できます。 [OpenDNSの接続確認ページ](https://welcome.opendns.com/)
 
 **NextDNS**
 * **用途**：広告・トラッカー対策 + カスタマイズ重視
@@ -2265,6 +2273,7 @@ Android の「プライベート DNS」でプロバイダのホスト名を指�
 * NextDNS、Control D、Private AdGuard DNSのPrivate DNSホスト名は、ユーザーまたは端末ごとに生成されます。公開用の固定ホスト名と混同しないでください。
 * dnsforgeには `clean.dnsforge.de`、`hard.dnsforge.de`、`blank.dnsforge.de` もあります。通常の広告・トラッカー対策では `dnsforge.de` が標準構成です。
 * DNSBunkerはDoT / DoH / DoQ、dnsforgeはDoT / DoH / DoQ、Quad9はDoT / DoH / DNSCrypt、NextDNSはDoT / DoHなど、Private DNS以外の暗号化DNSにも対応しています。Android標準の「プライベート DNS」へ入力する場合はDoTホスト名を使用します。
+* OpenDNSはDoHにも対応しています。ブラウザなどのDoH設定では `https://dns.opendns.com/dns-query`（Public Service） / `https://familyshield.opendns.com/dns-query`（FamilyShield）を使用します。 [DoH設定の案内（Cisco Community）](https://community.cisco.com/t5/opendns/dns-not-working/td-p/5561961)
 * DNSサービスのログ方針はサービスごとに異なります。NextDNS、Control D、Private AdGuard DNSのように分析機能を備えるサービスでは、ログ設定を有効にした場合にDNSクエリ等が保存されます。利用前に各サービスの最新Privacy Policyとログ設定を確認してください。
 
 ### DNSレベルブロックの制約
