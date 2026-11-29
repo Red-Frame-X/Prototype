@@ -1,6 +1,6 @@
 ! Title: uB-filter-by-kdroidwin (AdGuard Optimized)
 ! Description: 詐欺・悪質アフィリエイトサイト向けブロックリスト。
-! Version: 202611280829
+! Version: 202611292059
 ! Syntax: AdGuard
 ! Expires: 12 hours
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -26,7 +26,7 @@
 /^https:\/\/(?:jp\.)?[a-z-]{5,14}\.com\/.*\?_g=\d+$/$document
 /^https:\/\/twibl[0-9]+\.pages\.dev\//$document,to=pages.dev
 /^https:\/\/twiblk[0-9]+\.pages\.dev\//$document,to=pages.dev
-! [MV3未対応の正規表現] /^https?:\/\/(?!(?:[^\/]+\.)?lemmy\.world(?:\/|$)|hokusai\.anotherstory\.world(?:\/|$)|(?:www|ww2|api|mail|shop|store|ftp|webmail|admin|blog|dev|staging|jp|cdn|static|forum|community|mail2|secure|support|manga|lp|video|sp|m|discovery|app|book|info|help|docs|about|news)\.)[^\/.]+\.[^\/.]+\.world(?:\/|$)/$document
+! [MV3未対応の正規表現] /^https?:\/\/(?!(?:[^\/]+\.)?lemmy\.world(?:\/|$)|hokusai\.anotherstory\.world(?:\/|$)|ticketme\.world(?:\/|$)|(?:www|ww2|api|mail|shop|store|ftp|webmail|admin|blog|dev|staging|jp|cdn|static|forum|community|mail2|secure|support|manga|lp|video|sp|m|discovery|app|book|info|help|docs|about|news)\.)[^\/.]+\.[^\/.]+\.world(?:\/|$)/$document
 ! [MV3未対応の正規表現] /^https?:\/\/(?!(?:[^\/]+\.)?toranoana\.shop(?:\/|$)|www\.|ww2\.|api\.|mail\.|shop\.|store\.|ftp\.|webmail\.|admin\.|blog\.|dev\.|staging\.|test\.|cdn\.|static\.|forum\.|community\.|jp\.|secure\.|support\.|manga\.|video\.|sp\.|online\.|discovery\.|park\.|book\.|info\.|help\.|lp\.|docs\.|about\.|news\.|[^\/]+\.base\.shop)[^\/]+\.[^\/]+\.shop(\/|$)/$document
 ! [MV3未対応の正規表現] /^https?:\/\/(?!([^\/]+\.)?(hinode|twic|miyakojima|select-shop)\.pics(?:\/|$))(?!www\.|ww2\.|api\.|mail\.|shop\.|store\.|ftp\.|webmail\.|admin\.|blog\.|dev\.|staging\.|test\.|cdn\.|static\.|forum\.|community\.|jp\.|secure\.|support\.|manga\.|video\.|sp\.|online\.|discovery\.|park\.|m\.|lp\.|book\.|info\.|help\.|docs\.|about\.|news\.)[^\/]+\.[^\/]+\.pics(\/|$)/$document
 ! [MV3未対応の正規表現] /^https?:\/\/(?!wangel\.aioilight\.space(?:\/|$))(?![^/]+\.manus\.space(?:\/|$))(?![^/]+\.uxazuu\.space(?:\/|$))(?!www\.|ww2\.|api\.|mail\.|shop\.|store\.|ftp\.|webmail\.|admin\.|blog\.|dev\.|staging\.|jp\.|lp\.|cdn\.|static\.|forum\.|community\.|mail2\.|secure\.|support\.|manga\.|video\.|sp\.|m\.|discovery\.|app\.|book\.|info\.|help\.|docs\.|about\.|news\.)[^\/]+\.[^\/]+\.space(\/|$)/
@@ -2108,6 +2108,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||cetco.marinafrozen.com^$document
 ||cezardouvretoi.fr^$document
 ||cf2.top^$document
+||cf244377.cloudfree.jp^$document
 ||cf504206.cloudfree.jp^$document
 ||cf552292.cloudfree.jp^$document
 ||cf645694.cloudfree.jp^$document
@@ -4959,6 +4960,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||hitomiland.com^$document
 ||hitomilla.com^$document
 ||hitomiman-momon.net^$document
+||hitomimanga.cloudfree.jp^$document
 ||hitomimangaraw.wew.jp^$document
 ||hitomin.dis-1983.jp^$document
 ||hitomin.wpx.jp^$document
@@ -4970,6 +4972,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||hitomissav.cloudfree.jp^$document
 ||hitomissav02.com^$document
 ||hitomissav07.com^$document
+||hitomissav11.com^$document
 ||hitomlaa.cloudfree.jp^$document
 ||hitononeko.com^$document
 ||hitorisanfan.com^$document
@@ -9767,6 +9770,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||rcgvnynl.com^$document
 ||rcp-sfc.com^$document
 ||rcrc3345.com^$document
+||rdblog.jp^$document
 ||rdre.me^$document
 ||rdsbx.com^$document
 ||rdy.jp^$document
@@ -10753,6 +10757,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||soramugiblog.com^$document
 ||soranews24.com^$document
 ||sorano-mado.com^$document
+||soraraw.dokidokiraw.com^$document
 ||sorashidodoremi.com^$document
 ||soratake1107.com^$document
 ||soratobu-movie.jp^$document
