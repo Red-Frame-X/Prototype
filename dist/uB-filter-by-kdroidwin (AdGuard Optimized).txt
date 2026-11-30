@@ -1,6 +1,6 @@
 ! Title: uB-filter-by-kdroidwin (AdGuard Optimized)
 ! Description: 詐欺・悪質アフィリエイトサイト向けブロックリスト。
-! Version: 202611292059
+! Version: 202611302245
 ! Syntax: AdGuard
 ! Expires: 12 hours
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -1086,6 +1086,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||anthology.blog^$document
 ||anthonyleger.com^$document
 ||antimatter-dimensions-mod.glitch.me^$document
+||antinoisephone.workers.dev^$document
 ||antique-crowley-a9e.notion.site^$document
 ||antispy.shop/cart^$document
 ||antispy.shop/checkouts^$document
@@ -1093,6 +1094,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||antispy.shop/discount^$document
 ||antispy.shop/pages^$document
 ||antispy.shop/products^$document
+||antispyphone.co.jp^$document
 ||antmomew.com^$document
 ||anturis.com^$document
 ||antutu-3dbench-lite.jp.uptodown.com^$document
@@ -2938,13 +2940,16 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||doujin-hiroba.com^$document
 ||doujin-hive.com^$document
 ||doujin-hub.net^$document
+||doujin-info.net^$document
 ||doujin-library.com^$document
+||doujin-log.jp^$document
 ||doujin-love.com^$document
 ||doujin-mangas.com^$document
 ||doujin-maturi.com^$document
 ||doujin-mitsukeru.com^$document
 ||doujin-ntr.com^$document
 ||doujin-o.com^$document
+||doujin-ranking.com^$document
 ||doujin-ranks.com^$document
 ||doujin-raw.com^$document
 ||doujin-select-web.com^$document
@@ -4797,6 +4802,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||hentai.hotel3.jp^$document
 ||hentai.humi.jp^$document
 ||hentai.konan-connect.jp^$document
+||hentaidoki.com^$document
 ||hentaidoujin.net^$document
 ||hentaihitomi.com^$document
 ||hentairaw.cloudfree.jp^$document
@@ -5132,6 +5138,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||hybridmx.net^$document
 ||hyena39.com^$document
 ||hyogo-miryoku.com^$document
+||hyottokofellatio.com^$document
 ||hyper-doujin.com^$document
 ||hyper-shoyu.com^$document
 ||hyuga-blog.com^$document
@@ -6308,6 +6315,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||lalirondalla.com^$document
 ||lam911mt.home.blog^$document
 ||lamaree-wedding.jp^$document
+||lambent-halva-ce16c9.netlify.app^$document
 ||lamerkomp.ru^$document
 ||lanakila-web.com^$document
 ||lanaray-minowewe.com^$document
@@ -7696,6 +7704,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||necrosm.com^$document
 ||neggy-blog.com^$document
 ||negiblo.com^$document
+||negishi-kazuko.jp^$document
 ||negisoku.com^$document
 ||negoto.com^$document
 ||nehohaho.com^$document
@@ -7900,6 +7909,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||ninnintrends.com^$document
 ||ninnkidoujinnavnyki.com^$document
 ||ninohe-shakyo.jp^$document
+||nipponkaigi.jpn.org^$document
 ||nipponnowadai.com^$document
 ||niratamajournal.com^$document
 ||niravselection.com^$document
@@ -10377,6 +10387,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||selenium.net.cn^$document
 ||semicon-hub.tech^$document
 ||senchimentarubodo.com^$document
+||sendai-miyagi-suzumenooyado.jp^$document
 ||sendai-startups.org^$document
 ||sensitive-changes.com^$document
 ||sensitiveimages.com^$document
@@ -10466,6 +10477,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||shinmaipapa.hatenablog.com^$document
 ||shinno-asobi.com^$document
 ||shinnyu1-guide.com^$document
+||shinobi-phone.jp^$document
 ||shinobinokuni.jp^$document
 ||shinobunbun.com^$document
 ||shinonomemegu.com^$document
@@ -15082,6 +15094,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||yunnmu.com^$document
 ||yuno-1031.com^$document
 ||yunoche.com^$document
+||yunth.jp^$document
 ||yuran.work^$document
 ||yurarilog.com^$document
 ||yurenikui.jp^$document
