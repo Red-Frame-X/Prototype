@@ -6,7 +6,7 @@ AdGuardで広告や不要な要素をブロックするルールの書き方と�
 | --- | --- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612011801 |
+| **Version** | 202612011818 |
 
 ## はじめに
 
