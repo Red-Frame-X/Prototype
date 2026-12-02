@@ -6,7 +6,7 @@ AdGuardで広告や不要な要素をブロックするルールの書き方と�
 | --- | --- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612011932 |
+| **Version** | 202612021806 |
 
 ## はじめに
 
@@ -1403,7 +1403,7 @@ Adblock Plusの基本構文と共通する記号があっても、拡張機能�
 初版の参照日は2026年11月25日（JST）です。フィルタポリシーの共通基準とChrome DevToolsのElementsは2026年11月27日（JST）に確認しました。製品のリリース番号と、更新され続けるKnowledge Baseが説明するエンジンの最低Versionは別に記録しました。
 
 - [IPA・試験要綱とシラバス](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html)
-- [WHATWG HTML Standard・OriginsとSites](https://html.spec.whatwg.org/multipage/browsers.html#origins)
+- [WHATWG HTML Standard・OriginsとSites](https://html.spec.whatwg.org/multipage/origin.html#origin)
 - [AdGuard Knowledge Base・構文の総覧](https://adguard.com/kb/general/ad-filtering/create-own-filters/)
 - [AdGuard公式フィルタポリシー](https://adguard.com/kb/general/ad-filtering/filter-policy/)
 - [AdGuard DNS・DNS構文](https://adguard-dns.io/kb/general/dns-filtering-syntax/)

@@ -8,7 +8,7 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612021802 |
+| **Version** | 202612021806 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -1885,7 +1885,7 @@ Androidでは同じユーザー / プロファイルで動作できるVPN servic
 **常駐・再起動対策**
 * AdGuardのバックグラウンド動作を許可し、バッテリー最適化の対象から除外します。Pixelでの設定例：設定 > アプリ > AdGuard > アプリのバッテリー使用量 > バックグラウンドでの使用を許可 > 制限なし。設定名・導線はAndroidのバージョンや端末によって異なります。
 * バックグラウンドで停止する場合は、AndroidのVPN設定でAdGuardの「常時接続VPN」を有効にします。 [AdGuard公式のメーカー別対処手順](https://adguard.com/kb/adguard-for-android/solving-problems/background-work/) でもPixelなどに案内されています。有効化後も、端末再起動後にアプリの保護状態を確認します。
-* **「VPNなしの接続をブロック」は別機能です**。有効にするとVPNから除外したアプリも通信できなくなるため、安定化目的では有効にしません（[Android公式：VPN](https://developer.android.com/develop/connectivity/vpn#blocked-connections)）。
+* **「VPNなしの接続をブロック」は別機能です**。有効にするとVPNから除外したアプリも通信できなくなるため、安定化目的では有効にしません（[Android公式：VPN](https://developer.android.com/develop/connectivity/vpn#blocked_connections)）。
 
 **AdGuardのDNS保護を利用する場合**
 * DNS処理をAdGuardに集約する場合は、Androidの「プライベートDNS」を無効にします。AdGuard公式は、Android 10以降のプライベートDNSによるDNS処理の迂回を説明しています。これはDNSフィルタリングの整合性を保つための設定です（[公式互換性情報](https://adguard.com/kb/adguard-for-android/solving-problems/compatibility-issues/#private-dns)）。
@@ -2111,7 +2111,7 @@ DNSユーザーフィルタによる個別例外は維持します。以下のAd
 
 * この項目が表示される端末・OSビルドでのみ設定できます。メーカーやAndroidのバージョンによって、項目名や経路が異なる場合があります。
 * バックグラウンド停止を完全に防ぐ保証はありません。Android 17では端末のRAM容量に応じたアプリのメモリ上限も導入されており、上限を超えたプロセスは終了される場合があります（[Android Developers](https://developer.android.com/about/versions/17/behavior-changes-all#app-memory-limits)）。
-* 常駐対策にはAndroidの**常時接続VPN**と、AdGuardのバッテリー使用量の**制限なし**を確認します（[AdGuard公式タスクキル対策ガイド](https://adguard.com/kb/ja/adguard-for-android/solving-problems/background-work/)）。**VPN以外の接続をブロック**は安定性を高める設定ではなく、VPNを経由しない通信を止める別機能です。AdGuard停止時・接続失敗時やVPN対象外アプリが通信できなくなるため、目的を理解して選択します（[Android公式](https://developer.android.com/develop/connectivity/vpn#blocked-connections)）。
+* 常駐対策にはAndroidの**常時接続VPN**と、AdGuardのバッテリー使用量の**制限なし**を確認します（[AdGuard公式タスクキル対策ガイド](https://adguard.com/kb/ja/adguard-for-android/solving-problems/background-work/)）。**VPN以外の接続をブロック**は安定性を高める設定ではなく、VPNを経由しない通信を止める別機能です。AdGuard停止時・接続失敗時やVPN対象外アプリが通信できなくなるため、目的を理解して選択します（[Android公式](https://developer.android.com/develop/connectivity/vpn#blocked_connections)）。
 
 ① v4.6.5以下（例: [v3.6.11](https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v3.6.11)）へダウングレード。
 
