@@ -8,7 +8,7 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612021802 |
+| **Version** | 202612021807 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -1381,7 +1381,7 @@ Copilot cloud agent自身による承認・マージには公式に制約があ�
 * xAI Support Teamへの問い合わせ先 `support@x.ai` / [Contact: Get in Touch with xAI](https://x.ai/contact)
 * [xAIアカウントのMFA（多要素認証）を紛失してログイン不能 → xAIアカウント削除のために問い合わせ](https://docs.x.ai/console/faq/accounts#ive-forgotten-my-multi-factor-authentication-mfa-method-can-you-remove-it) てから5ヶ月後に [返信](https://imgur.com/a/rLKewye) がありました。
 * 問い合わせ用メールは下書きをGemini Proで推敲するも伝わらず、ChatGPT Plusに推敲させたものを再送しました。
-* **非アクティブアカウントの現行条件**： [利用規約（2026年10月27日更新、SpaceXSI）](https://x.ai/legal/terms-of-service#termination-suspension-discontinuation) は、120日を超える非アクティブ状態を、運営側がアカウントを終了・停止・削除できる条件の1つとしています。旧記述の「有料プラン未加入・1年以上（over a year）」を現行条件として使わず、120日経過後に必ず自動削除されるとも判断しません。MFA紛失時の復旧・削除依頼とは別の条件です。
+* **非アクティブアカウントの現行条件**： [利用規約（2026年10月27日更新、SpaceXSI）](https://x.ai/legal/terms-of-service#9-termination-suspension-discontinuation) は、120日を超える非アクティブ状態を、運営側がアカウントを終了・停止・削除できる条件の1つとしています。旧記述の「有料プラン未加入・1年以上（over a year）」を現行条件として使わず、120日経過後に必ず自動削除されるとも判断しません。MFA紛失時の復旧・削除依頼とは別の条件です。
 * アカウントや会話の削除を選択した場合、現行 [Privacy Policy（2026年10月27日更新）](https://x.ai/legal/privacy-policy) では、法律・コンプライアンス・安全上の保持が必要な場合を除き、30日以内にデータを削除すると説明しています。非アクティブ状態のまま待つことと、削除を依頼することは区別します。
 
 **参考リンク**
@@ -1793,7 +1793,7 @@ uBlacklistに対応するモバイルブラウザでも、詐欺サイトなど�
 | --- | --- |
 | [Bare](https://github.com/BareBrowser/bare-browser) | [公式README](https://github.com/BareBrowser/bare-browser#what-you-can-do) にChrome Web Store・CRXファイル・展開済みフォルダからの拡張機能導入とuBlock Originの標準搭載の記載あり。uBlacklistは別の拡張機能であり、個別の動作は未検証です。 |
 | [Titanium](https://github.com/jqssun/android-titanium-browser) | [公式導入手順](https://github.com/jqssun/android-titanium-browser#installing-extensions) にChrome Web Storeからの拡張機能導入方法の記載あり。uBlacklist個別の動作は未検証です。 |
-| [Aerium](https://github.com/aerium-browser/aerium-browser-android) | [公式README](https://github.com/aerium-browser/aerium-browser-android#extensions-finally) にChrome Web Storeからの拡張機能導入とuBlock Originのプリインストールの記載あり。uBlacklistは別の拡張機能であり、個別の動作は未検証です。 |
+| [Aerium](https://github.com/aerium-browser/aerium-browser-android) | [公式README](https://github.com/aerium-browser/aerium-browser-core#first-start) は、初回設定でuBlock Origin Liteを選べることと、Chrome Web Storeから拡張機能を追加できることを案内しています。uBlacklistは別の拡張機能であり、個別の動作は未検証です。 |
 
 拡張機能への対応だけで、すべての拡張機能や同期機能の動作が保証されるわけではありません。 [uBlacklistのサポート方針](https://github.com/iorate/ublacklist#browser-support-policy) でも、明記されたブラウザ以外の対応はコミュニティの貢献に依存します。導入後は、利用する検索エンジンで非表示と再表示が動作するか確認してください。
 
@@ -1885,7 +1885,7 @@ Androidでは同じユーザー / プロファイルで動作できるVPN servic
 **常駐・再起動対策**
 * AdGuardのバックグラウンド動作を許可し、バッテリー最適化の対象から除外します。Pixelでの設定例：設定 > アプリ > AdGuard > アプリのバッテリー使用量 > バックグラウンドでの使用を許可 > 制限なし。設定名・導線はAndroidのバージョンや端末によって異なります。
 * バックグラウンドで停止する場合は、AndroidのVPN設定でAdGuardの「常時接続VPN」を有効にします。 [AdGuard公式のメーカー別対処手順](https://adguard.com/kb/adguard-for-android/solving-problems/background-work/) でもPixelなどに案内されています。有効化後も、端末再起動後にアプリの保護状態を確認します。
-* **「VPNなしの接続をブロック」は別機能です**。有効にするとVPNから除外したアプリも通信できなくなるため、安定化目的では有効にしません（[Android公式：VPN](https://developer.android.com/develop/connectivity/vpn#blocked-connections)）。
+* **「VPNなしの接続をブロック」は別機能です**。有効にするとVPNから除外したアプリも通信できなくなるため、安定化目的では有効にしません（[Android公式：VPN](https://developer.android.com/develop/connectivity/vpn#blocked_connections)）。
 
 **AdGuardのDNS保護を利用する場合**
 * DNS処理をAdGuardに集約する場合は、Androidの「プライベートDNS」を無効にします。AdGuard公式は、Android 10以降のプライベートDNSによるDNS処理の迂回を説明しています。これはDNSフィルタリングの整合性を保つための設定です（[公式互換性情報](https://adguard.com/kb/adguard-for-android/solving-problems/compatibility-issues/#private-dns)）。
@@ -2111,7 +2111,7 @@ DNSユーザーフィルタによる個別例外は維持します。以下のAd
 
 * この項目が表示される端末・OSビルドでのみ設定できます。メーカーやAndroidのバージョンによって、項目名や経路が異なる場合があります。
 * バックグラウンド停止を完全に防ぐ保証はありません。Android 17では端末のRAM容量に応じたアプリのメモリ上限も導入されており、上限を超えたプロセスは終了される場合があります（[Android Developers](https://developer.android.com/about/versions/17/behavior-changes-all#app-memory-limits)）。
-* 常駐対策にはAndroidの**常時接続VPN**と、AdGuardのバッテリー使用量の**制限なし**を確認します（[AdGuard公式タスクキル対策ガイド](https://adguard.com/kb/ja/adguard-for-android/solving-problems/background-work/)）。**VPN以外の接続をブロック**は安定性を高める設定ではなく、VPNを経由しない通信を止める別機能です。AdGuard停止時・接続失敗時やVPN対象外アプリが通信できなくなるため、目的を理解して選択します（[Android公式](https://developer.android.com/develop/connectivity/vpn#blocked-connections)）。
+* 常駐対策にはAndroidの**常時接続VPN**と、AdGuardのバッテリー使用量の**制限なし**を確認します（[AdGuard公式タスクキル対策ガイド](https://adguard.com/kb/ja/adguard-for-android/solving-problems/background-work/)）。**VPN以外の接続をブロック**は安定性を高める設定ではなく、VPNを経由しない通信を止める別機能です。AdGuard停止時・接続失敗時やVPN対象外アプリが通信できなくなるため、目的を理解して選択します（[Android公式](https://developer.android.com/develop/connectivity/vpn#blocked_connections)）。
 
 ① v4.6.5以下（例: [v3.6.11](https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v3.6.11)）へダウングレード。
 
