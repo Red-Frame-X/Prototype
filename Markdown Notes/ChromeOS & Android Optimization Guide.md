@@ -8,7 +8,7 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612021740 |
+| **Version** | 202612021756 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -1781,7 +1781,7 @@ Yuki2718氏は、uBlock Origin開発チームのうち**フィルターチーム
 
 ## Chrome 拡張機能 uBlacklist
 * **[Chrome Web Store](https://chromewebstore.google.com/detail/ublacklist/pncfbmialoiaghdehhbnbhkkgmjanfhe)**
-* **[公式ドキュメント](https://ublacklist.github.io/ja/docs/introduction)** / **[GitHub](https://github.com/iorate/ublacklist)** / [旧ドキュメントURL](https://iorate.github.io/ublacklist/ja/docs) （今回の取得では到達を確認できず）
+* **[公式ドキュメント](https://ublacklist.github.io/ja/docs/introduction)** / **[GitHub](https://github.com/iorate/ublacklist)** / [ドキュメント一覧](https://ublacklist.github.io/ja/docs) （旧URLの `https://iorate.github.io/ublacklist/ja/docs` はHTTP 404）
 
 uBlacklistは、Googleなどの検索結果から指定したWebサイトを非表示にする拡張機能です。正規表現ルール、クラウド同期、公開ブラックリストの購読などが可能です。
 
