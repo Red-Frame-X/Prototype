@@ -329,6 +329,9 @@ TOKENS = re.compile(PROTECTED.pattern + r'|[ぁ-んァ-ヶ一-龠々ー][ぁ-ん
 # 動詞としても使う表記は日本語の行だけで保持し、英語の命令文は翻訳する。
 JAPANESE_TOKENS = re.compile(
     r'(?<![A-Za-z0-9_./-])(?:Squash merge|Squash|Merge|merge|push)(?![A-Za-z0-9_./-])|'
+    # GitHubの画面名と「B・修正」などの分類記号を日本語の説明中で保持する。
+    r'(?<![A-Za-z0-9_./-])(?:Pull Request|PR)[ \t]*の[ \t]*Checks(?![A-Za-z0-9_./-])|'
+    r'(?<![A-Za-z0-9_./-])[A-Z](?=・' + JAPANESE.pattern + r')|'
     + TOKENS.pattern)
 
 # CLIのScript名・非公開モジュール名等を、PRごとの製品名辞書へ追加せず扱う。
