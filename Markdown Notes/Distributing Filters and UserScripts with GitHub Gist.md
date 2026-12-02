@@ -6,7 +6,7 @@ GitHub Gistを利用して、コンテンツブロックフィルタやUserScrip
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202611280538 |
+| **Version** | 202612021750 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -29,7 +29,7 @@ GistのSecret設定は、一覧や検索から見つかりにくくするため�
 
 ## AdGuardで利用する場合
 
-AdGuard Browser Extensionは、URLまたはローカルファイルからカスタムフィルタを追加できます。Gistを配布元にする場合も、最終的にはAdGuardが取得できるRaw URLを指定します。
+AdGuard Browser Extensionは、URLまたはローカルファイルからカスタムフィルタを追加できます。Gistで配布する場合は、AdGuardから取得できるRaw URLを指定します。手元のファイルを追加するときは、そのファイルを指定します。
 
 フィルタの更新間隔やMetadataの解釈はGitHub GistではなくAdGuard側の仕様です。`! Version:` だけを更新検知の仕組みとみなさず、利用するAdGuard製品の公式仕様を確認してください。
 
@@ -37,7 +37,7 @@ AdGuard Browser Extensionは、URLまたはローカルファイルからカス�
 
 AdGuardの公開フィルタとFilters Registryでは、フィルタ名、説明、ホームページ、更新間隔、バージョンなどのMetadataが管理されています。自作フィルタをURL配布する場合も、利用者が内容・配布元・更新頻度を判断できるよう、先頭にMetadataをまとめておくと管理しやすくなります。
 
-以下は、AdGuard系フィルタで一般的に使いやすいテンプレートです。
+以下のテンプレートには、フィルタ名、配布元、Version、更新間隔などを記入できます。
 
 ```adblock
 ! Title: Example Filter
