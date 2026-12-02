@@ -8,7 +8,7 @@
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | GPL-3.0 |
-| **Version** | 202611290833 |
+| **Version** | 202612021720 |
 
 第三者コンテンツの扱いおよび無保証については [LICENSES.md](../LICENSES.md) を参照してください。
 
@@ -33,10 +33,11 @@ Chromium系では **uBlock Origin Lite（uBOL）** や **AdGuard Browser Extensi
 
 フル版uBOとuBOLは別実装です。uBOLはMV3のDeclarative Net Request（DNR）を利用しており、フル版uBOと同一の機能セットではありません。サイト権限とフィルタリングモードによって、コスメティックフィルタやスクリプトレットの適用範囲も変わります。
 
-フル版uBOのChromium版はGitHub Releases等で配布されていますが、Chrome Web Store版はuBO公式READMEが案内した **2026年8月31日の削除予定日を経過しています**。Chrome / ChromeOSで通常利用する場合は、ストア配布のMV3対応拡張であるuBOLなどを前提にし、フル版uBOを利用する場合は配布元と導入方式を確認してください。
+フル版uBOのChromium版はGitHub Releasesなどで配布されています。Chrome Web Store版は **2026年8月31日に削除されました**。Chrome 139以降ではMV2拡張機能を実行できないため、Chrome / ChromeOSのChromeではストア配布のMV3対応拡張であるuBOLなどを選びます。ほかのChromium派生ブラウザでフル版uBOを使う場合は、ブラウザ側のMV2対応と、uBOの配布元・導入方法を確認してください。
 
 **参照**
 
+- [Chrome公式のManifest V2サポート終了日程](https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline)
 - [gorhill/uBlock README](https://github.com/gorhill/uBlock/blob/master/README.md)
 - [uBlockOrigin/uBOL-home](https://github.com/uBlockOrigin/uBOL-home)
 - [uBO Liteの問題解決](https://github.com/uBlockOrigin/uBOL-home/wiki/Troubleshooting)

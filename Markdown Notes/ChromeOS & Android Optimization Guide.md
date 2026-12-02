@@ -8,7 +8,7 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202611290856 |
+| **Version** | 202612021720 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -113,7 +113,7 @@ Google公式は、他社経由のプランへ直接移行できない場合の�
 ## ChromeOS Chrome 拡張機能
 * **[Manifest V2 のサポート タイムライン（サポート終了済み）](https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline?hl=ja)**
 
-Chrome 139以降ではManifest V2（MV2）拡張機能は動作せず、企業向けの`ExtensionManifestV2Availability`ポリシーも削除されています。Chrome Web Storeからの残存MV2拡張機能の削除は2026年8月31日です。Chrome 138以前での既存インストールや企業向けの旧例外と、現行Chromeでの利用を混同しないでください。デベロッパーモードを有効にしても、現行ChromeにMV2の実行対応が戻るわけではありません（上記公式タイムライン、2026年9月9日更新）。
+Chrome 139以降ではManifest V2（MV2）拡張機能は動作せず、企業向けの`ExtensionManifestV2Availability`ポリシーも削除されています。Chrome Web Storeに残っていたMV2拡張機能は2026年8月31日に削除されました。Chrome 138以前で既存のMV2拡張機能が引き続き動く環境でも、Chrome Web Storeからの更新と、削除後の再インストールはできません。企業向けの旧ポリシーによる例外もChrome 138までです。デベロッパーモードを有効にしても、現行ChromeにMV2の実行対応が戻るわけではありません（上記公式タイムライン、2026年9月9日更新）。
 
 この節は**ChromeOS上のChrome**を対象にします。スマートフォン用Android版Chromeのストア画面にある「デスクトップに追加」は、パソコン側へ拡張機能を追加する操作です。Android版Chrome自身で実行する機能ではありません（[Chrome公式：拡張機能の導入](https://support.google.com/chrome/answer/2664769?hl=en)）。拡張機能対応を独自に実装するChromium派生ブラウザについては、各開発元の対応状況を確認します。
 

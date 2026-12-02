@@ -8,7 +8,7 @@ DNSで止められる通信の範囲と、ブラウザ用コンテンツブロ�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202611280534 |
+| **Version** | 202612021720 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -316,13 +316,13 @@ AdGuard for AndroidのDNS protectionでは、**DNS server / DNS filters / user r
 ### DoH / DoT / DoQとの違い
 DNS over HTTPS（DoH）、DNS over TLS（DoT）、DNS over QUIC（DoQ）は、DNS問い合わせ・応答の**転送経路を暗号化する技術**です。DNS blocklistは、**どのドメインを許可・遮断するかを決める仕組み**です。
 
-そのため、
+DoH / DoT / DoQ、DNS blocklist、VPNを使うときは、設定によってどこまで保護されるかを確認します。
 
 * DoH / DoT / DoQを使うだけで広告がブロックされるわけではない
 * DNS blocklistを使うだけでDNS通信が暗号化されるわけではない
 * VPNはさらに別の仕組みで、DNS暗号化やDNSブロックと同一ではない
 
-という点に注意が必要です。
+DNSSECで検証できるのは、署名されたDNSデータの出所と、内容が改変されていないことです。DNSSECには通信を暗号化する機能がないため、問い合わせ内容を経路上で保護するにはDoHなどの暗号化DNSを使います。 [RFC 4033 §3](https://www.rfc-editor.org/rfc/rfc4033.html#section-3) / [§4](https://www.rfc-editor.org/rfc/rfc4033.html#section-4)
 
 ### Recent activityによる確認
 AdGuard for Androidでは、Recent activity（旧Filtering log）から処理したリクエストを確認でき、block / allow状態や、どのアプリから発生した通信かを切り分ける手掛かりにできます。誤ブロック調査では、DNS側の遮断をRecent activityで確認し、必要ならユーザールールで最小限の例外を追加します。
@@ -397,7 +397,7 @@ uBlock Origin公式は、uBOと他のブラウザ用コンテンツブロッカ�
 
 ## 6. プライバシーとセキュリティ上の位置付け
 
-DNS blocklistでトラッキングドメインへの接続自体を防ぐことはできますが、それだけでDNS問い合わせ内容をDNS resolverから隠したり、ISP等から通信先を完全に隠したりすることはできません。暗号化DNSはDNS問い合わせの転送経路を保護し、VPNはより広い範囲の通信経路をトンネル化します。役割は重なって見えても同一ではありません。
+DNS blocklistでトラッキングドメインへの接続自体を防ぐことはできますが、それだけでDNS問い合わせ内容をDNS resolverから隠したり、ISP等から通信先を完全に隠したりすることはできません。暗号化DNSはクライアントと接続先のDNSサーバーの間を保護します。接続先のDNSサーバーでは問い合わせ内容を処理できるため、問い合わせログの扱いはサービス提供元の方針を確認します。VPNは、構成に応じてDNS以外の通信もトンネルに通します。 [RFC 8484 §8](https://www.rfc-editor.org/rfc/rfc8484.html#section-8)
 
 **DNSブロックはアンチウイルスの代替ではありません。** 未収載のドメイン、同一ホスト上の悪性URL、侵害された正規サイト、IPアドレスへの直接接続、別のDNS経路を使う通信には限界があります。OS・アプリの更新や端末の保護と組み合わせて使ってください。 [HaGeZi公式の限界・無保証の説明](https://github.com/hagezi/dns-blocklists#disclaimer)
 
