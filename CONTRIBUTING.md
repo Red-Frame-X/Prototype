@@ -208,7 +208,7 @@ mainを対象に、Web直接編集、各Merge方式、許容する英語を検�
 
 - [Rulesetsについて](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets)
 - [Rulesetsで利用できるルール](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets)
-- [Workflowからのイベント発火](https://docs.github.com/en/actions/how-tos/writing-workflows/choosing-when-your-workflow-runs/triggering-a-workflow)
+- [Workflowからのイベント発火](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
 
 ## AdGuardのVersion更新漏れの防止
 
