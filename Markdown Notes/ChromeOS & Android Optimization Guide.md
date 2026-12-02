@@ -8,7 +8,7 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612021723 |
+| **Version** | 202612021728 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -2610,11 +2610,11 @@ Morpheの導入・更新・APK管理や、YouTubeを含むAndroid環境の補助
 
 ### 対応環境・配布版
 
-* **対応Android**： [公式案内](https://chmate.airfront.co.jp/docs/supported-os/) はAndroid 6.0以上。6.0のサポートは2026年中に終了予定ですが、終了済みとは確認していません。
+* **対応Android**： [公式案内](https://chmate.airfront.co.jp/docs/supported-os/) は2026年1月6日時点でAndroid 6.0以上とし、2026年中のAndroid 6.0のサポート終了を予告しています。一方、2026年12月2日（JST）に確認した [Google Playの公開配信情報](https://play.google.com/store/apps/details?id=jp.co.airfront.android.a2chMate&hl=ja) では、0.8.10.251の必要環境はAndroid 7.0以上です。Android 6.0での旧版の配信・動作は未確認です。
 * **ChromeOS**：Androidアプリ対応Chromebookでも動作保証はありません。タブレットモードやキーボード・マウス操作も、端末ごとの確認が必要です。
-* **Google Play通常版**：確認できた配信情報は0.8.10.241（更新日：2026年3月11日）。配信可否は端末・アカウントによって異なります。
+* **Google Play通常版**：2026年12月2日（JST）に日本語の公開ページで確認したVersionは0.8.10.251で、ページに表示された最終更新日は2026年11月26日です。配信可否は端末・アカウントによって異なります。以前の確認では0.8.10.241（更新日：2026年3月11日）でした。
 * **開発版**： [Open testing・DeployGate](https://chmate.airfront.co.jp/docs/dev-version/) で配布。不安定な場合があり、両経路が常に同じVersionとは限りません。DeployGateの現行配布Versionは未確認です。
-* **変更履歴**： [2026年の最新掲載版](https://chmate.airfront.co.jp/history/2026/) は0.8.10.246（516）（10月19日）。各経路で入手できるVersionとは区別してください。239〜241の日付には年の不整合があります。
+* **変更履歴**： [2026年の最新掲載版](https://chmate.airfront.co.jp/history/2026/) は0.8.10.251（versionCode 521、11月27日）で、Pixelで書き込み画面が表示されない問題が修正されました。以前の確認では0.8.10.246（versionCode 516、10月19日）が最新でした。変更履歴の日付とストアの最終更新日は掲載元ごとに確認し、各経路で入手できるVersionとも区別してください。239〜241の日付には年の不整合があります。
 
 ### 板の登録・リンク・読み書き
 
