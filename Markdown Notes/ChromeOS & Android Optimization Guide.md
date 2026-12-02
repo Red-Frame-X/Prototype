@@ -8,7 +8,7 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612021730 |
+| **Version** | 202612021738 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -2620,7 +2620,7 @@ Morpheの導入・更新・APK管理や、YouTubeを含むAndroid環境の補助
 
 * **板の登録**：Google Play版のBBSMENUは初期状態で空、dev版は5ch・まちBBSが設定済みです。Open testingの初期値は未確認です。
 * **設定手順**：「設定」>「掲示板」>「BBSMENU」に利用先URLを設定し「板一覧を取得/更新」。個別の板は「URLを指定して開く」でも登録できます（[公式FAQ](https://chmate.airfront.co.jp/docs/faq/)）。
-* **5ch.io対応**：239でドメイン移行、240で外部板の補正、241でURL関連付けを追加。旧5ch.net向けの [bbsmenu.jsonの説明](https://chmate.airfront.co.jp/docs/bbsmenu/) をそのまま現在の設定に流用しないでください。
+* **5ch.io対応**：239でドメイン移行、240で外部板の補正、241でURL関連付けを追加。旧5ch.net向けの [bbsmenu.jsonの説明](https://chmate.airfront.co.jp/docs/bbsmenu.json/) をそのまま現在の設定に流用しないでください。
 * **Android 12以降のリンク設定**：アプリ情報 >「デフォルトで開く」>「対応リンクを開く」>「リンクを追加」。端末に表示される対象を確認し、競合する他アプリの関連付けを解除します。
 * **読み書きできない場合**：掲示板側の規制・認証・障害も確認。書き込みボタンの長押しでブラウザを開けます。更新だけで規制が解除されるとは限りません。
 
@@ -2863,7 +2863,7 @@ Linux Mintの導入、設定、ソフトウェア管理、Timeshift、Kernel Pan
 
 **Web技術・参考資料**
 * [とほほのwww入門](https://www.tohoho-web.com/www.htm)
-* [初めてのWebサイト](https://developer.mozilla.org/ja/docs/Learn/Getting_started_with_the_web)
+* [初めてのWebサイト](https://developer.mozilla.org/ja/docs/Learn_web_development/Getting_started/Your_first_website)
 * [サルにもわかる正規表現入門](https://userweb.mnet.ne.jp/nakama/)
 * 正規表現： [資料1](https://regex101.com/r/pxx7fR/1) / [資料2](https://uxmilk.jp/50674)
 * [uBlock Originでネットを優しい世界に](https://qiita.com/shtainze/items/1136dfc8e245f5c250fe)
