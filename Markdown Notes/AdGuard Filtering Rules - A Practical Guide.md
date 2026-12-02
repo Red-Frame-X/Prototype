@@ -94,7 +94,7 @@ DNS（Domain Name System）は、ホスト名から接続に使うIPアドレス
 ||media.example.net/banner.png$image,domain=news.example.org
 ```
 
-このNetwork Rule（ネットワークルール）は、条件に合う画像の要求を遮断します。左側のURLパターンは画像の宛先を絞ります。`$image` は画像に分類される要求を、`domain=news.example.org` は記事側のドメインを指定します。このように `$` 以降で条件や処理を加える指定をModifierと呼びます。対象画像の取得を止めても、HTMLに書かれた「広告」という文字は残り得ます。また、パターン末尾を固定していないため、同じ文字列の後ろにQueryが続いても対象になり得ます。
+このNetwork Rule（ネットワークルール）は、条件に合う画像の要求を遮断します。左側のURLパターンは画像の宛先を絞ります。`$image` は画像に分類される要求を、`domain=news.example.org` は記事側のドメインを指定します。このように `$` 以降で条件や処理を加える指定をModifierと呼びます。対象画像の取得を止めても、HTMLに書かれた「広告」という文字は残り得ます。また、パターン末尾を固定していないため、Queryが付くURLに加え、末尾が `banner.png.backup` のURLも画像種別と要求元の条件を満たせば対象になります。
 
 ```adblock
 news.example.org##aside.sponsor
@@ -148,7 +148,7 @@ flowchart TD
 
 ### OriginとSiteをアドレスで見比べる
 
-Originはスキーム・ホスト・ポートの組で、ブラウザが文書同士のアクセス範囲などを判断するときに使います。Siteは別の単位で、スキームを含めて判定する場合はスキームと登録可能ドメインを比較します。たとえば公開サフィックスが `co.jp` なら、その直前のラベルまで含めた `example.co.jp` が登録可能ドメインです。
+ここで扱うHTTPS URLのOriginはスキーム・ホスト・ポートの組で、ブラウザが文書同士のアクセス範囲などを判断するときに使います。Siteは別の単位で、スキームを含めて判定する場合はスキームと登録可能ドメインを比較します。たとえば公開サフィックスが `co.jp` なら、その直前のラベルまで含めた `example.co.jp` が登録可能ドメインです。
 
 `https://news.example.org` と `https://img.example.org` はホストが違うため別Originですが、同じスキームと登録可能ドメインを持ちます。`https://news.example.org:8443` はポートが違うため元の記事と別Originです。登録可能ドメインを末尾二語で機械的に切り出すと、co.jp のような公開サフィックスを誤って一つのサイトと見なしてしまいます。ブラウザのCookie判断、Web標準の同一Origin判定、AdGuardのThird-party判定のどれを調べているかを明記してください。
 
@@ -182,7 +182,7 @@ Chrome系拡張ではAdGuardの設定からUser rulesを開き、Androidフル�
 | `\|\|example.com^$third-party` | `example.org` の記事が `example.com` の画像を要求 | `example.com` の記事が同じホストの画像を要求 |
 | `@@\|\|example.com^` | `example.com` の画像への通常の遮断に対する例外 | `example.net` の画像への遮断 |
 
-先頭の縦線二本はホスト名の境界に着目し、末尾の山形記号は区切り文字またはURL末尾を表します。ピリオドはこの区切り文字に含まれません。一方、縦線一本はパターンの先頭ならURLの先頭、末尾ならURLの末尾を固定します。URL全体を固定すると意図を読みやすい反面、配信側がQueryを追加しただけでも一致しなくなります。
+先頭の縦線二本はホスト名の境界に着目し、末尾の山形記号は区切り文字またはURL末尾を表します。ASCIIの英数字、アンダースコア、ハイフン、ピリオド、パーセント記号は、この区切り文字に含まれません。一方、縦線一本はパターンの先頭ならURLの先頭、末尾ならURLの末尾を固定します。URL全体を固定すると意図を読みやすい反面、配信側がQueryを追加しただけでも一致しなくなります。
 
 ### 一行を読める単位に分ける
 
@@ -238,7 +238,7 @@ Chrome系拡張ではAdGuardの設定からUser rulesを開き、Androidフル�
 
 ### 「同じサイト」の境界を試す
 
-`news.example.org` から `img.example.org` へ画像を要求すると、ホスト名は異なります。ルールのFirst-partyとThird-partyは、要求元と宛先がフィルタ上で同じサイトとして扱われるかを示します。AdGuardが公開するTypeScriptのフィルタリングエンジンTSUrlFilterの通常のThird-party判定では、登録可能ドメインが同じこの組み合わせはFirst-partyです。AdGuard公式資料では通常の判定に `Sec-Fetch-Site: cross-site` が関わる場合も説明されています。AdGuardのアプリ製品が使うフィルタリング技術CoreLibsでは、1.16以降で利用できるstrict系のModifierを使うと、ホスト名の違いも判定に反映されます。ポートやスキームを含むOriginの比較とも区別しましょう。適用元を特定できない要求の扱いにはエンジンの版による差があります。
+`news.example.org` から `img.example.org` へ画像を要求すると、ホスト名は異なります。ルールのFirst-partyとThird-partyは、要求元と宛先がフィルタ上で同じサイトとして扱われるかを示します。AdGuardが公開するTypeScriptのフィルタリングエンジンTSUrlFilterの通常のThird-party判定では、登録可能ドメインが同じこの組み合わせはFirst-partyです。AdGuard公式資料では通常の判定に `Sec-Fetch-Site: cross-site` が関わる場合も説明されています。AdGuardのアプリ製品が使うフィルタリング技術CoreLibsでは、1.16以降で利用できるstrict系のModifierを使うと、ホスト名の違いも判定に反映されます。ポートやスキームを含むOriginの比較とも区別しましょう。要求元を特定できない要求は、たとえばWindows・Mac・AndroidのCoreLibs 1.18以降では `$~third-party` に一致します。 [Third-partyの判定](https://adguard.com/kb/general/ad-filtering/create-own-filters/#third-party-modifier)
 
 **練習**　特定のサイトを閲覧しているときに、複数の宛先ドメインへの通信を対象にしたいとします。要求元を指定する `$domain` とは別に、宛先ドメインを列挙するには、どのModifierを使えばよいでしょうか。
 
@@ -284,7 +284,7 @@ assert.equal(isBlocked('https://media.example.net/weather/a', page, RequestType.
 | 通常の同一サイト要求 | `$~third-party` | サブドメイン間でも対象になり得る |
 | ホスト名の厳密な一致 | `$strict-first-party` | 別サブドメインからの要求は同じ扱いにならない |
 | パスの大小文字を区別 | `$match-case` | /Ads/ と /ads/ が同じ結果になるという仮定を外す |
-| 応答ヘッダーがある場合 | `$header=x-demo-banner` | そのヘッダーがない応答は一致しない |
+| 応答ヘッダーがある場合 | `$header=x-demo-banner` | そのヘッダーがある応答だけに一致する。先に遮断・転送された要求はヘッダーを受信しないため判定できない |
 | 記録した遮断理由を表示 | `$document,reason="Demo"` | 画像リソース向けの汎用コメントとしては使えない |
 
 ### 応答に手を加える前に読むもの
@@ -318,7 +318,7 @@ assert.equal(isBlocked('https://media.example.net/weather/a', page, RequestType.
 ||embed.example.net/ad-frame.html^$subdocument,domain=news.example.org
 ```
 
-`$document` はタブの主文書に一致し、iframeには `$subdocument` を使います。`@@` と組み合わせた `$document` はページ単位の例外で、要素非表示、応答本文の処理、通信のブロック、JavaScript注入、UserScriptなどに影響します。 [`$document` の仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#document-modifier)
+`$document` はタブの主文書に一致し、iframeには `$subdocument` を使います。通常の基本遮断では主文書が除外されるため、ページ自体をブロック画面に切り替えるには `$document` を明示します。`@@` と組み合わせた `$document` はページ単位の例外で、要素非表示、応答本文の処理、通信のブロック、JavaScript注入、UserScriptなどに影響します。 [`$document` の仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#document-modifier)
 
 通知や共同編集が止まったときは `$websocket`、計測用ビーコンが残ったときは `$ping` が調査の手がかりになります。Fetchで送る計測データや動画プレーヤーのAPIなど、見た目だけでは種別が分からない通信もあります。実際の種別をログで確かめ、必要な場合だけ `$method` でメソッドを絞ります。 [付録AのModifier辞典](#app-a)
 
@@ -348,9 +348,9 @@ assert.equal(isBlocked('https://media.example.net/weather/a', page, RequestType.
 | 5 | 対象ドキュメントへの例外 | ページ単位の広い除外。画像一枚の障害には過大 |
 | 6 | URL、画像種別、要求元 | Queryが追加されれば一致しなくなる |
 
-通常の遮断と通常の許可が競合すれば例外が優先されます。`$important` を付けた遮断は通常の例外より優先され、両方に `$important` が付く場合は例外が優先されます。まず適用されたルールを確認します。 [`$important` の仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#important-modifier)
+この節のように、同じ要求への通常の基本遮断と基本例外が競合すれば例外が優先されます。応答を書き換えるModifierには個別の例外条件があり、たとえば `$replace` の解除には `$replace`、`$content`、`$document` を使う対応する例外を確認します。`$important` を付けた遮断は通常の例外より優先され、両方に `$important` が付く場合は例外が優先されます。まず適用されたルールを確認します。 [`$important` の仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#important-modifier) / [本文置換の例外](https://adguard.com/kb/general/ad-filtering/create-own-filters/#replace-modifier)
 
-`$badfilter` は同じ対象ルールを無効化する手段です。元のルールが全サイト向けなら無効化の影響も全サイトに及び得ます。ChromiumのAdGuard Browser Extension MV3では、DNRへの変換時に元のルールを完全に無効化する指定だけが適用されます。 [`$badfilter` の仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#badfilter-modifier)
+`$badfilter` は基本ルールを無効化する手段です。通常は元のルールと同じテキストに `$badfilter` を加えます。除外を含まない `$domain` の列挙では、元のルールと共通する対象ドメインだけを無効化する指定もあります。元のルールが全サイト向けなら無効化の影響も全サイトに及び得ます。ChromiumのAdGuard Browser Extension MV3では、DNRへの変換時に元のルールを完全に無効化する指定だけが適用されます。 [`$badfilter` の仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#badfilter-modifier)
 
 協賛画像が遮断されたままかも、例外の確認に含めます。 [NetworkとFiltering logの照合手順](#記事に追加される二枚目のカードを調べる) を使い、ログイン用画像と協賛画像を別々に記録すると、必要な画像だけが復帰したか判断できます。
 
@@ -485,9 +485,11 @@ news.example.org#@#article[data-kind="sponsor"]
 
 ### 枠の表示だけを変えるか、要素を取り除くか
 
-広告枠を非表示にしたあと本文がスクロールできない場合は、開発者ツールで前節の手順に沿ってスクロールを止めている要素とプロパティを確認します。スタイルの調整が必要なら、通常のセレクタを使う `#$#` と、Extended CSSで選んだ要素に宣言を適用する `#$?#` を使い分けます。 [付録Aのフィルタリング構文一覧](#app-a)
+広告枠を非表示にしたあと本文がスクロールできない場合は、開発者ツールで前節の手順に沿ってスクロールを止めている要素とプロパティを確認します。スタイルの調整が必要なら、通常のセレクタを使う `#$#` と、Extended CSSで選んだ要素に宣言を適用する `#$?#` を使い分けます。対応する例外記号は、それぞれ `#@$#` と `#@$?#` です。 [付録Aのフィルタリング構文一覧](#app-a)
 
 DOMから要素を取り除く `:remove()` を試す場合は、同じページで更新される動画や操作ボタンも確認します。表示だけを変える場合と比べて、サイトのScriptが参照する要素自体が失われるためです。 [付録CのCSSセレクタ早見表](#app-c)
+
+HTML filteringでは、ブラウザに渡す前の文書から要素を取り除きます。たとえば `news.example.org$$div[class="sponsor"]` は、HTMLに含まれる対象のdivを削除します。対応する例外は `news.example.org$@$div[class="sponsor"]` です。HTML filteringで使える属性条件や擬似クラスは独自の構文です。対応製品は [付録B](#app-b) で確認できます。 [HTML filteringの仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#html-filtering-rules)
 
 <a id="ch-07"></a>
 
@@ -501,7 +503,7 @@ DOMから要素を取り除く `:remove()` を試す場合は、同じページ�
 news.example.org#?#article.card:has(> .label:contains(/^協賛$/))
 ```
 
-`#?#` はExtended CSSでの要素選択を明示します。最初に候補をarticle.cardに限定し、直下のラベルを評価します。`/^協賛$/` の `^` と `$` は文字列の先頭と末尾を表します。両端を固定したので「協賛について」には一致しません。ラベルに余白や改行が含まれる実装なら取り逃し得ます。ルールを広げる前にElementsで実際の文字列を確認します。
+`#?#` はExtended CSSでの要素選択を明示します。標準CSSだけのセレクタでもこの区切りを使うとExtendedCssで処理されます。標準の `:has()` を通常の `##` で使う場合は、対象製品とブラウザでの対応を確認します。最初に候補をarticle.cardに限定し、直下のラベルを評価します。`/^協賛$/` の `^` と `$` は文字列の先頭と末尾を表します。両端を固定したので「協賛について」には一致しません。ラベルに余白や改行が含まれる実装なら取り逃し得ます。ルールを広げる前にElementsで実際の文字列を確認します。
 
 | 選択手段 | 調べるもの | 壊れやすい場面 |
 |---|---|---|
@@ -536,15 +538,15 @@ news.example.org#?#article.card:has(> .label:contains(/^協賛$/))
 
 ### ラベルがテキストノードに見つからないとき
 
-「広告」の文字が `::before` や `::after` の `content` で描かれていれば、開発者ツールの計算済みスタイルを確認します。 `:matches-css-before()` と `:matches-css-after()` は、その値を条件にできます。 `:matches-css()` は要素自身の計算済みスタイル、 `:matches-attr()` は属性名や属性値を調べる場合の候補です。
+「広告」の文字が `::before` や `::after` の `content` で描かれていれば、開発者ツールの計算済みスタイルを確認します。現行のExtended CSSでは `:matches-css(before, content: …)` と `:matches-css(after, content: …)` でその値を条件にできます。旧記法の `:matches-css-before()` と `:matches-css-after()` も互換性のために残っています。擬似要素を省略した `:matches-css()` は要素自身の計算済みスタイル、 `:matches-attr()` は属性名や属性値を調べる場合の候補です。
 
 同じ記事一覧で、まずカードやその親要素まで候補を絞り、広告ラベル付きの記事と通常記事を一つずつ見比べます。たとえばカードの `::before` に「広告」が入る教材なら、次のように条件を組み立てます。
 
 ```adblock
-news.example.org#?#.article-card:matches-css-before(content: *広告*)
+news.example.org#?#.article-card:matches-css(before, content: *広告*)
 ```
 
-広告ラベルが子要素に入っているときは `:has()`、見つけたラベルから外枠へさかのぼるときは `:upward()` も候補です。 [AdGuard公式構文リファレンスのExtended CSS](https://adguard.com/kb/general/ad-filtering/create-own-filters/#extended-css-selectors)
+この例は旧記法の `:matches-css-before(content: *広告*)` と同じ擬似要素を調べます。広告ラベルが子要素に入っているときは `:has()`、見つけたラベルから外枠へさかのぼるときは `:upward()` も候補です。 [AdGuard公式構文リファレンスのExtended CSS](https://adguard.com/kb/general/ad-filtering/create-own-filters/#extended-css-selectors)
 
 <a id="ch-08"></a>
 
@@ -603,7 +605,7 @@ Scriptletは、製品に用意された小さなJavaScript処理を名前で選�
 news.example.org#%#//scriptlet('set-constant', 'demoSponsorEnabled', 'false')
 ```
 
-引数は引用符で囲みますが、Scriptletが許容する定義済みの値として解釈します。実行時期が遅く、ページが既に値を別変数に保存していたら、読み取り済みの結果は戻りません。適用をやめる対応例外は次のとおりです。
+引数は文字列で渡します。この例の `'false'` は、`set-constant` が許容する定義済みの値として解釈され、プロパティの値は真偽値の `false` になります。公式定義では、型の異なる値の代入で上書きされ得る点にも注意が必要です。実行時期が遅く、ページが既に値を別変数に保存していたら、読み取り済みの結果は戻りません。適用をやめる対応例外は次のとおりです。
 
 ```adblock
 news.example.org#@%#//scriptlet('set-constant', 'demoSponsorEnabled', 'false')
@@ -617,7 +619,7 @@ news.example.org#@%#//scriptlet('set-constant', 'demoSponsorEnabled', 'false')
 
 `$redirect` は遮断と代替を一つのルールで指定します。`$redirect-rule` は別のルールで遮断されることを前提に置換条件を加えます。後者はChromium MV3版で非対応です。JSONを期待する呼び出しに空のScriptを返した場合、通信上のエラーが消えてもJSONの解析に失敗します。形式と呼び出し側の契約を確認してください。
 
-任意のJavaScriptを記述するルールやUserScriptには別の権限・配布条件があります。公式資料はユーザールールをTrusted filtersに含めていますが、製品が実装しない機能まで有効になるわけではありません。AdGuard Browser Extension MV3 5.2以降では、ユーザールールやカスタムフィルタのJavaScript RulesにUser Scripts APIが使われます。Chrome 138以降では拡張機能の詳細で「Allow user scripts」を有効にし、138未満では拡張機能のDeveloper modeを有効にします。 [User Scripts APIの製品説明](https://adguard.com/kb/adguard-browser-extension/user-scripts-api/)
+任意のJavaScriptを記述するルールやUserScriptには別の権限・配布条件があります。公式資料では、ScriptletとJavaScript RulesはいずれもTrusted filtersで使用します。ユーザールールや、信頼済みとして追加したカスタムフィルタが含まれます。利用できる構文は製品の対応状況とVersionにも依存します。AdGuard Browser Extension MV3 5.2以降では、ユーザールールやカスタムフィルタのJavaScript RulesにUser Scripts APIが使われます。Chrome 138以降では拡張機能の詳細で「Allow user scripts」を有効にし、138未満では拡張機能のDeveloper modeを有効にします。 [User Scripts APIの製品説明](https://adguard.com/kb/adguard-browser-extension/user-scripts-api/) / [Trusted filtersの定義](https://adguard.com/kb/general/ad-filtering/create-own-filters/#trusted-filters)
 
 Scriptletの例外で引数まで指定する場合は、製品が例外の完全構文に対応しているか確認します。 [JavaScript Rulesの制約](https://adguard.com/kb/general/ad-filtering/create-own-filters/#javascript-rules) / [Scriptletの仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#scriptlets)
 
@@ -661,7 +663,7 @@ Cookieは条件に応じてHTTP要求と共に送られます。Local Storageの
 
 商品URLが `/catalog/item?id=42&demo_campaign=summer` なら、残したいのは商品を選ぶ `id=42` です。公式仕様では `$removeparam` の対象はGET、HEAD、OPTIONSと一部のPOSTです。
 
-この例のようにコンテンツ種別を指定しないルールは、主文書（`document`）の要求に適用されます。 `$removeparam` はTrusted filtersで使用します。ChromiumのAdGuard Browser Extension MV3では `$domain` と併用できません。正規表現、値の否定、例外ルールの形式にも制約があります。
+この例のようにコンテンツ種別を指定しないルールは、主文書（`document`）の要求に適用されます。 `$removeparam` はTrusted filtersで使用します。ChromiumのAdGuard Browser Extension MV3では `$domain` と併用できません。同環境では、パラメータを選ぶ正規表現、否定指定、`$removeparam` の例外ルールは使えません。 [MV3での制限](https://adguard.com/kb/general/ad-filtering/create-own-filters/#removeparam-modifier-limitations)
 
 対象製品で、送信前後の要求URLとメソッドを確認します。削除対象のないURL、同名の値が別の意味を持つ画面、署名付きURLも別々に比較します。署名の計算にQueryが含まれるサービスでは変更が認証失敗につながり得ます。広告計測、購入紹介の帰属、ログイン遷移はURLを介していても目的が違います。
 
@@ -870,7 +872,6 @@ Node.jsとnpmが利用できる作業用ディレクトリで、初回は次の�
 npm init -y
 npm install --save-dev --save-exact @adguard/aglint
 npx aglint init
-npx aglint filters.txt
 ```
 
 本書の例で使う .aglintrc.yaml は次のとおりです。
@@ -883,7 +884,7 @@ syntax:
   - AdGuard
 ```
 
-警告・エラーが出たら、ファイル名、行、診断ルール名を読みます。自動修正を使う場合はCLIのhelpで対象オプションを確かめ、変更前後のdiffを確認します。適用範囲を意味するModifierの変更は手動レビューが必要です。
+生成された設定を上の内容に合わせ、検査したいフィルタを `filters.txt` に保存して `npx aglint filters.txt` を実行します。警告・エラーが出たら、ファイル名、行、診断ルール名を読みます。自動修正を使う場合はCLIのhelpで対象オプションを確かめ、変更前後のdiffを確認します。適用範囲を意味するModifierの変更は手動レビューが必要です。
 
 協賛カードと天気図の教材を検査する場合は、次のように工程ごとに判定を記録します。
 
@@ -994,12 +995,15 @@ Lintと機能Testは別の工程です。たとえば .card は正しいセレ�
 | `@@` | ネットワーク例外 | 対応する遮断・優先順位を確認 |
 | `##` / `#@#` | 要素非表示と例外 | 右側はCSSセレクタ |
 | `#$#` / `#@$#` | CSS injectionと例外 | セレクタに宣言ブロックを続ける |
+| `#$?#` / `#@$?#` | Extended CSSによるCSS injectionと例外 | セレクタの評価にExtendedCssを使う |
 | `#?#` / `#@?#` | Extended CSSと例外 | 標準CSSだけでは検査できない |
 | `#%#//scriptlet(...)` | 指定したScriptletの呼び出し | 引数と実行可能な製品・権限を確認 |
-| `$$` | AdGuardのHTML filtering | 応答内容の処理。DOMへの後処理とは適用時期が異なる |
+| `$$` / `$@$` | AdGuardのHTML filteringと例外 | 応答内容の処理。DOMへの後処理とは適用時期が異なる |
 | `!#if` / `!#else` / `!#endif` | 条件に応じたリストの前処理 | エンジンが解釈する条件とビルド環境を確認 |
 | `!#include` | 別ファイルの取り込み | 相対位置・同一Origin・循環に注意。単独行だけの配布と区別 |
 | DNSのドメイン列挙・hosts・Adblock-style | 名前解決に対するポリシー | Path、リソース種別、DOMは対象外 |
+
+`!#if` のブロックは `!#endif` で閉じます。FiltersRegistryで条件を処理して配布する場合と、購読先の製品が前処理する場合があります。たとえば `!#else` の対応は製品やFiltersDownloaderのVersionに依存します。取り込み元と同じOriginの絶対URLは別ディレクトリも指定できますが、FiltersDownloader 3.1.0以降では元ファイルのディレクトリ外を指す相対パスを無視します。 [条件分岐](https://adguard.com/kb/general/ad-filtering/create-own-filters/#conditions-directive) / [ファイルの取り込み](https://adguard.com/kb/general/ad-filtering/create-own-filters/#include-directive)
 
 DNS固有の `$dnstype` は問い合わせ種別、`$dnsrewrite` は返答の書き換えに関わります。対象リゾルバによって利用可能な機能が異なります。 [DNS構文とModifier](https://adguard-dns.io/kb/general/dns-filtering-syntax/)
 
@@ -1073,7 +1077,7 @@ DNS固有の `$dnstype` は問い合わせ種別、`$dnsrewrite` は返答の書
 
 ## 付録B 製品別互換性表
 
-記号は○＝公式記載で対応、△＝版・経路・変換に条件あり、×＝非対応、？＝本書では未確認です。Android欄はフル版です。CoreLibsの版とアプリのVersionは別の番号なので、たとえば「1.16以降」はアプリのストアVersionに読み替えません。
+記号は○＝公式記載で対応、△＝版・経路・変換に条件あり、×＝非対応、？＝本書では未確認です。Android欄はフル版です。CoreLibsの版とアプリのVersionは別の番号なので、たとえば「1.16以降」はアプリのストアVersionに読み替えません。本表のCoreLibsの対応範囲はAdGuardが公開した仕様に基づきます。内部実装は公開されている範囲に限って確認できます。
 
 | 機能 | Windows | Mac | Android | Linux | Chromium MV2 | Chromium MV3 | Firefox | iOS | Mini for Mac | Mini for Android | DNS |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -1378,7 +1382,7 @@ Adblock Plusの基本構文と共通する記号があっても、拡張機能�
 
 | 用語 | 本書での意味 |
 |---|---|
-| Origin | スキーム、ホスト、ポートの組で区別するオリジン |
+| Origin | 通常のHTTPS URLではスキーム、ホスト、ポートの組で区別するオリジン。Web標準にはopaque originもある |
 | Registrable domain | 公開サフィックスの直前のラベルまでを含む登録可能ドメイン |
 | Site | Webの文脈で用いるサイト境界。schemeful siteではスキームも区別 |
 | Initiator | 要求のきっかけになった文書・Scriptなど |
@@ -1400,10 +1404,10 @@ Adblock Plusの基本構文と共通する記号があっても、拡張機能�
 
 ## 付録J 公式参考資料・参考文献
 
-初版の参照日は2026年11月25日（JST）です。フィルタポリシーの共通基準とChrome DevToolsのElementsは2026年11月27日（JST）に確認しました。製品のリリース番号と、更新され続けるKnowledge Baseが説明するエンジンの最低Versionは別に記録しました。
+初版の参照日は2026年11月25日（JST）です。2026年12月2日（JST）に現行の構文資料と掲載版のScriptlet資料を再確認しました。フィルタポリシーの共通基準とChrome DevToolsのElementsは2026年11月27日（JST）に確認しました。製品のリリース番号と、更新され続けるKnowledge Baseが説明するエンジンの最低Versionは別に記録しました。
 
 - [IPA・試験要綱とシラバス](https://www.ipa.go.jp/shiken/syllabus/gaiyou.html)
-- [WHATWG HTML Standard・OriginsとSites](https://html.spec.whatwg.org/multipage/origin.html#origin)
+- [WHATWG HTML Standard・OriginsとSites](https://html.spec.whatwg.org/multipage/browsers.html#origin)
 - [AdGuard Knowledge Base・構文の総覧](https://adguard.com/kb/general/ad-filtering/create-own-filters/)
 - [AdGuard公式フィルタポリシー](https://adguard.com/kb/general/ad-filtering/filter-policy/)
 - [AdGuard DNS・DNS構文](https://adguard-dns.io/kb/general/dns-filtering-syntax/)
@@ -1458,6 +1462,8 @@ Adblock Plusの基本構文と共通する記号があっても、拡張機能�
 <a id="revisions"></a>
 
 ## 改訂履歴と検証記録
+
+2026年12月2日　公式仕様を参照して、ネットワークルールの境界、例外、Extended CSS、Scriptlet、MV3の制約、フィルタの前処理を補足しました。
 
 2026年11月27日　用語の初出と記事・画像が表示される仕組みを補い、応答置換の説明を集約しました。総合演習に、止める要求と残す要求の比較を追加しました。
 
