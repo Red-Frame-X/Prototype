@@ -217,7 +217,7 @@ PR #311・#312の公開スナップショットを回帰Testと固定実モデ�
 - [公式Indexの固定Revision](https://github.com/argosopentech/argospm-index/blob/ff90de60728f7c1338ff6b75974e4c89b2442d22/index.json)
 - [spaCyのルールによる文分割](https://spacy.io/api/sentencizer)
 - [Argos Translate 1.11.0](https://pypi.org/project/argostranslate/1.11.0/)
-- [Codex Code Review](https://developers.openai.com/codex/cloud/code-review)
+- [Codex Code Review](https://learn.chatgpt.com/docs/third-party/github)
 - [GitHub Actionsによるイベント起動の制限](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/trigger-a-workflow)
 - [GitHub Pull Request Merge API](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request)
 - [Git trailerの構文](https://git-scm.com/docs/git-interpret-trailers)
