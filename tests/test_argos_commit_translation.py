@@ -31,6 +31,25 @@ class ArgosTranslationTests(unittest.TestCase):
         self.assertEqual(argos.translate_text(title, engine), title)
         engine.assert_not_called()
 
+    def test_pr485_preserves_checks_tab_and_classification_labels(self):
+        engine = Mock(side_effect=AssertionError('日本語本文を翻訳器に渡しました。'))
+        body = (
+            'Refs #484\n\n'
+            '- `git diff --check`、UTF-8、内容消失防止検査、Markdownlint 27 ファイル、'
+            'AGLint、既存 Test 448 件が成功。GitHub Actions の結果は Pull Request の Checks を参照。\n\n'
+            '集計\n- B・修正 33 件\n- F・維持 9 件\n- E・原表記維持 5 件\n'
+        )
+        for paragraph in body.split('\n\n'):
+            with self.subTest(paragraph=paragraph):
+                self.assertEqual(argos.translate_text(paragraph, engine), paragraph)
+        self.assertEqual(argos.translate_text(body, engine), body)
+        engine.assert_not_called()
+
+    def test_checks_as_an_english_verb_is_translated(self):
+        engine = Mock(return_value='設定を確認します')
+        self.assertEqual(argos.translate_text('Checks the configuration', engine), '設定を確認します')
+        engine.assert_called_once_with('Checks the configuration')
+
     def test_qa_is_preserved_while_english_prose_is_translated(self):
         engine = Mock(return_value='ZXQ0000QXZを更新')
         self.assertEqual(argos.translate_text('Update Q&A', engine), 'Q&Aを更新')
