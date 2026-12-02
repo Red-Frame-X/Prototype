@@ -57,7 +57,7 @@ ChromeOS・Android・Linux向けの設定、コンテンツブロックフィル
 フィルタ、UserScript、NG Word Regex for ChMateなど、ソフトウェアへの購読・登録・コピーに使うファイルのリンクはRaw URLに統一しています。
 
 > [!NOTE]
-> ルートの`dist/`にあるフィルタは自動生成物です。生成物を直接編集せず、元ルールまたは変換Scriptを修正して再生成します。
+> ルートの`dist/`にあるフィルタは自動生成物です。生成物を直接編集せず、変換Scriptを修正して再生成します。
 
 ### [ChromeOS・Androidの最適化ガイド](./Markdown%20Notes/ChromeOS%20%26%20Android%20Optimization%20Guide.md)
 
