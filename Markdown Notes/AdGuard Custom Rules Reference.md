@@ -12,7 +12,7 @@ MV3のDNR（Declarative Net Request）へ変換されるブラウザ拡張機能
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612021752 |
+| **Version** | 202612021755 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -99,7 +99,7 @@ MV3のDNR（Declarative Net Request）へ変換されるブラウザ拡張機能
 ### `$font`, `$media`, `$stylesheet` ［細分化されたリソースタイプ制御］
 * **構文例**： `||fonts.example.net^$font` / `||video.example.com/ads/^$media`
 * **概要**： Webフォント（`$font`）、動画・音声ストリームなどのHTML5メディア要素（`$media`）、スタイルシートCSS（`$stylesheet`）に限定してブロックを適用または例外解除します。
-* **解説**： サードパーティ製Webフォントの読み込みを介したトラッキングの阻止や、モバイル回線での大容量な自動再生動画広告による通信量・バッテリー消費の浪費を確実に防止できます。一方で、 `$stylesheet` や `$font` を誤爆させると、サイトのアイコン（フォントアイコン）が消失したり、レイアウトが完全に崩壊するといった視覚的な問題が即座に発生します。
+* **解説**： 外部Webフォントや自動再生動画が発生させる通信のうち、ルールに一致するリクエストを遮断できます。トラッキングや動画広告が別の経路で通信することもあるため、対象リクエストとリソースタイプをログで確認します。通信量やバッテリーへの影響は環境によって変わります。必要な `$stylesheet` や `$font` まで遮断すると、レイアウトが崩れたり、フォントで描画するアイコンが表示されなくなったりします。 [AdGuard公式のリソースタイプ指定](https://adguard.com/kb/general/ad-filtering/create-own-filters/#media-modifier)
 
 ### `$method` ［HTTPリクエストメソッドの指定］
 * **構文例**： `||example.com/api/track^$method=post|options` / `@@||example.com/api/login^$method=post`
@@ -265,7 +265,7 @@ AdGuard for Androidでも、標準CSSセレクタで対象を指定できる場�
 ### `:remove()` ［DOMからの物理削除］
 * **構文例**： `example.com##.floating-video:remove()`
 * **概要**： `display: none` と異なり、DOMツリーから要素を完全に消去します。
-* **解説**： 動画広告などのバックグラウンドでのメモリ消費とCPUリソースの浪費を根本から断ち切ることができますが、SPAでFalse Positiveを発生させると、ページをリロードしない限り復元できずサイト全体が機能不全に陥ります。
+* **解説**： 対象要素をDOMから取り除きます。動画の通信やページ側のScriptが停止するか、メモリやCPUの使用量が減るかは実際の動作を確認します。SPAで必要な要素まで削除すると操作に支障が出る場合があります。ルールを一時停止し、必要に応じてページを再読み込みして切り分けます。 [AdGuard公式の `:remove()` 構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/#remove-pseudo)
 
 ---
 
@@ -489,7 +489,7 @@ AdGuard公式Knowledge Baseは、ローレベル設定の変更によってAdGua
 
 * **デメリット**：サイトやアプリ側がサブドメインや配信ルートを変更した際、ルールのメンテナンス漏れにより突然広告が復活するケースがあります。
 
-### 鉄則5：コスメティックルールは疑似クラスを活用し、「スタイル再計算コスト」を極小化する
+### 鉄則5：コスメティックルールは適用範囲を絞り、処理負荷を確認する
 
 * **背景・課題**：要素非表示ルールは、対象要素に `display: none` を設定するのと同様に表示を抑えます。セレクタで対象を絞るときは、ページの構造も確認します。
 
@@ -497,7 +497,7 @@ AdGuard公式Knowledge Baseは、ローレベル設定の変更によってAdGua
 
 * **メリット**：`:is()` で条件をまとめたり、`:where()` に入れた条件の特異度を0にしたりすることで、セレクタの意図や優先関係を管理しやすくなります。これ自体が処理速度の向上やレンダリングジャンク防止を保証するものではありません。
 
-* **デメリット**：`:matches-css()` や `:matches-attr()`、正規表現セレクタ `#$?#` などの重い独自拡張セレクタは、DOM全体の評価と計算をリアルタイムで行うため、バッテリー消費と遅延が跳ね上がります。これらは他手法で代替できない場合の「最終手段」とすべきです。
+* **デメリット**：`:matches-css()` や `:matches-attr()`、正規表現を含む条件などをExtendedCssで評価する場合は、探索範囲やページの更新頻度によって処理負荷が変わります。`#$?#` はExtendedCssを使ってCSSを適用するルールの区切りです。標準CSSで対象を指定できるかを先に確認し、拡張構文が必要なら対象要素を絞って使います。 [AdGuard公式のExtended CSS対応](https://adguard.com/kb/general/ad-filtering/create-own-filters/#extended-css-selectors)
 
 ### 鉄則6：スクリプトレット注入はAdGuard専用記法（`#%#//scriptlet`）を使用する
 
