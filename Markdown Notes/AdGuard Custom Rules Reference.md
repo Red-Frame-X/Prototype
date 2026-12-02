@@ -12,7 +12,7 @@ MV3のDNR（Declarative Net Request）へ変換されるブラウザ拡張機能
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612021759 |
+| **Version** | 202612021800 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -265,7 +265,7 @@ AdGuard for Androidでも、標準CSSセレクタで対象を指定できる場�
 ### `:remove()` ［DOMからの物理削除］
 * **構文例**： `example.com##.floating-video:remove()`
 * **概要**： `display: none` と異なり、DOMツリーから要素を完全に消去します。
-* **解説**： 対象要素をDOMから取り除きます。動画の通信やページ側のScriptが停止するか、メモリやCPUの使用量が減るかは実際の動作を確認します。SPAで必要な要素まで削除すると操作に支障が出る場合があります。ルールを一時停止し、必要に応じてページを再読み込みして切り分けます。 [AdGuard公式の `:remove()` 構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/#remove-pseudo)
+* **解説**： 対象要素をDOMから取り除きます。動画の通信やページ側のScriptが停止するか、メモリやCPUの使用量が減るかは実際の動作を確認します。SPAで必要な要素まで削除すると操作に支障が出る場合があります。ルールを一時停止し、必要に応じてページを再読み込みして切り分けます。 [AdGuard公式の `:remove()` 構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/#remove-pseudos)
 
 ---
 

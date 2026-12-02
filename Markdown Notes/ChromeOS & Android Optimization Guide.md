@@ -8,7 +8,7 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612021759 |
+| **Version** | 202612021800 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -1700,7 +1700,7 @@ AdGuard Browser Extension MV3でカスタムフィルタ・ユーザールール
 
 出典： [AdGuard公式MV3解説](https://adguard.com/kb/adguard-browser-extension/mv3-version/) / [Filters](https://adguard.com/kb/adguard-browser-extension/features/filters/) 。通常版のFiltering logは、DNR制限により実際の発火ルールではなく推定ルールを表示する場合があります。表示されたルールだけで原因を断定しないでください。
 
-ChromeのDNRには静的・動的・sessionごとの枠があり、Chrome 121以降は動的ルール全体に30,000件、その内数としてunsafeには5,000件の制限があります。正規表現は各ルール種別で1,000件までです。これはブラウザAPIの上限であり、AdGuardが受け付けるルール数や変換できる構文を保証するものではありません（[Chrome公式DNR仕様](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest#rule-limits)）。
+ChromeのDNRには静的・動的・sessionごとの枠があり、Chrome 121以降は動的ルール全体に30,000件、その内数としてunsafeには5,000件の制限があります。正規表現は各ルール種別で1,000件までです。これはブラウザAPIの上限であり、AdGuardが受け付けるルール数や変換できる構文を保証するものではありません（[Chrome公式DNR仕様](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest#limits)）。
 
 静的ルールは拡張機能ごとに最低30,000件を保証し、AdGuard公式が示す累積330,000件は拡張機能全体の共有上限です。他の拡張機能の使用状況などで利用可能数が変わるため、`getAvailableStaticRuleCount()`で確認します。AdGuard公式MV3解説の動的上限は変換後5,000件で、許可リスト→ユーザールール→カスタムフィルタの順に適用します。Chrome APIの30,000件とは別です。未対応構文の除外・`$badfilter`による無効化・`$removeparam`の統合などで、原文と適用件数は一致するとは限りません。Peter Loweのカスタム購読も動的枠を使うため、全件適用を前提にせず、追加後の上限通知と適用状態を確認します。
 
