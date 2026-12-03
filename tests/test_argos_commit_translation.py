@@ -69,6 +69,18 @@ class ArgosTranslationTests(unittest.TestCase):
                          'Speedtest by Ooklaへのリンクを更新')
         engine.assert_called_once_with('Update link to ZXQ0000QXZ')
 
+    def test_pr496_japanese_body_preserves_powered_by_asus(self):
+        body = '- ark の Powered by ASUS バナーを画像リンクの段落ごと非表示にします。\n'
+        engine = Mock(side_effect=AssertionError('日本語本文を翻訳器に渡しました。'))
+        self.assertEqual(argos.translate_text(body, engine), body)
+        engine.assert_not_called()
+
+    def test_powered_by_asus_is_preserved_while_english_prose_is_translated(self):
+        engine = Mock(return_value='ZXQ0000QXZのバナーを削除する')
+        self.assertEqual(argos.translate_text('Remove the Powered by ASUS banner', engine),
+                         'Powered by ASUSのバナーを削除する')
+        engine.assert_called_once_with('Remove the ZXQ0000QXZ banner')
+
     def test_pr366_original_title_and_body_require_no_translation(self):
         from automate_japanese_commits import validate_translation
         original = {
