@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612031820
+! Version: 202612031826
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -168,7 +168,7 @@ google.com#?#div[role="listitem"]:has(a:contains(ショート動画))
 
 ! hinatabokko0155.com
 ! 記事の共有欄を見出しとX・Facebookのボタンごと非表示
-hinatabokko0155.com##div:has(> h5 + div > a:is([href^="http://twitter.com/share?"], [href^="https://twitter.com/share?"], [href^="https://x.com/intent/tweet?"])):has(> h5 + div > a[href^="https://www.facebook.com/sharer/sharer.php?"])
+hinatabokko0155.com#?#div:has(> h5:contains(この記事をシェアする)):has(a[href])
 
 ! jomo-p.co.jp
 ! Cookie同意バナーを非表示（同意状態は変更しない）
