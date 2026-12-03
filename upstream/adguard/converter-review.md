@@ -4,8 +4,6 @@
 
 ## AdGuard Browser Extension 5.6.2
 
-- ![Chrome MV3](https://img.shields.io/badge/Chrome%20MV3%3A%20Published%20-purple)
-- ![Edge MV3](https://img.shields.io/badge/Edge%20MV3%3A%20In%20review-yellow)
 - > In the Manifest V3 extension, *Block fingerprinting* requires an extra browser permission. To use this feature, enable the *Allow user scripts* toggle in your AdGuard browser settings.
 - * **Manifest V2 only:** This feature applies specifically to the MV2 extension. (In Manifest V3, language-specific filters are automatically handled based on your browser’s preferred language settings).
 - Managing custom filtering rules is now significantly more convenient. You can now add new rules directly in the user rules list: using the *Create rule* button without switching to the editor view and pasting multi-line text from the clipboard automatically splits it into separate lines. In addition, existing rules and comment blocks can now be edited right in the list, making quick adjustments faster and easier.
