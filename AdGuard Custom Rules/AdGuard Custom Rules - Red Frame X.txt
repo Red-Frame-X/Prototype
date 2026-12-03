@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612031733
+! Version: 202612031816
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -166,6 +166,10 @@ google.com#?#div[role="listitem"]:has(a:contains(ショート動画))
 @@||hb.afl.rakuten.co.jp^$domain=hb.afl.rakuten.co.jp
 @@||hbb.afl.rakuten.co.jp^$domain=hbb.afl.rakuten.co.jp
 
+! hinatabokko0155.com
+! 記事の共有欄を見出しとX・Facebookのボタンごと非表示
+hinatabokko0155.com##div[data-s-d4850e20-79f5-47d2-ade5-2a3085ffed12]
+
 ! jomo-p.co.jp
 ! Cookie同意バナーを非表示（同意状態は変更しない）
 jomo-p.co.jp##.c-cookie__box
@@ -219,6 +223,10 @@ m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-shorts)
 m.youtube.com##ytm-rich-section-renderer
 ! 単独で大きく表示されるShortsカードを非表示
 m.youtube.com##ytm-video-with-context-renderer:has(.big-shorts-singleton)
+
+! misolalink.com
+! 記事フッター内の共有欄を見出しとX・Facebook・LINEのボタンごと非表示
+misolalink.com##footer.footer > nav.misola-share
 
 ! mixpanel.com
 ! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
