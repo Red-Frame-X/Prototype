@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612031831
+! Version: 202612031837
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -382,6 +382,12 @@ sellmylaptops.com##div[style*="position:"][style*="fixed"][style*="bottom:"]:has
 ! StatCounterとGlobal Stats（gs.statcounter.com）内からstatcounter.comとそのサブドメインへの通信を許可
 ! 他サイトに埋め込まれたStatCounterへの通信を全サイト向けに許可するルールではない
 @@||statcounter.com^$domain=statcounter.com
+
+! taxtax.hatenablog.jp
+! サイドバーで見出しが[AD]の広告枠を見出しごと非表示
+taxtax.hatenablog.jp#?##box2 .hatena-module-html:has(> .hatena-module-title:contains(/^\s*\[AD\]\s*$/))
+! サイドバーのarkのPowered by ASUS画像バナーを段落ごと非表示
+taxtax.hatenablog.jp###box2 .hatena-module-body p:has(> a[href^="https://www.ark-pc.co.jp/bto/list/?search=Powered%20by%20ASUS"] > img)
 
 ! teraokatape.co.jp
 ! Cookie同意バナーを非表示（同意状態は変更しない）
