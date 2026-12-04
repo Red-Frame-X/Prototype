@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612041645
+! Version: 202612050353
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -298,6 +298,8 @@ news.yahoo.co.jp##a[data-cl-params*="_cl_vmodule:uf_mod;"][data-cl-params*="_cl_
 news.yahoo.co.jp###mhHeadLine a[data-mhd="promotionLink"]
 ! 右側の「Yahoo!ニュースにPR掲載」案内を外枠ごと非表示
 news.yahoo.co.jp###yjnSub div[data-position="right_middle"]:has(a:is([href^="https://news.yahoo.co.jp/contact-faq/newspr/"], [href^="/contact-faq/newspr/"]))
+! 記事中の「Yahoo!ニュースにPR掲載」案内を外枠ごと非表示
+news.yahoo.co.jp###inf_mid:has(a:is([href^="https://news.yahoo.co.jp/contact-faq/newspr/"], [href^="/contact-faq/newspr/"]))
 ! フッターのアプリ・Facebook・X（旧Twitter）・news HACKの案内を項目ごとに非表示
 news.yahoo.co.jp##footer#yjnFooter li:has(> a:is([href="/promo/app/yjnews/"], [href="https://news.yahoo.co.jp/promo/app/yjnews/"], [href="https://www.facebook.com/yjnews"], [href="https://x.com/YahooNewsTopics"], [href="/newshack/"], [href="https://news.yahoo.co.jp/newshack/"]))
 
