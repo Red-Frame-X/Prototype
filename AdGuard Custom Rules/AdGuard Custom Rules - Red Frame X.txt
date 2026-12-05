@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612052109
+! Version: 202612052113
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -267,6 +267,8 @@ news.yahoo.co.jp##li:has(> button[role="tab"][data-cl-params*="_cl_vmodule:t_ent
 news.yahoo.co.jp##li:has(> button[role="tab"][data-cl-params*="_cl_vmodule:t_spo;"])
 ! 記事ページの「あわせて読みたい記事」と同種の推薦記事フィードを見出し・余白ごと非表示
 news.yahoo.co.jp##aside.articleNewsFeed
+! 記事ページの「あわせて読みたい記事」をタイムラインのIDで識別して見出しごと非表示
+news.yahoo.co.jp##aside#adaptiveArticleTimeLine
 ! トピックスページなどの「あわせて読みたい記事」をnewsFeedを直下に持つsectionごと非表示
 news.yahoo.co.jp##section:has(> div#newsFeed > ol#ualmods-timeline)
 ! トピックスページの「あわせて読みたい記事」を見出しごと非表示
