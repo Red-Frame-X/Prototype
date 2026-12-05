@@ -1,6 +1,6 @@
 ! Title: uB-filter-by-kdroidwin (AdGuard Optimized)
 ! Description: 詐欺・悪質アフィリエイトサイト向けブロックリスト。
-! Version: 202612051156
+! Version: 202612052100
 ! Syntax: AdGuard
 ! Expires: 12 hours
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -1416,6 +1416,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||atlasmasonrycontractors.com^$document
 ||atlassianonlineredirect.xyz^$document
 ||atmos-jp.com^$document
+||atok-log.com^$document
 ||atom-clinic.jp^$document
 ||atomfirm.com^$document
 ||atomseight.com^$document
@@ -2393,6 +2394,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||comi-comi-attack.com^$document
 ||comi-topia.com^$document
 ||comic-checker.jp^$document
+||comic-collabo.net^$document
 ||comic-compass.com^$document
 ||comic-days.net^$document
 ||comic-doujin-manga.com^$document
@@ -4796,6 +4798,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||hendamworld.com^$document
 ||hensaidiary.com^$document
 ||hentai-covers.site^$document
+||hentai-doujin.com^$document
 ||hentai-manga-chu.com^$document
 ||hentai-mangahitomi.com^$document
 ||hentai-market.net^$document
@@ -4964,6 +4967,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||hitomi.median-net.jp^$document
 ||hitomi.momonga-raw.com^$document
 ||hitomi.raw.cfbx.jp^$document
+||hitomi.watch^$document
 ||hitomia.com^$document
 ||hitomibazz.com^$document
 ||hitomibook.com^$document
@@ -6289,6 +6293,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||kyokasho.ritsuto.org^$document
 ||kyokyu.net^$document
 ||kyonyu-legend.com^$document
+||kyonyu-library.com^$document
 ||kyonyu-review.xyz^$document
 ||kyonyumanga.wpx.jp^$document
 ||kyoto-paris.net^$document
@@ -10090,6 +10095,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||roundyearfun.org^$document
 ||routinepanic.com^$document
 ||royaltravelcetinje.me^$document
+||rpad.jp^$document
 ||rpr.me^$document
 ||rpytb9kc.r.ap-northeast-1.awstrack.me^$document
 ||rrryoko.com^$document
@@ -11092,6 +11098,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||sukebeidlsnyaa.testdoujin.net^$document
 ||suketorioblog.com^$document
 ||sukhadniwas.com^$document
+||suki-lens.com^$document
 ||sukidra.com^$document
 ||sukimafull.com^$document
 ||sukimayomi.com^$document
@@ -14668,6 +14675,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||x.com/zlib_official^$document
 ||x.gd/GCo8g^$document
 ||x.gd/GkVjG^$document
+||x.gd/L0e3f^$document
 ||x.gd/lgwFi^$document
 ||x.gd/V2pn2^$document
 ||x11x.attractive69.com^$document
