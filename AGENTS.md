@@ -28,6 +28,12 @@
 
 新規・更新の説明には、 [運用方針の文書作成基準](.github/REPOSITORY_GUIDELINES.md#学習者向けの文書作成) を適用する。説明を集約する場合も、適用条件、例外、出典、検証記録を保つ。
 
+## AdGuard Custom Rulesへの新規ルール収録
+
+- 対象ページのURL、対象要素のHTML、AdGuard Custom RulesのURLが提示されたら、対象のルールを作成し、指定されたAdGuard Custom Rulesの適切なセクションに収録する依頼として扱う。
+- AdGuard公式ドキュメントと公式フィルタの実例を優先し、対象ページのHTMLと既存ルールを確認する。対象要素を必要な範囲に絞り、他の要素や機能への影響を確認する。
+- `$path` によるURLパス指定は原則として使わない。
+
 ## AdGuardルール削除前の確認
 
 - 標準AdGuard Custom Rulesの削除は、ユーザーが依頼済みでも、先に
