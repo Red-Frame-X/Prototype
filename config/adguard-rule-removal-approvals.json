@@ -1,13 +1,4 @@
 {
   "version": 1,
-  "approvals": [
-    {
-      "rules_sha256": "0253c7d762b3c72c14d75ff2e967c1626dfe0dea88e841e115e173589d4401b5",
-      "rules": [
-        "news.yahoo.co.jp###inf_mid:has(a:is([href^=\"https://news.yahoo.co.jp/contact-faq/newspr/\"], [href^=\"/contact-faq/newspr/\"]))"
-      ],
-      "reason": "Yahoo!ニュースの案内枠を、リンク先に依存しない #inf_mid のルールに統合するため。",
-      "reference": "Codexでのユーザー依頼（2026年12月5日）「どのページにも汎用的に使えるルールに修正する」「ルールをMergeして下さい」"
-    }
-  ]
+  "approvals": []
 }
