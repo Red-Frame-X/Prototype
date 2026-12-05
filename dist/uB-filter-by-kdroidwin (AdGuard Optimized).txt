@@ -1,6 +1,6 @@
 ! Title: uB-filter-by-kdroidwin (AdGuard Optimized)
 ! Description: 詐欺・悪質アフィリエイトサイト向けブロックリスト。
-! Version: 202612041745
+! Version: 202612051156
 ! Syntax: AdGuard
 ! Expires: 12 hours
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -3015,6 +3015,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||doujinmm.dlold.net^$document
 ||doujinnews.com^$document
 ||doujinnooni.com^$document
+||doujinpick.com^$document
 ||doujinpost.wpx.jp^$document
 ||doujinraw.com^$document
 ||doujinraw.wew.jp^$document
@@ -3484,6 +3485,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||eromanga-rainbow.com^$document
 ||eromanga-station.com^$document
 ||eromanga-storage.jp^$document
+||eromanga-support.net^$document
 ||eromanga-tanken.com^$document
 ||eromanga-vision.com^$document
 ||eromanga-yomitai.com^$document
@@ -3810,6 +3812,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||flfillettables.com^$document
 ||flgas.com^$document
 ||flhzjo.com^$document
+||fliva.net^$document
 ||flix2day.com^$document
 ||flixosm.com^$document
 ||float.fun^$document
@@ -6151,6 +6154,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||konnectme.video^$document
 ||konohitodareda.jp^$document
 ||konoikeshindenkaisho.jp^$document
+||konomitag.com^$document
 ||konsort.social^$document
 ||konstantacoffee.ru^$document
 ||konyaanto.net^$document
@@ -10505,6 +10509,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||shinya-no-ippon.com^$document
 ||shinyu-clinic.com^$document
 ||shiofuki-blog.com^$document
+||shiofuki-times.com^$document
 ||shirabemushi.com^$document
 ||shiraberukininaru.com^$document
 ||shirashiratama-blog.com^$document
@@ -11563,6 +11568,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||tipsforlifestyles.com^$document
 ||tir-major-nik.ru^$document
 ||tirhutnews.com^$document
+||tissages.jp^$document
 ||titanwolf.org^$document
 ||titanyachts.com^$document
 ||titbits.blog^$document
