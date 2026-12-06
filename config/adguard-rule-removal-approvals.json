@@ -1,4 +1,14 @@
 {
   "version": 1,
-  "approvals": []
+  "approvals": [
+    {
+      "rules_sha256": "b58d8036b256cbd0103288066d6d8d64db6d5bacfb4c5059cb0397f5733aef0f",
+      "rules": [
+        "news.yahoo.co.jp###yjnSub div[data-position=\"right_middle\"]:has(a:is([href^=\"https://news.yahoo.co.jp/contact-faq/newspr/\"], [href^=\"/contact-faq/newspr/\"]))",
+        "news.yahoo.co.jp###yjnSub div:has(> div[data-position=\"right_middle\"]:only-child > div:only-child > a:is([href=\"https://news.yahoo.co.jp/kenshin/asahi_yahoo_2024/\"], [href=\"/kenshin/asahi_yahoo_2024/\"]):only-child)"
+      ],
+      "reason": "Yahoo!ニュース右欄の right_middle を掲載内容に依存しないルールへ統合するため。",
+      "reference": "ユーザーによる重複ルール削除とマージの依頼。対象ページ https://news.yahoo.co.jp/articles/54183b909d035a86879013eb80fb3ada421aeaec"
+    }
+  ]
 }
