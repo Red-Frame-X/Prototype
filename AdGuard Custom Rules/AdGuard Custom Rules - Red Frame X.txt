@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612060353
+! Version: 202612060935
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -300,10 +300,8 @@ news.yahoo.co.jp##section[aria-label="みんなのスレッド"]
 news.yahoo.co.jp##a[data-cl-params*="_cl_vmodule:uf_mod;"][data-cl-params*="_cl_link:flw_tab"]
 ! ヘッダーのキャンペーン案内リンク（LOHACOの寄付案内など）を非表示
 news.yahoo.co.jp###mhHeadLine a[data-mhd="promotionLink"]
-! 右側の「Yahoo!ニュースにPR掲載」案内を外枠ごと非表示
-news.yahoo.co.jp###yjnSub div[data-position="right_middle"]:has(a:is([href^="https://news.yahoo.co.jp/contact-faq/newspr/"], [href^="/contact-faq/newspr/"]))
-! 右欄の「フェイクに騙されない 情報習慣をチェック」を外枠ごと非表示
-news.yahoo.co.jp###yjnSub div:has(> div[data-position="right_middle"]:only-child > div:only-child > a:is([href="https://news.yahoo.co.jp/kenshin/asahi_yahoo_2024/"], [href="/kenshin/asahi_yahoo_2024/"]):only-child)
+! 右欄の案内枠（right_middle）を掲載内容にかかわらず非表示。専用の外枠があれば外枠ごと非表示
+news.yahoo.co.jp###yjnSub div[data-position="right_middle"], #yjnSub div:has(> div[data-position="right_middle"]:only-child)
 ! 「Yahoo!ニュースにPR掲載」など、Yahoo!ニュースの案内枠（inf_mid）を外枠ごと非表示
 news.yahoo.co.jp###inf_mid
 ! フッターのアプリ・Facebook・X（旧Twitter）・news HACKの案内を項目ごとに非表示
