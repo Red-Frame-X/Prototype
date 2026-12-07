@@ -45,6 +45,16 @@ class ArgosTranslationTests(unittest.TestCase):
         self.assertEqual(argos.translate_text(body, engine), body)
         engine.assert_not_called()
 
+    def test_japanese_release_and_http_status_notes_do_not_require_translation(self):
+        body = (
+            '- NewXにPre-releaseが必要という案内を安定版の手順に更新。\n'
+            '- HTTP 2xxで到達を確認。\n'
+            '- APKMirror・VirusTotalへの到達は未確認。\n'
+        )
+        engine = Mock(side_effect=AssertionError('日本語本文を翻訳器に渡しました。'))
+        self.assertEqual(argos.translate_text(body, engine), body)
+        engine.assert_not_called()
+
     def test_checks_as_an_english_verb_is_translated(self):
         engine = Mock(return_value='設定を確認します')
         self.assertEqual(argos.translate_text('Checks the configuration', engine), '設定を確認します')

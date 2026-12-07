@@ -120,7 +120,8 @@ PROTECTED = re.compile(
     # ハイフン付き識別子より先に複合語全体を照合する。
     + r'|(?<![A-Za-z0-9_])[A-Za-z][A-Za-z0-9_]+(?:-[A-Za-z0-9_]+){2,}(?![A-Za-z0-9_-])'
     + r'|\b(?:[A-Za-z0-9_.-]+(?:/|\.)[A-Za-z0-9_./-]+|v?\d+(?:\.\d+)+(?:[-+][\w.-]+)?|[A-Z][A-Z0-9_]+|'
-      r'\w*[a-z][A-Z]\w*|\w+_\w+|[\w.-]+(?:/|\.)[\w./-]+)\b'
+      r'\w+_\w+|[\w.-]+(?:/|\.)[\w./-]+)\b'
+    + r'|(?<![A-Za-z0-9_])[A-Za-z0-9_]*[a-z][A-Z][A-Za-z0-9_]*(?![A-Za-z0-9_])'
 )
 # 日本語に隣接した略語もASCIIの境界で判定する。Unicodeの\bではJST等を見落とす。
 # mainはdomain等の一般語の一部に一致させず、Branch名として独立した表記だけを保持する。
@@ -329,6 +330,9 @@ TOKENS = re.compile(PROTECTED.pattern + r'|[ぁ-んァ-ヶ一-龠々ー][ぁ-ん
 # 動詞としても使う表記は日本語の行だけで保持し、英語の命令文は翻訳する。
 JAPANESE_TOKENS = re.compile(
     r'(?<![A-Za-z0-9_./-])(?:Squash merge|Squash|Merge|merge|push)(?![A-Za-z0-9_./-])|'
+    # 日本語に隣接する製品名とHTTPの応答分類をASCII境界で保持する。
+    r'(?<![A-Za-z0-9_./-])(?:Pre-release|[1-5]xx)(?![A-Za-z0-9_./-])|'
+    r'(?<![A-Za-z0-9_./-])[A-Z]{2,}[A-Z][a-z][A-Za-z0-9]*(?![A-Za-z0-9_./-])|'
     # GitHubの画面名と「B・修正」などの分類記号を日本語の説明中で保持する。
     r'(?<![A-Za-z0-9_./-])(?:Pull Request|PR)[ \t]*の[ \t]*Checks(?![A-Za-z0-9_./-])|'
     r'(?<![A-Za-z0-9_./-])[A-Z](?=・' + JAPANESE.pattern + r')|'
