@@ -2626,16 +2626,16 @@ Morpheの導入・更新・APK管理や、YouTubeを含むAndroid環境の補助
 
 本ガイドの導入・検証対象は **ChMate Version 0.8.10.191 dev（versionCode 459）** です。他のVersionの配布情報・変更履歴・過去の報告事例は、191 devでの対応・確認結果とは区別してください。
 
-* **配布元**： [Google Play](https://play.google.com/store/apps/details?id=jp.co.airfront.android.a2chMate) / [公式サイト](https://chmate.airfront.co.jp/) 。
+* **配布元**：[Google Play](https://play.google.com/store/apps/details?id=jp.co.airfront.android.a2chMate) / [公式サイト](https://chmate.airfront.co.jp/) 。
 * **用途**：掲示板の閲覧・書き込み、NG設定、ログ保存などに対応するAndroidアプリです。
 
 ### 対応環境・配布版
 
-* **対応Android**： [公式案内](https://chmate.airfront.co.jp/docs/supported-os/) は2026年1月6日時点でAndroid 6.0以上とし、2026年中のAndroid 6.0のサポート終了を予告しています。一方、2026年12月2日（JST）に確認した [Google Playの公開配信情報](https://play.google.com/store/apps/details?id=jp.co.airfront.android.a2chMate&hl=ja) では、0.8.10.251の必要環境はAndroid 7.0以上です。Android 6.0での旧版の配信・動作は未確認です。
+* **対応Android**：[公式案内](https://chmate.airfront.co.jp/docs/supported-os/) は2026年1月6日時点でAndroid 6.0以上とし、2026年中のAndroid 6.0のサポート終了を予告しています。一方、2026年12月2日（JST）に確認した [Google Playの公開配信情報](https://play.google.com/store/apps/details?id=jp.co.airfront.android.a2chMate&hl=ja) では、0.8.10.251の必要環境はAndroid 7.0以上です。Android 6.0での旧版の配信・動作は未確認です。
 * **ChromeOS**：Androidアプリ対応Chromebookでも動作保証はありません。タブレットモードやキーボード・マウス操作も、端末ごとの確認が必要です。
 * **Google Play通常版**：2026年12月2日（JST）に日本語の公開ページで確認したVersionは0.8.10.251で、ページに表示された最終更新日は2026年11月26日です。配信可否は端末・アカウントによって異なります。以前の確認では0.8.10.241（更新日：2026年3月11日）でした。
-* **開発版**： [Open testing・DeployGate](https://chmate.airfront.co.jp/docs/dev-version/) で配布。不安定な場合があり、両経路が常に同じVersionとは限りません。DeployGateの現行配布Versionは未確認です。
-* **変更履歴**： [2026年の最新掲載版](https://chmate.airfront.co.jp/history/2026/) は0.8.10.251（versionCode 521、11月27日）で、Pixelで書き込み画面が表示されない問題が修正されました。以前の確認では0.8.10.246（versionCode 516、10月19日）が最新でした。変更履歴の日付とストアの最終更新日は掲載元ごとに確認し、各経路で入手できるVersionとも区別してください。239〜241の日付には年の不整合があります。
+* **開発版**：[Open testing・DeployGate](https://chmate.airfront.co.jp/docs/dev-version/) で配布。不安定な場合があり、両経路が常に同じVersionとは限りません。DeployGateの現行配布Versionは未確認です。
+* **変更履歴**：[2026年の最新掲載版](https://chmate.airfront.co.jp/history/2026/) は0.8.10.251（versionCode 521、11月27日）で、Pixelで書き込み画面が表示されない問題が修正されました。以前の確認では0.8.10.246（versionCode 516、10月19日）が最新でした。変更履歴の日付とストアの最終更新日は掲載元ごとに確認し、各経路で入手できるVersionとも区別してください。239〜241の日付には年の不整合があります。
 
 ### 板の登録・リンク・読み書き
 
@@ -2660,7 +2660,7 @@ Morpheの導入・更新・APK管理や、YouTubeを含むAndroid環境の補助
 * **不具合修正**：NG設定・バックアップ・タブレット操作などの修正履歴は [2025年](https://chmate.airfront.co.jp/history/2025/) / [2026年](https://chmate.airfront.co.jp/history/2026/) を参照。Haiagaru-Morphe独自のNG機能は公式機能とは別です。
 * **Android 16以降の戻る操作**：予測型「戻る」に対応し、3ボタンナビゲーションの戻るボタン長押しによる履歴表示は使えなくなります。
 * **古い操作案内との違い**：実験的設定や書き込み画面の操作には変更・廃止があります。変更履歴と [見つかりにくい機能](https://chmate.airfront.co.jp/docs/triks/) を確認してください。
-* **テーマ変更**： [テーマ専用アップローダー](https://ux.getuploader.com/2chmate_theme/) を参照。244で一部の色指定が変更・廃止され、古いテーマの表示が変わる場合があります。
+* **テーマ変更**：[テーマ専用アップローダー](https://ux.getuploader.com/2chmate_theme/) を参照。244で一部の色指定が変更・廃止され、古いテーマの表示が変わる場合があります。
 * **アニメーション停止**：Homeやスレッドの右下︙ >「表示設定」>「リストをアニメーションする」をOFF。現在の全画面での配置・効果は未実機確認です。
 
 ### プライバシー・広告
@@ -2702,13 +2702,13 @@ Morpheの導入・更新・APK管理や、YouTubeを含むAndroid環境の補助
 ### IOMateで利用するChMateのVersion
 
 * **開発者の推奨順位**：公式READMEでは0.8.10.191、0.8.10.192、0.8.10.226の順です。操作・表示の変更に対する開発者の評価であり、ChMate公式の推奨や本ガイドでの動作保証ではありません。
-* **0.8.10.191**： [ChMate公式の変更履歴](https://chmate.airfront.co.jp/history/2024/#0810191459-2024-08-29) では2024年8月29日公開。IOMate開発者が最も推奨する旧版で、5ch.ioが外部板扱いになるため、スレ上部の広告枠が表示されないと説明されています。全画面・全広告の除去を意味しません。
+* **0.8.10.191**：[ChMate公式の変更履歴](https://chmate.airfront.co.jp/history/2024/#0810191459-2024-08-29) では2024年8月29日公開。IOMate開発者が最も推奨する旧版で、5ch.ioが外部板扱いになるため、スレ上部の広告枠が表示されないと説明されています。全画面・全広告の除去を意味しません。
 * **0.8.10.192**：公式履歴ではスレ読み込み時などのクラッシュ修正があります。一方、IOMateのREADMEでは、タブレットモードと広告枠透明化テーマの併用でプロパティ画面も透明になる問題が挙げられています。
 * **0.8.10.226**：IOMate開発者が、227での変更前の候補として挙げているVersionです。191と同じ表示・設定・必要Androidとは限りません。
 
 ### IOMateの導入・旧版への移行
 
-* **配布元**： [IOMate Releases](https://github.com/kitadai31/IOMate/releases) からAPKを取得してインストールします。ChMate旧版のAPKは別途必要です。
+* **配布元**：[IOMate Releases](https://github.com/kitadai31/IOMate/releases) からAPKを取得してインストールします。ChMate旧版のAPKは別途必要です。
 * **プロキシ設定**：IOMateで「プロキシサーバー起動」を押し、ChMateの「設定」>「実験的」>「Proxyを使用する」をONにして、「Proxy」に`localhost:8080`を指定します。IOMate側でポート番号を変更した場合は、ChMate側も同じ番号に合わせます。
 * **書き込み設定**：IOMateの「5chの新しい書き込み仕様に対応させる」は、ChMate 0.8.10.208未満（191 / 192など）ではON、208以上（226など）ではOFFにします。208以上はChMate自体が新仕様に対応しているためです。
 * **現行版から移行する場合**：ChMate標準のバックアップを取り、復元用ZIPをアプリ外に保存・確認してから現行版をアンインストールします。IOMateの「ツール」>「5ch.netのスレを5ch.ioに変換」でZIPを変換し、利用する旧版のChMateをインストールして変換済みZIPを復元後、上記のプロキシ設定を行います。変換前のZIPも保管してください。
@@ -2726,7 +2726,7 @@ Morpheの導入・更新・APK管理や、YouTubeを含むAndroid環境の補助
 * **ログの扱い**：デバッグログではリクエスト・レスポンスのヘッダーが記録されます。共有前にCookie・認証情報などを確認して伏せてください。
 * **確認範囲**：上記はIOMateの公式READMEと公開画面に基づく案内です。本ガイドでは実機での読み書き・移行・ChromeOSでの動作を確認していません。旧版ChMateに、その後の不具合修正が追加されるものではありません。
 
-出典： [IOMate公式README（導入方法・既知の問題・機能・動作の仕組み・推奨Version）](https://github.com/kitadai31/IOMate#readme) / [ChMate公式・2024年の変更履歴](https://chmate.airfront.co.jp/history/2024/) 。
+出典：[IOMate公式README（導入方法・既知の問題・機能・動作の仕組み・推奨Version）](https://github.com/kitadai31/IOMate#readme) / [ChMate公式・2024年の変更履歴](https://chmate.airfront.co.jp/history/2024/) 。
 
 ### 参考サイト
 
@@ -2803,7 +2803,7 @@ https://raw.githubusercontent.com/areteruhiro/Haiagaru-Morphe/master/patches-bun
 
 メーカー・機種名・Android Version・表示設定は、使用中の環境に応じて出力されます。上のPixel 10aの例をそのまま使わず、実際の出力を記録してください。末尾の `/Haiagaru x.xx.x` はPatch側の情報です。出力に含まれない場合は、適用したHaiagaruの実際のVersionを確認して追記します。
 
-出典： [ChMate公式・2021年の変更履歴（0.8.10.109：書き込み画面のメニューに「2chMate/…」を追加）](https://chmate.airfront.co.jp/history/2021/) / [コミュニティFAQ（本文長押しによる環境情報の挿入）](https://w.atwiki.jp/android2chbrowser/pages/46.html) / [Haiagaruコミュニティ（不具合報告時のPatch Version併記）](https://ff5ch.syoboi.jp/?q=Haiagaru)
+出典：[ChMate公式・2021年の変更履歴（0.8.10.109：書き込み画面のメニューに「2chMate/…」を追加）](https://chmate.airfront.co.jp/history/2021/) / [コミュニティFAQ（本文長押しによる環境情報の挿入）](https://w.atwiki.jp/android2chbrowser/pages/46.html) / [Haiagaruコミュニティ（不具合報告時のPatch Version併記）](https://ff5ch.syoboi.jp/?q=Haiagaru)
 
 #### 設定を共有（.haiagaru）
 
@@ -2821,7 +2821,7 @@ Haiagaruの設定画面から、表示・動作設定を共有できます。検
 2. **基本操作**：起動、板・スレ更新、本文取得、画像表示、リンク起動、広告・余白を確認します。バックグラウンド・画面消灯からの復帰、再起動後も試します。
 3. **追加機能**：設定の保存、DAT取得、検索、ビューア・動画など使用する機能を個別に確認し、未使用は「未確認」とします。投稿を伴う確認は投稿先のルールに従い、Test用スレで最小限行います。
 4. **切り分け**：再現回数を数え、関連設定・通信条件を一つずつ変更します。比較可能なら未改変のChMate Version 0.8.10.191 devでも確認し、更新比較も同じ元APK・構成で行います。クラッシュ時は`Download/Haiagaru/`の該当ログを保存します。
-5. **報告**： [既存Issues](https://github.com/areteruhiro/Haiagaru-Morphe/issues) ・ [関連コミュニティ](https://jbbs.shitaraba.net/computer/45040/) を確認し、再現手順と結果を報告します。両方へ報告する場合は相互リンクを付け、ログ・画像のCookieや認証情報・個人情報を伏せます。
+5. **報告**：[既存Issues](https://github.com/areteruhiro/Haiagaru-Morphe/issues) ・ [関連コミュニティ](https://jbbs.shitaraba.net/computer/45040/) を確認し、再現手順と結果を報告します。両方へ報告する場合は相互リンクを付け、ログ・画像のCookieや認証情報・個人情報を伏せます。
 
 #### Issue作成時の参考例：パッケージ競合と同期設定のクラッシュ
 
