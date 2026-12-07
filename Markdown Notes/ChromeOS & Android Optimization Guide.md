@@ -2322,6 +2322,21 @@ AndroidアプリにPatchを適用して機能や表示を調整するプロジ�
 * [UPM（旧URV）](#upm複数のpatch系統を扱うmanager旧urv)
 * [Reseam](#reseamrust製エンジンとandroidwindowslinux対応)
 
+**確認したRelease（2026年12月7日）**
+
+| コンポーネント | 安定版 | 開発版・Pre-release |
+| :--- | :--- | :--- |
+| ReVanced Manager | [v2.6.0](https://github.com/ReVanced/revanced-manager/releases/tag/v2.6.0) | [v2.7.0-dev.11](https://github.com/ReVanced/revanced-manager/releases/tag/v2.7.0-dev.11) |
+| Morphe Manager | [v2.10.2](https://github.com/MorpheApp/morphe-manager/releases/tag/v2.10.2) | [v2.11.0-dev.3](https://github.com/MorpheApp/morphe-manager/releases/tag/v2.11.0-dev.3) |
+| Morphe Patches | [v2.5.0](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0) | [v2.6.0-dev.3](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.3) |
+| Piko | [v3.12.0](https://github.com/crimera/piko/releases/tag/v3.12.0) | [v3.12.0-dev.9](https://github.com/crimera/piko/releases/tag/v3.12.0-dev.9) |
+| UPM | [v2.1.0](https://github.com/Jman-Github/Universal-Patch-Manager/releases/tag/v2.1.0) | [v2.2.0-dev.3](https://github.com/Jman-Github/Universal-Patch-Manager/releases/tag/v2.2.0-dev.3) |
+| Reseam Manager | [v1.6.0](https://github.com/Reseam/manager/releases/tag/v1.6.0) | 確認した配布一覧に掲載なし |
+| Reseam Engine | [v1.4.1](https://github.com/Reseam/reseam/releases/tag/v1.4.1) | 確認した配布一覧に掲載なし |
+| Reseam Patches | [v1.12.0](https://github.com/Reseam/patches/releases/tag/v1.12.0) | [v1.12.0-dev.1](https://github.com/Reseam/patches/releases/tag/v1.12.0-dev.1) |
+
+開発版の列には、公開済みの最新Pre-releaseを掲載しています。後から同系統の安定版が出ている場合もあります。元APKは、使用するPatchの対応表とManagerが表示する推奨Versionを確認して選びます。
+
 ### ReVanced：公式PatchとManager
 
 **公式サイト・開発元**： [revanced.app](https://revanced.app/) / [GitHub Organization](https://github.com/ReVanced) / [ReVanced Manager](https://github.com/ReVanced/revanced-manager) / [Release](https://github.com/ReVanced/revanced-manager/releases/latest)
@@ -2358,7 +2373,7 @@ Patch失敗や起動不能では、Managerの更新、セーフガードとOptio
 
 [ReVanced Patcher](https://github.com/ReVanced/revanced-patcher) はDalvik bytecode・APK resource・APK内ファイルを変更するLibraryで、Managerのほか [ReVanced CLI](https://github.com/ReVanced/revanced-cli) からも利用します。CLIはBundle内のPatch・対象Package・対応Versionの一覧確認やADBを使う導入にも対応します。CLIがあることと、ManagerがWindowsアプリとして動くことは別です。
 
-公式PatchのGitHub Repositoryは今回の取得でHTTP 451となり、 [開発元の移転案内](https://github.com/ReVanced/where-is-revanced-patches) は [GitLab mirror](https://gitlab.com/ReVanced/revanced-patches) を案内しています。GitHubが閲覧できないことだけで開発終了と判断せず、公式サイト・移転案内から現在の配布先をたどります。移転案内にある復旧見込みを、復旧済みの証拠にはしません。
+公式PatchのGitHub Repositoryは確認時点で公開停止中で、 [開発元の移転案内](https://github.com/ReVanced/where-is-revanced-patches) は [GitLab mirror](https://gitlab.com/ReVanced/revanced-patches) を案内しています。2026年12月7日にGitLabで確認した最新の安定版は [v6.1.0](https://gitlab.com/ReVanced/revanced-patches/-/releases/v6.1.0) 、最新の開発版は [v6.1.1-dev.3](https://gitlab.com/ReVanced/revanced-patches/-/releases/v6.1.1-dev.3) です。Managerが使う配布APIのVersionは取得できなかったため、実際に読み込まれたBundleのVersionはManagerで確認してください。
 
 Manager・Patcher・CLIのREADMEはGPLv3を掲げています。追加sourceや生成APKまで一つのLicenseと考えず、それぞれのLicenseを確認します。追加sourceを登録すると、その作者のコードが改変処理や生成APKに関わるため、Catalog掲載だけで公式監査済みとは扱いません。
 
@@ -2372,13 +2387,15 @@ Manager・Patcher・CLIのREADMEはGPLv3を掲げています。追加sourceや�
 
 MorpheにはRVX開発陣も合流しています。コミュニティが作成したパッチバンドルは [Morphe Community Patches](https://morphe-patches.software/) で確認できます。
 
-MorpheはReVancedとは独立したプロジェクトです。公式FAQは元ReVanced開発者・貢献者による設立を説明し、Manager READMEはReVanced ManagerとURVを基盤とすることを明記しています。標準の対象はYouTube・YouTube Music・Redditで、追加sourceの対応アプリとは区別します（[FAQ](https://morphe.software/faq) / [README](https://github.com/MorpheApp/morphe-manager/blob/main/README.md)）。
+MorpheはReVancedとは独立したプロジェクトです。公式FAQは元ReVanced開発者・貢献者による設立を説明し、Manager READMEはReVanced ManagerとURVを基盤とすることを明記しています。標準の対象はYouTube・YouTube Music・Redditです。Manager v2.10.2の最小要件はAndroid 8.0です。v2.10.2ではarm64-v8a・armeabi-v7a・x86_64に組み込みJVMがあり、32ビットx86ではAndroidのARTでパッチを処理します。対応アプリと元APKのVersionは利用するBundleごとに確認してください（[FAQ](https://morphe.software/faq) / [README](https://github.com/MorpheApp/morphe-manager/blob/v2.10.2/README.md) / [ビルド設定](https://github.com/MorpheApp/morphe-manager/blob/v2.10.2/app/build.gradle.kts)）。
 
 **機能・対応の確認**
 
 * YouTubeでは広告除去、SponsorBlock、低評価表示、Shortsなどの表示調整、再生速度・画質・スワイプ操作などを提供します。YouTube MusicやRedditにも、それぞれのPatchがあります（[公式機能紹介](https://morphe.software/)）。
 * `Simple mode`は既定の構成で進める方式、`エキスパート モード`は個別Patch・Option・実験的なVersionなどを選ぶ方式です。
 * Split APK、追加Patch source、ソースごとの`プレリリース版のパッチを使用`、`一括パッチ`、署名鍵のインポート / エクスポートに対応します。Installerには標準Android、Shizuku、Root mountなどがあります（[Manager README](https://github.com/MorpheApp/morphe-manager/blob/main/README.md)）。
+
+Morphe Patches v2.5.0の対応表では、YouTube 21.35.448、YouTube Music 9.35.54、Reddit 2026.40.0などが実験マークなしで掲載されています。より新しいVersionに🧪が付いている場合、利用するパッチの対応条件も確認してください。RedditのMorphe設定には検索が加わり、項目は機能別のページに整理されました。 [v2.5.0の対応表](https://github.com/MorpheApp/morphe-patches/blob/v2.5.0/README.md) / [Release Notes](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0)
 
 **導入の流れ**
 
@@ -2411,10 +2428,10 @@ Manager・Patch source・改変後のアプリを分けて更新します。sour
 
 PikoはMorphe Managerに追加して使う、𝕏 / Twitter・Instagram向けのPatchです。広告の非表示やメディアの保存に加え、Instagramではフォーカスロックやメッセージのロックなどが使えます。アプリの対応Versionと機能は、利用するReleaseのPatch一覧で確認してください。 [Piko README](https://github.com/crimera/piko/blob/main/README.md) / [Piko Releases](https://github.com/crimera/piko/releases)
 
-**NewXと旧𝕏の配布先（2026年11月25日確認）**
+**NewXと旧𝕏の配布先（2026年12月7日確認）**
 
-* **NewX**：試験配布に使われていた `crimera/piko-newx` はアーカイブ済みです。NewX向けPatchはメインの `crimera/piko` に統合されました。Morphe Managerに `crimera/piko-newx` を登録していた場合は、メインのSourceに切り替えてください。確認時点でNewXを使うには、対応するPre-release（例： [v3.12.0-dev.6](https://github.com/crimera/piko/releases/tag/v3.12.0-dev.6) ）を選びます。安定版 [v3.11.1](https://github.com/crimera/piko/releases/tag/v3.11.1) は統合前のReleaseです。 [piko-newx README](https://github.com/crimera/piko-newx/blob/main/README.md)
-* **旧𝕏**：安定版は引き続き `crimera/piko` から入手できます。Morphe Managerに保存されたPatch選択などで互換性のないPatchが混ざる問題への対処として、旧𝕏向けBundleを `piko-oldx` に分離する予定が示されています。公開と切り替え時期は未確認です。 [5chの追加説明（投稿266）](https://egg.5ch.io/test/read.cgi/android/1793857783/266)
+* **NewX**：試験配布用の `crimera/piko-newx` はアーカイブ済みです。NewX向けPatchは `crimera/piko` に統合され、安定版 [v3.12.0](https://github.com/crimera/piko/releases/tag/v3.12.0) に入りました。統合前の安定版 [v3.11.1](https://github.com/crimera/piko/releases/tag/v3.11.1) と試験配布時の [v3.12.0-dev.6](https://github.com/crimera/piko/releases/tag/v3.12.0-dev.6) は、過去の環境を確認するための参照先です。旧Sourceを登録している場合はメインのSourceへ切り替えます。v3.12.0のNewX対応表には `12.45.1-prod.01` から `12.48.1-prod.01` まで4つのVersionが掲載されています。 [piko-newx README](https://github.com/crimera/piko-newx/blob/main/README.md) / [v3.12.0の対応表](https://github.com/crimera/piko/blob/v3.12.0/README.md)
+* **旧𝕏・Instagram**：同じ安定版v3.12.0の対応表に旧𝕏 `12.19.1-release.0` とInstagram `456.0.0.53.78` が掲載されています。旧𝕏向けBundleを `piko-oldx` に分離する予定は、保存済みのPatch選択に互換性のないPatchが混ざる問題への対処として過去に示されていました。分離版の公開と切り替え時期は未確認です。 [v3.12.0の対応表](https://github.com/crimera/piko/blob/v3.12.0/README.md) / [5chの追加説明（投稿266）](https://egg.5ch.io/test/read.cgi/android/1793857783/266)
 
 **Morphe Managerでの導入**
 
@@ -2426,7 +2443,7 @@ PikoのREADMEでは、𝕏 `12.5.0-release.0` 以降では、ログインやXCha
 
 旧𝕏 `11.88～12.4` 向けには、inotia00氏のX-Shimを併用する手順がありました。 [X-Shim（旧Version向け）](https://gitlab.com/inotia00/x-shim)
 
-自身の環境では `v3.12.0-dev.6` でNewXの`Piko設定`画面が日本語で表示されたことを報告しました。翻訳範囲と初回対応Versionは未確認です。 [自身の𝕏ポスト](https://x.com/Red_Frame_X/status/2124824786341908556)
+自身の環境では `v3.12.0-dev.6` でNewXの`Piko設定`画面が日本語で表示されたことを報告しました。安定版v3.12.0の日本語リソースでも、`piko_newx_settings_title` が `Piko設定` になっていることを確認できます。翻訳範囲と初回対応Versionは未確認です。 [v3.12.0の日本語リソース](https://github.com/crimera/piko/blob/v3.12.0/patches/src/main/resources/addresources/values-ja-rJP/newx/strings.xml) / [自身の𝕏ポスト](https://x.com/Red_Frame_X/status/2124824786341908556)
 
 告知・翻訳への参加先は [Telegram](https://t.me/pikopatches) / [Crowdin](https://crowdin.com/project/piko) です。
 
@@ -2447,10 +2464,12 @@ URVはUniversal ReVanced Managerの略称です。2026年10月29日の [UPM v2.0
 * Split APKの結合・インストール、APK署名、Keystore作成・変換、診断ログやリソース表示などの補助機能もあります。
 * Installerは標準Android、Shizuku / Shevery / Sui、Root mountなどから選びます。Rootの有無で利用できる方式が変わります。各機能の根拠は [READMEの機能一覧](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.0.0/README.md) を参照してください。
 
+UPM v2.1.0の最小要件はAndroid 8.0で、arm64-v8a・armeabi-v7a・x86・x86_64向けの個別APKとuniversal APKが配布されています。 [ビルド設定](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.1.0/app/build.gradle.kts) / [v2.1.0の配布ファイル](https://github.com/Jman-Github/Universal-Patch-Manager/releases/tag/v2.1.0)
+
 **導入の流れ**
 
 1. 開発元のGitHub ReleaseからManagerを入手します。開発者サイトは確認時に本文を取得できなかったため、具体的な操作・対応形式はRepositoryの説明を根拠にします。
-2. UPM 2.0.0の新規導入ではBundleは未登録です。Discovery / `インポート`から使用するBundleを追加し、系統・対応Runtime・対象アプリ・対応Versionを確認します。ReVanced v21 / v22はそれぞれ対応するUPM用Runtime Pluginも追加します。旧URVのREADMEではDiscovery / Catalogで`API v4`または`Morphe`の項目を使い、`API v3`のDiscovery項目は非対応と案内していました。これは旧UI・当時の対応案内であり、現行UPMの3系統の対応を制限する説明ではありません（[旧README URL](https://github.com/Jman-Github/Universal-ReVanced-Manager/blob/main/README.md) は現行へ転送されるため、旧説明は [URV v1.9.0 README](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v1.9.0/README.md) と区別します）。
+2. UPM v2.1.0では、初回セットアップやRuntime同梱版からの更新時に、使用するRuntime Pluginを選んでダウンロードします。利用開始後は `Patcher runtimes` の `Import runtime plugins` から追加できます。Bundleは新規導入時に未登録なので、Discovery / `インポート`から追加し、系統・対応Runtime・対象アプリ・対応Versionを確認します（ [v2.1.0のRuntime手順](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.1.0/docs/runtimes/README.md) ）。旧URVのREADMEではDiscovery / Catalogで`API v4`または`Morphe`の項目を使い、`API v3`のDiscovery項目は非対応と案内していました。これは旧UI・当時の対応案内であり、現行UPMの3系統の対応を制限する説明ではありません（[旧README URL](https://github.com/Jman-Github/Universal-ReVanced-Manager/blob/main/README.md) は現行へ転送されるため、旧説明は [URV v1.9.0 README](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v1.9.0/README.md) と区別します）。
 3. 未改変の元APKまたは対応するSplit archiveを選び、Patch・OptionとInstallerを確認して処理します。元APKや選択内容をProfileに保存すると再利用できます。
 4. 生成APKをインストールし、起動と必要な機能を確認します。最初から複数アプリの自動処理を有効にせず、個別に結果を確認します。
 
@@ -2466,7 +2485,7 @@ Redditでは [r/MorpheAppの互換性に関する議論](https://www.reddit.com/
 
 **Runtime・追加source・配布先**
 
-UPMは独自のPatch集合をすべてのアプリに提供するのではなく、取り込んだBundleと対応Runtimeで処理します。旧URVのREADMEには内蔵のReVanced / Morphe Runtimeと、対応するReVanced v21 Runtime Pluginの追加が記載されていました。現行UPM 2.0.0はMorphe / Reseam Runtimeを同梱し、ReVanced v21 / v22は別のRuntime Pluginが必要です。公式v21 Pluginは1.8.1（version code 8）への更新が必要です（[2.0.0変更履歴](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.0.0/CHANGELOG.md)）。MorpheはJVM / ART、ReseamはAndroidのART Runtimeで実行します。Runtime PluginやDownloaderも追加コードなので、入手元・署名者の信頼・更新Channelを確認します。古いAPI向けBundleが同じ拡張子だから使えるとは限りません（[公式README](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.0.0/README.md)）。
+UPMは独自のPatch集合をすべてのアプリに提供するのではなく、取り込んだBundleと対応Runtimeで処理します。旧URVのREADMEには内蔵のReVanced / Morphe Runtimeと、対応するReVanced v21 Runtime Pluginの追加が記載されていました。UPM v2.0.0ではMorphe / Reseam Runtimeを同梱し、ReVanced v21 / v22は別のRuntime Pluginが必要でした。公式v21 Pluginの1.8.1（version code 8）への更新は、このときの案内です（[2.0.0変更履歴](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.0.0/CHANGELOG.md)）。v2.1.0ではMorphe・Reseam・ReVanced v21・ReVanced v22の4系統すべてが別配布のRuntime Pluginになりました。共有サポートは初回にダウンロードされます。Reseamと32ビットx86はARTを使います。新規に追加したRuntimeの既定Channel `Latest` には互換性のあるPre-releaseも含まれます（ [v2.1.0 Release Notes](https://github.com/Jman-Github/Universal-Patch-Manager/releases/tag/v2.1.0) / [Runtime Pluginの仕様](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.1.0/docs/runtimes/README.md) ）。Runtime PluginやDownloaderも追加コードなので、入手元・署名者の信頼・更新Channelを確認します。古いAPI向けBundleが同じ拡張子だから使えるとは限りません（[公式README](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.0.0/README.md)）。
 
 開発元の [Patch Bundle Registry](https://github.com/Jman-Github/Patch-Bundle-Registry) と [検索サイト](https://patch-bundles.jmancentral.com/) は追加先を探す資料で、UPM内のDiscoveryにも使われます。旧 [Bundle Catalog](https://github.com/Jman-Github/ReVanced-Patch-Bundles) URLは現行Registryへ転送されます。Catalogからの追加と、そのPatchがReVanced / Morphe / Reseamの公式開発陣により保守されることは区別します。対応アプリ・Option・不具合の受付先はBundleごとに確認してください。UPM本体のREADMEはGPLv3を掲げており、追加BundleやPluginのLicenseまで一括で決めるものではありません。
 
@@ -2504,7 +2523,9 @@ Reseamは、コミュニティが作成したパッチを端末上でAndroidア�
 2. Managerで対象アプリ・対応する元APK・必要なパッチとオプションを選び、適用後に生成されたアプリをインストールします。公式は元アプリとの共存を案内していますが、個別パッチのPackage name設定も確認してください。元アプリの設定・データが自動移行されるとは扱いません（[公式の概要](https://github.com/Reseam) / [Manager README](https://github.com/Reseam/manager/blob/main/README.md)）。
 3. 更新ではPackage nameと署名鍵の継続性を確認します。Manager・ブラウザ版は最初に生成した署名鍵を再利用する設計です。鍵を失うと同じアプリへの上書き更新ができなくなるため、署名競合だけを理由に先にアンインストールせず、必要なデータをバックアップしてから判断します（[署名の説明](https://reseam.app/docs/authoring/how_patching_works/)）。
 
-Managerの共通UIの既定の文字列は`values/strings.xml`にあり、v1.3.0には日本語用の`values-ja/strings.xml`もあります。パッチ適用後の各アプリの翻訳状況とは区別します（[Managerの文字列リソース](https://github.com/Reseam/manager/tree/main/composeApp/src/commonMain/composeResources)）。Android x86_64版にはChromebook向けの配布案内もありますが、本ガイドではAndroid実機・ChromeOSでの導入や各機能の動作Testは行っていません（[公式Download](https://reseam.app/download/)）。
+Manager v1.6.0の最小要件はAndroid 7.0です。Android APKはarm64-v8a・armeabi-v7a・x86・x86_64向けです。v1.6.0ではSplit構成の生成物を `.apks` として別のInstallerに渡せます。 [ビルド設定](https://github.com/Reseam/manager/blob/v1.6.0/gradle/libs.versions.toml) / [v1.6.0 Release Notes](https://github.com/Reseam/manager/releases/tag/v1.6.0)
+
+Managerの共通UIの既定の文字列は`values/strings.xml`にあり、v1.6.0にも日本語用の`values-ja/strings.xml`があります。パッチ適用後の各アプリの翻訳状況とは区別します（[Managerの文字列リソース](https://github.com/Reseam/manager/tree/v1.6.0/composeApp/src/commonMain/composeResources/values-ja)）。Android x86_64版にはChromebook向けの配布案内もありますが、本ガイドではAndroid実機・ChromeOSでの導入や各機能の動作Testは行っていません（[公式Download](https://reseam.app/download/)）。
 
 **更新情報・Redditの補足**
 
@@ -2534,7 +2555,7 @@ Manager / Engine / Patchの変更は [公式Updates](https://reseam.app/updates/
     ```
 
 **補足・Auto Builder**
-* [anddea Patch（RVXフォーク）](https://github.com/anddea/revanced-patches/releases)
+* [anddea Patch（RVXフォーク）](https://github.com/anddea/revanced-patches/releases) は [v5.0.0-dev.1](https://github.com/anddea/revanced-patches/releases/tag/v5.0.0-dev.1) でReseam向けの `.reseam` に移行しました。従来のMorphe向け `.mpp` を使う構成では、旧Releaseの配布形式を確認してください。
 * [バンドル検索](https://revanced-external-bundles.brosssh.com/)
 * [Morphe Patches Auto Builder](https://github.com/monsivamon/morpheapp-apk)
 * [RVX（anddea版）Auto Builder](https://github.com/monsivamon/revanced_extended_anddea-apk)
@@ -2548,16 +2569,16 @@ Premium加入の有無だけで「動画ストリームを偽装（Spoof video s
 
 **YouTube Morphe：動画ストリーム偽装とPoToken**
 
-Morpheの再生対策には、主に「Spoof video streams」と「PoToken provider」の2系統があります。必要性はYouTube側の仕様変更、アカウントやログイン状態、利用する偽装クライアントなどで変わるため、Premium加入の有無だけで一律にON/OFFを決めるものではありません。現在問題なく再生できている場合は、設定変更が必須とは限りません。
+以下はMorphe Patches v2.5.0のソースに基づく説明です。Morpheの再生対策には、主に「Spoof video streams」と「PoToken provider」の2系統があります。必要性はYouTube側の仕様変更、アカウントやログイン状態、利用する偽装クライアントなどで変わるため、Premium加入の有無だけで一律にON/OFFを決めるものではありません。現在問題なく再生できている場合は、設定変更が必須とは限りません。
 
-* **Spoof video streams**：端末やGoogleアカウントそのものを偽装する機能ではなく、動画ストリーム取得時のYouTube内部クライアント情報を変更し、別クライアントとして`player`等へ問い合わせて取得したストリーム情報を利用する再生互換機能です。現行Morphe Patchesにも実装されています（[Morphe Patches](https://github.com/MorpheApp/morphe-patches) / [StreamingDataRequest.java](https://github.com/MorpheApp/morphe-patches/blob/main/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/spoof/requests/StreamingDataRequest.java)）。
-* **PoToken（Proof-of-Origin Token）**：YouTubeが一部の再生リクエストで利用する証明情報で、Googleアカウントのログイントークンとは別物です。Morpheでは、Spoof video streams内部で必要なクライアント向けにPoTokenを生成する経路と、外部PoToken minterアプリを利用する`PoToken provider`があります（[PoTokenManager.java](https://github.com/MorpheApp/morphe-patches/blob/main/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/spoof/potoken/PoTokenManager.java)）。
-* **External PoToken provider**：外部PoToken minterを利用して通常のYouTube側の再生経路へPoTokenを供給する方式です。現行実装では混乱を避けるため、`Spoof video streams`をOFFにした場合のみ利用する設計です（[PoTokenProviderPatch.java](https://github.com/MorpheApp/morphe-patches/blob/main/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/PoTokenProviderPatch.java)）。
+* **Spoof video streams**：端末やGoogleアカウントそのものを偽装する機能ではなく、動画ストリーム取得時のYouTube内部クライアント情報を変更し、別クライアントとして`player`等へ問い合わせて取得したストリーム情報を利用する再生互換機能です。現行Morphe Patchesにも実装されています（[Morphe Patches](https://github.com/MorpheApp/morphe-patches) / [StreamingDataRequest.java](https://github.com/MorpheApp/morphe-patches/blob/v2.5.0/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/spoof/requests/StreamingDataRequest.java)）。
+* **PoToken（Proof-of-Origin Token）**：YouTubeが一部の再生リクエストで利用する証明情報で、Googleアカウントのログイントークンとは別物です。Morpheでは、Spoof video streams内部で必要なクライアント向けにPoTokenを生成する経路と、外部PoToken minterアプリを利用する`PoToken provider`があります（[PoTokenManager.java](https://github.com/MorpheApp/morphe-patches/blob/v2.5.0/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/spoof/potoken/PoTokenManager.java)）。
+* **External PoToken provider**：外部PoToken minterを利用して通常のYouTube側の再生経路へPoTokenを供給する方式です。現行実装では混乱を避けるため、`Spoof video streams`をOFFにした場合のみ利用する設計です（[PoTokenProviderPatch.java](https://github.com/MorpheApp/morphe-patches/blob/v2.5.0/extensions/shared-youtube/library/src/main/java/app/morphe/extension/shared/patches/PoTokenProviderPatch.java)）。
 * **PotHelper**：Morphe公式の外部PoToken minterです。PoTokenやVisitor Dataをユーザーが手入力する方式ではありません。公式READMEではオフライン動作し、インターネットアクセス権限を要求しないと説明されています（[MorpheApp/PotHelper](https://github.com/MorpheApp/PotHelper)）。
 
 **設定の確認場所**
 
-`YouTube > 設定 > Morphe > その他` から、`動画ストリームを偽装` 画面の同名のスイッチと、`PoToken の生成` 画面の `外部ツールによる PoToken 生成` スイッチを確認します。
+`YouTube > 設定 > Morphe > その他` から、`動画ストリームを偽装` 画面の同名のスイッチと、`PoToken の生成` 画面の `外部ツールによる PoToken 生成` スイッチを確認します。 [v2.5.0の日本語リソース](https://github.com/MorpheApp/morphe-patches/blob/v2.5.0/patches/src/main/resources/addresources/values-ja-rJP/shared-youtube/strings.xml)
 
 | <div align="center">再生方式</div> | <div align="center">動画ストリームを偽装</div> | <div align="center">外部ツールによる PoToken 生成</div> | <div align="center">補足</div> |
 | :--- | :---: | :---: | :--- |
@@ -2568,7 +2589,7 @@ Morpheの再生対策には、主に「Spoof video streams」と「PoToken provi
 
 **Spoof video streamsの主なクライアント**
 
-現行Morpheの設定には、`Android Studio`、`Android VR`、`Android VR Downgraded`、`TV`、`TV Simply`、`visionOS`があります。古いReVanced / RVXの情報にある単純な`Android`や`iOS`を、現在のMorpheの選択肢として扱わないよう注意します（[arrays.xml](https://github.com/MorpheApp/morphe-patches/blob/main/patches/src/main/resources/addresources/values/youtube/arrays.xml)）。
+v2.5.0のクライアント選択用リソースには、`Android Studio`、`Android VR`、`Android VR Downgraded`、`Android VR Experimental`、`Mobile Web`、`TV`、`TV Simply`、`visionOS`、`visionOS Experimental`、`Web`があります。利用中のVersionで表示される選択肢を確認してください（[arrays.xml](https://github.com/MorpheApp/morphe-patches/blob/v2.5.0/patches/src/main/resources/addresources/values/youtube/arrays.xml)）。
 
 **再生トラブル時の確認**
 
