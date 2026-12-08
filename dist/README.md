@@ -73,7 +73,7 @@ AdGuard Browser Extension MV3では、v5.4.1系でMV3のカスタムフィルタ
 
 - [AdGuard Browser Extension MV3](https://adguard.com/kb/ja/adguard-browser-extension/mv3-version/)
 - [AdGuardフィルタリングルール構文](https://adguard.com/kb/ja/general/ad-filtering/create-own-filters/)
-- [AdGuardブラウザー拡張機能のリリース](https://github.com/AdguardTeam/AdguardBrowserExtension/releases)
+- [AdGuardブラウザ拡張機能のリリース](https://github.com/AdguardTeam/AdguardBrowserExtension/releases)
 
 ## 原典・ライセンス
 
