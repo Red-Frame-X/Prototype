@@ -3,9 +3,11 @@
 [uB-filter-by-kdroidwin](https://github.com/Kdroidwin/uB-filter-by-kdroidwin) を、自分のAdGuard環境で検証するために自動変換・最適化している非公式生成フィルタです。上流フィルタの目的をできるだけ維持しつつ、uBlock OriginとAdGuardの構文・機能差を考慮して変換しています。
 
 > [!IMPORTANT]
-> このディレクトリは個人の学習・検証・設定バックアップ用です。一般向けの配布、導入ガイド、推奨構成を目的としていません。説明の下書きはChatGPTで推敲・整理する場合があるため、専門性・正確性・完全性を保証しません。
+> このディレクトリは個人の学習・検証・設定のバックアップを目的としており、一般向けの配布・導入ガイド・推奨構成を意図したものではありません。
+> 説明にはChatGPTで推敲・整理した内容を含む場合があり、専門性・正確性・完全性を保証するものではありません。
 >
-> この生成物は上流プロジェクトおよびAdGuardの公式配布物ではありません。上流版とブロック結果が完全に一致することは保証されず、誤ブロックやサイトの表示・動作不良が起きる可能性があります。
+> 生成物は上流プロジェクトおよびAdGuardの公式配布物ではありません。
+> 上流版とのブロック結果の完全な一致は保証されず、誤ブロックやサイトの表示・動作不良が生じる可能性があります。
 
 ## ファイル
 
@@ -38,6 +40,8 @@ AdGuard Browser Extension MV3 v5.2以降では、MV3でカスタムフィルタ�
 Android側で試す場合は、次の順序で上記URLを登録します。
 
 **ボトムバーの ⚙ → フィルタリング → フィルタ → カスタムフィルタ → ＋ カスタムフィルタを追加する**
+
+AdGuard for AndroidでuB-filter-by-kdroidwin (AdGuard Optimized) をHTTPS通信に適用するには、HTTPSフィルタリングを有効にする必要があります。仕組みはAdGuard公式の [HTTPSフィルタリングの解説](https://adguard.com/kb/general/https-filtering/what-is-https-filtering/) を参照してください。
 
 ただし、この生成物は主にAdGuard Browser Extension MV3との互換性を確認する目的で変換しており、CoreLibs固有機能の保持やAndroid向けの完全な最適化は前提としていません。
 
