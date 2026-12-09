@@ -4,8 +4,8 @@
       "product": "AdGuard Browser Extension",
       "source": "https://api.github.com/repos/AdguardTeam/AdguardBrowserExtension/releases/latest",
       "latest_version": "5.6.2",
-      "sha256": "6fb64c308641ffe37d30553b0fd8cd8b1300f9f7d41234f622dbe152bf361b8a",
-      "checked_at": "2026-12-08T06:24:45+00:00",
+      "sha256": "2c73c82a2073e4fd02636dcbd52a870111df21ba4dd0f2cc1dd59862a1b5db21",
+      "checked_at": "2026-12-09T04:04:06+00:00",
       "converter_relevant_entries": [
         "> In the Manifest V3 extension, *Block fingerprinting* requires an extra browser permission. To use this feature, enable the *Allow user scripts* toggle in your AdGuard browser settings.",
         "* **Manifest V2 only:** This feature applies specifically to the MV2 extension. (In Manifest V3, language-specific filters are automatically handled based on your browser’s preferred language settings).",
@@ -38,14 +38,14 @@
     {
       "product": "AdGuard for Android",
       "source": "https://api.github.com/repos/AdguardTeam/AdguardForAndroid/releases/latest",
-      "latest_version": "4.16.1",
-      "sha256": "07c210cc139e3a69154356056322190737b39d94439102a4319ee4c577b05e03",
-      "checked_at": "2026-12-08T06:24:45+00:00",
+      "latest_version": "4.16.2",
+      "sha256": "e64732d9fc01765e3a127b94e926e7cf30c49c4e0e85c773783496be96a8d489",
+      "checked_at": "2026-12-09T04:04:06+00:00",
       "converter_relevant_entries": [],
       "automatic_code_changes": false,
       "review_policy": "リリースノートの文章は根拠資料であり、実行可能な仕様ではありません。フィルタリングエンジンの公式文書やソースコードを確認したうえで、対応機能プロファイルと回帰テストを更新してください。",
-      "release_url": "https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v4.16.1",
-      "published_at": "2026-11-21T14:39:46Z"
+      "release_url": "https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v4.16.2",
+      "published_at": "2026-12-08T16:02:40Z"
     }
   ]
 }

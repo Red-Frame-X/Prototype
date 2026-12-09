@@ -3,6 +3,24 @@
 > 取得元: https://api.github.com/repos/AdguardTeam/AdguardForAndroid/releases?per_page=100
 > 公式GitHub Releasesから生成しています。新しいリリースから順に掲載します。
 
+## 4.16.2
+
+- 公開日時: 2026-12-08T16:02:40Z
+- リリース: https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v4.16.2
+
+Here’s an additional technical update following the previous one. In it, we’ve fixed bugs and kept working on the app stability.
+
+## AdGuard for Android direct download links:
+
+- [Release channel](https://agrd.io/apk)
+- [Beta channel](https://agrd.io/apkb)
+- [Nightly channel](https://agrd.io/android_nightly)
+
+## AdGuard for Android TV direct download links:
+
+- [Release channel](https://agrd.io/tvapk)
+- [Beta channel ](https://agrd.io/ag_android_tv_beta)
+
 ## 4.16.1
 
 - 公開日時: 2026-11-21T14:39:46Z
@@ -4708,25 +4726,3 @@ This week Chrome 87 was released, which has a compatibility problem with AdGuard
 * [Fixed] &#96;$badfilter&#96; rules are sensitive to domain lists  [#1331](https://github.com/AdguardTeam/CoreLibs/issues/1331) 
 * [Other] $generichide rule causes that assistant is showing that AdGuard is disabled  [#7](https://github.com/AdguardTeam/BrowserAssistant/issues/7) 
 * [Other] Connection error after waking computer from sleep mode  [#3412](https://github.com/AdguardTeam/AdguardForWindows/issues/3412)
-
-## 3.5 RC 1 
-
-- 公開日時: 2020-08-26T14:28:28Z
-- リリース: https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v3.5-rc-1
-
-A release candidate for the upcoming AdGuard v3.5 for Android is now available. We believe that exposing an RC version to trusted users is a great way to test new features before the release.
-
-This update includes a couple of small fixes and a CoreLibs upgrade – we are eager to polish everything until it shines.   
-
-## Changelog
-
-* [Enhanced] Prepare AdGuard before the v3.5 release  [#3546](https://github.com/AdguardTeam/AdguardForAndroid/issues/3546) 
-* [Fixed] Provide an option to disable fallback  [#3447](https://github.com/AdguardTeam/AdguardForAndroid/issues/3447)
-* [Fixed] Fix a bug related with a strange and small "m^" rule  [#3548](https://github.com/AdguardTeam/AdguardForAndroid/issues/3548) 
-
-## CoreLibs
-
-#### Upgraded CoreLibs to v1.7.64
-
-* [Fixed] Problematic userscripts  [#1273](https://github.com/AdguardTeam/CoreLibs/issues/1273)
-* [Fixed] AGFDVSocket doesn't return original peer address in case of outbound proxy set  [#1330](https://github.com/AdguardTeam/CoreLibs/issues/1330)
