@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612091632
+! Version: 202612091820
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -559,6 +559,8 @@ x.com##div[aria-label="タイムライン: Relevant people"]
 x.com##div[aria-label="タイムライン: 関連性の高いユーザー"]
 x.com#?#[data-testid="cellInnerDiv"]:has(span:contains(関連性の高いユーザー))
 x.com##[data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div:has([data-testid$="-impression-pixel"])
+! トレンド詳細の中央列に表示されるフォロー候補を非表示
+x.com##html:has(link[rel="canonical"][href^="https://x.com/i/trending/"]) [data-testid="primaryColumn"] [data-testid="UserCell"]:has([data-testid$="-follow"])
 ! ホームとExploreで挿入される認証済みおすすめユーザー、フォロー候補、ユーザー推薦カードと付随する空要素を非表示
 x.com##[aria-label="タイムライン: 話題を検索"] div[data-testid="cellInnerDiv"]:has(button[data-testid="UserCell"] svg[data-testid="icon-verified"])
 x.com##[aria-label^="タイムライン: ホーム"] div[data-testid="cellInnerDiv"]:has(+ div [data-testid="UserCell"]):not([aria-label="タイムライン: フォロー中"] *)
