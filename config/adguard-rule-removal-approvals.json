@@ -1,4 +1,46 @@
 {
   "version": 1,
-  "approvals": []
+  "approvals": [
+    {
+      "rules_sha256": "3f5dbe236f014bc49e8afab9d532d37b9787b9563772242ebbc4f28a8a8271e9",
+      "rules": [
+        "x.com#?#div[role=\"presentation\"]:has(> div[role=\"tab\"] span:contains(/^おすすめ$/))",
+        "||twitter.undefined^$popup,domain=x.com",
+        "||x.com/*.php*$popup,domain=x.com",
+        "x.com##a[data-testid=\"AppTabBar_Calls_Link\"]",
+        "x.com##a[href=\"/i/grok\"][role=\"link\"]",
+        "x.com##a[href^=\"/i/jf/creators/studio\"]",
+        "x.com##a[href=\"/i/monetization\"][role=\"link\"]",
+        "x.com##a[href=\"/i/premium\"][role=\"link\"]",
+        "x.com##a[href=\"/i/spaces/start\"][role=\"link\"]",
+        "x.com##a[href^=\"/i/verified-orgs-signup\"]",
+        "x.com##div[role=\"presentation\"]:has(> a[href$=\"/articles\"])",
+        "x.com##div[role=\"presentation\"]:has(> a[href$=\"/highlights\"])",
+        "x.com##div[role=\"presentation\"]:has(> a[href=\"/explore/tabs/entertainment\"])",
+        "x.com##div[role=\"presentation\"]:has(> a[href=\"/explore/tabs/sports\"])",
+        "x.com##div[role=\"presentation\"]:has(> a[href=\"/explore/tabs/for-you\"])",
+        "x.com##aside[aria-label=\"関連性の高いアカウント\"]",
+        "x.com##div:has(> aside[aria-label=\"おすすめユーザー\"])",
+        "x.com##div:has(> div[data-testid=\"news_sidebar\"])",
+        "x.com##div:has(> section > div[aria-label=\"タイムライン: 速報\"])",
+        "x.com##a[href*=\"/i/premium_tier_switch\"]",
+        "x.com##div[aria-label*=\"認証済みバッジを獲得する\"]",
+        "x.com##div[data-testid=\"DMDrawer\"]",
+        "x.com##div[data-testid=\"analytics-preview\"]",
+        "x.com##div[data-testid=\"chat-drawer-root\"]",
+        "x.com##div[data-testid=\"verified_profile_visitor_upsell\"]",
+        "x.com##div:has(> a[href=\"/i/premium_sign_up\"])",
+        "x.com##div:has(> div > img[src*=\"premium-badge-card\"])",
+        "x.com##div:has(a[href$=\"/verified-profile-visits\"])",
+        "x.com##[aria-label=\"Grokのアクション\"]",
+        "x.com##[aria-label=\"プロフィールの要約\"]",
+        "x.com#?#button:contains(grok.comにアクセスするとさらに多くの機能が利用できます):has(svg)",
+        "x.com##button[data-testid=\"grokImgGen\"]",
+        "x.com##div[data-testid=\"GrokDrawer\"]",
+        "x.com##div[data-testid=\"inlinePrompt\"]"
+      ],
+      "reason": "Web版𝕏のUI刷新に伴うユーザー依頼に基づき、x.comの旧ルールをコメントアウトしてArchiveへ移す（第1段階）。",
+      "reference": "作業依頼「x.comのAdGuardユーザールールを全てコメントアウトしてArchiveへ移動」／対象原本 https://github.com/Red-Frame-X/Prototype/blob/488ff56b21937714a437837717237d229e4aa8c0/AdGuard%20Custom%20Rules/AdGuard%20Custom%20Rules%20-%20Red%20Frame%20X.txt#L496-L546"
+    }
+  ]
 }
