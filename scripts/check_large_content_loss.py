@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+import json
 import re
 import subprocess
 import sys
@@ -14,6 +16,7 @@ DEFAULT_MAX_RELATIVE_LOSS = 0.25
 DEFAULT_MIN_RELATIVE_LOSS_LINES = 20
 PROTECTED_SUFFIXES = (".md", ".txt", ".js", ".json")
 EXCLUDED_PREFIXES = (".github/", "scripts/", "tests/")
+ADGUARD_APPROVALS_PATH = "config/adguard-rule-removal-approvals.json"
 OUTPUT_TRUNCATION_RE = re.compile(
     r"(?:Warning: truncated output.*|(?:…|\.{3})\s*\d+\s+"
     r"(?:tokens|characters)\s+truncated\s*(?:…|\.{3}))"
@@ -121,6 +124,37 @@ def verified_readme_guidelines_move(base_ref: str) -> bool:
     return guide.count(moved) == 1
 
 
+def verified_adguard_approval_consumption(base_ref: str) -> bool:
+    """比較元の承認が対象ルールとともに正確に消費された場合を確認する。"""
+    from check_adguard_user_rule_edit import FILTER, ROOT, active_rules, parse_approvals, rules_sha256
+
+    filter_path = FILTER.relative_to(ROOT).as_posix()
+    try:
+        before_rules = run_git("show", f"{base_ref}:{filter_path}")
+        after_rules = run_git("show", f"HEAD:{filter_path}")
+        before_raw = run_git("show", f"{base_ref}:{ADGUARD_APPROVALS_PATH}")
+        after_raw = run_git("show", f"HEAD:{ADGUARD_APPROVALS_PATH}")
+    except subprocess.CalledProcessError:
+        return False
+
+    approved = parse_approvals(before_raw)
+    parse_approvals(after_raw)
+    stamp = rules_sha256(before_rules)
+    if stamp not in approved:
+        return False
+
+    before = Counter(active_rules(before_rules))
+    removed = before - Counter(active_rules(after_rules))
+    if removed != Counter(approved[stamp]) or removed.total() > max(10, before.total() // 4):
+        return False
+
+    expected = json.loads(before_raw)
+    expected["approvals"] = [
+        entry for entry in expected["approvals"] if entry["rules_sha256"] != stamp
+    ]
+    return json.loads(after_raw) == expected
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-ref", required=True)
@@ -161,6 +195,9 @@ def main() -> int:
         # 削除承認は省略表示の混入を許可するものではない。
         for marker in added_truncation_markers(comparison_ref, path):
             failures.append(f"{path}: 出力の省略表示が混入しています: {marker}")
+        if (path == before_path == ADGUARD_APPROVALS_PATH
+                and verified_adguard_approval_consumption(comparison_ref)):
+            continue
         net_loss = deleted - added
         before_lines = line_count(comparison_ref, before_path)
         after_lines = line_count("HEAD", path)
