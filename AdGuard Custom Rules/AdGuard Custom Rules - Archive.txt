@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Archive
 ! Description: コメントアウト済みのAdGuardルールを保存する学習・参照用Archiveです。
-! Version: 202612100822
+! Version: 202612100825
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -157,3 +157,42 @@
 ! x.com##button[data-testid="grokImgGen"]
 ! x.com##div[data-testid="GrokDrawer"]
 ! x.com##div[data-testid="inlinePrompt"]
+! タイムライン内のおすすめユーザー、トピック、イベント、広告、トレンド、関連ユーザー各カードを非表示
+! x.com##[aria-label="おすすめユーザー"] button[data-testid="UserCell"]
+! x.com##[data-testid="cellInnerDiv"]:has(a[href^="/i/topics/"])
+! x.com#?#:is([aria-label^="タイムライン: ホーム"], [aria-label="タイムライン: 話題を検索"], [aria-label="タイムライン: 会話"], [aria-label$="さんのポスト"]) [data-testid="cellInnerDiv"]:has(button[data-testid="UserCell"]:contains(フォローしています))
+! x.com##[data-testid="cellInnerDiv"]:has(div[data-testid="eventHero"])
+! x.com#?#[data-testid="cellInnerDiv"]:has(h2:contains(おすすめ投稿))
+! x.com#?#[data-testid="cellInnerDiv"]:has(h2[role="heading"] span:contains(おすすめユーザー))
+! x.com##[data-testid="cellInnerDiv"]:has(img[src*="global_trending_card_newest.png"])
+! x.com#?#[data-testid="cellInnerDiv"]:has(span:contains(によるプロモーション))
+! x.com##a[href^="https://ads.x.com"]
+! x.com##div:has(> a[href^="/i/jf/"][href$="/home"])
+! x.com##div[aria-label="タイムライン: Relevant people"]
+! x.com##div[aria-label="タイムライン: 関連性の高いユーザー"]
+! x.com#?#[data-testid="cellInnerDiv"]:has(span:contains(関連性の高いユーザー))
+! x.com##[data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div:has([data-testid$="-impression-pixel"])
+! トレンド詳細の中央列に表示されるフォロー候補を非表示
+! x.com##html:has(link[rel="canonical"][href^="https://x.com/i/trending/"]) [data-testid="primaryColumn"] [data-testid="UserCell"]:has([data-testid$="-follow"])
+! ホームとExploreで挿入される認証済みおすすめユーザー、フォロー候補、ユーザー推薦カードと付随する空要素を非表示
+! x.com##[aria-label="タイムライン: 話題を検索"] div[data-testid="cellInnerDiv"]:has(button[data-testid="UserCell"] svg[data-testid="icon-verified"])
+! x.com##[aria-label^="タイムライン: ホーム"] div[data-testid="cellInnerDiv"]:has(+ div [data-testid="UserCell"]):not([aria-label="タイムライン: フォロー中"] *)
+! x.com##[aria-label^="タイムライン: ホーム"] div[data-testid="cellInnerDiv"]:has([data-testid="UserCell"]):not([aria-label="タイムライン: フォロー中"] *)
+! x.com##[aria-label^="タイムライン: ホーム"] div[data-testid="cellInnerDiv"]:has(a[href^="/i/connect_people"]) + div:has(> div > div:empty):not([aria-label="タイムライン: フォロー中"] *)
+! x.com##div[data-testid="cellInnerDiv"]:has(a[href^="/i/connect_people"])
+! x.com##:is([aria-label^="タイムライン: ホーム"], [aria-label="タイムライン: 話題を検索"], [aria-label="タイムライン: 会話"], [aria-label$="さんのポスト"]) [data-testid="cellInnerDiv"]:has([data-testid="UserCell"] [data-testid$="-follow"])
+! 個別ポスト・会話・検索結果に挿入されるフォロー候補、「もっと見つける」、ユーザー見出しを非表示
+! x.com##[aria-label$="さんのポスト"] div[data-testid="cellInnerDiv"]:has(+ div [data-testid="UserCell"])
+! x.com##[aria-label$="さんのポスト"] div[data-testid="cellInnerDiv"]:has([data-testid="UserCell"])
+! x.com##[aria-label$="さんのポスト"] div[data-testid="cellInnerDiv"]:has(a[href^="/i/connect_people"]) + div:has(> div > div:empty)
+! 「もっと見つける」見出しと、それ以降に挿入される会話ツリーと無関係なおすすめポストを非表示
+! x.com#?#div[aria-label="タイムライン: 会話"] [data-testid="cellInnerDiv"]:has(h2:contains(もっと見つける))
+! x.com#?#div[aria-label="タイムライン: 会話"] [data-testid="cellInnerDiv"]:has(h2:contains(もっと見つける)) ~ div
+! x.com#?#div[data-testid="cellInnerDiv"]:has(h2[role="heading"] > div span:contains(ユーザー))
+! コミュニティ検索・一覧に挿入されるおすすめコミュニティ、探索導線、記事を含まないコミュニティカードを非表示
+! x.com##[aria-label="タイムライン: タイムラインを検索"] [data-testid="cellInnerDiv"]:has(+ div > div > div > a[href^="/i/communities/"])
+! x.com##[aria-label="タイムライン: タイムラインを検索"] [data-testid="cellInnerDiv"]:has(> div > div > a[href^="/i/communities/"])
+! x.com##div[aria-label="タイムライン: コミュニティ"] div[data-testid="cellInnerDiv"]:has(a[href="/i/communities/suggested"])
+! x.com#?#div[aria-label="タイムライン: コミュニティ"] div[data-testid="cellInnerDiv"]:has(span:contains(新しいコミュニティを見つける))
+! x.com##div[aria-label="タイムライン: コミュニティ"] div[data-testid="cellInnerDiv"]:not(:has(article)):has(a[href^="/i/communities/"])
+! x.com#?#div[data-testid="cellInnerDiv"]:has(h2[role="heading"]:contains(コミュニティを探す))
