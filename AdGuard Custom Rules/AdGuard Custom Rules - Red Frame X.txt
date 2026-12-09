@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612091824
+! Version: 202612100816
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -494,56 +494,6 @@ www.youtube.com##ytd-watch-metadata #teaser-carousel
 www.youtube.com##ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer:has(a[href^="/shorts/"])
 
 ! x.com
-! ホーム上部の「おすすめ」タブを非表示
-x.com#?#div[role="presentation"]:has(> div[role="tab"] span:contains(/^おすすめ$/))
-! x.comから開かれるtwitter.undefinedドメインへのポップアップをブロック
-||twitter.undefined^$popup,domain=x.com
-! x.com上でURLに.phpを含むポップアップをブロック
-||x.com/*.php*$popup,domain=x.com
-! 左サイドバーの「チャット」を表示するため、同じリンクに一致する以下の2ルールを無効化
-! Chatリンクはhref="/i/chat"とdata-testid="AppTabBar_DirectMessage_Link"を併せ持つ（aria-labelは「ダイレクトメッセージ」）
-! x.com##a[data-testid="AppTabBar_DirectMessage_Link"]
-! x.com##a[href="/i/chat"][role="link"]
-! 左サイドバーから通話・Grok・Creator Studio・収益化・Premium・スペース作成・認証済み組織の各導線を非表示
-x.com##a[data-testid="AppTabBar_Calls_Link"]
-x.com##a[href="/i/grok"][role="link"]
-x.com##a[href^="/i/jf/creators/studio"]
-x.com##a[href="/i/monetization"][role="link"]
-x.com##a[href="/i/premium"][role="link"]
-x.com##a[href="/i/spaces/start"][role="link"]
-x.com##a[href^="/i/verified-orgs-signup"]
-! x.com##a[href="/i/history"][role="link"]
-! x.com##a[href="/explore"][role="link"]
-! x.com##a[href$="/lists"][role="link"]
-! x.com##a[href$="/communities"][role="link"]
-! プロフィール等の「記事」「ハイライト」とExploreのエンタメ・スポーツ・おすすめ各タブを非表示
-x.com##div[role="presentation"]:has(> a[href$="/articles"])
-x.com##div[role="presentation"]:has(> a[href$="/highlights"])
-x.com##div[role="presentation"]:has(> a[href="/explore/tabs/entertainment"])
-x.com##div[role="presentation"]:has(> a[href="/explore/tabs/sports"])
-x.com##div[role="presentation"]:has(> a[href="/explore/tabs/for-you"])
-! 右カラムの関連アカウント・おすすめユーザー・ニュース・速報タイムラインを非表示
-x.com##aside[aria-label="関連性の高いアカウント"]
-x.com##div:has(> aside[aria-label="おすすめユーザー"])
-x.com##div:has(> div[data-testid="news_sidebar"])
-x.com##div:has(> section > div[aria-label="タイムライン: 速報"])
-! Premium加入導線、認証バッジ訴求、DM/Chatドロワー、分析プレビュー、プロフィール訪問者訴求を非表示
-x.com##a[href*="/i/premium_tier_switch"]
-x.com##div[aria-label*="認証済みバッジを獲得する"]
-x.com##div[data-testid="DMDrawer"]
-x.com##div[data-testid="analytics-preview"]
-x.com##div[data-testid="chat-drawer-root"]
-x.com##div[data-testid="verified_profile_visitor_upsell"]
-x.com##div:has(> a[href="/i/premium_sign_up"])
-x.com##div:has(> div > img[src*="premium-badge-card"])
-x.com##div:has(a[href$="/verified-profile-visits"])
-! Grokのアクション・プロフィール要約・外部Grok案内・画像生成・ドロワー・インライン入力欄を非表示
-x.com##[aria-label="Grokのアクション"]
-x.com##[aria-label="プロフィールの要約"]
-x.com#?#button:contains(grok.comにアクセスするとさらに多くの機能が利用できます):has(svg)
-x.com##button[data-testid="grokImgGen"]
-x.com##div[data-testid="GrokDrawer"]
-x.com##div[data-testid="inlinePrompt"]
 ! タイムライン内のおすすめユーザー、トピック、イベント、広告、トレンド、関連ユーザー各カードを非表示
 x.com##[aria-label="おすすめユーザー"] button[data-testid="UserCell"]
 x.com##[data-testid="cellInnerDiv"]:has(a[href^="/i/topics/"])

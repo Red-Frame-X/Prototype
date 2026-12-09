@@ -1,3 +1,5 @@
+import hashlib
+import json
 import subprocess
 import tempfile
 import unittest
@@ -45,6 +47,67 @@ class LargeContentLossGuardTests(unittest.TestCase):
                 text=True,
                 capture_output=True,
             )
+
+    def test_only_exact_consumption_of_adguard_approval_exempts_content_loss(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+
+            def git(*args):
+                return subprocess.check_output(["git", *args], cwd=repo, text=True)
+
+            git("init", "-q")
+            git("config", "user.email", "test@example.com")
+            git("config", "user.name", "Test")
+            rules_file = repo / "AdGuard Custom Rules/AdGuard Custom Rules - Red Frame X.txt"
+            rules_file.parent.mkdir()
+            rules = [f"example.com##.item-{i:03}" for i in range(160)]
+            approved = rules[:34]
+            pending = {
+                "rules_sha256": hashlib.sha256("\n".join(rules).encode()).hexdigest(),
+                "rules": approved,
+                "reason": "Archive approved rules",
+                "reference": "Approved request",
+            }
+            unrelated = {
+                "rules_sha256": "0" * 64,
+                "rules": ["example.net##.banner"],
+                "reason": "Another reason",
+                "reference": "Another request",
+            }
+            approvals_file = repo / "config/adguard-rule-removal-approvals.json"
+            approvals_file.parent.mkdir()
+
+            def write(path, content):
+                path.write_text(content, encoding="utf-8")
+
+            def approvals(entries):
+                return json.dumps({"version": 1, "approvals": entries}, indent=2) + "\n"
+
+            write(rules_file, "\n".join(rules) + "\n")
+            write(approvals_file, approvals([pending, unrelated]))
+            git("add", ".")
+            git("commit", "-qm", "base")
+            base = git("rev-parse", "HEAD").strip()
+
+            for name, live_rules, records, succeeds in (
+                ("exact", rules[34:], [unrelated], True),
+                ("too few removals", rules[33:], [unrelated], False),
+                ("too many removals", rules[35:], [unrelated], False),
+                ("unrelated approval lost", rules[34:], [], False),
+                ("unrelated approval overwritten", rules[34:], [{**unrelated, "reason": "Rewritten"}], False),
+            ):
+                with self.subTest(name=name):
+                    write(rules_file, "\n".join(live_rules) + "\n")
+                    write(approvals_file, approvals(records))
+                    git("add", ".")
+                    git("commit", "-qm", name)
+                    result = subprocess.run(
+                        ["python", str(SCRIPT), "--base-ref", base],
+                        cwd=repo, text=True, capture_output=True,
+                    )
+                    self.assertEqual(result.returncode == 0, succeeds, result.stderr)
+                    if not succeeds:
+                        self.assertIn("adguard-rule-removal-approvals.json", result.stderr)
 
     def test_allows_small_rewrite_without_explicit_authorization(self):
         result = self.run_guard(100, 95)
