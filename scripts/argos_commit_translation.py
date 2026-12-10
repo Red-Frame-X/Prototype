@@ -353,7 +353,10 @@ PROSE_IDENTIFIERS.update(('and', 'or', 'not', 'is', 'are', 'was', 'were', 'be', 
 def mask_line(line, protect):
     """日本語文中の単独識別子を保持し、英語の単語列・更新動詞は翻訳へ残す。"""
     japanese = bool(JAPANESE.search(line))
-    tokens = JAPANESE_TOKENS if japanese else TOKENS
+    # 明示的なB区分の英語表現は、日本語文中でも辞書に従って変換する。
+    tokens = re.compile(TERM_LEFT + '(?:' + '|'.join(
+        '(?ai:' + re.escape(term) + ')' for term in sorted(GLOSSARY_TRANSLATIONS, key=len, reverse=True)
+    ) + ')' + TERM_RIGHT + '|' + (JAPANESE_TOKENS if japanese else TOKENS).pattern)
     known = [(match.start(), match.end()) for match in tokens.finditer(line)]
 
     def ordinary_neighbour(match):
