@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612102035
+! Version: 202612102044
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -8,17 +8,17 @@
 ! Note: 日本のコミュニティ主導ルールと自作ルールを組み合わせたものです。
 
 ! Global
-! 全サイトでreCAPTCHA v3の画面右下に表示されるプライバシー・利用規約バッジを非表示
+! すべてのサイトで、reCAPTCHA v3が画面右下に表示するプライバシーポリシー・利用規約へのバッジ（.grecaptcha-badge）を非表示
 ##.grecaptcha-badge
-! clickfuse.comへのリンク要素を汎用的に非表示対象から除外
+! srv.clickfuse.comへのリンクを、全サイト共通の要素非表示ルールから除外（この例外自体は通信を許可しない）
 #@#a[href^="https://srv.clickfuse.com/"]
 
 ! ads-twitter.com
-! かっぱ寿司アプリで必要な通信を許可し、起動・通信エラーを回避
+! かっぱ寿司アプリ（jp.kappasushi.app）からstatic.ads-twitter.comへの通信を許可するアプリ限定の例外
 @@||static.ads-twitter.com^$app=jp.kappasushi.app
 
 ! ads-x.com
-! かっぱ寿司アプリで必要な通信を許可し、起動・通信エラーを回避
+! かっぱ寿司アプリ（jp.kappasushi.app）からstatic.ads-x.comへの通信を許可するアプリ限定の例外
 @@||static.ads-x.com^$app=jp.kappasushi.app
 
 ! aimanavo.com
@@ -37,12 +37,12 @@ aimanavo.com###reading-sheet.reading-sheet[role="dialog"]
 ! Amazonの商品ページの広告対策。要求元をamazon.co.jp、宛先をaax-fe.amazon.co.jpに絞って通信をブロック（それぞれサブドメインを含む。商品ページのPathによる限定なし）
 ||aax-fe.amazon.co.jp^$domain=amazon.co.jp
 ! Amazonトップページで、広告表示を示すdata-ref_属性（末尾が_displayAds）の直下要素を含む広告コンテナのみ非表示
-! EasyListに同等のルールが収録済みのため、重複を避けるため無効化
+! EasyListに同等ルールがあるため、直下のAmazon広告コンテナ非表示ルールはコメントアウトしたまま保持
 ! amazon.co.jp###gwm-window-xl-container > div.gwm-window-wrapper:has(> div[data-ref_$="_displayAds"])
 
 ! analytics.google.com
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! Google Analytics用の補完例外。要求元と宛先をともにanalytics.google.comとそのサブドメインに限定して通信を許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! Google Analytics管理画面（analytics.google.comとそのサブドメイン）から同じドメインへの通信だけを許可する例外
 @@||analytics.google.com^$domain=analytics.google.com
 
 ! aya-aiba.com
@@ -50,8 +50,8 @@ aimanavo.com###reading-sheet.reading-sheet[role="dialog"]
 aya-aiba.com##.article__footer > ul.social-media--block > li.social-media__item.branding-colors--facebook, .article__footer > ul.social-media--block > li.social-media__item.branding-colors--twitter, .article__footer > ul.social-media--block > li.social-media__item.branding-colors--pinterest
 
 ! baremetrics.com
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! Baremetrics用の補完例外。要求元と宛先をともにbaremetrics.comとそのサブドメインに限定して通信を許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! Baremetrics（baremetrics.comとそのサブドメイン）上から、同じドメインへの通信だけを許可する例外
 @@||baremetrics.com^$domain=baremetrics.com
 
 ! blog.hatena.ne.jp
@@ -69,8 +69,8 @@ blog.hatena.ne.jp##.recommendList-wrapper
 blog.hatena.ne.jp##aside.antenna-staffPicks
 
 ! chartbeat.com
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! Chartbeat用の補完例外。要求元と宛先をともにchartbeat.comとそのサブドメインに限定して通信を許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! Chartbeat（chartbeat.comとそのサブドメイン）上から、同じドメインへの通信だけを許可する例外
 @@||chartbeat.com^$domain=chartbeat.com
 
 ! chatgpt.com
@@ -90,7 +90,7 @@ chunichi.co.jp##.cmp-hdg005:has(> .sub[href^="https://www.chunichi.co.jp/k/pr_ic
 chunichi.co.jp##.cmp-hdg005:has(> .sub[href^="https://www.chunichi.co.jp/k/pr_ichioshi"]) + .cmp-lst001
 
 ! diamond.jp
-! おすすめ記事の内部枠も非表示（従来のルールを保持）
+! おすすめ会員限定記事の内側コンテナ（#cx-recommend-member-articles）を非表示。既存ルールを維持
 diamond.jp###cx-recommend-member-articles
 diamond.jp###cx-recommend
 ! おすすめの会員限定記事欄を見出し・余白ごと非表示
@@ -99,7 +99,7 @@ diamond.jp###recommend-member-articles
 diamond.jp##.sub-column:has(> #cx-recommend)
 
 ! doubleclick.net
-! かっぱ寿司アプリで必要な通信を許可し、起動・通信エラーを回避
+! かっぱ寿司アプリ（jp.kappasushi.app）からstats.g.doubleclick.netへの通信を許可するアプリ限定の例外
 @@||stats.g.doubleclick.net^$app=jp.kappasushi.app
 
 ! eiga.com
@@ -107,8 +107,8 @@ diamond.jp##.sub-column:has(> #cx-recommend)
 eiga.com##div.adBox-a:has(> #div-gpt-ad-es-contents-1st_320x100)
 
 ! fullstory.com
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! Fullstory用の補完例外。要求元と宛先をともにfullstory.comとそのサブドメインに限定して通信を許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! Fullstory（fullstory.comとそのサブドメイン）上から、同じドメインへの通信だけを許可する例外
 @@||fullstory.com^$domain=fullstory.com
 
 ! gigazine.net
@@ -140,8 +140,8 @@ gigazine.net#?#section:has(> .card .catab:contains(/^ヘッドライン$/))
 ! google-analytics.com
 ! かっぱ寿司アプリで必要な通信を許可し、起動・通信エラーを回避（他のアプリ・Webサイトには適用しない）
 @@||www.google-analytics.com^$app=jp.kappasushi.app
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! Google Analytics用の独自補完例外。Google Analytics管理画面内からの通信のみ許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! Google Analytics管理画面（analytics.google.com）上での計測関連通信を許可する例外
 ! Google Analytics管理画面からgoogle-analytics.comとそのサブドメインへの通信だけを許可（全サイト向けの許可ではない）
 @@||google-analytics.com^$domain=analytics.google.com
 
@@ -155,13 +155,13 @@ google.com#?#div[role="listitem"]:has(a:contains(ショート動画))
 
 ! googletagmanager.com
 ! Source: https://github.com/uBlockOrigin/uAssets/blob/master/filters/unbreak.txt
-! Slack内でGoogle Tag ManagerとGoogle tagのScript取得を許可する互換性例外
+! Slack（slack.comとそのサブドメイン）からのgtm.js・gtag/jsのScript取得だけを許可する例外
 @@||googletagmanager.com/gtm.js$script,domain=slack.com
 @@||googletagmanager.com/gtag/js$script,domain=slack.com
 
 ! hb.afl.rakuten.co.jp / hbb.afl.rakuten.co.jp
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! 楽天アフィリエイト用の独自補完例外。対象ホスト自身からの通信のみ許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! 楽天アフィリエイトのhb.afl.rakuten.co.jpとhbb.afl.rakuten.co.jpについて、各ホスト内から同じホストへの通信だけを許可
 ! hb.afl.rakuten.co.jpとhbb.afl.rakuten.co.jpへの通信を、それぞれ同じホスト内からのみ許可し、他サイトからの通信は許可対象に含めない
 @@||hb.afl.rakuten.co.jp^$domain=hb.afl.rakuten.co.jp
 @@||hbb.afl.rakuten.co.jp^$domain=hbb.afl.rakuten.co.jp
@@ -176,7 +176,7 @@ jomo-p.co.jp##.c-cookie__box
 
 ! jp.ign.com
 ! Source: https://github.com/AdguardTeam/AdguardFilters/issues/246535
-! IssueはA: Invalidで終了。対象は広告ではなくサイト固有のギャラリーと判断されたため、以下は公式対処ルールではなく独自の表示調整
+! 参照Issueは「A: Invalid」で終了。ギャラリーは広告ではないと判断されたため、次のルールは公式フィルタの修正ではなく個人用の表示調整
 ! 記事84548のscreens-final-fantasy-vi-pcギャラリー枠を非表示にし、空白を除去
 jp.ign.com##body:matches-path(/^\/final-fantasy-vii-remake-part-3\/84548\/ff\/?$/) .gallery_embed:has(> iframe.gallery[albumslug="screens-final-fantasy-vi-pc"])
 
@@ -193,17 +193,17 @@ klz9.com#?#div:has(> h2:contains(最近のコメント))
 @@||uts-front.line-apps.com^$app=jp.naver.line.android
 
 ! linksynergy.com
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! LinkSynergy用の独自補完例外。対象ドメイン内からの通信のみ許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! LinkSynergyのlinksynergy.comとそのサブドメイン上から同じドメインへの通信だけを許可する例外
 ! linksynergy.com内からlinksynergy.comとそのサブドメインへの通信を許可し、他サイトからの通信は許可対象に含めない
 @@||linksynergy.com^$domain=linksynergy.com
 
 ! m.youtube.com
-! チャンネル投稿を含むコンパクト型フィード項目を非表示
+! モバイル版YouTubeで、チャンネル投稿に使われるコンパクト型フィード項目（.YtmCompactChannelRendererFeedItem）を非表示
 m.youtube.com##.YtmCompactChannelRendererFeedItem
-! 動画棚と一体化したトピックチップ棚を非表示
+! モバイル版YouTubeで、動画棚と一体になったトピック選択チップの棚を非表示
 m.youtube.com##chips-shelf-with-video-shelf-renderer
-! ライブチャット関連のクラスを持つ補助コンテナを非表示
+! モバイル版YouTubeで、クラス名がytm-live-chat-で始まるライブチャット関連の要素を非表示
 m.youtube.com##div[class^="ytm-live-chat-"]
 ! Shortsへのリンクを含むグリッド型動画棚を非表示
 m.youtube.com##grid-shelf-view-model:has([href*="/shorts/"])
@@ -219,7 +219,7 @@ m.youtube.com#?#ytm-item-section-renderer:has(.ytCarouselTitleViewModelTitle:con
 m.youtube.com##ytm-live-chat-renderer
 ! 下部ナビゲーションのShortsタブを非表示
 m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-shorts)
-! ホーム等に挿入される特集型リッチセクションを非表示
+! モバイル版YouTubeのホーム画面などに挿入されるリッチセクション（ytm-rich-section-renderer）を非表示
 m.youtube.com##ytm-rich-section-renderer
 ! 単独で大きく表示されるShortsカードを非表示
 m.youtube.com##ytm-video-with-context-renderer:has(.big-shorts-singleton)
@@ -229,8 +229,8 @@ m.youtube.com##ytm-video-with-context-renderer:has(.big-shorts-singleton)
 misolalink.com##footer.footer > nav.misola-share
 
 ! mixpanel.com
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! Mixpanel用の独自補完例外。対象サービス内からの通信のみ許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! Mixpanel（mixpanel.comとそのサブドメイン）上から同じドメインへの通信だけを許可する例外
 ! Mixpanel内からmixpanel.comとそのサブドメインへの通信を許可し、他サイトからの通信は許可対象に含めない
 @@||mixpanel.com^$domain=mixpanel.com
 
@@ -288,7 +288,7 @@ news.yahoo.co.jp##div:has(> button[data-cl-params*="_cl_vmodule:cmtmod;"])
 ! 記事リアクション（学びがある・わかりやすい・新しい視点）の件数を含むリスト全体を非表示
 news.yahoo.co.jp##ul:has(> li > button[id^="articleReactionButton"])
 ! 投票ページのコメント概要・フローティング表示、および記事・エキスパートページなどのコメント通知を外枠ごと非表示
-! 投票ページの限定条件は下記のcmtfloat属性条件に包含されるため統合（削除承認: PR #273）
+! 以前の投票ページ専用条件は、直下のcmtfloat属性による判定に含まれる（統合時の削除承認：PR #273）
 news.yahoo.co.jp##div:has(> a[data-cl-params*="_cl_vmodule:cmtfloat;"])
 ! 記事ページのコメントセクション全体を非表示
 news.yahoo.co.jp##aside:has(#CommentShortCheckboxHide)
@@ -296,11 +296,11 @@ news.yahoo.co.jp##aside:has(#CommentShortCheckboxHide)
 news.yahoo.co.jp###tab-panel-major > div:has(> div > a[data-cl-params*="_cl_vmodule:cmt_tl;_cl_link:title;"])
 ! 「みんなのスレッド」セクションを非表示
 news.yahoo.co.jp##section[aria-label="みんなのスレッド"]
-! uf_modモジュールのフォロータブへのリンクを非表示
+! Yahoo!ニュースのフォロータブへ誘導するリンク（uf_mod内のflw_tab）を非表示
 news.yahoo.co.jp##a[data-cl-params*="_cl_vmodule:uf_mod;"][data-cl-params*="_cl_link:flw_tab"]
 ! ヘッダーのキャンペーン案内リンク（LOHACOの寄付案内など）を非表示
 news.yahoo.co.jp###mhHeadLine a[data-mhd="promotionLink"]
-! 右欄の案内枠（right_middle）を掲載内容にかかわらず非表示。専用の外枠があれば外枠ごと非表示
+! Yahoo!ニュースの右カラムにあるright_middle位置の案内枠を内容にかかわらず非表示。専用の親コンテナも対象
 news.yahoo.co.jp###yjnSub div[data-position="right_middle"], #yjnSub div:has(> div[data-position="right_middle"]:only-child)
 ! 「Yahoo!ニュースにPR掲載」など、Yahoo!ニュースの案内枠（inf_mid）を外枠ごと非表示
 news.yahoo.co.jp###inf_mid
@@ -312,7 +312,7 @@ news.yahoo.co.jp##footer#yjnFooter li:has(> a:is([href="/promo/app/yjnews/"], [h
 search.yahoo.co.jp##div#uhd_offer4
 
 ! officeforest.org
-! IDがoffic-で始まる独自広告・案内コンテナを非表示
+! officeforest.orgで、IDがoffic-から始まるdiv要素を非表示（広告以外の案内も対象となり得る）
 officeforest.org##div[id^="offic-"]
 
 ! old.klz9.com,klto9.com,jestful.net
@@ -324,14 +324,14 @@ old.klz9.com,klto9.com,jestful.net##div:has(> div#show_new_comment)
 old.klz9.com##div:has(> .manga-reader-title + .list-comment)
 
 ! optimizely.com
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! Optimizely用の独自補完例外。対象サービス内からの通信のみ許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! Optimizely（optimizely.comとそのサブドメイン）上から同じドメインへの通信だけを許可する例外
 ! Optimizely内からoptimizely.comとそのサブドメインへの通信を許可し、他サイトからの通信は許可対象に含めない
 @@||optimizely.com^$domain=optimizely.com
 
 ! parsely.com
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! Parse.ly用の独自補完例外。対象サービス内からの通信のみ許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! Parse.ly（parse.ly・parsely.comとそのサブドメイン）上からparsely.comとそのサブドメインへの通信だけを許可する例外
 ! Parse.ly公式サイト（parse.ly）と管理画面（parsely.com）内からparsely.comとそのサブドメインへの通信を許可
 @@||parsely.com^$domain=parse.ly|parsely.com
 
@@ -348,8 +348,8 @@ old.klz9.com##div:has(> .manga-reader-title + .list-comment)
 pex.kantangame.com##.c-n-game-start__info
 
 ! piano.io
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! Piano用の独自補完例外。対象サービス内からの通信のみ許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! Piano（piano.ioとそのサブドメイン）上から同じドメインへの通信だけを許可する例外
 ! Piano内からpiano.ioとそのサブドメインへの通信を許可し、他サイトからの通信は許可対象に含めない
 @@||piano.io^$domain=piano.io
 
@@ -362,8 +362,8 @@ printeezondemand.com##.printeez-consent__panel--banner
 qiita.com##div:has(> button[aria-label="ポスト"][title="ポスト"] + p[role="tooltip"])
 
 ! quantcast.com
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! Quantcast用の独自補完例外。対象サービス内からの通信のみ許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! Quantcast（quantcast.comとそのサブドメイン）上から同じドメインへの通信だけを許可する例外
 ! Quantcast内からquantcast.comとそのサブドメインへの通信を許可し、他サイトからの通信は許可対象に含めない
 @@||quantcast.com^$domain=quantcast.com
 
@@ -371,7 +371,7 @@ qiita.com##div:has(> button[aria-label="ポスト"][title="ポスト"] + p[role=
 ! Source: https://github.com/AdguardTeam/AdguardFilters/issues/242161#issuecomment-5836552509
 ! ジャンル一覧の高さを画面内に収め、縦スクロールを有効化
 raw1001.net,mangakoma01.net#$#.dropMenu ~ ul.genresList { max-height: calc(100vh - 80px) !important; overflow-y: auto !important; scrollbar-width: thin !important; }
-! ジャンル一覧のリンクをコンパクトに表示
+! ジャンル一覧の各リンクをpadding 5px 10px、文字サイズ13px、行高1.3にしてコンパクトに表示
 raw1001.net,mangakoma01.net#$#.dropMenu ~ ul.genresList a { padding: 5px 10px !important; font-size: 13px !important; line-height: 1.3 !important; }
 
 ! rawkuma.net
@@ -393,8 +393,8 @@ reddit.com##div#left-sidebar-container > faceplate-tracker[source="xpromo"][acti
 sellmylaptops.com##div[style*="position:"][style*="fixed"][style*="bottom:"]:has(> p > a[href$="/privacy"])
 
 ! statcounter.com
-! AdGuard Browser Extension MV3 / recommendedフィルタ / Peter Lowe's Blocklist併用
-! StatCounter用の独自補完例外。対象サービス内からの通信のみ許可
+! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
+! StatCounter・Global Stats（statcounter.com配下）上から同じドメインへの通信だけを許可する例外
 ! StatCounterとGlobal Stats（gs.statcounter.com）内からstatcounter.comとそのサブドメインへの通信を許可
 ! 他サイトに埋め込まれたStatCounterへの通信を全サイト向けに許可するルールではない
 @@||statcounter.com^$domain=statcounter.com
@@ -430,8 +430,8 @@ translate.google.com##[role="tab"][data-language-code="ko"]
 @@||ads.twitter.com^$app=com.twitter.android
 
 ! web.nhk
-! NHK ONEアカウント登録の強制状態を返すregistrationEnforcement APIへの通信をブロック
-! NHK ONEの同意・地域入力ポップアップ抑止用として、同意済み状態と非実在の中立的な地域値を設定
+! NHK ONEの登録必須状態を返すregistrationEnforcement.jsonへのXHR通信を、web.nhk配下からの要求に限ってブロック
+! NHK ONEの登録案内と、利用同意・地域選択のポップアップを抑止するためのルール群
 ! 保守上の注意：以下のAPIブロックとCookie設定は単なる要素非表示ではなく、登録案内や同意状態に影響する。製品互換性・実機動作は未検証
 ||apps.web.nhk/ops/api/v1/common/registrationEnforcement.json$xhr,domain=web.nhk
 ! NHK ONEアカウントページへのリンクを直下に含むアカウント登録案内を非表示
@@ -440,13 +440,13 @@ web.nhk##div:has(> a[href*="/nhkone/account/"])
 web.nhk#%#//scriptlet('trusted-set-cookie', 'consentToUse', '{"status":"optedin","entity":"household","area":{"areaId":"0","jisx0402":"0","postal":"0000000","pref":"0"}}')
 web.nhk#%#//scriptlet('trusted-set-cookie', 'efm', '{"sd":"2025-10-01T00:00:00.000Z","ed":"2050-12-31T23:59:59.999Z"}')
 
-! news.web.nhk固有のポップアップ・告知・アプリ案内バナーを非表示
+! news.web.nhkの「ご利用にあたって」、緊急時告知、NHK公式アプリ案内を対象とした表示調整
 ! 画面下部の「ご利用にあたって」ポップアップを初期表示前に除去
 ! HTMLフィルタリング対応製品向け：「ご利用にあたって」ダイアログをレスポンスから除去
 news.web.nhk$$dialog[id="emergency-mode-info"]
 ! HTMLフィルタリング非対応製品向け：「ご利用にあたって」ダイアログをCSSで非表示
 news.web.nhk###emergency-mode-info
-! 画面上部の黄色い緊急時告知バナーを初期表示前に除去
+! 画面上部の黄色い緊急時告知バナー（#under-header-element）を初期表示前に除去
 ! HTMLフィルタリング対応製品向け：黄色い緊急時告知バナーの外枠をレスポンスから除去
 news.web.nhk$$div[id="under-header-element"]
 ! HTMLフィルタリング非対応製品向け：黄色い緊急時告知バナーの外枠をCSSで非表示
@@ -458,11 +458,11 @@ news.web.nhk$$div[role="region"]:contains(NHKの公式アプリ)
 news.web.nhk##div[role="region"]:has(img[src*="/appbanner/artworkImages/news_app_icon.png"])
 
 ! www.youtube.com
-! 動画カードのメタデータ文字を1.2rem・行高1.8remへ拡大（Enhancer for YouTube™併用時の表示調整）
+! デスクトップ版YouTubeの動画カードのメタデータ（再生回数・投稿日時など）の文字を1.2rem、行高を1.8remに変更（Enhancer for YouTube™併用時）
 www.youtube.com###metadata-line.ytd-video-meta-block:style(font-size: 1.2rem !important; line-height: 1.8rem !important;)
 ! ホーム等の動画タイトルを1.4rem・行高2remへ拡大
 www.youtube.com###video-title.ytd-rich-grid-media, #video-title.ytd-rich-grid-slim-media:style(font-size: 1.4rem !important; line-height: 2rem !important;)
-! チャンネル検索結果カードを非表示
+! デスクトップ版YouTubeで、検索結果に表示されるチャンネルカード（ytd-channel-renderer）を非表示
 www.youtube.com##ytd-channel-renderer
 ! チャンネル一覧ページに挿入されるShorts棚を非表示
 www.youtube.com##[page-subtype="channels"] ytd-item-section-renderer:not([use-height-hack]):has(ytd-reel-shelf-renderer)
@@ -470,7 +470,7 @@ www.youtube.com##[page-subtype="channels"] ytd-item-section-renderer:not([use-he
 www.youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(#video-title-link[title*="#short" i])
 ! 登録チャンネルでShortsオーバーレイを持つ動画カードを非表示
 www.youtube.com##[page-subtype="subscriptions"] ytd-rich-item-renderer:has([overlay-style="SHORTS"])
-! ページ全体の横スクロールを無効化
+! デスクトップ版YouTubeのbodyとスクロール中のytd-appで横方向のスクロールを無効化
 www.youtube.com##body, ytd-app[scrolling]:style(overflow-x: hidden !important;)
 ! ホームに挿入される特集型リッチセクションを非表示
 www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-section-renderer
@@ -484,7 +484,7 @@ www.youtube.com#?#ytd-guide-section-renderer:has(#guide-section-title:contains(Y
 www.youtube.com##ytd-mini-guide-entry-renderer:has(a[href="/shorts/"])
 ! Shorts棚を非表示
 www.youtube.com##ytd-reel-shelf-renderer
-! 検索結果から動画・チャンネル・再生リスト・ラジオ以外の項目を非表示
+! デスクトップ版YouTubeの検索結果から、動画・チャンネル・再生リスト・ラジオ以外の項目を非表示
 www.youtube.com##ytd-search ytd-item-section-renderer > #contents > :not(ytd-video-renderer, ytd-channel-renderer, ytd-playlist-renderer, ytd-radio-renderer)
 ! 検索結果の右側に表示される補助検索欄を非表示
 www.youtube.com##ytd-search ytd-secondary-search-container-renderer
@@ -494,7 +494,7 @@ www.youtube.com##ytd-watch-metadata #teaser-carousel
 www.youtube.com##ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer:has(a[href^="/shorts/"])
 
 ! x.com
-! サイドバー・メニュー
+! デスクトップ版Xのサイドバー・各種メニューの項目
 ! サイドバーの「通話」を非表示
 x.com##a[class~="group/sidebar-item"][href="/i/calls"]
 ! サイドバーの「Grok」を非表示
@@ -525,22 +525,22 @@ x.com##a[class~="p-4"][href="/i/jf/creators/studio"]
 x.com##a[class~="p-4"][href^="https://ads.x.com/"]
 ! モバイル版のアプリダウンロード誘導を非表示
 x.com##div.border-t:has(> a[data-slot="xds-button"][href^="https://m.x.com/home?launch_app_store=true"])
-! プロフィール・おすすめアカウント
+! Xのプロフィール画面・おすすめアカウント欄に関する表示調整
 ! プロフィールの認証案内を、余白を持つ外枠ごと非表示
 x.com##div.mx-4.my-3:has(> [data-slot="xds-callout"] a[href="/i/premium_sign_up"])
-! data-who-to-follow を含む「おすすめ」セクションを非表示
+! Xのdata-who-to-follow属性を含む、おすすめアカウント用セクションを非表示
 x.com##section:has([data-who-to-follow])
-! 「おすすめユーザー」欄を非表示（「さらに表示」がクエリなしのリンク）
+! Xの「おすすめユーザー」欄で、「さらに表示」のリンク先が/i/connect_peopleの場合に欄全体を非表示
 x.com##div:has(> [role="link"][data-navigation-stop] ~ a[href="/i/connect_people"])
-! 同じ欄を含む仮想リスト行に、再計測用の最小高さ1pxを設定
+! 「おすすめユーザー」欄（クエリなしのリンク）を含む仮想リスト行の最小高さを1pxに変更し、一覧の余白を抑制
 x.com##li[data-index]:has(> div > [role="link"][data-navigation-stop] ~ a[href="/i/connect_people"]):style(min-height: 1px !important;)
-! 「おすすめユーザー」欄を非表示（「さらに表示」がクエリ付きのリンク）
+! Xの「おすすめユーザー」欄で、「さらに表示」のリンク先が/i/connect_people?で始まる場合に欄全体を非表示
 x.com##div:has(> [role="link"][data-navigation-stop] ~ a[href^="/i/connect_people?"])
-! 同じ欄を含む仮想リスト行に、再計測用の最小高さ1pxを設定
+! 「おすすめユーザー」欄（クエリ付きリンク）を含む仮想リスト行の最小高さを1pxに変更し、一覧の余白を抑制
 x.com##li[data-index]:has(> div > [role="link"][data-navigation-stop] ~ a[href^="/i/connect_people?"]):style(min-height: 1px !important;)
 ! 「関連性の高いアカウント」を非表示
 x.com#?#section:has(> div > h2:contains(/^関連性の高いアカウント$/))
-! タイムライン・話題を検索
+! Xのタイムライン切替タブ・「話題を検索」画面のタブに関する表示調整
 ! タイムラインの「おすすめ」タブを非表示
 x.com##button[role="tab"][data-pinned-timeline="for-you"]
 ! 話題を検索の「スポーツ」タブを非表示
@@ -551,14 +551,14 @@ x.com##a[role="tab"][href="/explore/tabs/entertainment"]
 x.com#?#li[data-index] div.px-4.py-3:has(> div > h2 > span:contains(/^おすすめ投稿$/))
 ! 「もっと見つける」欄をおすすめポストごと非表示
 x.com#?#div.flex.flex-col:has(> div > div > h2 > span:contains(/^もっと見つける$/))
-! トレンド・ニュース・ライブ放送
+! Xのトレンド一覧・ニュース紹介・ライブ放送案内に関する表示調整
 ! トレンド検索リンクと、直下に「さらに表示」リンクを持つ「いまどうしてる？」欄を非表示
 x.com##section:has(> a[href="/explore"]):has(a[href^="/search?"][href*="&src=trend_click"])
 ! 見出しとニュース詳細へのリンクを持つ「本日のニュース」欄を非表示
 x.com##section:has(> div > h2):has(> div > div > a[href^="/i/trending/"])
 ! 「Xでライブ放送する」欄を見出しごと非表示
 x.com##section:has(> ul[data-fleetline-rows] > li > a[href^="/i/broadcasts/"])
-! Grok・チャット
+! XのGrok・チャットの起動ドックおよび関連ボタンに関する表示調整
 ! Grokの起動アイコンを含むドックを非表示
 x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-icon="icon-logo-grok"])
 ! チャットの起動アイコンを含むドックを非表示
@@ -567,7 +567,7 @@ x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-i
 x.com##button[aria-label="Grok"]:has([data-icon="icon-logo-grok"])
 ! ツールバーの「画像を生成」ボタンを、その項目ごと非表示
 x.com##[data-truncated-item]:has(> button[aria-label="画像を生成"] [data-icon="icon-logo-grok"])
-! コミュニティ
+! Xのおすすめコミュニティ紹介欄に関する表示調整
 ! 「新しいコミュニティを見つける」欄を非表示（「さらに表示」が相対URL）
 x.com##div:has(> div > div > h2):has(> a[href="/i/communities/suggested"])
 ! 「新しいコミュニティを見つける」欄を非表示（「さらに表示」が絶対URL）
