@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612101936
+! Version: 202612102023
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -513,6 +513,18 @@ x.com##a[role="menuitem"][href^="/i/premium-business?"]
 x.com##a[role="menuitem"][href^="https://ads.x.com/"]
 ! メニューの「スペースを作成」を非表示
 x.com##a[role="menuitem"][href="/i/spaces/start"]
+! モバイル版ナビゲーションの「Grok」を非表示
+x.com##div.flex-1:has(> a[aria-label="Grok"][href="/i/grok"])
+! モバイル版メニューの「プレミアム」を非表示
+x.com##a[class~="p-4"][href="/i/premium"]
+! モバイル版メニューの「記事」を非表示
+x.com##a[class~="p-4"][href="/compose/articles"]
+! モバイル版メニューの「クリエイタースタジオ」を非表示
+x.com##a[class~="p-4"][href="/i/jf/creators/studio"]
+! モバイル版メニューの「広告」を非表示
+x.com##a[class~="p-4"][href^="https://ads.x.com/"]
+! モバイル版のアプリダウンロード誘導を非表示
+x.com##div.border-t:has(> a[data-slot="xds-button"][href^="https://m.x.com/home?launch_app_store=true"])
 ! プロフィール・おすすめアカウント
 ! プロフィールの認証案内を、余白を持つ外枠ごと非表示
 x.com##div.mx-4.my-3:has(> [data-slot="xds-callout"] a[href="/i/premium_sign_up"])
