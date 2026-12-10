@@ -65,6 +65,32 @@ class ArgosTranslationTests(unittest.TestCase):
         self.assertEqual(argos.translate_text('Update Q&A', engine), 'Q&Aを更新')
         engine.assert_called_once_with('Update ZXQ0000QXZ')
 
+    def test_pr546_em_dash_is_translated_without_changing_other_terms(self):
+        from automate_japanese_commits import validate_translation
+        original = {
+            'title': 'Gist配布ガイドの参照リンクの表記を統一',
+            'body': ('参照リンクの表示名のみ、ブラウザー→ブラウザ、フィルター→フィルタ、'
+                     'em dash→半角ハイフンに変更。リンク先と本文は維持。'),
+            'commits': [],
+        }
+        engine = Mock(side_effect=AssertionError('日本語本文を翻訳器に渡しました。'))
+        translated = argos.translate_payload(original, engine)
+        self.assertEqual(
+            translated['body'],
+            original['body'].replace('em dash', '全角ダッシュ'),
+        )
+        self.assertEqual(translated['title'], original['title'])
+        validate_translation(original, translated)
+        engine.assert_not_called()
+
+    def test_em_dash_in_english_prose_does_not_hide_other_english(self):
+        engine = Mock(return_value='ZXQ0000QXZを置換')
+        self.assertEqual(
+            argos.translate_text('Replace em dash', engine),
+            '全角ダッシュを置換',
+        )
+        engine.assert_called_once_with('Replace ZXQ0000QXZ')
+
     def test_pr451_japanese_body_keeps_speedtest_product_name(self):
         body = ('USEN GATE 02のリンクと提供停止注記をSpeedtest by Ooklaに差し替えます。'
                 '指定の1行以外に変更がないことを全文比較で確認済みです。'
