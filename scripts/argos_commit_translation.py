@@ -387,6 +387,8 @@ def mask_line(line, protect):
         return protect(match)
 
     candidates = JAPANESE_IDENTIFIER_CANDIDATES if japanese else IDENTIFIER_CANDIDATES
+    if japanese:
+        candidates = re.compile('(?P<known>' + tokens.pattern + ')|(?P<identifier>' + ASCII_IDENTIFIER + ')')
     return candidates.sub(replace, line)
 
 
