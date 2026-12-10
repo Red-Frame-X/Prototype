@@ -114,6 +114,36 @@ class VersionPrecommitTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
+    def test_candidate_tree_is_checked_even_after_index_has_been_corrected(self):
+        base = self.git('rev-parse', 'HEAD').stdout.strip()
+        for name in TARGETS:
+            with self.subTest(name=name):
+                self.edit(name)
+                self.git('add', name)
+                invalid_tree = self.git('write-tree').stdout.strip()
+                self.edit(name, '202611080901')
+                self.git('add', name)
+                valid_tree = self.git('write-tree').stdout.strip()
+                command = ['python3', 'scripts/check_adguard_version_timestamp.py', '--base', base, '--tree']
+                invalid = subprocess.run(
+                    [*command, invalid_tree], cwd=self.root, text=True, capture_output=True, env=self.env,
+                )
+                self.assertEqual(invalid.returncode, 1, invalid.stderr)
+                self.assertIn('候補Treeのルール変更にVersion更新がありません', invalid.stdout)
+                valid = subprocess.run(
+                    [*command, valid_tree], cwd=self.root, text=True, capture_output=True, env=self.env,
+                )
+                self.assertEqual(valid.returncode, 0, valid.stdout + valid.stderr)
+                self.assertEqual(self.git('rev-parse', 'HEAD').stdout.strip(), base)
+
+    def test_candidate_tree_check_rejects_missing_tree(self):
+        result = subprocess.run(
+            ['python3', 'scripts/check_adguard_version_timestamp.py', '--base', 'HEAD', '--tree', 'missing-tree'],
+            cwd=self.root, text=True, capture_output=True, env=self.env,
+        )
+        self.assertEqual(result.returncode, 2)
+        self.assertIn('親Commitまたは候補Treeを取得できません', result.stderr)
+
 
 if __name__ == '__main__':
     unittest.main()
