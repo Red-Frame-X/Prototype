@@ -30,6 +30,8 @@ for (const scenario of ['existing', 'late', 'portal', 'late-portal', 'unrelated'
         });
         const layers = new Element();
         layers.querySelectorAll = () => [menu];
+        layers.matches = () => false;
+        layers.closest = () => null;
         let mounted = lateLayers ? null : layers;
         const body = new Element();
         body.querySelectorAll = () => lateLayers && !mounted ? [] : [menu];
