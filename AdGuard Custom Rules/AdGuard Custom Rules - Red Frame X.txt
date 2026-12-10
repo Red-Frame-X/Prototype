@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612100829
+! Version: 202612101845
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -492,3 +492,63 @@ www.youtube.com##ytd-search ytd-secondary-search-container-renderer
 www.youtube.com##ytd-watch-metadata #teaser-carousel
 ! 関連動画欄のShortsカードを非表示
 www.youtube.com##ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer:has(a[href^="/shorts/"])
+
+! x.com
+! サイドバー・メニュー
+! サイドバーの「通話」を非表示
+x.com##a[class~="group/sidebar-item"][href="/i/calls"]
+! サイドバーの「Grok」を非表示
+x.com##a[class~="group/sidebar-item"][href="/i/grok"]
+! サイドバーの「サブスクリプション」を非表示
+x.com##a[class~="group/sidebar-item"][href="/i/premium"]
+! メニューの「クリエイタースタジオ」を非表示
+x.com##a[role="menuitem"][href="/i/jf/creators/studio"]
+! メニューの「記事」を非表示
+x.com##a[role="menuitem"][href="/compose/articles"]
+! メニューの「ビジネス」を非表示（クエリなし）
+x.com##a[role="menuitem"][href="/i/premium-business"]
+! メニューの「ビジネス」を非表示（クエリ付き）
+x.com##a[role="menuitem"][href^="/i/premium-business?"]
+! メニューの「広告」を非表示
+x.com##a[role="menuitem"][href^="https://ads.x.com/"]
+! メニューの「スペースを作成」を非表示
+x.com##a[role="menuitem"][href="/i/spaces/start"]
+! プロフィール・おすすめアカウント
+! プロフィールの認証案内を、余白を持つ外枠ごと非表示
+x.com##div.mx-4.my-3:has(> [data-slot="xds-callout"] a[href="/i/premium_sign_up"])
+! data-who-to-follow を含む「おすすめ」セクションを非表示
+x.com##section:has([data-who-to-follow])
+! 「おすすめユーザー」欄を非表示（「さらに表示」がクエリなしのリンク）
+x.com##div:has(> [role="link"][data-navigation-stop] ~ a[href="/i/connect_people"])
+! 同じ欄を含む仮想リスト行に、再計測用の最小高さ1pxを設定
+x.com##li[data-index]:has(> div > [role="link"][data-navigation-stop] ~ a[href="/i/connect_people"]):style(min-height: 1px !important;)
+! 「おすすめユーザー」欄を非表示（「さらに表示」がクエリ付きのリンク）
+x.com##div:has(> [role="link"][data-navigation-stop] ~ a[href^="/i/connect_people?"])
+! 同じ欄を含む仮想リスト行に、再計測用の最小高さ1pxを設定
+x.com##li[data-index]:has(> div > [role="link"][data-navigation-stop] ~ a[href^="/i/connect_people?"]):style(min-height: 1px !important;)
+! タイムライン・話題を検索
+! タイムラインの「おすすめ」タブを非表示
+x.com##button[role="tab"][data-pinned-timeline="for-you"]
+! 「おすすめ投稿」の見出しを、上下の余白を持つ外枠ごと非表示
+x.com#?#li[data-index] div.px-4.py-3:has(> div > h2 > span:contains(/^おすすめ投稿$/))
+! トレンド・ニュース・ライブ放送
+! トレンド検索リンクと、直下に「さらに表示」リンクを持つ「いまどうしてる？」欄を非表示
+x.com##section:has(> a[href="/explore"]):has(a[href^="/search?"][href*="&src=trend_click"])
+! 見出しとニュース詳細へのリンクを持つ「本日のニュース」欄を非表示
+x.com##section:has(> div > h2):has(> div > div > a[href^="/i/trending/"])
+! 「Xでライブ放送する」欄を見出しごと非表示
+x.com##section:has(> ul[data-fleetline-rows] > li > a[href^="/i/broadcasts/"])
+! Grok・チャット
+! Grokの起動アイコンを含むドックを非表示
+x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-icon="icon-logo-grok"])
+! チャットの起動アイコンを含むドックを非表示
+x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-icon="icon-chat"])
+! 「Grok」ボタンを非表示
+x.com##button[aria-label="Grok"]:has([data-icon="icon-logo-grok"])
+! ツールバーの「画像を生成」ボタンを、その項目ごと非表示
+x.com##[data-truncated-item]:has(> button[aria-label="画像を生成"] [data-icon="icon-logo-grok"])
+! コミュニティ
+! 「新しいコミュニティを見つける」欄を非表示（「さらに表示」が相対URL）
+x.com##div:has(> div > div > h2):has(> a[href="/i/communities/suggested"])
+! 「新しいコミュニティを見つける」欄を非表示（「さらに表示」が絶対URL）
+x.com##div:has(> div > div > h2):has(> a[href="https://x.com/i/communities/suggested"])
