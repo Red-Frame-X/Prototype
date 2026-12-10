@@ -526,11 +526,15 @@ x.com##li[data-index]:has(> div > [role="link"][data-navigation-stop] ~ a[href="
 x.com##div:has(> [role="link"][data-navigation-stop] ~ a[href^="/i/connect_people?"])
 ! 同じ欄を含む仮想リスト行に、再計測用の最小高さ1pxを設定
 x.com##li[data-index]:has(> div > [role="link"][data-navigation-stop] ~ a[href^="/i/connect_people?"]):style(min-height: 1px !important;)
+! 「関連性の高いアカウント」を非表示
+x.com#?#section:has(> div > h2:contains(/^関連性の高いアカウント$/))
 ! タイムライン・話題を検索
 ! タイムラインの「おすすめ」タブを非表示
 x.com##button[role="tab"][data-pinned-timeline="for-you"]
 ! 「おすすめ投稿」の見出しを、上下の余白を持つ外枠ごと非表示
 x.com#?#li[data-index] div.px-4.py-3:has(> div > h2 > span:contains(/^おすすめ投稿$/))
+! 「もっと見つける」欄をおすすめポストごと非表示
+x.com#?#div.flex.flex-col:has(> div > div > h2 > span:contains(/^もっと見つける$/))
 ! トレンド・ニュース・ライブ放送
 ! トレンド検索リンクと、直下に「さらに表示」リンクを持つ「いまどうしてる？」欄を非表示
 x.com##section:has(> a[href="/explore"]):has(a[href^="/search?"][href*="&src=trend_click"])
