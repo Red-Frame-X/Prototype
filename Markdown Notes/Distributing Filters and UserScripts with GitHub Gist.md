@@ -120,10 +120,10 @@ Gistなどから自動更新させる場合は、必要に応じて次の項目�
 
 ## 参照
 
-- [GitHub Docs — Gistの作成](https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists)
-- [GitHub Docs — Gistのフォークとクローン](https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/forking-and-cloning-gists)
-- [AdGuardブラウザー拡張機能 — フィルター](https://adguard.com/kb/adguard-browser-extension/features/filters/)
-- [AdGuard — 独自の広告フィルターの作成方法](https://adguard.com/kb/general/ad-filtering/create-own-filters/)
-- [AdGuardフィルターレジストリ](https://github.com/AdguardTeam/FiltersRegistry)
-- [Tampermonkeyのドキュメント — UserScriptヘッダー](https://www.tampermonkey.net/documentation.php)
-- [Violentmonkey — Metadataブロック](https://violentmonkey.github.io/api/metadata-block/)
+- [GitHub Docs - Gistの作成](https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists)
+- [GitHub Docs - Gistのフォークとクローン](https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/forking-and-cloning-gists)
+- [AdGuardブラウザ拡張機能 - フィルタ](https://adguard.com/kb/adguard-browser-extension/features/filters/)
+- [AdGuard - 独自の広告フィルタの作成方法](https://adguard.com/kb/general/ad-filtering/create-own-filters/)
+- [AdGuardフィルタレジストリ](https://github.com/AdguardTeam/FiltersRegistry)
+- [Tampermonkeyのドキュメント - UserScriptヘッダー](https://www.tampermonkey.net/documentation.php)
+- [Violentmonkey - Metadataブロック](https://violentmonkey.github.io/api/metadata-block/)
