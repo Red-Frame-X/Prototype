@@ -353,12 +353,7 @@ PROSE_IDENTIFIERS.update(('and', 'or', 'not', 'is', 'are', 'was', 'were', 'be', 
 def mask_line(line, protect):
     """日本語文中の単独識別子を保持し、英語の単語列・更新動詞は翻訳へ残す。"""
     japanese = bool(JAPANESE.search(line))
-    # B区分を日本語文中でも優先し、一般英文の誤保護を避ける。
     tokens = JAPANESE_TOKENS if japanese else TOKENS
-    if japanese:
-        tokens = re.compile(TERM_LEFT + '(?:' + '|'.join(
-            '(?ai:' + re.escape(term) + ')' for term in sorted(GLOSSARY_TRANSLATIONS, key=len, reverse=True)
-        ) + ')' + TERM_RIGHT + '|' + tokens.pattern)
     known = [(match.start(), match.end()) for match in tokens.finditer(line)]
 
     def ordinary_neighbour(match):
@@ -387,8 +382,6 @@ def mask_line(line, protect):
         return protect(match)
 
     candidates = JAPANESE_IDENTIFIER_CANDIDATES if japanese else IDENTIFIER_CANDIDATES
-    if japanese:
-        candidates = re.compile('(?P<known>' + tokens.pattern + ')|(?P<identifier>' + ASCII_IDENTIFIER + ')')
     return candidates.sub(replace, line)
 
 
@@ -524,7 +517,9 @@ def translate_text(text, engine):
         if not re.search(r'[A-Za-z]', MARKER.sub('', source)):
             # 用語だけの英語見出しにもB区分を適用し、日本語の行は原文を維持する。
             original = MARKER.sub(lambda match: tokens[match[0]], source)
-            target = (source if JAPANESE.search(original) else
+            target = (MARKER.sub(lambda match: rendered.get(match[0], match[0])
+                                 if tokens[match[0]].casefold() == 'em dash' else match[0], source)
+                      if JAPANESE.search(original) else
                       MARKER.sub(lambda match: rendered.get(match[0], match[0]), source))
             result.append(leading + target + trailing)
             continue
