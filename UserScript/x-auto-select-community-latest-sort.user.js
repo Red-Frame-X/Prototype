@@ -3,8 +3,8 @@
 // @name:ja      Xのコミュニティを直近順に自動選択
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202611280541
-// @description  Xの並べ替えメニューで「直近」または「Latest」が未選択なら自動で選びます。同じメニュー要素への自動選択は一度で、その後は手動で変更できます。
+// @version      202612101853
+// @description  Xの並べ替えメニューで「新しい順」「直近」「Latest」のいずれかが未選択なら自動で選びます。同じメニュー要素への自動選択は一度で、その後は手動で変更できます。
 // @author       Red-Frame-X
 // @match        https://x.com/*
 // @match        https://twitter.com/*
@@ -18,12 +18,12 @@
 (function () {
     'use strict';
 
-    const TARGET_TEXTS = new Set(['直近', 'Latest']);
+    const TARGET_TEXTS = new Set(['新しい順', '直近', 'Latest']);
     const processedMenus = new WeakSet();
     const pendingMenus = new Set();
     let frameId = 0;
 
-    // 並べ替えメニューの「直近」を自動選択
+    // 並べ替えメニューの「新しい順」（旧表記「直近」）を自動選択
     const handleMenu = (menu) => {
         if (processedMenus.has(menu)) return;
 
