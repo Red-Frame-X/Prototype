@@ -363,6 +363,7 @@ B	scoped storage	スコープ付きストレージ
 B	app signing	アプリ署名
 B	package installer	パッケージインストーラー
 [Translation]
+B	em dash	全角ダッシュ
 A	OpenNMT
 A	CTranslate2
 A	SentencePiece
