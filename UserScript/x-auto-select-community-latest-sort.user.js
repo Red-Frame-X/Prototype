@@ -3,7 +3,7 @@
 // @name:ja      Xのコミュニティを直近順に自動選択
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202612101856
+// @version      202612101900
 // @description  Xの並べ替えメニューで「新しい順」「直近」「Latest」のいずれかが未選択なら自動で選びます。同じメニュー要素への自動選択は一度で、その後は手動で変更できます。
 // @author       Red-Frame-X
 // @match        https://x.com/*
@@ -25,7 +25,9 @@
 
     // 並べ替えメニューの「新しい順」（旧表記「直近」）を自動選択
     const handleMenu = (menu) => {
-        if (processedMenus.has(menu)) return;
+        if (!menu.isConnected || processedMenus.has(menu)) return;
+        // 新しいUIでは #layers の外にもメニューが配置される。
+        if (!menu.closest('#layers') && !/^\/[\w]+\/communities\/?$|^\/i\/communities(?:\/|$)/.test(location.pathname)) return;
 
         let latestItem = null;
         for (const item of menu.querySelectorAll('[role^="menuitem"]')) {
@@ -39,8 +41,10 @@
         if (!latestItem) return;
 
         processedMenus.add(menu);
-        const isSelected = latestItem.getAttribute('aria-checked') === 'true'
-            || latestItem.querySelector('svg') !== null;
+        const checked = latestItem.getAttribute('aria-checked');
+        const isSelected = checked !== null
+            ? checked === 'true'
+            : latestItem.querySelector('svg') !== null;
 
         if (!isSelected && latestItem.isConnected) {
             latestItem.click();
@@ -73,8 +77,8 @@
         }
     };
 
-    // #layers内の追加要素を監視し、並べ替えメニューが表示された後に処理する。
-    const attachObserver = (layers) => {
+    // #layers の有無にかかわらず、追加されたメニューを監視する。
+    const attachObserver = (root) => {
         const observer = new MutationObserver((mutations) => {
             for (const mutation of mutations) {
                 for (const node of mutation.addedNodes) {
@@ -82,24 +86,13 @@
                 }
             }
         });
-        observer.observe(layers, { childList: true, subtree: true });
-        // layersとメニューが同時に追加された場合も、最初のメニューを処理する。
-        for (const menu of layers.querySelectorAll('[role="menu"]')) {
+        observer.observe(root, { childList: true, subtree: true });
+        // 監視開始時に既に表示されているメニューも処理する。
+        for (const menu of root.querySelectorAll('[role="menu"]')) {
             queueMenu(menu);
         }
     };
 
-    const layers = document.getElementById('layers');
-    if (layers) {
-        attachObserver(layers);
-    } else {
-        const bootstrapObserver = new MutationObserver(() => {
-            const mountedLayers = document.getElementById('layers');
-            if (!mountedLayers) return;
-
-            bootstrapObserver.disconnect();
-            attachObserver(mountedLayers);
-        });
-        bootstrapObserver.observe(document.documentElement, { childList: true, subtree: true });
-    }
+    // 旧UIの #layers と新UIのポータルを同じ監視処理で扱う。
+    attachObserver(document.body);
 })();
