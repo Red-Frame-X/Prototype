@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612102049
+! Version: 202612102247
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -558,6 +558,8 @@ x.com##section:has(> a[href="/explore"]):has(a[href^="/search?"][href*="&src=tre
 x.com##section:has(> div > h2):has(> div > div > a[href^="/i/trending/"])
 ! 「Xでライブ放送する」欄を見出しごと非表示
 x.com##section:has(> ul[data-fleetline-rows] > li > a[href^="/i/broadcasts/"])
+! 「Xでライブ放送する」欄のスペースを見出しごと非表示
+x.com##section:has(> ul[data-fleetline-rows] > li > a[href^="/i/spaces/"])
 ! XのGrok・チャットの起動ドックおよび関連ボタンに関する表示調整
 ! Grokの起動アイコンを含むドックを非表示
 x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-icon="icon-logo-grok"])
