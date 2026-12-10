@@ -76,6 +76,7 @@ jobs:
             echo '1. 失敗した「同じCommit内のVersion更新を検査」のログで対象Commitとファイルを確認します。'
             echo '2. 対象Commitを修正し、日本標準時のVersion更新をそのCommitに含めます。'
             echo '3. 変更履歴を保持すべき場合は、履歴の書き換えについて関係者と合意してから実施します。'
+            echo '   履歴を書き換えずに修正する場合は、最新mainから別Branchを作成し、必要な差分とVersion更新を同じCommitに含めて新しいPRを作成します。'
             echo '4. 回帰テストとVersion検査を再実行し、成功を確認します。'
             echo ''
             echo '検査の無効化や失敗の隠蔽は行わないでください。'

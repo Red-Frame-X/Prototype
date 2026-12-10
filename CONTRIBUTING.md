@@ -221,6 +221,19 @@ GitHub Web UIやGitHub APIではHookが動きません。ルールとVersionを�
 PR作成前にCommitの差分を確認してください。PRの `AdGuardのVersion日時検査` は引き続き必須の確認です。
 後続CommitによるVersion更新では、先行Commitの更新漏れは解消しません。
 
+GitHub APIでCommitを作成する場合は、予定している親Commitをローカルで取得し、ルールとVersionを
+ステージします。次のコマンドで候補Treeを固定して検査し、成功したTreeと同じ内容を送信します。
+`BASE_SHA` にはCommit作成時に指定する親のSHAを設定します。
+
+```bash
+tree=$(git write-tree) &&
+  python scripts/check_adguard_version_timestamp.py --base "$BASE_SHA" --tree "$tree"
+```
+
+ルールの変更とVersion更新を一括で送信できない場合は、Hookを有効にしたローカルGitからpushします。
+すでにVersion未更新のCommitを公開していて履歴を保持する場合は、現在のmainから新しいBranchを作り、
+必要な差分とVersion更新を同じCommitに含めて新しいPRで検査します。
+
 ## NG Word Regex for ChMateのVersion同期
 
 対象は `NG Word Regex for ChMate/NG Word Regex for ChMate.txt` です。

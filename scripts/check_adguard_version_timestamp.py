@@ -50,12 +50,12 @@ def rules_without_version(text: str) -> str:
     return VERSION_RE.sub("! Version: <VERSION>", text, count=1)
 
 
-def check_staged() -> int:
-    """作業ファイルではなく、次のCommitに入るindexとHEADを比較する。"""
+def check_snapshot(base: str, snapshot: str, description: str) -> int:
+    """作業ファイルではなく、次のCommitに入る内容とその親を比較する。"""
     failed = False
     for path in TARGETS:
-        after = show("", path)
-        before = show("HEAD", path)
+        after = show(snapshot, path)
+        before = show(base, path)
         if after is None or before == after:
             continue
         try:
@@ -63,9 +63,10 @@ def check_staged() -> int:
             if before is not None:
                 old_version = version(before, path)
                 if rules_without_version(before) != rules_without_version(after) and old_version == new_version:
+                    action = "同じCommitに含めてgit addしてください" if not snapshot else "候補Treeに含めてください"
                     print(
-                        f"エラー: {path}: ステージ済みのルール変更にVersion更新がありません。"
-                        "日本標準時の ! Version: YYYYMMDDHHMM を同じCommitに含めてgit addしてください。"
+                        f"エラー: {path}: {description}のルール変更にVersion更新がありません。"
+                        f"日本標準時の ! Version: YYYYMMDDHHMM を{action}。"
                     )
                     failed = True
         except ValueError as exc:
@@ -80,9 +81,19 @@ def main() -> int:
     mode.add_argument("--base")
     mode.add_argument("--staged", action="store_true", help="次のCommitのステージ済み内容を検査")
     parser.add_argument("--head", default="HEAD")
+    parser.add_argument("--tree", help="--baseを親とするCommitの作成前に候補Treeを検査")
     args = parser.parse_args()
+    if args.tree is not None:
+        if args.base is None:
+            parser.error("--treeには--baseで親Commitを指定してください")
+        try:
+            base = git("rev-parse", "--verify", "--end-of-options", f"{args.base}^{{commit}}").strip()
+            tree = git("rev-parse", "--verify", "--end-of-options", f"{args.tree}^{{tree}}").strip()
+        except subprocess.CalledProcessError:
+            parser.error("親Commitまたは候補Treeを取得できません")
+        return check_snapshot(base, tree, "候補Tree")
     if args.staged:
-        return check_staged()
+        return check_snapshot("HEAD", "", "ステージ済み")
 
     # 範囲の最終差分だけでなく、各Commitと第一親を比較する。
     # パスによる履歴簡略化を避け、途中の違反が後続Commitで隠れないようにする。
