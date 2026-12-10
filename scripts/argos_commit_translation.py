@@ -517,7 +517,9 @@ def translate_text(text, engine):
         if not re.search(r'[A-Za-z]', MARKER.sub('', source)):
             # 用語だけの英語見出しにもB区分を適用し、日本語の行は原文を維持する。
             original = MARKER.sub(lambda match: tokens[match[0]], source)
-            target = (source if JAPANESE.search(original) else
+            target = (MARKER.sub(lambda match: rendered.get(match[0], match[0])
+                                 if tokens[match[0]].casefold() == 'em dash' else match[0], source)
+                      if JAPANESE.search(original) else
                       MARKER.sub(lambda match: rendered.get(match[0], match[0]), source))
             result.append(leading + target + trailing)
             continue
