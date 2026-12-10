@@ -1754,7 +1754,7 @@ v5.2.400で強化された機能は、設定画面内でカスタムフィルタ
 **参考サイト**
 * [はちまブログ > uBlock Origin](https://hachima25.hatenablog.com/archive/category/uBlock%20Origin)
   
-  マイフィルタが分かりやすく紹介されています。
+  マイフィルタが分かりやすく紹介されています。Web版𝕏に関する記事には旧UIを前提とした内容が含まれるため、現在のUIでの適用には確認が必要です。
 * [r/uBlockOriginのYouTube向け対処法](https://www.reddit.com/r/uBlockOrigin/wiki/solutions/youtube/)
 * [r/uBlockOriginのTwitter向け対処法](https://www.reddit.com/r/uBlockOrigin/wiki/solutions/twitter/)
 * [YouTubeの修正とカスタマイズ（Reddit）](https://www.reddit.com/r/youtube/comments/1b40hra/youtube_fix_customizations_4_videos_per_row/)
@@ -1773,6 +1773,8 @@ Yuki2718氏の公開説明によると、YouTubeでは使用する広告ブロ�
 Yuki2718氏は、uBlock Origin開発チームのうち**フィルターチームのメンバー**です。本人のプロフィールでは2020年11月から所属していることを明記しており、YouTube対策については、本人が**YouTube用フィルタを開発した2人のうちの1人**であると公開しています。uBlock Originの公式フィルタRepository `uAssets` でも、YouTube問題の専用Issueを作成・管理し、対策フィルタの開発と修正対応を行っています（[Yuki2718氏の𝕏アカウント](https://x.com/Yuki27183) / [uBO: Issues #27415](https://github.com/uBlockOrigin/uAssets/issues/27415) / [uBO Lite: Issues #28707](https://github.com/uBlockOrigin/uAssets/issues/28707)）。
 
 **𝕏/Twitter ルール作り資料｜uBlock Origin**
+
+Web版𝕏の旧UI向けルール作成時に参照した資料を含みます。現在のUIでは対象要素や構造が異なる可能性があるため、ルールを利用する際は動作を確認してください。
 
 * [uAssets（𝕏投稿）](https://x.com/Red_Frame_X/status/2010925824636252329)
 * [uAssets / filters / filters-2023.txt](https://github.com/uBlockOrigin/uAssets/blob/e4933fdffaaaa318f58fb8a7a34d784220100ff2/filters/filters-2023.txt#L4284-L4288)
