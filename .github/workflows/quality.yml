@@ -155,6 +155,11 @@ jobs:
             # このファイル自体の削除が明示的に依頼された。
             guard_args+=(--allow-deletion-in "$merged_guide")
           fi
+          removed_userscript='UserScript/x-spaces-and-live-broadcast-blocker.user.js'
+          if git cat-file -e "$base_ref:$removed_userscript" 2>/dev/null && [[ ! -e "$removed_userscript" ]]; then
+            # このUserScriptファイルの削除は明示的に依頼された。
+            guard_args+=(--allow-deletion-in "$removed_userscript")
+          fi
           python scripts/check_large_content_loss.py "${guard_args[@]}"
 
       # Version Metadataはmainへのpush後にVersion日時の更新（日本標準時）が同期する。
