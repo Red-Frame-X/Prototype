@@ -1,6 +1,6 @@
 ! Title: uB-filter-by-kdroidwin (AdGuard Optimized)
 ! Description: 詐欺・悪質アフィリエイトサイト向けブロックリスト。
-! Version: 202612102313
+! Version: 202612111638
 ! Syntax: AdGuard
 ! Expires: 12 hours
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -9,6 +9,9 @@
 ! Note: このフィルタは、AdGuard Browser Extension MV3 向けに最適化した非公式フォークです。
 ! Compatibility: AdGuard for Androidはベストエフォート対応。CoreLibs固有機能は省略される場合があります。
 
+||xblockc*.netlify.app^$document
+||xblockt*.netlify.app^$document
+||xblocke*.netlify.app^$document
 *-jp.com/*.apk$document
 *click.php?key*type*age*$document
 *gad_source=*&gad_campaignid$document
@@ -3444,6 +3447,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||eroero-manga.net^$document
 ||eroero.bokuto-watashi.com^$document
 ||eroeroimessaim.com^$document
+||eroeronuki.com^$document
 ||erof.jp^$document
 ||erogamenote.com^$document
 ||erogazo-teikoku.com^$document
