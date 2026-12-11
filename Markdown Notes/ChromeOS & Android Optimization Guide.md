@@ -1611,7 +1611,7 @@ SNSでは短期間で高収入を得られる副業や闇バイトの勧誘が�
 
 **コンテンツブロックフィルタ**
 * **[AdGuard 公式フィルタ](https://github.com/AdguardTeam/AdguardFilters)**：AdGuardの接頭語 or `#recommended` のタグが付く各種フィルタ + 日本語フィルタ。
-* **[Online Malicious URL Blocklist](https://gitlab.com/malware-filter/urlhaus-filter)**：過去に使用していたURLhaus由来のマルウェア配布先対策フィルタです。現在はChromeOS・Androidの両方でOFFにしています。
+* **[Online Malicious URL Blocklist](https://gitlab.com/malware-filter/urlhaus-filter)**：過去に使用していたURLhaus由来のマルウェア配布先対策フィルタです。現在はChromeOS・Androidの両方でOFFにしています。 参考として、uBlock Originでのルール数増加と一時対応については [Yuki2718氏の𝕏ポスト](https://x.com/Yuki27183/status/2114398799259107693) を参照してください。
 * **[uBlock Origin – Badware risks](https://github.com/uBlockOrigin/uAssets)**：ChromeOS・Android共通のセキュリティ系コンテンツブロックフィルタとして使用します。Yuki2718氏がフィルタの監修に関わっています。
 
 **DNSフィルタ**
