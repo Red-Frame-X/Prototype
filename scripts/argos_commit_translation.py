@@ -41,6 +41,7 @@ TERMS = (
     'Hook', 'title', 'message',
     'body', 'Runner', 'Secret', 'cache', 'hash',
     'npm ci', 'npm run lint:markdown', 'git diff --check',
+    'python -m unittest discover -s tests', 'npm run lint:adguard', 'bash scripts/check_workflow_syntax.sh',
     'npm audit', 'source-map-js', 'js-yaml', 'markdownlint-cli2', 'Markdown parser',
     'deepmerge', 'smol-toml', 'Branch protection', 'Pre-release', 'X',
 )

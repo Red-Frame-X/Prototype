@@ -15,6 +15,14 @@ import argos_commit_translation as argos
 
 
 class ArgosTranslationTests(unittest.TestCase):
+    def test_pr558_validation_commands(self):
+        text = ("python -m unittest discover -s tests は468件成功。npm run lint:markdown、"
+                "npm run lint:adguard、bash scripts/check_workflow_syntax.sh、"
+                "Workflow安全性・固定名称・内容消失防止検査が成功しました。")
+        engine = Mock(side_effect=AssertionError("検査コマンドを翻訳しようとしました。"))
+        self.assertEqual(argos.translate_text(text, engine), text)
+        engine.assert_not_called()
+
     def test_pr311_and_pr312_keep_japanese_text_and_technical_identifiers(self):
         from automate_japanese_commits import validate_translation
         for number in (311, 312):

@@ -133,6 +133,32 @@ class Incidents(unittest.TestCase):
             self.assertNotIn("SECRET", json.dumps(report))
             self.assertNotIn("@user", monitor.summary(report))
 
+    @patch.object(monitor.time, "sleep")
+    def test_transient_read_only(self, sleep):
+        unavailable = subprocess.CompletedProcess([], 1, stderr=b"gh: Unavailable (HTTP 503)")
+        ok = subprocess.CompletedProcess([], 0, stdout=b"[]")
+        with patch.object(subprocess, "run", side_effect=[unavailable, ok]) as call:
+            self.assertEqual(monitor.api("issues"), [])
+            self.assertEqual(call.call_count, 2)
+        for data, expected in [(None, 2), ({"body": "test"}, 1)]:
+            with patch.object(subprocess, "run", return_value=unavailable) as call:
+                with self.assertRaisesRegex(RuntimeError, "503"):
+                    monitor.api("issues", data)
+                self.assertEqual(call.call_count, expected)
+
+    def test_prevention_and_delivery(self):
+        report = self.report()
+        self.assertIn("回帰テスト", monitor.prevention(report))
+        self.assertIn("待ち時間", monitor.prevention(dict(report, result="timed_out")))
+        response = subprocess.CompletedProcess([], 0, stdout=b'{"body":"ok"}')
+        with patch.object(subprocess, "run", return_value=response) as call:
+            monitor.api("issues", {"body": "ok"})
+            with self.assertRaises(RuntimeError):
+                monitor.api("issues/1/comments", {"body": "missing"})
+            with self.assertRaises(RuntimeError):
+                monitor.api("issues/1", {"state": "open"}, "PATCH")
+            self.assertEqual(call.call_count, 3)
+
     def test_no_write_retry_or_url_disclosure(self):
         result = subprocess.CompletedProcess([], 1, stderr=b"HTTP 403 ?sig=SECRET")
         with patch.object(subprocess, "run", return_value=result) as call:
@@ -151,6 +177,7 @@ class Incidents(unittest.TestCase):
             monitor.reconcile(report)
             api.assert_not_called()
             monitor.reconcile(report, True)
+            self.assertIn(monitor.prevention(report), api.call_args.args[1]["body"])
             issues.append(dict(api.call_args.args[1], state="closed", number=1))
             api.reset_mock()
             monitor.reconcile(report, True)
@@ -164,6 +191,7 @@ class Incidents(unittest.TestCase):
             api.side_effect = None
             monitor.reconcile(new, True)
             comments.append(api.call_args.args[1])
+            self.assertIn(monitor.prevention(new), comments[0]["body"])
             api.reset_mock()
             monitor.reconcile(new, True)
             api.assert_not_called()
