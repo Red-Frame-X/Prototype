@@ -127,8 +127,7 @@ def scan(target):
         seen.add(run["id"])
         for n in range(1, run["run_attempt"] + 1):
             item = run if n == run["run_attempt"] else api(f"actions/runs/{run['id']}/attempts/{n}")
-            if item["conclusion"] in BAD or (item["status"] == "completed" and
-                                             (target or item["conclusion"] == "success")):
+            if item["conclusion"] in BAD or item["status"] == "completed":
                 yield from inspect_run(item)
 
 
@@ -144,6 +143,7 @@ def reconcile(r, apply=False):
     marker = f"<!-- incident-v1 {r['key']} -->"
     event = f"<!-- occurrence {rid}.{attempt}.{job} -->"
     issues = "issues?state=all&creator=github-actions%5Bbot%5D"
+    match = None
     for issue in owned(issues):
         body = issue["body"] or ""
         if r["translation"] and body.startswith("<!-- commit-ja-maintenance:") and url in body:
@@ -158,8 +158,14 @@ def reconcile(r, apply=False):
                    if (c["body"] or "").startswith("<!-- occurrence ")] if issue.get("comments", 1) else []
         if any(event in text for text in history):
             return "報告済み"
-        if not body.startswith(marker):
-            continue
+        if body.startswith(marker) and match is None:
+            match = issue, history
+    # ログ取得の成否でキーが変わっても、別Issueの発生記録を優先する。
+    if match:
+        issue, history = match
+        number = issue["number"]
+        path = f"issues/{number}"
+        body = issue["body"]
         if apply:
             if issue["state"] == "closed":
                 api(path, {"state": "open"}, "PATCH")

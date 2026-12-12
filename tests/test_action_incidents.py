@@ -58,6 +58,26 @@ class Incidents(unittest.TestCase):
                 monitor, "pages", side_effect=[[JOB], []]):
             self.assertEqual([r["attempt"] for r in monitor.scan(None)], [1])
 
+    def test_cancel_after_failure(self):
+        cancelled = dict(RUN, conclusion="cancelled")
+        with patch.object(monitor, "recent", return_value=[cancelled]), patch.object(
+                monitor, "pages", return_value=[JOB, dict(JOB, conclusion="cancelled")]), patch.object(
+                monitor, "api", return_value="log"):
+            self.assertEqual([r["job"] for r in monitor.scan(None)], [56])
+
+    def test_recovered_log_with_newer_matching_issue(self):
+        report = self.report()
+        newer = dict(report, run=13, job=57)
+        older = dict(report, key="f" * 64)
+        issues = []
+        with patch.object(monitor, "owned", return_value=[]), patch.object(monitor, "api") as api:
+            for number, item in enumerate([newer, older], 1):
+                monitor.reconcile(item, True)
+                issues.append(dict(api.call_args.args[1], state="closed", number=number, comments=0))
+        with patch.object(monitor, "owned", return_value=issues), patch.object(monitor, "api") as api:
+            self.assertEqual(monitor.reconcile(report, True), "報告済み")
+            api.assert_not_called()
+
     def test_fingerprint(self):
         self.assertEqual(self.report()["key"], self.report("##[error]AssertionError: /tmp/b")["key"])
         self.assertNotEqual(self.report()["key"], self.report("##[error]AssertionError: b")["key"])
