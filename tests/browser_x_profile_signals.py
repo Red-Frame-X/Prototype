@@ -159,7 +159,7 @@ def run():
         assert bar.locator("button").count() == 0
         title = bar.locator("summary")
         title.wait_for()
-        assert "データ不足" in title.inner_text()
+        assert "本人の投稿未確認" in title.inner_text()
         def badge_color():
             return title.locator("span").evaluate("el => getComputedStyle(el).backgroundColor")
 
@@ -184,17 +184,19 @@ def run():
         ], 6)
         assert badge_color() == "rgb(7, 94, 174)"
         assert "0%" in title.inner_text() and "10/100" in bar.inner_text()
-        assert "文脈保留 3" in bar.inner_text() and bar.locator("a").count() == 0
+        assert bar.locator("a[data-held]").count() == 3
+        evidence = bar.locator("a:not([data-held])")
+        assert "文脈保留 3" in bar.inner_text() and evidence.count() == 0
         batch([[15, "@abc ＢＡＤ バ・カ バカ"]], 7)
         assert badge_color() == "rgb(250, 204, 21)"
-        assert "25%" in title.inner_text() and bar.locator("a").count() == 1
+        assert "21%" in title.inner_text() and evidence.count() == 1
         batch([[16, "@abc バ\u200bカ", "", "visitor", 1], [17, "@abc バ〇"]], 9)
         assert badge_color() == "rgb(251, 146, 60)"
         assert "同一宛先最多 3" in bar.inner_text() and "検出期間（日） 8" in bar.inner_text()
         batch([[18, "I'll kill you"], [19, "you i.d.i.o.t"]], 11)
         assert badge_color() == "rgb(200, 30, 50)"
-        assert "重大表現" in title.inner_text() and bar.locator("a").count() == 5
-        assert bar.locator("a").last.get_attribute("href") == "/visitor/status/19"
+        assert "重大表現" in title.inner_text() and evidence.count() == 5
+        assert evidence.last.get_attribute("href") == "/visitor/status/19"
         batch([[i, "通常"] for i in range(20, 150)], 96)
         assert "100/100" in bar.inner_text()
         page.evaluate("window.prompt = () => '0'; limitMenu()")
@@ -203,6 +205,28 @@ def run():
         page.evaluate("window.prompt = () => '50'; limitMenu()")
         batch([[1, "被害報告：殺すぞ"]], 0)
         page.get_by_text("判定保留", exact=False).wait_for()
+        # 同一IDの本文更新。宛先・日時を固定し、1件ごとの判定と保留を比較する。
+        def verdict(text, expected):
+            page.evaluate("text => batch([[1, text]])", text)
+            page.wait_for_function("s => document.querySelector('summary').textContent.includes(s)", arg=expected)
+            return title.inner_text()
+
+        assert "暫定" in verdict("その意見には反対です", "危険度：0%")
+        assert "検出なし" in title.inner_text()
+        verdict("https://example.org/path 😃", "判定可能な本文なし")
+        assert "暫定" in verdict("@abc バカ", "危険度：31%")
+        assert "重大表現" in verdict("@abc 殺すぞ", "危険度：80%")
+        title.press("Enter")
+        assert "重み付き頻度 40" in bar.inner_text()
+        for report in ["お前を殺すつもりはない", "お前を殺すと脅された", "He told me I’ll kill you", "「殺すぞ」と言われた"]:
+            verdict(report, "判定保留")
+            assert evidence.count() == 0 and bar.locator("a[data-held]").count() == 1
+            verdict("I’ll kill you", "危険度：80%")
+        batch([[2, "被害報告：殺すぞ"]], 1)
+        page.wait_for_function("document.querySelector('[data-held]') !== null")
+        assert "80%" in title.inner_text() and "暫定" in title.inner_text()
+        batch([[2, "@abc 殺すぞ"]], 2)
+        assert "暫定" in title.inner_text() and "検出2件" in title.inner_text()
         severe = [[i, "@abc 殺すぞ", "", "visitor", i] for i in range(1, 10)]
         batch(severe, 9)
         assert badge_color() == "rgb(136, 19, 55)"
@@ -215,7 +239,7 @@ def run():
           document.querySelector('a[href="/visitor/following"]').href = '/next/following';
         }""")
         bar.wait_for()
-        assert "危険度：データ不足" in bar.inner_text()
+        assert "危険度：本人の投稿未確認" in bar.inner_text()
         assert "0/50" in bar.inner_text()
         # 日時リンクがない投稿、role=link の日時、行に data-href がない本文。
         page.evaluate("""() => {
@@ -273,7 +297,7 @@ def run():
         page.add_script_tag(path=str(SCRIPT))
         title.wait_for()
         assert badge_color() == "rgb(7, 94, 174)"
-        assert "Risk: 0% (Few signals)" in title.inner_text()
+        assert "Risk: 0% (No flagged expressions)" in title.inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         browser.close()
