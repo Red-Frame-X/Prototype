@@ -152,6 +152,7 @@ class AdGuardOptimizer:
 
         idx = 1
         length = len(check_line)
+        modifier_boundary = check_line.find('/$', 1)
         in_character_class = False
         normalized_pattern: List[str] = ['/']
 
@@ -165,6 +166,12 @@ class AdGuardOptimizer:
                 in_character_class = False
             elif char == '/' and not is_escaped:
                 if in_character_class:
+                    normalized_pattern.append(r'\/')
+                    idx += 1
+                    continue
+
+                # /$ の前にあるパス区切りは正規表現の一部。修飾子の前に余分な$を挿入しない。
+                if idx < modifier_boundary:
                     normalized_pattern.append(r'\/')
                     idx += 1
                     continue
@@ -253,17 +260,37 @@ class AdGuardOptimizer:
         if not line or line.startswith('!'):
             return None
 
-        if '##^' in line or '#@#^' in line:
-            return f"! [未対応のHTMLフィルター] {original_line}"
-
-        if '##+js(' in line or '#@#+js(' in line:
-            if self.re_incompatible_js.search(line):
-                return f"! [互換性のないスクリプトレット] {original_line}"
-            if not self.re_compatible_js.search(line):
-                return f"! [未検証のスクリプトレット] {original_line}"
-            return line
-
         regex_data = self._parse_regex_rule(line)
+        # 正規表現とセレクター内の文字列をルールの区切りとして再解釈しない。
+        marker = re.search(r'#@?\??#', line) if regex_data is None and '#' in line else None
+        if marker:
+            separator = marker.group()
+            if separator in ('#?#', '#@?#'):
+                return line
+            selector_part = line[marker.end():]
+            if selector_part.startswith('^'):
+                return f"! [未対応のHTMLフィルター] {original_line}"
+
+            if selector_part.startswith('+js('):
+                if self.re_incompatible_js.match(selector_part):
+                    return f"! [互換性のないスクリプトレット] {original_line}"
+                if not self.re_compatible_js.match(selector_part):
+                    return f"! [未検証のスクリプトレット] {original_line}"
+                return line
+
+            domain_part = line[:marker.start()]
+            rule_scope = domain_part
+            if '/' in domain_part:
+                if ',' in domain_part:
+                    return f"! [未対応の混在する要素非表示URL範囲] {original_line}"
+                rule_scope = f"[$url=||{domain_part}*]"
+            if any(p in selector_part for p in self.ubo_unsupported_ext_css):
+                return f"! [未対応の拡張CSS] {original_line}"
+            if any(p in selector_part for p in self.adg_supported_ext_css):
+                separator = '#?#' if separator == '##' else '#@?#'
+            # セレクター中の$はCSSの文字列や演算子であり、通信ルールの修飾子ではない。
+            return f"{rule_scope}{separator}{selector_part}"
+
         if regex_data:
             prefix, regex_part, modifier_part = regex_data
             pattern_str = regex_part[1:-1]
@@ -287,36 +314,9 @@ class AdGuardOptimizer:
 
             line = f"{prefix}{regex_part}{modifier_part}"
 
-        if regex_data is None and ('##' in line or '#@#' in line):
-            separator = '##' if '##' in line else '#@#'
-            parts = line.split(separator, 1)
-            if len(parts) == 2:
-                domain_part, selector_part = parts
-                rule_scope = domain_part
-
-                if '/' in domain_part:
-                    if ',' in domain_part:
-                        return f"! [未対応の混在する要素非表示URL範囲] {original_line}"
-                    rule_scope = f"[$url=||{domain_part}*]"
-
-                if any(p in selector_part for p in self.ubo_unsupported_ext_css):
-                    return f"! [未対応の拡張CSS] {original_line}"
-
-                if any(p in selector_part for p in self.adg_supported_ext_css):
-                    separator = '#?#' if separator == '##' else '#@?#'
-
-                line = f"{rule_scope}{separator}{selector_part}"
-
-            # セレクター中の$はCSSの文字列や演算子であり、通信ルールの修飾子ではない。
-            return line
-
-        if regex_data is None and ('#?#' in line or '#@?#' in line):
-            return line
-
         if '$' in line:
-            regex_data = self._parse_regex_rule(line)
             if regex_data:
-                prefix, regex_part, modifiers_str = regex_data
+                modifiers_str = modifier_part
                 rule = f"{prefix}{regex_part}"
                 if modifiers_str.startswith('$'):
                     modifiers_str = modifiers_str[1:]
@@ -340,6 +340,10 @@ class AdGuardOptimizer:
 
             if re.search(r'(?:^|,)~?cname(?:=|,|$)', modifiers_str):
                 return f"! [MV3未対応の修飾子: cname] {original_line}"
+            # 単独で値のない未変換の修飾子には、カンマ整理も置換も不要。
+            if (modifiers_str and ',' not in modifiers_str and '=' not in modifiers_str
+                    and modifiers_str not in self.modifier_replacements):
+                return line
             modifiers_str = modifiers_str.strip(',')
             modifiers_str = self.re_multi_commas.sub(',', modifiers_str)
 
