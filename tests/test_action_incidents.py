@@ -1,0 +1,126 @@
+import json
+import subprocess
+import unittest
+from unittest.mock import patch
+
+import yaml
+
+from scripts import action_incidents as monitor
+
+
+RUN = dict(id=12, run_attempt=1, conclusion="failure", workflow_id=45,
+           path=".github/workflows/quality.yml", updated_at="2026-12-12T00:00:00Z",
+           head_sha="a" * 40, status="completed")
+JOB = dict(name="test", id=56, conclusion="failure",
+           steps=[dict(name="check", number=4, conclusion="failure")])
+
+
+class Incidents(unittest.TestCase):
+    def report(self, log="##[error]AssertionError: /tmp/random"):
+        with patch.object(monitor, "pages", return_value=[JOB]), patch.object(
+                monitor, "api", return_value=log):
+            return next(monitor.inspect_run(RUN))
+
+    def test_events_and_lock(self):
+        config = yaml.safe_load((monitor.WORKFLOWS / "incidents.yml").read_text())
+        self.assertEqual(config["jobs"]["report"]["concurrency"]["cancel-in-progress"], False)
+        self.assertNotIn("issues", config["jobs"]["inspect"]["permissions"])
+        self.assertTrue(config[True]["workflow_dispatch"]["inputs"]["dry_run"]["default"])
+        self.assertNotIn(config["name"], config[True]["workflow_run"]["workflows"])
+
+    def test_success_skip_cancel(self):
+        for state in ("success", "cancelled", "neutral", "skipped"):
+            with patch.object(monitor, "pages", return_value=[dict(JOB, conclusion=state)]):
+                self.assertEqual(list(monitor.inspect_run(dict(RUN, conclusion=state))), [])
+
+    def test_timeout_and_monitor_failure(self):
+        with patch.object(monitor, "pages", return_value=[]):
+            for state in ("timed_out", "startup_failure", "failure"):
+                run = dict(RUN, conclusion=state, path=".github/workflows/incidents.yml")
+                self.assertEqual(next(monitor.inspect_run(run))["name"], "incidents.yml")
+
+    def test_hidden_failure(self):
+        with patch.object(monitor, "pages", return_value=[JOB]), patch.object(
+                monitor, "api", side_effect=RuntimeError("GitHub API失敗 403")):
+            self.assertIn("403", next(monitor.inspect_run(dict(RUN, conclusion="success")))["log"])
+
+    def test_translation_owner(self):
+        jobs = [dict(JOB, name="translate-review-merge"),
+                dict(name="失敗を保守用Issueへ引き継ぐ", conclusion="success")]
+        with patch.object(monitor, "pages", return_value=jobs):
+            run = dict(RUN, path=".github/workflows/japanese-commits.yml")
+            self.assertEqual(list(monitor.inspect_run(run)), [])
+
+    def test_rerun(self):
+        later = dict(RUN, run_attempt=2, conclusion="success")
+        with patch.object(monitor, "recent", return_value=[later, later]), patch.object(
+                monitor, "api", side_effect=[RUN, "log"]), patch.object(
+                monitor, "pages", side_effect=[[JOB], []]):
+            self.assertEqual([r["attempt"] for r in monitor.scan(None)], [1])
+
+    def test_cancel_after_failure(self):
+        cancelled = dict(RUN, conclusion="cancelled")
+        with patch.object(monitor, "recent", return_value=[cancelled]), patch.object(
+                monitor, "pages", return_value=[JOB, dict(JOB, conclusion="cancelled")]), patch.object(
+                monitor, "api", return_value="log"):
+            self.assertEqual([r["job"] for r in monitor.scan(None)], [56])
+
+    def test_recovered_log_with_newer_matching_issue(self):
+        report = self.report()
+        newer = dict(report, run=13, job=57)
+        older = dict(report, key="f" * 64)
+        issues = []
+        with patch.object(monitor, "owned", return_value=[]), patch.object(monitor, "api") as api:
+            for number, item in enumerate([newer, older], 1):
+                monitor.reconcile(item, True)
+                issues.append(dict(api.call_args.args[1], state="closed", number=number, comments=0))
+        with patch.object(monitor, "owned", return_value=issues), patch.object(monitor, "api") as api:
+            self.assertEqual(monitor.reconcile(report, True), "報告済み")
+            api.assert_not_called()
+
+    def test_fingerprint(self):
+        self.assertEqual(self.report()["key"], self.report("##[error]AssertionError: /tmp/b")["key"])
+        self.assertNotEqual(self.report()["key"], self.report("##[error]AssertionError: b")["key"])
+
+    def test_restricted_output(self):
+        for message, category in [("HTTP 503", "通信・外部応答"), ("HTTP 429", "利用制限"),
+                                  ("permission denied", "認証・権限")]:
+            report = self.report(f"##[error]{message} SECRET $(exit 1) @user")
+            self.assertEqual(report["category"], category)
+            self.assertNotIn("SECRET", json.dumps(report))
+            self.assertNotIn("@user", monitor.summary(report))
+
+    def test_no_write_retry_or_url_disclosure(self):
+        result = subprocess.CompletedProcess([], 1, stderr=b"HTTP 403 ?sig=SECRET")
+        with patch.object(subprocess, "run", return_value=result) as call:
+            with self.assertRaisesRegex(RuntimeError, "403$"):
+                monitor.api("issues", {"title": "test"})
+            call.assert_called_once()
+
+    def test_dry_create_replay_reopen_resume(self):
+        report = self.report()
+        issues, comments = [], []
+
+        def owned(path):
+            return comments if path.endswith("/comments") else issues
+
+        with patch.object(monitor, "owned", side_effect=owned), patch.object(monitor, "api") as api:
+            monitor.reconcile(report)
+            api.assert_not_called()
+            monitor.reconcile(report, True)
+            issues.append(dict(api.call_args.args[1], state="closed", number=1))
+            api.reset_mock()
+            monitor.reconcile(report, True)
+            api.assert_not_called()
+            new = dict(report, run=13, job=57)
+            api.side_effect = [None, RuntimeError("429")]
+            with self.assertRaises(RuntimeError):
+                monitor.reconcile(new, True)
+            self.assertEqual(api.call_args_list[0].args[1], {"state": "open"})
+            issues[0]["state"] = "open"
+            api.side_effect = None
+            monitor.reconcile(new, True)
+            comments.append(api.call_args.args[1])
+            api.reset_mock()
+            monitor.reconcile(new, True)
+            api.assert_not_called()
