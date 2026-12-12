@@ -2,8 +2,8 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612122112
-// @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで1日平均のポスト数と画面で確認できた本人の投稿件数や攻撃表現の傾向を示します。
+// @version      202612130403
+// @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで1日平均のポスト数と画面で確認できた本人の投稿件数や攻撃表現・勧誘の傾向を示します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=x.com
@@ -49,7 +49,7 @@
       /\b(?:guaranteed profits|guaranteed profit|double your money|send your verification code|send me your code|share your seed phrase|pay to unlock funds)\b/giu],
     // 高額報酬・求人
     [2, /副業|日給|即金|不労所得|月収|passiveincome|dailyprofit/giu,
-      /スマホで稼ぐ|スマホだけで稼ぐ|在宅で高収入|高収入案件|高額報酬案件|即日入金|即日払い高収入|簡単に稼げる|誰でも稼げる|登録だけで稼ぐ|口座買取|口座買い取り|口座売買|高額バイト募集|コピペで稼ぐ|ネットワークビジネス勧誘|情報商材販売/giu,
+      /スマホで稼ぐ|スマホだけで稼ぐ|在宅で高収入|高収入案件|高額報酬案件|ホワイト案件|ホワイトな高額案件|高額案件|即日入金|即日払い高収入|簡単に稼げる|誰でも稼げる|登録だけで稼ぐ|口座買取|口座買い取り|口座売買|高額バイト募集|コピペで稼ぐ|ネットワークビジネス勧誘|情報商材販売/giu,
       /日结工资|日結工資|在家赚钱|在家賺錢|高薪兼职|高薪兼職/giu,
       /고수익알바|당일고수익/giu,
       /\b(?:earn cash daily|earn money from home|get paid instantly|easy money online|no experience high pay)\b/giu],
@@ -67,7 +67,7 @@
       /\b(?:sexting available|paid sexting|selling nudes|buy my nudes|private adult videos|subscribe to my onlyfans|onlyfans free trial|meet for sex|looking for fwb)\b/giu],
     // 外部連絡・登録の誘導
     [2, /公式line|line追加|dmください|個別相談|友達追加|telegram|dmme/giu,
-      /LINE交換希望|ライン追加して|らいん追加して|ライン交換希望|L\.I\.N\.E追加|L・I・N・E追加|LINE登録特典|LINE登録で無料|詳細はDM|詳しくはDM|DMで稼ぎ方|DMで参加|DMで応募|プロフのリンクから登録|プロフのURLから登録|固定ポストから登録|Discord参加で無料|カカオ交換希望|招待リンクから参加|WhatsAppで連絡|友だち追加で特典/giu,
+      /テレグラムで連絡|シグナルで連絡|LINE交換希望|ライン追加して|らいん追加して|ライン交換希望|L\.I\.N\.E追加|L・I・N・E追加|LINE登録特典|LINE登録で無料|詳細はDM|詳しくはDM|DMで稼ぎ方|DMで参加|DMで応募|プロフのリンクから登録|プロフのURLから登録|固定ポストから登録|Discord参加で無料|カカオ交換希望|招待リンクから参加|WhatsAppで連絡|友だち追加で特典/giu,
       /加我微信|加我好友|私信领取|私訊領取|点击链接注册|點擊連結註冊/giu,
       /카톡추가|오픈채팅참여/giu,
       /\b(?:message me on whatsapp|contact me on whatsapp|add me on snapchat|join my discord server|dm for prices|dm for private content|sign up via my bio|register through my link)\b/giu],
@@ -285,13 +285,20 @@
     ],
   };
   const conduct = [
-    [1, label('脅迫', 'Threat'), /殺してやる|(?:お前|てめえ|貴様)(?:を|は)?殺す|殺すぞ|ぶっ殺す|こ[ろ〇○*]すぞ|\bi(?:['’]ll| will| am going to) kill you\b/iu],
+    [1, label('脅迫', 'Threat'), /殺してやる|(?:お前|てめえ|貴様)を殴ってやる|(?:お前|てめえ|貴様)(?:を|は)?殺す|殺すぞ|ぶっ殺す|こ[ろ〇○*]すぞ|\bi(?:['’]ll| will| am going to) kill you\b/iu],
     [1, label('自傷の強要', 'Self-harm coercion'), /自殺しろ|死ね(?:よ|$|[！!])|し[ね〇○*]よ|\b(?:kill yourself|kys)\b/iu],
     [1, label('暴力の扇動', 'Incitement'), /皆で殴れ|みんなで殺せ|\bbeat (?:him|her|them) up\b/iu],
-    [.9, label('暴露の脅し', 'Doxing threat'), /住所(?:を)?晒すぞ|本名(?:を)?晒してやる|\bi(?:'ll| will) dox you\b/iu],
-    [.8, label('集団攻撃', 'Harassment'), /みんなで荒らせ|全員で凸れ|粘着してやる|\beveryone harass\b/iu],
-    [.6, label('侮蔑・威圧', 'Degradation'), /人間のクズ|生きる価値(?:が)?ない|黙れよ|覚悟しろ|\byou are vermin\b/iu],
+    [.9, label('暴露の脅し', 'Doxing threat'), /住所(?:を)?晒すぞ|住所を晒してやる|本名を晒すぞ|本名(?:を)?晒してやる|\bi(?:'ll| will) dox you\b/iu],
+    [.8, label('集団攻撃', 'Harassment'), /みんなで荒らせ|全員で荒らせ|みんなで凸れ|全員で凸れ|粘着してやる|\beveryone harass\b/iu],
+    [.6, label('侮蔑・威圧', 'Degradation'), /人間のクズ|人間のくず|生きる価値(?:が)?ない|黙れよ|覚悟しろ|\byou are vermin\b/iu],
     [.3, label('侮辱', 'Insult'), /バ[カ〇○*](?!ンス|ラ|リ)|ばか(?!り|し)|アホ|クズ|無能|\b(?:idiot|moron|loser|stfu)\b/iu],
+  ];
+  // 同じ文で誘いと要求が近接した場合だけ採用。単独の求人や連絡先は加点しない。
+  const offers = [
+    [.7, label('求人と連絡誘導', 'Recruitment and contact'),
+      /(?:ホワイト案件|ホワイトな高額案件|高額案件|即日即金)[^。!?]{0,32}?(?:DMください|詳細はDM|DMで応募|(?:テレグラム|シグナル|Telegram|Signal)で連絡)/iu],
+    [.8, label('配布と送金要求', 'Giveaway and payment request'),
+      /(?:当選確定|現金配布|お金配りますよ)[^。!?]{0,32}?(?:受取手数料を送金|解除手数料を送金)/iu],
   ];
   const uncertain = /報道|ニュース|事件|被害|言われ|言っていた|と脅さ|って脅さ|と書かれ|と送られ|と届い|と叫ばれ|と言うのは|つもりはない|わけがない|わけでは|と言った|と言われた|と書いて|なんて言うな|脅された|通報|注意喚起|やめて|やめろ|反対|許さ|禁止|批判|抗議|解説|教材|研究|ゲーム|小説|映画|冗談|皮肉|自分は|私は|と言われ|と言うな|ではない|じゃない|とは思わ|なんて言|ミーム|そんなこと|[「『“"]|\b(?:news|reported|threatened|told me|received|quoted|said|would never|he wrote|she wrote|called me|game|fiction|joke|sarcasm|meme|never|not|stop|don['’]t|i am(?! going to kill you)|i'm)\b/iu;
   function detect(text, handle) {
@@ -305,11 +312,25 @@
       const term = body.match(pattern)?.[0];
       if (term) matches.push({ weight, category, term });
     }
+    const attackCount = matches.length;
+    for (const [weight, category, pattern] of offers) {
+      const term = body.match(pattern)?.[0];
+      if (term) matches.push({ weight, category, term });
+    }
     if (!matches.length) return {};
     // 引用や被害報告は検出数に含めず、リンクから文脈を確認できるようにする。
     const directed = !!target || /お前|てめえ|あんた|貴様|\byou(?:'re)?\b/iu.test(body);
-    if (uncertain.test(body) || mention === handle || (!directed && matches[0].weight < .8)) return { held: true, candidates: matches };
-    return { matches, target, directed };
+    const candidates = matches;
+    if (uncertain.test(body) || mention === handle ||
+        /(?:殺すぞ|晒すぞ|殴ってやる|死ねよ)(?:と|って)(?:書くな|言わないで|送るな|言われ|言うな)|(?:バカ|アホ|クズ)なのは(?:私|僕|俺)/u.test(body)) {
+      return { held: true, candidates };
+    }
+    const start = !directed && matches[0].weight < .8 ? attackCount : 0;
+    const warned = matches.length > attackCount &&
+      (caution.test(body) || /注意|応募しない|送金しない|と届く|という投稿|に気をつけ/u.test(body));
+    const end = warned ? attackCount : matches.length;
+    if (start === end) return { held: true, candidates };
+    return { matches: matches.slice(start, end), target, directed };
   }
 
   const article = 'article,[role=article]';
@@ -472,7 +493,7 @@
       backgroundColor: background, color: foreground,
     });
     const provisional = posts.length > 0 && (posts.length < policy.regular || held >= posts.length || data.error);
-    const verdict = note || (hits.length ? level : label('攻撃表現の検出なし', 'No flagged expressions'));
+    const verdict = note || (hits.length ? level : label('攻撃表現・勧誘の検出なし', 'No flagged expressions'));
     title.append((provisional ? label(' 暫定', ' Provisional') : '') + label('（', ' (') + verdict + label('）', ')') +
       label('　参考値・対象', ' · Sample: ') + posts.length + label('件', '') +
       label('／検出', ' · Flagged: ') + hits.length + label('件', '') + (hits.some(p => p.matches[0].weight >= .9) ?
