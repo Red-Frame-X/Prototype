@@ -16,7 +16,7 @@
 | [`gigazine-fill-article-grid.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/gigazine-fill-article-grid.user.js) | GIGAZINE | AdGuardユーザールールによる記事の非表示を補完し、次ページの記事で記事一覧の最後の行の空き枠を埋める |
 | [`x-auto-select-community-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-community-latest-sort.user.js) | 𝕏 | コミュニティの投稿一覧で新しい投稿を優先する並べ替えを自動選択 |
 | [`x-auto-select-following-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-following-latest-sort.user.js) | 𝕏 | 対象タイムラインで新しい投稿を優先する並べ替えを自動選択 |
-| [`x-profile-signals.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js) | 𝕏 | 勧誘に関連する語句と点数、1日平均のポスト数、本人の投稿件数と攻撃表現の傾向を表示する |
+| [`x-profile-signals.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js) | 𝕏 | 勧誘に関連する語句と点数、1日平均のポスト数、本人の投稿件数と攻撃表現・勧誘の傾向を表示する |
 | [`youtube-description-auto-expander.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-description-auto-expander.user.js) | YouTube | 動画概要欄を自動展開 |
 | [`youtube-shelf-force-expand.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-shelf-force-expand.user.js) | YouTube | 対象シェルフを展開し、「もっと見る」操作を省略 |
 
@@ -49,9 +49,13 @@ Red-Frame-Xによる独立したUserScriptです。ライセンスは [CC0-1.0](
 
 ### プロフィールの表示
 
-自分や他の人のプロフィールを開くと、登録年月の下に総ポスト数、確認済みの投稿件数、危険度、1日平均のポスト数を表示します。危険度は画面で確認できた本人の投稿に含まれる攻撃表現の傾向を示す参考値です。一覧の勧誘の点数は使いません。
+自分や他の人のプロフィールを開くと、登録年月の下に総ポスト数、確認済みの投稿件数、危険度、1日平均のポスト数を表示します。危険度は画面で確認できた本人の投稿に含まれる攻撃表現・勧誘の傾向を示す参考値です。一覧の勧誘の点数は使いません。
 
 平均はプロフィールの総ポスト数（「1.2万」「12K」などの概数を含む）を登録月の初日（UTC）からの経過日数で割った目安です。平均はリポストを差し引いていません。月初から31日未満の場合や、登録年月と総ポスト数を特定できない場合は平均を省略します。一覧から他の人のプロフィールを自動取得する通信は行いません。
+
+一覧では高額案件などの求人表現と外部連絡の誘導を別々に強調します。投稿では求人表現に連絡誘導が続く場合（重み0.7）、配布・当選に手数料の送金要求が続く場合（0.8）を検出します。正規化後の間隔は32文字以内で、句点・感嘆符・疑問符をまたぎません。注意喚起などは保留し、別の攻撃表現も検出した場合は採用した最大の重みだけを使います。危険度は人物の信用性、犯罪歴、犯罪を起こす確率を示さず、安全性も保証しません。
+
+求人の参考資料は警察庁の [犯罪実行者募集情報の特徴](https://www.npa.go.jp/bureau/safetylife/yamibaito/tokutyou.pdf) （2024年10月25日）です。攻撃の分類には X の [暴力的な言論](https://help.x.com/ja/rules-and-policies/violent-speech) と [攻撃的な行為](https://help.x.com/ja/rules-and-policies/abusive-behavior) を参照しました。いずれも2026年12月12日（UTC）確認。重みや距離はこのUserScript独自の目安です。
 
 ### 危険度の読み方
 
