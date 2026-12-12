@@ -160,6 +160,10 @@ def run():
         title = bar.locator("summary")
         title.wait_for()
         assert "データ不足" in title.inner_text()
+        def badge_color():
+            return title.locator("span").evaluate("el => getComputedStyle(el).backgroundColor")
+
+        assert badge_color() == "rgb(84, 91, 102)"
         title.press("Enter")
 
         def batch(rows, expected):
@@ -178,13 +182,17 @@ def run():
             [11, "", "<video></video>"],
             [12, "ニュース：殺すぞ"], [13, "「殺すぞ」と言われた"], [14, "冗談だよ、殺すぞ"],
         ], 6)
+        assert badge_color() == "rgb(7, 94, 174)"
         assert "0%" in title.inner_text() and "10/100" in bar.inner_text()
         assert "文脈保留 3" in bar.inner_text() and bar.locator("a").count() == 0
         batch([[15, "@abc ＢＡＤ バ・カ バカ"]], 7)
+        assert badge_color() == "rgb(250, 204, 21)"
         assert "25%" in title.inner_text() and bar.locator("a").count() == 1
         batch([[16, "@abc バ\u200bカ", "", "visitor", 1], [17, "@abc バ〇"]], 9)
+        assert badge_color() == "rgb(251, 146, 60)"
         assert "同一宛先最多 3" in bar.inner_text() and "検出期間（日） 8" in bar.inner_text()
         batch([[18, "I'll kill you"], [19, "you i.d.i.o.t"]], 11)
+        assert badge_color() == "rgb(200, 30, 50)"
         assert "重大表現" in title.inner_text() and bar.locator("a").count() == 5
         assert bar.locator("a").last.get_attribute("href") == "/visitor/status/19"
         batch([[i, "通常"] for i in range(20, 150)], 96)
@@ -197,6 +205,7 @@ def run():
         page.get_by_text("判定保留", exact=False).wait_for()
         severe = [[i, "@abc 殺すぞ", "", "visitor", i] for i in range(1, 10)]
         batch(severe, 9)
+        assert badge_color() == "rgb(136, 19, 55)"
         assert "100%" in title.inner_text()
         page.evaluate("history.pushState({}, '', '/next')")
         bar.wait_for(state="detached")
@@ -220,6 +229,7 @@ def run():
         }""")
         page.add_script_tag(path=str(SCRIPT))
         title.wait_for()
+        assert badge_color() == "rgb(7, 94, 174)"
         assert "Risk: 0% (Few signals)" in title.inner_text()
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors

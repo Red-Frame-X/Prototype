@@ -271,11 +271,11 @@
     limits: [0, 50, 100, 200], minimum: 5, moderate: 20, recentDays: 14, spanDays: 7,
     frequency: 40, severity: 30, repeat: 10, duration: 5, directed: 5, focus: 5, recent: 5,
     bands: [
-      [80, '#861b30', label('特に注意が必要', 'Very high caution')],
-      [60, '#d63443', label('高い注意が必要', 'High caution')],
-      [40, '#e67914', label('要確認', 'Review')],
-      [20, '#e3ba19', label('注意', 'Caution')],
-      [0, '#888', label('検出傾向が低い', 'Few signals')],
+      [80, '#881337', '#fff', label('特に注意が必要', 'Very high caution')],
+      [60, '#c81e32', '#fff', label('高い注意が必要', 'High caution')],
+      [40, '#fb923c', '#241301', label('要確認', 'Review')],
+      [20, '#facc15', '#241e00', label('注意', 'Caution')],
+      [0, '#075eae', '#fff', label('検出傾向が低い', 'Few signals')],
     ],
   };
   const conduct = [
@@ -414,14 +414,17 @@
       !posts.length && mainBusy() ? label('取得中', 'Loading') :
       held && (posts.length < policy.minimum || held >= posts.length) ? label('判定保留', 'Inconclusive') :
       posts.length < policy.minimum ? label('データ不足', 'Insufficient data') : '';
-    const [, color, level] = policy.bands.find(([min]) => score >= min);
-    const title = add(details, 'summary', label('危険度：', 'Risk: ') + (pending || score + label('%（', '% (') + level + label('）', ')')) +
+    const [, background, foreground, level] = policy.bands.find(([min]) => score >= min);
+    const title = add(details, 'summary', '');
+    title.style.cursor = 'pointer';
+    const badge = add(title, 'span', label('危険度：', 'Risk: ') + (pending || score + '%'));
+    Object.assign(badge.style, {
+      display: 'inline-block', padding: '.1em .65em', borderRadius: '1em', fontWeight: 'bold',
+      backgroundColor: pending ? '#545b66' : background, color: pending ? '#fff' : foreground,
+    });
+    title.append((pending ? '' : label('（', ' (') + level + label('）', ')')) +
       label('　参考値・対象', ' · Sample: ') + posts.length + label('件', '') + (hits.some(p => p.matches[0].weight >= .9) ?
         label('　重大表現候補あり', ' · Severe expression detected') : ''));
-    title.style.borderInlineStart = '4px solid ' + (pending ? '#888' : color);
-    title.style.fontWeight = 'bold';
-    title.style.paddingInlineStart = '.4em';
-    title.style.cursor = 'pointer';
     const line = text => add(details, 'div', text);
     line(label('閲覧した範囲の参考値。人格・将来の行動の予測や安全の保証ではありません。',
       'Local sample only. Not a prediction, character assessment or guarantee of safety.'));
