@@ -306,6 +306,16 @@ class ModifierConversionTests(unittest.TestCase):
         rule = r"/^https?:\/\/example\.com(?:[\/?#]|$)/$document"
         self.assertEqual(self.optimizer.optimize_line(rule), rule)
 
+    def test_regex_path_before_modifier_is_not_a_delimiter(self):
+        for source, expected in (
+            (r"/^a(/b)?$/$doc", r"/^a(\/b)?$/$doc"),
+            (r"@@/a/b\/c/$3p", r"@@/a\/b\/c/$third-party"),
+            (r"/a/b/$redirect-rule=noopjs", "! [MV3未対応の修飾子: redirect-rule] /a/b/$redirect-rule=noopjs"),
+            (r"/a/$removeparam=/foo/", r"/a/$removeparam=/foo/"),
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(self.optimizer.optimize_line(source), expected)
+
     def test_unescaped_slash_outside_character_class_remains_delimiter(self):
         rule = r"/^https?:\/\/example\.com\//$document"
         self.assertEqual(self.optimizer.optimize_line(rule), rule)
@@ -354,6 +364,25 @@ class ModifierConversionTests(unittest.TestCase):
             self.optimizer.optimize_line(rule),
             "example.com#@?#div:contains(sponsored)",
         )
+
+    def test_selector_literals_do_not_change_rule_type(self):
+        for literal in ("##", "##^script", "#@#+js(unknown)", "##+js(acis)"):
+            selector = f'div[data-id="{literal}"]:has(.ad)'
+            for source, target in (("##", "#?#"), ("#@#", "#@?#"), ("#?#", "#?#"), ("#@?#", "#@?#")):
+                with self.subTest(literal=literal, source=source):
+                    self.assertEqual(
+                        self.optimizer.optimize_line("example.org" + source + selector),
+                        "example.org" + target + selector,
+                    )
+
+    def test_regex_html_and_scriptlet_literals_keep_network_modifiers(self):
+        for pattern in ("/##^/", "/#@#+js(foo)/"):
+            self.assertEqual(self.optimizer.optimize_line(pattern + "$3p"), pattern + "$third-party")
+
+    def test_single_modifier_fast_path_respects_profile_and_exceptions(self):
+        for modifier, expected in (("document", "document"), ("3p", "third-party"), ("1p", "~third-party")):
+            rule = "@@||example.org^$"
+            self.assertEqual(self.optimizer.optimize_line(rule + modifier), rule + expected)
 
     def test_mixed_cosmetic_url_scope_is_commented_out(self):
         rule = "example.com/path,example.org##.advertisement"
