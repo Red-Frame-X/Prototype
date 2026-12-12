@@ -47,6 +47,25 @@ def run():
         assert "点" not in bar.inner_text()
         toggle.click()
         assert "4点" in bar.inner_text()
+        # 表示名の「投資」2点を含む。同じ分類の重複と注意喚起、URLの扱いを確認。
+        for bio, score, terms in [
+            ("セフレ募集 🔞動画販売 詳細はDM", 6, ["セフレ募集", "🔞動画販売", "詳細はDM"]),
+            ("ＦＸ自動売買 Ｌ・Ｉ・Ｎ・Ｅ追\u200b加", 4, ["FX自動売買", "L・I・N・E追加"]),
+            ("BUY followers   📷", 3, ["BUY followers"]),
+            ("원금 보장 保证收益 保證收益", 6, ["원금보장", "保证收益", "保證收益"]),
+            ("💰配布中 高収入案件", 8, ["💰配布中", "高収入案件"]),
+            ("詐欺に注意 現金プレゼント 副業", 4, ["副業"]),
+            ("看護師 FX 🔞 rebuy followers https://example.org/セフレ募集", 2, []),
+        ]:
+            page.locator("#bio").evaluate("(el, s) => el.textContent = s", bio)
+            page.wait_for_function("""expected => {
+              const marks = [...document.querySelectorAll('[data-rfx-signals] mark')];
+              return JSON.stringify(marks.map(m => m.textContent).sort()) === JSON.stringify(expected.sort());
+            }""", arg=["投資", *terms], timeout=3000)
+            assert f"{score}点" in bar.inner_text()
+            if "セフレ募集" in terms:
+                assert page.evaluate("""() => [...CSS.highlights.get('rfx-profile-terms')]
+                  .some(range => range.toString() === 'セフレ募集')""")
         toggle.click()
         page.evaluate("document.querySelector('#bio').textContent = '現金配布'")
         page.get_by_text("要確認 6点", exact=False).wait_for(timeout=3000)
