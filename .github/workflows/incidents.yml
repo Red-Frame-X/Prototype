@@ -1,0 +1,71 @@
+name: GitHub Actionsの障害監視
+on:
+  workflow_run:
+    types: [completed]
+    workflows:
+      - 別RunでのArgosモデルcache復元検証
+      - Argos英日モデルの実物検証
+      - AdGuardのVersion日時検査
+      - PRのCommit日本語化とレビュー後の自動マージ
+      - Repositoryの品質検査
+      - uB-filter-by-kdroidwinの同期・AdGuard向け変換
+      - AdGuard変更履歴の更新
+      - NG Word Regex for ChMate のVersion更新
+      - Version日時の更新（日本標準時）
+  schedule:
+    - cron: '23 21 * * *'
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 調査するRun ID（空欄で日次確認）
+        type: string
+      dry_run:
+        description: Issueを書き込まずに照合する
+        type: boolean
+        default: true
+
+permissions: {}
+
+jobs:
+  inspect:
+    if: >-
+      github.repository == 'Red-Frame-X/Prototype' && !github.event.repository.private && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_run' ||
+      contains(fromJSON('["failure","timed_out","startup_failure","action_required","stale"]'), github.event.workflow_run.conclusion))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      reports: ${{ steps.inspect.outputs.reports }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: inspect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ github.event.workflow_run.id || inputs.run_id }}
+        run: python3 scripts/action_incidents.py inspect
+
+  report:
+    needs: inspect
+    if: needs.inspect.outputs.reports != '[]'
+    concurrency:
+      group: prototype-incident-writer
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPORTS: ${{ needs.inspect.outputs.reports }}
+          APPLY: ${{ github.event_name != 'workflow_dispatch' || !inputs.dry_run }}
+        run: python3 scripts/action_incidents.py report

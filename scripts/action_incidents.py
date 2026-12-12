@@ -1,0 +1,202 @@
+"""main上の監視コードだけを使い、公開用データを読み取りJobで限定する。"""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from datetime import datetime, timedelta
+from pathlib import Path
+
+WORKFLOWS = Path(__file__).resolve().parents[1] / ".github/workflows"
+
+REPO = "Red-Frame-X/Prototype"
+WEB = f"https://github.com/{REPO}"
+BOT = "github-actions[bot]"
+BAD = {"failure", "timed_out", "startup_failure", "action_required", "stale"}
+PATTERNS = {
+    "利用制限": r"rate limit exceeded|too many requests|HTTP 429",
+    "認証・権限": r"resource not accessible|bad credentials|permission denied",
+    "通信・外部応答": r"ECONNRESET|HTTP (502|503|504)|connection timed out",
+    "依存関係": r"no matching distribution|ERESOLVE|ModuleNotFoundError",
+    "構文": r"SyntaxError|Invalid workflow file",
+    "Lint・Test": r"AssertionError|FAILED \(failures|markdownlint|AGLint",
+    "Git競合": r"non-fast-forward|CONFLICT \(",
+}
+
+
+def api(path, data=None, method="POST", raw=False):
+    cmd = ["gh", "api", f"repos/{REPO}/{path}"]
+    if data is not None:
+        cmd += ["--method", method, "--input", "-"]
+    result = subprocess.run(cmd, input=json.dumps(data).encode() if data else None,
+                            capture_output=True, timeout=60)
+    if result.returncode:
+        # エラー応答には署名付きURLが含まれる場合がある。
+        status = re.search(rb"HTTP (\d{3})", result.stderr)
+        raise RuntimeError("GitHub API失敗 " + (status[1].decode() if status else "応答不明"))
+    return result.stdout.decode(errors="replace") if raw else json.loads(result.stdout)
+
+
+def pages(path, key=None):
+    sep = "&" if "?" in path else "?"
+    for page in range(1, 501):
+        response = api(f"{path}{sep}per_page=100&page={page}")
+        items = response[key] if key else response
+        yield from items
+        if len(items) < 100:
+            return
+    raise RuntimeError("ページ上限のため確認未完了")
+
+
+def classify(log):
+    errors = [line.split("##[error]", 1)[1] for line in log.splitlines()
+              if "##[error]" in line and "Process completed with exit code" not in line]
+    message = errors[0] if errors else log[-1000:]
+    message = re.sub(r"^\S+Z |/tmp/\S+|/actions/runs/\d+|\b[0-9a-f]{12,}\b",
+                     "*", message, flags=re.M)
+    category = next((key for key, pattern in PATTERNS.items()
+                     if re.search(pattern, message, re.I)), "調査中")
+    return category, message
+
+
+def workflow_name(path):
+    # PR由来の名前を直接公開せず、監視側のファイルと照合する。
+    for file in WORKFLOWS.glob("*.y*ml"):
+        if path == ".github/workflows/" + file.name:
+            return file.name
+    return "Workflow"
+
+
+def inspect_run(run):
+    rid, attempt = run["id"], run["run_attempt"]
+    jobs = list(pages(f"actions/runs/{rid}/attempts/{attempt}/jobs", "jobs"))
+    failed = [job for job in jobs if job["conclusion"] in BAD]
+    if run["conclusion"] not in BAD and not failed:
+        return
+    translation = run["path"] == ".github/workflows/japanese-commits.yml"
+    delegated = translation and any(j["name"] == "失敗を保守用Issueへ引き継ぐ"
+                                    and j["conclusion"] == "success" for j in jobs)
+    for job in failed or [{}]:
+        if delegated and job.get("name") == "translate-review-merge":
+            print(rid, "専用の保守Jobが処理済み")
+            continue
+        steps = [s for s in job.get("steps", []) if s["conclusion"] in BAD]
+        step = steps[0] if steps else {}
+        status = "対象Jobなし"
+        log = ""
+        if job:
+            try:
+                log = api(f"actions/jobs/{job['id']}/logs", raw=True)
+                status = "取得済み" if log else "空"
+            except (RuntimeError, subprocess.TimeoutExpired) as error:
+                status = str(error) if isinstance(error, RuntimeError) else "時間切れ"
+        category, message = classify(log)
+        result = job.get("conclusion", run["conclusion"])
+        parts = [run["workflow_id"], job.get("name"), step.get("name"), result,
+                 category, message, status if log else rid]
+        key = hashlib.sha256(json.dumps(parts).encode()).hexdigest()
+        yield dict(key=key, workflow=run["workflow_id"], run=rid, attempt=attempt,
+                   job=job.get("id", 0), step=step.get("number", 0), result=result,
+                   sha=run["head_sha"], date=run["updated_at"], category=category,
+                   log=status, translation=translation, name=workflow_name(run["path"]))
+
+
+def recent():
+    # 作成日時の検索では古いRunの再実行が漏れるため全ページの更新日時を見る。
+    previous = pages("actions/workflows/incidents.yml/runs?event=schedule&status=success",
+                     "workflow_runs")
+    last = next(previous, None)
+    if last:
+        since = datetime.fromisoformat(last["created_at"]) - timedelta(minutes=10)
+    else:
+        first = min(r["created_at"] for r in pages("actions/workflows/incidents.yml/runs",
+                                                   "workflow_runs"))
+        since = datetime.fromisoformat(first)
+    for run in pages("actions/runs", "workflow_runs"):
+        if datetime.fromisoformat(run["updated_at"]) >= since:
+            yield run
+
+
+def scan(target):
+    runs = [api(f"actions/runs/{int(target)}")] if target else recent()
+    seen = set()
+    for run in runs:
+        if run["id"] in seen:
+            continue
+        seen.add(run["id"])
+        for n in range(1, run["run_attempt"] + 1):
+            item = run if n == run["run_attempt"] else api(f"actions/runs/{run['id']}/attempts/{n}")
+            if item["conclusion"] in BAD or (item["status"] == "completed" and
+                                             (target or item["conclusion"] == "success")):
+                yield from inspect_run(item)
+
+
+def owned(path):
+    for item in pages(path):
+        if item["user"]["login"] == BOT and "pull_request" not in item:
+            yield item
+
+
+def reconcile(r, apply=False):
+    rid, attempt, job = r["run"], r["attempt"], r["job"]
+    url = f"{WEB}/actions/runs/{rid}"
+    marker = f"<!-- incident-v1 {r['key']} -->"
+    event = f"<!-- occurrence {rid}.{attempt}.{job} -->"
+    issues = "issues?state=all&creator=github-actions%5Bbot%5D"
+    for issue in owned(issues):
+        body = issue["body"] or ""
+        if r["translation"] and body.startswith("<!-- commit-ja-maintenance:") and url in body:
+            return "専用Issueあり"
+        if body.startswith("<!-- incident-v1 ") and event in body:
+            return "報告済み"
+        if not body.startswith("<!-- incident-v1 "):
+            continue
+        number = issue["number"]
+        path = f"issues/{number}"
+        history = [c["body"] or "" for c in owned(path + "/comments")
+                   if (c["body"] or "").startswith("<!-- occurrence ")] if issue.get("comments", 1) else []
+        if any(event in text for text in history):
+            return "報告済み"
+        if not body.startswith(marker):
+            continue
+        if apply:
+            if issue["state"] == "closed":
+                api(path, {"state": "open"}, "PATCH")
+            change = "同じCommit" if r["sha"] in (history or [body])[-1] else "別のCommit"
+            note = f"再発（{len(history) + 2}回目、前回と{change}）を調査中です。"
+            api(path + "/comments", {"body": f"{event}\n{note}\n" + summary(r)})
+        return f"再発 #{number}"
+    title = f"{r['name']} ({r['workflow']}) の障害（{r['result']}・{r['category']}）"
+    body = (f"{marker}\n{event}\n### 発生概要\n{summary(r)}\n"
+            "### 原因調査\n分類は調査の手掛かりです。根本原因は未確認です。\n"
+            "### 修正方針\n失敗Stepと直前の正常なCommitとの差分、外部障害を確認してください。\n"
+            "### 再発防止策\n原因の特定後に回帰テストの要否を判断します。\n"
+            "### 対応状況\n調査中です。自動修復は未実施です。")
+    if apply:
+        api("issues", {"title": title, "body": body, "labels": ["help wanted"]})
+    return "新規候補"
+
+
+def summary(r):
+    base = f"{WEB}/actions/runs/{r['run']}"
+    return (f"{r['date']} の [Run {r['run']} / attempt {r['attempt']}]({base}/attempts/{r['attempt']}) "
+            f"（Commit `{r['sha']}`）\n\n### エラーの詳細\n"
+            f"Job {r['job']} / Step {r['step']} （0は不明）\n\n"
+            f"結果 {r['result']} / 分類 {r['category']} / ログ {r['log']}\n")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "inspect":
+        reports = list(scan(os.getenv("TARGET")))
+        if len(reports) > 50:
+            raise RuntimeError("報告上限を超過。Run単位で確認してください")
+        print("検出件数", len(reports))
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print("reports=" + json.dumps(reports), file=output)
+    elif sys.argv[1] == "report":
+        reports = json.loads(os.environ["REPORTS"])
+        if os.getenv("APPLY") == "true" and api("")["private"] is not False:
+            raise RuntimeError("公開状態を確認できないため停止")
+        for report in reports:
+            print(report["run"], reconcile(report, os.getenv("APPLY") == "true"))
