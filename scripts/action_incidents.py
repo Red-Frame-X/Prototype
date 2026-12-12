@@ -74,7 +74,7 @@ def classify(log):
               if "##[error]" in line and "Process completed with exit code" not in line]
     if not errors:
         errors = [line for line in log.splitlines()
-                  if re.search(r"^\S+Z (?:FAIL: |ERROR: |AssertionError: )", line)]
+                  if re.search(r"^\S+Z (?:FAIL: test_|AssertionError: )", line)]
     message = errors[0] if errors else log[-1000:]
     message = re.sub(r"^\S+Z |/tmp/\S+|/actions/runs/\d+|\b[0-9a-f]{12,}\b",
                      "*", message, flags=re.M)
@@ -123,7 +123,7 @@ def inspect_run(run):
         category, message = classify(log)
         result = job.get("conclusion", run["conclusion"])
         parts = [run["workflow_id"], job.get("name"), step.get("name"), result,
-                 category, message, None if log else rid]
+                 category, message, "取得済み" if log else rid]
         key = hashlib.sha256(json.dumps(parts).encode()).hexdigest()
         yield dict(key=key, workflow=run["workflow_id"], run=rid, attempt=attempt,
                    job=job.get("id", 0), step=step.get("number", 0), result=result,

@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import subprocess
@@ -64,6 +65,16 @@ class Incidents(unittest.TestCase):
             self.assertNotIn("test_example", json.dumps(report))
         direct = self.report("2026-12-10T14:09:56Z FAIL: test_example")
         self.assertEqual(report["key"], direct["key"])
+
+    def test_existing_issue_key(self):
+        fields = [45, "test", "check", "failure", "調査中", "example", "取得済み"]
+        legacy = hashlib.sha256(json.dumps(fields).encode()).hexdigest()
+        self.assertEqual(self.report("##[error]example")["key"], legacy)
+
+    def test_unittest_import_error(self):
+        log = ("2026-12-10T14:09:56Z ERROR: test_action_incidents (unittest.loader)\n"
+               "2026-12-10T14:09:56Z ModuleNotFoundError: No module named 'yaml'")
+        self.assertEqual(self.report(log)["category"], "依存関係")
 
     def test_reject_ambiguous_or_oversized_log(self):
         for data in [self.archive("0_test.txt", "1_test.txt"), self.archive("../0_test.txt"),
