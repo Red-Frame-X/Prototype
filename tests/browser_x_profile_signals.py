@@ -62,6 +62,36 @@ def run():
         bar.first.wait_for(state="detached", timeout=3000)
         page.go_back()
         page.wait_for_function("document.querySelectorAll('[data-rfx-signals]').length === 31", timeout=3000)
+        # 登録月初から100日後に固定して、他の人のプロフィールへの遷移を検証する。
+        page.evaluate("""() => {
+          Date.now = () => Date.UTC(2026, 0, 1) + 100 * 86400000;
+          history.pushState({}, '', '/Other');
+          document.querySelector('main').innerHTML = `
+            <div id="total"><span>1.2万</span><span> 件のポスト</span></div>
+            <a href="/other/photo"></a><div>900件のポスト</div>
+            <a id="joined" href="/other/about?ref=profile">2026年1月からXを利用しています</a>
+            <article><div>123件のポスト</div></article>`;
+        }""")
+        average = bar.locator("strong")
+        average.wait_for(timeout=3000)
+        assert average.text_content() == "1日平均 約120.00件/日"
+        page.evaluate("history.pushState({}, '', '/visitor')")
+        bar.wait_for(state="detached", timeout=3000)
+        page.evaluate("""() => {
+          document.querySelector('main').innerHTML = `
+            <div id="total">1,250 posts</div><a href="/visitor/photo"></a>
+            <span data-testid="UserJoinDate">Joined January 2026</span>
+            <a href="/visitor/following"></a>`;
+        }""")
+        average.wait_for(timeout=3000)
+        assert average.text_content() == "1日平均 約12.50件/日"
+        for count, expected in [('12K posts', '120.00'), ('0 posts', '0.00'), ('1 post', '0.01')]:
+            page.evaluate("s => document.querySelector('#total').textContent = s", count)
+            page.wait_for_function("n => document.querySelector('[data-rfx-signals] strong')?.textContent.includes(n)",
+                                   arg=expected, timeout=3000)
+        page.evaluate("document.querySelector('#total').textContent = '1,2 posts'")
+        average.wait_for(state="detached", timeout=3000)
+        assert bar.locator('a').count() == 1
         assert not errors, errors
         browser.close()
 
