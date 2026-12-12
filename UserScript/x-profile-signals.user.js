@@ -2,7 +2,7 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612121651
+// @version      202612121826
 // @description  Xの一覧で勧誘に関連する語句と点数を表示し、プロフィールと動画に日時の目安を補足します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
@@ -31,27 +31,98 @@
   if (!valid(threshold)) threshold = 4;
 
   // 同じ種類の誘いを繰り返しても加点は一度だけ。
+  // 比較資料 https://github.com/shapoco/x-spam-highlighter （1.4.500）
+  // 検出分野を比較し、以下の誘い文句と照合条件は独自に選定。
+  // 英語は単語境界を残し、その他は空白を除いて照合する。
   const signals = [
-    [4, /現金配布|お金配り|当選確定|cashgiveaway|freeairdrop/giu],
-    [4, /元本保証|利益保証|必ず稼げ|guaranteedreturns|riskfreeprofit/giu],
-    [2, /副業|日給|即金|不労所得|月収|passiveincome|dailyprofit/giu],
-    [2, /投資|暗号資産|仮想通貨|バイナリーオプション|crypto|forex/giu],
-    [2, /裏垢|大人の関係|即会い|出会い募集|hookups?|adultchat/giu],
-    [2, /公式line|line追加|dmください|個別相談|友達追加|telegram|dmme/giu],
-    [1, /期間限定|先着\d+名|今だけ|limitedoffer/giu],
+    // 配布・当選と受取要求
+    [4, /現金配布|お金配り|当選確定|cashgiveaway|freeairdrop/giu,
+      /現金プレゼント|お金配布|現金ばらまき|全員に現金|当選金受取|当選金の受け取り|当選者はDM|受取手数料を送金|💰配布中/giu,
+      /现金派送|現金派送|领取奖金|領取獎金/giu,
+      /현금지급|당첨금수령/giu,
+      /\b(?:claim your winnings|claim your cash prize|send a processing fee|cash prize giveaway)\b/giu],
+    // 保証・送金や秘密情報の要求
+    [4, /元本保証|利益保証|必ず稼げ|guaranteedreturns|riskfreeprofit/giu,
+      /元金保証|利益確約|絶対儲かる|絶対に儲かる|損失ゼロ保証|必ず儲かる|勝率100%|元本割れなし|出金手数料を振込|認証コードを送って|確認コードを教えて|パスワードを送って|解除手数料を送金/giu,
+      /稳赚不赔|穩賺不賠|保证收益|保證收益|发送验证码|發送驗證碼/giu,
+      /원금보장|수익보장|인증번호보내주세요/giu,
+      /\b(?:guaranteed profits|guaranteed profit|double your money|send your verification code|send me your code|share your seed phrase|pay to unlock funds)\b/giu],
+    // 高額報酬・求人
+    [2, /副業|日給|即金|不労所得|月収|passiveincome|dailyprofit/giu,
+      /スマホで稼ぐ|スマホだけで稼ぐ|在宅で高収入|高収入案件|高額報酬案件|即日入金|即日払い高収入|簡単に稼げる|誰でも稼げる|登録だけで稼ぐ|口座買取|口座買い取り|口座売買|高額バイト募集|コピペで稼ぐ|ネットワークビジネス勧誘|情報商材販売/giu,
+      /日结工资|日結工資|在家赚钱|在家賺錢|高薪兼职|高薪兼職/giu,
+      /고수익알바|당일고수익/giu,
+      /\b(?:earn cash daily|earn money from home|get paid instantly|easy money online|no experience high pay)\b/giu],
+    // 金融商品・売買の勧誘
+    [2, /投資|暗号資産|仮想通貨|バイナリーオプション|crypto|forex/giu,
+      /FX自動売買|FXスクール生募集|自動売買ツール販売|無料銘柄配信|爆益銘柄|必勝銘柄|銘柄情報配信|無料トレード配信|資産形成セミナー勧誘|コピートレード勧誘/giu,
+      /免费荐股|免費薦股|股票带单|股票帶單/giu,
+      /무료종목추천|주식리딩방/giu,
+      /\b(?:trading signals group|join my trading group|free trading signals|bitcoin giveaway|pump signals)\b/giu],
+    // 成人向けの募集・販売
+    [2, /裏垢|大人の関係|即会い|出会い募集|hookups?|adultchat/giu,
+      /セフレ募集|せふれ募集|セフ募|せふ募|セフレ探し|オフパコ募集|おふぱこ募集|オフパコ希望|オフ○コ募集|パパ活募集|ママ活募集|パパ募集中|ママ募集中|援交募集|即ホ募集|即会希望|裏アカ女子|うらあか女子|裏あか女子|エロ垢女子|えろあか女子|エロ動画販売|えっち動画販売|無修正動画販売|ハメ撮り販売|個撮販売|有料アダルト動画|🔞動画販売|🔞会える人募集/giu,
+      /同城约炮|同城約炮|裸聊加我|成人影片出售/giu,
+      /조건만남모집|성인영상판매/giu,
+      /\b(?:sexting available|paid sexting|selling nudes|buy my nudes|private adult videos|subscribe to my onlyfans|onlyfans free trial|meet for sex|looking for fwb)\b/giu],
+    // 外部連絡・登録の誘導
+    [2, /公式line|line追加|dmください|個別相談|友達追加|telegram|dmme/giu,
+      /LINE交換希望|ライン追加して|らいん追加して|ライン交換希望|L\.I\.N\.E追加|L・I・N・E追加|LINE登録特典|LINE登録で無料|詳細はDM|詳しくはDM|DMで稼ぎ方|DMで参加|DMで応募|プロフのリンクから登録|プロフのURLから登録|固定ポストから登録|Discord参加で無料|カカオ交換希望|招待リンクから参加|WhatsAppで連絡|友だち追加で特典/giu,
+      /加我微信|加我好友|私信领取|私訊領取|点击链接注册|點擊連結註冊/giu,
+      /카톡추가|오픈채팅참여/giu,
+      /\b(?:message me on whatsapp|contact me on whatsapp|add me on snapchat|join my discord server|dm for prices|dm for private content|sign up via my bio|register through my link)\b/giu],
+    // 限定宣伝・反応の売買
+    [1, /期間限定|先着\d+名|今だけ|limitedoffer/giu,
+      /フォロワー販売|フォロワー購入|いいね販売|リポスト販売|インプレッション販売|相互フォロー100%|フォロバ100%|自動フォローツール|自動投稿ツール販売|アフィリエイター募集中|拡散でプレゼント|フォローで現金|本日限定募集|残り枠わずか/giu,
+      /粉丝出售|粉絲出售|互关必回|互關必回/giu,
+      /팔로워판매|좋아요판매/giu,
+      /\b(?:buy followers|followers for sale|buy likes|buy retweets|follow for follow|instant followers|limited slots left)\b/giu],
   ];
-  const normalize = text => text.normalize('NFKC').replace(/[\s\u200b-\u200d\ufeff]/gu, '');
+  // 注意喚起や被害報告では追加分だけを抑制し、従来の点数は維持する。
+  const caution = /注意喚起|要注意|に注意|詐欺|被害|通報|お断り|勧誘禁止|禁止事項|対策|募集していません|募集停止|募集終了|送ってはいけ|送ってはダメ|送ってしま|\b(?:scams?|warning|beware|avoid|fraud|never|don't)\b|诈骗|詐騙|警惕|사기|주의/iu;
+  const url = /(?:https?:\/\/|www\.)\S+/giu;
+  const compact = text => text.replace(/[\s\u200b-\u200d\ufeff]/gu, '');
 
   function assess(fields) {
     const words = new Set();
     let points = 0;
-    const input = fields.map(normalize);
-    for (const [weight, pattern] of signals) {
-      const hits = input.flatMap(text => text.match(pattern) || []);
-      if (hits.length) points += weight;
-      for (const hit of hits) words.add(hit);
+    const input = fields.map(text => text.normalize('NFKC'));
+    const original = input.map(compact);
+    const additions = input.map((text, i) => {
+      if (!text) return;
+      const spaced = text.replace(/[\u200b-\u200d\ufeff]/gu, '').replace(url, ' | ').replace(/\s+/gu, ' ');
+      const joined = spaced === text ? original[i] : spaced.replaceAll(' ', '');
+      if (caution.test(spaced) || (joined !== spaced && caution.test(joined))) return;
+      // 言語名の推定はせず、候補に必須の文字がない場合だけ照合を省く。
+      return {
+        jp: /[ぁ-ヿ一-鿿]/u.test(joined) ? joined : '',
+        zh: /[一-鿿]/u.test(joined) ? joined : '',
+        ko: /[가-힣]/u.test(joined) ? joined : '',
+        en: /[a-z] [a-z]/iu.test(spaced) ? spaced : '',
+        patterns: new Set(),
+      };
+    });
+    for (const [weight, pattern, jp, zh, ko, en] of signals) {
+      let found = false;
+      function collect(text, rule, field) {
+        if (!text) return;
+        const hits = text.match(rule);
+        if (!hits) return;
+        found = true;
+        field?.patterns.add(rule);
+        for (const hit of hits) words.add(hit);
+      }
+      for (const text of original) collect(text, pattern);
+      for (const field of additions) {
+        if (!field) continue;
+        collect(field.jp, jp, field);
+        collect(field.zh, zh, field);
+        collect(field.ko, ko, field);
+        collect(field.en, en, field);
+      }
+      if (found) points += weight;
     }
-    return { points, words };
+    return { points, words, additions };
   }
 
   const owner = 'data-rfx-signals';
@@ -93,12 +164,18 @@
     node.after(bar);
   }
 
-  function emphasize(field, state) {
+  const originalPatterns = signals.map(([, pattern]) => pattern);
+
+  function emphasize(field, state, additions) {
     if (!highlights || !field) return;
+    const patterns = additions?.patterns.size ? [...originalPatterns, ...additions.patterns] : originalPatterns;
     const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT);
     for (let text; (text = walker.nextNode());) {
-      for (const [, pattern] of signals) {
-        for (const match of text.data.matchAll(pattern)) {
+      // URLを同じ長さの空白で覆い、元のテキスト上のRange位置を保つ。
+      const masked = additions?.patterns.size ? text.data.replace(url, value => ' '.repeat(value.length)) : '';
+      for (const pattern of patterns) {
+        const source = additions?.patterns.has(pattern) ? masked : text.data;
+        for (const match of source.matchAll(pattern)) {
           const range = new Range();
           range.setStart(text, match.index);
           range.setEnd(text, match.index + match[0].length);
@@ -128,7 +205,7 @@
 
   function inspect(row, info) {
     display(row, info.signature, state => {
-      const { points, words } = assess(info.fields);
+      const { points, words, additions } = assess(info.fields);
       const toggle = document.createElement('button');
       toggle.type = 'button';
       let ignored = false;
@@ -149,7 +226,7 @@
           mark.textContent = word;
           state.bar.append(mark);
         }
-        if (words.size) info.refs.slice(0, 2).forEach(el => emphasize(el, state));
+        if (words.size) info.refs.slice(0, 2).forEach((el, i) => emphasize(el, state, additions[i]));
       }
       toggle.addEventListener('click', event => {
         event.stopPropagation();
