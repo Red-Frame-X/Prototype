@@ -6,6 +6,7 @@
 // @version      202611280534
 // @description  AdGuardユーザールールによる記事の非表示を補完し、取得できた次ページの記事で最終行の空き枠を埋めます。
 // @author       Red Frame X
+// @icon         https://cdn.bsky.app/img/avatar/plain/did:plc:qwqccbclvz3v2z5r6cpnogpo/bafkreig7kgux7judhmrtf2cuzhrsewsx6aemlaev5fqjlztcvcr5qhvs2y
 // @match        https://gigazine.net/*
 // @updateURL    https://github.com/Red-Frame-X/Prototype/raw/refs/heads/main/UserScript/gigazine-fill-article-grid.user.js
 // @downloadURL  https://github.com/Red-Frame-X/Prototype/raw/refs/heads/main/UserScript/gigazine-fill-article-grid.user.js
