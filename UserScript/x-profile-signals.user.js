@@ -3,7 +3,7 @@
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @version      202612121922
-// @description  Xの一覧で勧誘に関連する語句と点数を表示し、プロフィールと動画に日時の目安を補足します。
+// @description  Xの一覧で勧誘に関連する語句と点数を表示し、プロフィールと動画に日時の目安を補足し、閲覧した本人の投稿件数と攻撃表現の傾向を示します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=x.com
@@ -266,6 +266,191 @@
     return values.size === 1 ? [...values][0] : null;
   }
 
+  // 勧誘点数とは独立した、閲覧範囲内の参考指標。
+  const policy = {
+    limits: [0, 50, 100, 200], minimum: 5, moderate: 20, recentDays: 14, spanDays: 7,
+    frequency: 40, severity: 30, repeat: 10, duration: 5, directed: 5, focus: 5, recent: 5,
+    bands: [
+      [80, '#881337', '#fff', label('特に注意が必要', 'Very high caution')],
+      [60, '#c81e32', '#fff', label('高い注意が必要', 'High caution')],
+      [40, '#fb923c', '#241301', label('要確認', 'Review')],
+      [20, '#facc15', '#241e00', label('注意', 'Caution')],
+      [0, '#075eae', '#fff', label('検出傾向が低い', 'Few signals')],
+    ],
+  };
+  const conduct = [
+    [1, label('脅迫', 'Threat'), /殺してやる|殺すぞ|ぶっ殺す|こ[ろ〇○*]すぞ|\bi(?:'ll| will) kill you\b/iu],
+    [1, label('自傷の強要', 'Self-harm coercion'), /自殺しろ|死ね(?:よ|$|[！!])|し[ね〇○*]よ|\b(?:kill yourself|kys)\b/iu],
+    [1, label('暴力の扇動', 'Incitement'), /皆で殴れ|みんなで殺せ|\bbeat (?:him|her|them) up\b/iu],
+    [.9, label('暴露の脅し', 'Doxing threat'), /住所(?:を)?晒すぞ|本名(?:を)?晒してやる|\bi(?:'ll| will) dox you\b/iu],
+    [.8, label('集団攻撃', 'Harassment'), /みんなで荒らせ|全員で凸れ|粘着してやる|\beveryone harass\b/iu],
+    [.6, label('侮蔑・威圧', 'Degradation'), /人間のクズ|生きる価値(?:が)?ない|黙れよ|覚悟しろ|\byou are vermin\b/iu],
+    [.3, label('侮辱', 'Insult'), /バ[カ〇○*](?!ンス|ラ|リ)|ばか(?!り|し)|アホ|クズ|無能|\b(?:idiot|moron|loser|stfu)\b/iu],
+  ];
+  const uncertain = /報道|ニュース|事件|被害|言われ|脅された|通報|注意喚起|やめて|やめろ|反対|許さ|禁止|批判|抗議|解説|教材|研究|ゲーム|小説|映画|冗談|皮肉|自分は|私は|と言われ|と言うな|と書かれ|ではない|じゃない|とは思わ|なんて言|ミーム|そんなこと|[「『“"]|\b(?:news|reported|said|called me|game|fiction|joke|sarcasm|meme|never|not|stop|don't|i am|i'm)\b/iu;
+  function detect(text, handle) {
+    const clean = text.normalize('NFKC').replace(url, ' ').replace(/[\u200b-\u200d\ufeff]/gu, '');
+    const mention = clean.match(/^\s*@(\w{1,15})\b/u)?.[1].toLowerCase();
+    const target = mention === handle ? null : mention;
+    const body = clean.replace(/\bi[._ -]?d[._ -]?i[._ -]?o[._ -]?t\b/giu, 'idiot')
+      .replace(/@\w+/gu, ' ').replace(/([ぁ-ヿ一-龯])[\s・._-]+(?=[ぁ-ヿ一-龯])/gu, '$1');
+    const matches = [];
+    for (const [weight, category, pattern] of conduct) {
+      const term = body.match(pattern)?.[0];
+      if (term) matches.push({ weight, category, term });
+    }
+    if (!matches.length) return {};
+    const directed = !!target || /お前|てめえ|あんた|貴様|\byou(?:'re)?\b/iu.test(body);
+    if (uncertain.test(body) || mention === handle || (!directed && matches[0].weight < .8)) return { held: true };
+    return { matches, target, directed };
+  }
+
+  const article = 'article,[role=article]';
+  function readPost(row, handle) {
+    if (row.matches('[hidden],[aria-hidden=true],[data-testid=placementTracking]') ||
+        row.parentElement.closest(article + ',aside,[hidden],[aria-hidden=true],[data-testid=placementTracking]') ||
+        row.querySelector('[data-testid=promotedIndicator],[data-testid=recommendation],[data-slot=promoted]')) return;
+    const inside = selector => [...row.querySelectorAll(selector)].filter(el =>
+      el.closest(article) === row && !el.closest('[data-testid=quoteTweet],[data-slot=quote],blockquote,[hidden],[aria-hidden=true]') &&
+      (!el.closest('[role=link]') || el.closest('[role=link]').contains(row)));
+    if (inside('[data-testid=socialContext],[data-slot=social-context]').some(el =>
+      !/^(固定|固定済み|Pinned)$/i.test(el.textContent.trim()))) return;
+    const times = inside('time[datetime]');
+    if (times.length !== 1) return;
+    const time = times[0];
+    const link = time.closest('a[href]');
+    const match = link?.pathname.match(/^\/(\w+)\/status\/(\d{1,20})\/?$/);
+    if (!match || link.origin !== location.origin || match[1].toLowerCase() !== handle ||
+        (row.dataset.href && row.dataset.href.toLowerCase() !== link.pathname.toLowerCase())) return;
+    const date = Date.parse(time.dateTime);
+    if (!Number.isFinite(date) || date > Date.now()) return;
+    const fields = inside('[data-testid=tweetText],[data-slot=post-text]');
+    if (!fields.length && row.dataset.href) fields.push(...inside('div[lang]'));
+    const field = fields.length === 1 && !fields[0].querySelector('blockquote,article,[role=link]') ? fields[0] : null;
+    const text = field && !inside('[data-testid=tweet-text-show-more-link]').length ? field.textContent.trim() : '';
+    return { id: match[2], date, text: text && text.length <= 5000 ? text : '' };
+  }
+
+  function summarize(posts, now) {
+    const hits = posts.filter(p => p.matches);
+    const categories = new Map(), targets = new Map();
+    const increment = (map, key) => map.set(key, (map.get(key) || 0) + 1);
+    for (const hit of hits) {
+      for (const m of hit.matches) increment(categories, m.category);
+      if (hit.target) increment(targets, hit.target);
+    }
+    const days = 86400000;
+    const dates = hits.map(p => p.date);
+    const span = hits.length ? Math.floor((Math.max(...dates) - Math.min(...dates)) / days) : 0;
+    const repeat = Math.max(0, ...categories.values());
+    const focus = Math.max(0, ...targets.values());
+    const fraction = hits.length / (posts.length || 1);
+    const peak = Math.max(0, ...hits.map(p => p.matches[0].weight));
+    const score = Math.min(100, Math.round(policy.frequency * fraction + policy.severity * peak +
+      policy.repeat * Math.min(1, Math.max(0, repeat - 1) / 2) +
+      policy.duration * (span >= policy.spanDays) + policy.directed * hits.some(p => p.directed) +
+      policy.focus * (focus >= 2) + policy.recent * dates.some(d => now - d <= policy.recentDays * days)));
+    return { hits, fraction, repeat, focus, span, score };
+  }
+
+  const limitKey = 'profileSignals.postLimit';
+  const savedLimit = GM_getValue(limitKey, 100);
+  let limit = policy.limits.includes(savedLimit) ? savedLimit : 100;
+  let sample;
+  function resetSample() {
+    clearTimeout(sample?.timer);
+    sample = undefined;
+  }
+  function collect(main, handle) {
+    if (sample?.handle !== handle) sample = { handle, rows: new Map(), revision: 0 };
+    if (!limit || sample.error) return sample;
+    // 同じ画面で連続する更新をまとめ、末尾の変更も拾う。
+    if (performance.now() < sample.nextScan) {
+      sample.timer ??= setTimeout(() => {
+        if (sample?.handle === handle) {
+          sample.timer = undefined;
+          schedule();
+        }
+      }, 300);
+      return sample;
+    }
+    sample.nextScan = performance.now() + 250;
+    try {
+      for (const row of main.querySelectorAll(article)) {
+        const post = readPost(row, handle);
+        if (!post) continue;
+        const old = sample.rows.get(post.id);
+        if (!old && sample.rows.size >= limit) continue;
+        if (old && old.text === post.text && old.date === post.date) continue;
+        if (post.text) Object.assign(post, detect(post.text, handle));
+        sample.rows.set(post.id, post);
+        sample.revision++;
+      }
+    } catch {
+      sample.error = true;
+    }
+    return sample;
+  }
+
+  function panel(bar, data) {
+    const all = [...data.rows.values()];
+    const posts = all.filter(p => p.text && !p.held);
+    const held = all.filter(p => p.held).length;
+    const now = Date.now();
+    const { hits, fraction, repeat, focus, span, score } = summarize(posts, now);
+    const add = (parent, tag, text) => {
+      const el = document.createElement(tag);
+      el.textContent = text;
+      parent.append(el);
+      return el;
+    };
+    add(bar, 'span', label('総ポスト数（リポスト除く）：取得不可', 'Total excluding reposts: unavailable'));
+    if (!limit) return;
+    add(bar, 'span', label('確認済み（リポスト除く）：', 'Observed excluding reposts: ') + all.length + '/' + limit);
+    const details = add(bar, 'details', '');
+    bar.prepend(details);
+    details.style.flexBasis = '100%';
+    const pending = data.error ? label('取得失敗', 'Read failed') :
+      !posts.length && mainBusy() ? label('取得中', 'Loading') :
+      held && (posts.length < policy.minimum || held >= posts.length) ? label('判定保留', 'Inconclusive') :
+      posts.length < policy.minimum ? label('データ不足', 'Insufficient data') : '';
+    const [, background, foreground, level] = policy.bands.find(([min]) => score >= min);
+    const title = add(details, 'summary', '');
+    title.style.cursor = 'pointer';
+    const badge = add(title, 'span', label('危険度：', 'Risk: ') + (pending || score + '%'));
+    Object.assign(badge.style, {
+      display: 'inline-block', padding: '.1em .65em', borderRadius: '1em', fontWeight: 'bold',
+      backgroundColor: pending ? '#545b66' : background, color: pending ? '#fff' : foreground,
+    });
+    title.append((pending ? '' : label('（', ' (') + level + label('）', ')')) +
+      label('　参考値・対象', ' · Sample: ') + posts.length + label('件', '') + (hits.some(p => p.matches[0].weight >= .9) ?
+        label('　重大表現候補あり', ' · Severe expression detected') : ''));
+    const line = text => add(details, 'div', text);
+    line(label('閲覧した範囲の参考値。人格・将来の行動の予測や安全の保証ではありません。',
+      'Local sample only. Not a prediction, character assessment or guarantee of safety.'));
+    line(label('先着順・全履歴未取得。文脈保留 ', 'First seen, partial history. Ambiguous: ') + held +
+      label('／本文未確認 ', ' · No full text: ') + (all.length - posts.length - held));
+    line(label('検出 ', 'Flagged: ') + hits.length + (posts.length ? ' (' + Math.round(fraction * 100) + '%)' : '') +
+      label('／同種最多 ', ' · Same category max: ') + repeat + label('／同一宛先最多 ', ' · Same recipient max: ') + focus +
+      label('／検出期間（日） ', ' · Span in days: ') + span);
+    const dates = posts.map(p => p.date);
+    const date = ms => new Date(ms).toLocaleDateString();
+    if (dates.length) line(date(Math.min(...dates)) + ' – ' + date(Math.max(...dates)));
+    line(label('信頼度（件数目安）：', 'Confidence by sample size: ') +
+      (!pending && posts.length >= policy.moderate ? label('中', 'moderate') : label('低', 'low')) +
+      label('／最終分析 ', ' · Analyzed: ') + new Date(now).toLocaleString());
+    for (const hit of hits) {
+      const link = add(details, 'a', date(hit.date) + ' · ' + hit.matches.map(m =>
+        m.category + ' (' + m.weight + ') ' + m.term).join(' / '));
+      link.href = '/' + data.handle + '/status/' + hit.id;
+      link.style.display = 'block';
+    }
+  }
+
+  function mainBusy() {
+    return !!document.querySelector('main[aria-busy=true],main section[aria-busy=true],main section > [role=progressbar]');
+  }
+
   let lastTotal;
   function profile(main, handle, tab, keep) {
     const path = '/' + handle.toLowerCase();
@@ -302,18 +487,25 @@
       }
     }
     keep.add(about);
-    display(about, JSON.stringify([handle, summary]), ({ bar }) => {
-      const search = document.createElement('a');
-      search.href = '/search?q=' + encodeURIComponent('from:' + handle + ' -filter:retweets');
-      search.textContent = label('リポストを除いて検索', 'Search original posts');
-      bar.append(search);
+    const data = collect(main, handle.toLowerCase());
+    const previousPanel = active.get(about)?.bar;
+    const expanded = previousPanel?.querySelector('details')?.open;
+    const focused = previousPanel?.contains(document.activeElement) && document.activeElement;
+    display(about, JSON.stringify([handle, summary, data.revision, limit, data.error, mainBusy()]), ({ bar }) => {
+      panel(bar, data);
+      if (expanded && bar.querySelector('details')) bar.querySelector('details').open = true;
       if (summary) {
         const average = document.createElement('strong');
         average.textContent = summary;
         average.title = label('総ポスト数 ÷ 登録月初からの経過日数（概算）', 'Total posts divided by days since the start of the join month');
-        bar.append(average);
+        bar.append(average, label('（プロフィール総数基準）', ' (profile total)'));
       }
-    });
+    }, { refs: [data] });
+    const nextPanel = active.get(about).bar;
+    if (focused && nextPanel !== previousPanel) {
+      const selector = focused.matches('a') ? 'a[href="' + focused.pathname + '"]' : focused.localName;
+      nextPanel.querySelector(selector)?.focus({ preventScroll: true });
+    }
   }
 
   function videoDates(main, keep) {
@@ -336,6 +528,7 @@
     const route = location.pathname;
     const match = route.match(/^\/(\w{1,15})(?:\/(with_replies|retweets|reposts|media))?\/?$/);
     if (route !== previous) {
+      if (!match || match[1].toLowerCase() !== sample?.handle) resetSample();
       if (match?.[1] !== lastTotal?.handle) lastTotal = undefined;
       active.forEach((_, node) => clear(node));
       previous = route;
@@ -375,6 +568,16 @@
     active.forEach(state => state.paint?.());
   }
   GM_addValueChangeListener(key, (_, old, value) => update(value));
+  GM_registerMenuCommand(label('危険度の表示設定・再集計', 'Change sample limit and clear'), () => {
+    const input = prompt(label('確認件数（50 / 100 / 200、0で停止・消去）', 'Post limit (50 / 100 / 200, 0 to disable and clear)'), String(limit));
+    if (!input?.trim()) return;
+    const n = Number(input);
+    if (!policy.limits.includes(n)) return;
+    GM_setValue(limitKey, n);
+    limit = n;
+    resetSample();
+    schedule();
+  });
   GM_registerMenuCommand(label('要確認のしきい値', 'Review threshold'), () => {
     const n = Number(prompt(label('点数を指定（1～10）', 'Score (1–10)'), String(threshold)));
     if (valid(n)) {
@@ -397,7 +600,7 @@
   });
   observer.observe(document.body, {
     childList: true, subtree: true, characterData: true, attributes: true,
-    attributeFilter: ['href', 'data-href', 'aria-selected', 'aria-label', 'data-icon', 'data-slot', 'role', 'dir', 'hidden', 'aria-hidden', 'data-testid'],
+    attributeFilter: ['href', 'data-href', 'aria-selected', 'aria-label', 'data-icon', 'data-slot', 'role', 'dir', 'hidden', 'aria-hidden', 'data-testid', 'datetime', 'lang', 'aria-busy'],
   });
   document.addEventListener('visibilitychange', schedule);
   window.addEventListener('popstate', schedule);
