@@ -1,0 +1,70 @@
+"""手動のDOM回帰テスト。PlaywrightとChromiumを用意して実行する。"""
+
+from pathlib import Path
+from shutil import which
+
+from playwright.sync_api import sync_playwright
+
+SCRIPT = Path(__file__).resolve().parents[1] / "UserScript/x-profile-signals.user.js"
+FIXTURE = """
+<html lang="ja"><body><main>
+<a role="tab" aria-selected="true" href="/demo/followers"></a>
+<section><ul><li><div role="link" data-href="/sample">
+<a href="/sample"><div dir="auto">投資</div></a><a href="/sample">@sample</a>
+<button data-slot="xds-button" aria-label="@sample"></button>
+<div dir="auto" id="bio">公式ＬＩＮＥ 投資 &lt;b&gt;🌸</div>
+</div></li></ul></section></main></body></html>
+"""
+
+
+def run():
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=which("chromium"))
+        page = browser.new_page(viewport={"width": 360, "height": 720})
+        errors = []
+        page.on("pageerror", lambda error: errors.append(error))
+        page.route("**/*", lambda route: route.fulfill(body=FIXTURE, content_type="text/html; charset=utf-8"))
+        page.goto("https://x.com/demo/followers")
+        page.evaluate("""() => {
+          window.GM_getValue = () => 4;
+          window.GM_setValue = (_, n) => window.saved = n;
+          window.GM_registerMenuCommand = (_, fn) => window.menu = fn;
+          window.GM_addValueChangeListener = (_, fn) => window.changed = fn;
+          window.prompt = () => '6';
+        }""")
+        page.add_script_tag(path=str(SCRIPT))
+        bar = page.locator("[data-rfx-signals]")
+        bar.wait_for(timeout=3000)
+        assert "要確認 4点" in bar.inner_text()
+        assert bar.locator("mark").count() == 2
+        assert page.locator("#bio b").count() == 0
+        page.evaluate("menu()")
+        assert page.evaluate("saved") == 6 and "要確認" not in bar.inner_text()
+        page.evaluate("changed('', 6, 4, true)")
+        assert "要確認" in bar.inner_text()
+        toggle = bar.locator("button")
+        toggle.press("Enter")
+        assert "点" not in bar.inner_text()
+        toggle.click()
+        assert "4点" in bar.inner_text()
+        toggle.click()
+        page.evaluate("document.querySelector('#bio').textContent = '現金配布'")
+        page.get_by_text("要確認 6点", exact=False).wait_for(timeout=3000)
+        page.evaluate("document.querySelector('button').setAttribute('aria-label', '@other')")
+        bar.wait_for(state="detached", timeout=3000)
+        page.evaluate("""() => {
+          document.querySelector('button').setAttribute('aria-label', '@sample');
+          const list = document.querySelector('ul');
+          for (let i = 0; i < 30; i++) list.append(list.firstChild.cloneNode(true));
+        }""")
+        page.wait_for_function("document.querySelectorAll('[data-rfx-signals]').length === 31", timeout=3000)
+        page.evaluate("history.pushState({}, '', '/demo')")
+        bar.first.wait_for(state="detached", timeout=3000)
+        page.go_back()
+        page.wait_for_function("document.querySelectorAll('[data-rfx-signals]').length === 31", timeout=3000)
+        assert not errors, errors
+        browser.close()
+
+
+if __name__ == "__main__":
+    run()

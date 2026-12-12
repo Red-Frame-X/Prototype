@@ -12,6 +12,7 @@
 | [`gigazine-fill-article-grid.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/gigazine-fill-article-grid.user.js) | GIGAZINE | AdGuardユーザールールによる記事の非表示を補完し、次ページの記事で記事一覧の最後の行の空き枠を埋める |
 | [`x-auto-select-community-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-community-latest-sort.user.js) | 𝕏 | コミュニティの投稿一覧で新しい投稿を優先する並べ替えを自動選択 |
 | [`x-auto-select-following-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-following-latest-sort.user.js) | 𝕏 | 対象タイムラインで新しい投稿を優先する並べ替えを自動選択 |
+| [`x-profile-signals.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js) | 𝕏 | 一覧で勧誘に関連する語句と点数を表示し、プロフィールの投稿頻度や動画の投稿日を概算する |
 | [`youtube-description-auto-expander.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-description-auto-expander.user.js) | YouTube | 動画概要欄を自動展開 |
 | [`youtube-shelf-force-expand.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-shelf-force-expand.user.js) | YouTube | 対象シェルフを展開し、「もっと見る」操作を省略 |
 
@@ -30,6 +31,21 @@ UserScriptの日本語表示名は`@name:ja`に定義しています。更新時
 `@match` や `@include` は実行対象のURL、 `@run-at` は実行を始める時期、 `@grant` は使用するUserScriptマネージャーのAPIを指定します。たとえばYouTubeのシェルフを展開するScriptでは、 `@run-at document-start` を指定し、 `GM_addStyle` でCSSを追加します。 `@grant none` のScriptも、ページ上の要素を読み取ったり変更したりできます。 [ViolentmonkeyのMetadata仕様](https://violentmonkey.github.io/api/metadata-block/)
 
 対象ページを開いたら、Scriptを有効にした場合と一時停止した場合で、表示や操作結果を比べます。サイト内の画面移動でだけ症状が出る場合は、ページを直接開いた場合の結果も記録します。
+
+## X Profile Signals の利用メモ
+
+Red-Frame-Xによる独立したUserScriptです。ライセンスは [CC0-1.0](../LICENSE) です。機能の参考にした Shapoco 氏の [X Spam Highlighter](https://github.com/shapoco/x-spam-highlighter) とはコード、判定ルール、保存領域が異なります。公式版・公認版ではありません。
+
+1. 一覧のRaw URLを開き、Violentmonkeyで内容と権限を確認してインストールします。更新先はこのRepositoryの `main` です。表示が重複しないよう、同様のScriptは停止します。
+2. フォロワー、フォロー中、認証済みフォロワーの一覧を開きます。表示名と自己紹介の一致語、点数、非公開アイコンの有無を確認できます。自己紹介を取得できない場合も明記します。
+3. 現金配布や利益保証などは各4点、投資や連絡の誘いなどは各2点、期間限定などは1点です。同じ分類は一度だけ加点します。全角文字や空白を正規化した一致語は欄外にも表示します。初期値は4点以上で「要確認」です。
+4. Violentmonkeyのメニューでしきい値を1～10点に変更できます。保存するのはしきい値のみです。「この行を除外」はその場で解除でき、行の差し替えやページ移動で失効します。
+
+判定は目安で、スパムであることを確定できません。誤判定や見逃しがあります。自動ブロックや通報、アカウント情報の外部送信は行いません。数値User IDを確認できないため、アカウント単位の永続的な除外やIDからの登録日推定は行いません。他のScriptの安全マークや設定は移行されません。
+
+プロフィールではリポストを除く検索リンクを追加し、登録年月と省略されていないポスト数を取得できる場合に登録月の初日からの平均を表示します。31日未満は省略します。動画タブではポストIDから投稿日を推定し、ブラウザの現地日付で表示します。投稿者の登録日や動画の撮影日は分かりません。
+
+2026年12月12日の日本語・Darkテーマの保存HTML 5種から抽出したDOMと、架空のデータを使ったChromiumでの検証です。ログイン中の𝕏、ChromeOS、Violentmonkey本体、AdGuard Browser Extension MV3との併用は未確認です。利用中のブラウザがViolentmonkeyに対応しているか確認してください。
 
 ## GIGAZINEの利用メモ
 
