@@ -75,6 +75,27 @@ def run():
         average = bar.locator("strong")
         average.wait_for(timeout=3000)
         assert average.text_content() == "1日平均 約120.00件/日"
+        for tab in ("with_replies", "retweets", "reposts", "media"):
+            page.evaluate("""tab => {
+              history.pushState({}, '', '/Other/' + tab);
+              if (tab === 'media') {
+                document.querySelector('#total').textContent = '30件のメディア';
+                document.querySelector('#joined').replaceWith(document.querySelector('#joined').cloneNode(true));
+              }
+            }""", tab)
+            page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))")
+            assert bar.count() == 1, tab
+            assert bar.locator('a').get_attribute('href') == '/search?q=from%3AOther%20-filter%3Aretweets'
+            assert average.text_content() == "1日平均 約120.00件/日"
+        page.evaluate("history.pushState({}, '', '/visitor/media')")
+        bar.wait_for(state="detached", timeout=3000)
+        page.evaluate("""() => {
+          document.querySelector('a[href="/other/photo"]').href = '/visitor/photo';
+          document.querySelector('#joined').href = '/visitor/about';
+        }""")
+        bar.wait_for(timeout=3000)
+        assert average.count() == 0
+        page.evaluate("document.querySelector('#joined').href = '/other/about'")
         page.evaluate("history.pushState({}, '', '/visitor')")
         bar.wait_for(state="detached", timeout=3000)
         page.evaluate("""() => {

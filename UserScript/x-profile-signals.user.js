@@ -2,7 +2,7 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612121305
+// @version      202612121338
 // @description  Xの一覧で勧誘に関連する語句と点数を表示し、プロフィールと動画に日時の目安を補足します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
@@ -186,7 +186,8 @@
     return values.size === 1 ? [...values][0] : null;
   }
 
-  function profile(main, handle, keep) {
+  let lastTotal;
+  function profile(main, handle, tab, keep) {
     const path = '/' + handle.toLowerCase();
     const links = [...main.querySelectorAll('a[href*="/about" i],a[href*="/photo" i],a[href*="/following" i]')].filter(a =>
       a.origin === location.origin && !a.closest('li,article,aside,[role=article],[role=link],' + own));
@@ -211,7 +212,11 @@
       const start = Date.UTC(year, index);
       const days = (Date.now() - start) / 86400000;
       const photoFirst = photo && (photo.compareDocumentPosition(about) & Node.DOCUMENT_POSITION_FOLLOWING);
-      const posts = days >= 31 ? postTotal(main, photoFirst ? photo : about) : null;
+      let posts = days >= 31 ? postTotal(main, photoFirst ? photo : about) : null;
+      // タブ側の見出しがメディア件数などに変わっても、同じ登録月の総ポスト数を使う。
+      if (posts !== null) lastTotal = { handle, start, posts };
+      else if (tab && days >= 31 && lastTotal?.start === start) posts = lastTotal.posts;
+      else lastTotal = undefined;
       if (posts !== null) {
         summary = label('1日平均 約', 'Daily average ≈ ') + (posts / days).toFixed(2) + label('件/日', ' posts/day');
       }
@@ -249,7 +254,9 @@
   let previous = '';
   function refresh() {
     const route = location.pathname;
+    const match = route.match(/^\/(\w{1,15})(?:\/(with_replies|retweets|reposts|media))?\/?$/);
     if (route !== previous) {
+      if (match?.[1] !== lastTotal?.handle) lastTotal = undefined;
       active.forEach((_, node) => clear(node));
       previous = route;
     }
@@ -266,9 +273,8 @@
         }
       }
     } else if (main) {
-      const match = route.match(/^\/(\w{1,15})(\/media)?$/);
-      if (match) profile(main, match[1], keep);
-      if (match?.[2] && main.querySelector('a[href$="/' + match[1] + '/about"]')) videoDates(main, keep);
+      if (match) profile(main, match[1], match[2], keep);
+      if (match?.[2] === 'media' && main.querySelector('a[href$="/' + match[1] + '/about"]')) videoDates(main, keep);
     }
     active.forEach((_, node) => { if (!keep.has(node)) clear(node); });
   }
