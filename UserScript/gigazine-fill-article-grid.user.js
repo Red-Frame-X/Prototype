@@ -3,7 +3,7 @@
 // @name:ja      GIGAZINE 記事の空き枠補充
 // @namespace    local.gigazine
 // @license      CC0-1.0
-// @version      202611280534
+// @version      202612121651
 // @description  AdGuardユーザールールによる記事の非表示を補完し、取得できた次ページの記事で最終行の空き枠を埋めます。
 // @author       Red Frame X
 // @icon         https://cdn.bsky.app/img/avatar/plain/did:plc:qwqccbclvz3v2z5r6cpnogpo/bafkreig7kgux7judhmrtf2cuzhrsewsx6aemlaev5fqjlztcvcr5qhvs2y
