@@ -24,7 +24,7 @@
 
 ## 自分の環境での利用メモ
 
-ViolentmonkeyやTampermonkeyなど、UserScript Metadataを扱えるUserScriptマネージャーで使用しています。再設定時は`.user.js`の`@match`／`@include`、要求権限、`@updateURL`、`@downloadURL`などを確認してから有効化します。
+ViolentmonkeyやTampermonkeyなど、UserScript Metadataを扱えるUserScriptマネージャーで使用しています。再設定時は`.user.js`の`@match` / `@include`、要求権限、`@updateURL`、`@downloadURL`などを確認してから有効化します。
 
 UserScriptは対象ページ上でJavaScriptを実行するため、保存したUserScriptであっても内容と権限を確認し、必要なものだけを有効にします。
 
