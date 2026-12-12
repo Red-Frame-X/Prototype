@@ -268,7 +268,7 @@
 
   // 勧誘点数とは独立した、閲覧範囲内の参考指標。
   const policy = {
-    limits: [0, 50, 100, 200], minimum: 3, regular: 5, moderate: 20, recentDays: 14, spanDays: 7,
+    limits: [0, 50, 100, 200], regular: 5, moderate: 20, recentDays: 14, spanDays: 7,
     frequency: 40, severity: 30, repeat: 10, duration: 5, directed: 5, focus: 5, recent: 5,
     bands: [
       [80, '#881337', '#fff', label('特に注意が必要', 'Very high caution')],
@@ -279,7 +279,7 @@
     ],
   };
   const conduct = [
-    [1, label('脅迫', 'Threat'), /殺してやる|殺すぞ|ぶっ殺す|こ[ろ〇○*]すぞ|\bi(?:'ll| will) kill you\b/iu],
+    [1, label('脅迫', 'Threat'), /殺してやる|(?:お前|てめえ|貴様)(?:を|は)?殺す|殺すぞ|ぶっ殺す|こ[ろ〇○*]すぞ|\bi(?:['’]ll| will| am going to) kill you\b/iu],
     [1, label('自傷の強要', 'Self-harm coercion'), /自殺しろ|死ね(?:よ|$|[！!])|し[ね〇○*]よ|\b(?:kill yourself|kys)\b/iu],
     [1, label('暴力の扇動', 'Incitement'), /皆で殴れ|みんなで殺せ|\bbeat (?:him|her|them) up\b/iu],
     [.9, label('暴露の脅し', 'Doxing threat'), /住所(?:を)?晒すぞ|本名(?:を)?晒してやる|\bi(?:'ll| will) dox you\b/iu],
@@ -287,7 +287,7 @@
     [.6, label('侮蔑・威圧', 'Degradation'), /人間のクズ|生きる価値(?:が)?ない|黙れよ|覚悟しろ|\byou are vermin\b/iu],
     [.3, label('侮辱', 'Insult'), /バ[カ〇○*](?!ンス|ラ|リ)|ばか(?!り|し)|アホ|クズ|無能|\b(?:idiot|moron|loser|stfu)\b/iu],
   ];
-  const uncertain = /報道|ニュース|事件|被害|言われ|脅された|通報|注意喚起|やめて|やめろ|反対|許さ|禁止|批判|抗議|解説|教材|研究|ゲーム|小説|映画|冗談|皮肉|自分は|私は|と言われ|と言うな|と書かれ|ではない|じゃない|とは思わ|なんて言|ミーム|そんなこと|[「『“"]|\b(?:news|reported|said|called me|game|fiction|joke|sarcasm|meme|never|not|stop|don't|i am|i'm)\b/iu;
+  const uncertain = /報道|ニュース|事件|被害|言われ|言っていた|と脅さ|って脅さ|と書かれ|と送られ|と届い|と叫ばれ|と言うのは|つもりはない|わけがない|わけでは|と言った|と言われた|と書いて|なんて言うな|脅された|通報|注意喚起|やめて|やめろ|反対|許さ|禁止|批判|抗議|解説|教材|研究|ゲーム|小説|映画|冗談|皮肉|自分は|私は|と言われ|と言うな|ではない|じゃない|とは思わ|なんて言|ミーム|そんなこと|[「『“"]|\b(?:news|reported|threatened|told me|received|quoted|said|would never|he wrote|she wrote|called me|game|fiction|joke|sarcasm|meme|never|not|stop|don['’]t|i am(?! going to kill you)|i'm)\b/iu;
   function detect(text, handle) {
     const clean = text.normalize('NFKC').replace(url, ' ').replace(/[\u200b-\u200d\ufeff]/gu, '');
     const mention = clean.match(/^\s*@(\w{1,15})\b/u)?.[1].toLowerCase();
@@ -300,8 +300,9 @@
       if (term) matches.push({ weight, category, term });
     }
     if (!matches.length) return {};
+    // 引用や被害報告は検出数に含めず、リンクから文脈を確認できるようにする。
     const directed = !!target || /お前|てめえ|あんた|貴様|\byou(?:'re)?\b/iu.test(body);
-    if (uncertain.test(body) || mention === handle || (!directed && matches[0].weight < .8)) return { held: true };
+    if (uncertain.test(body) || mention === handle || (!directed && matches[0].weight < .8)) return { held: true, candidates: matches };
     return { matches, target, directed };
   }
 
@@ -343,7 +344,8 @@
     if (!fields.length) fields.push(...inside('div[lang]').filter(el => !el.closest('a,button,[data-testid=User-Name]')));
     const field = fields.length === 1 && !fields[0].querySelector('blockquote,article,[role=article],[role=link]:not(a[href]),[data-testid=quoteTweet],[data-slot=quote]') ? fields[0] : null;
     const text = field && !inside('[data-testid=tweet-text-show-more-link]').length ? field.textContent.trim() : '';
-    return { id, date, text: text && text.length <= 5000 ? text : '' };
+    const words = text.replace(url, ' ').replace(/@\w+/gu, ' ');
+    return { id, date, text: text.length <= 5000 && /[a-zぁ-ヿ一-龯]/iu.test(words.normalize('NFKC')) ? text : '' };
   }
 
   function summarize(posts, now) {
@@ -360,12 +362,20 @@
     const repeat = Math.max(0, ...categories.values());
     const focus = Math.max(0, ...targets.values());
     const fraction = hits.length / (posts.length || 1);
-    const peak = Math.max(0, ...hits.map(p => p.matches[0].weight));
-    const score = Math.min(100, Math.round(policy.frequency * fraction + policy.severity * peak +
-      policy.repeat * Math.min(1, Math.max(0, repeat - 1) / 2) +
-      policy.duration * (span >= policy.spanDays) + policy.directed * hits.some(p => p.directed) +
-      policy.focus * (focus >= 2) + policy.recent * dates.some(d => now - d <= policy.recentDays * days)));
-    return { hits, fraction, repeat, focus, span, score };
+    // 各投稿の最大の重みを一度だけ使い、軽い表現1件で頻度が満点になるのを防ぐ。
+    const weights = hits.map(p => Math.max(...p.matches.map(m => m.weight)));
+    const peak = Math.max(0, ...weights);
+    const parts = [
+      [label('重み付き頻度', 'Weighted frequency'), policy.frequency * weights.reduce((a, b) => a + b, 0) / (posts.length || 1)],
+      [label('最大深刻度', 'Peak severity'), policy.severity * peak],
+      [label('反復', 'Repetition'), policy.repeat * Math.min(1, Math.max(0, repeat - 1) / 2)],
+      [label('継続', 'Duration'), policy.duration * (span >= policy.spanDays)],
+      [label('宛先', 'Directed'), policy.directed * hits.some(p => p.directed)],
+      [label('集中', 'Focus'), policy.focus * (focus >= 2)],
+      [label('直近', 'Recent'), policy.recent * dates.some(d => now - d <= policy.recentDays * days)],
+    ];
+    const score = Math.min(100, Math.round(parts.reduce((sum, [, value]) => sum + value, 0)));
+    return { hits, fraction, repeat, focus, span, parts, score };
   }
 
   const limitKey = 'profileSignals.postLimit';
@@ -412,7 +422,7 @@
     const posts = all.filter(p => p.text && !p.held);
     const held = all.filter(p => p.held).length;
     const now = Date.now();
-    const { hits, fraction, repeat, focus, span, score } = summarize(posts, now);
+    const { hits, fraction, repeat, focus, span, parts, score } = summarize(posts, now);
     const add = (parent, tag, text) => {
       const el = document.createElement(tag);
       el.textContent = text;
@@ -427,8 +437,9 @@
     details.style.flexBasis = '100%';
     const pending = data.error ? label('取得失敗', 'Read failed') :
       !posts.length && mainBusy() ? label('取得中', 'Loading') :
-      held && (posts.length < policy.minimum || held >= posts.length) ? label('判定保留', 'Inconclusive') :
-      posts.length < policy.minimum ? label('データ不足', 'Insufficient data') : '';
+      !hits.length && held && held >= posts.length ? label('判定保留', 'Inconclusive') :
+      posts.length ? '' : all.length ? label('判定可能な本文なし', 'No assessable text') :
+      label('本人の投稿未確認', 'No verified posts');
     const [, background, foreground, level] = policy.bands.find(([min]) => score >= min);
     const title = add(details, 'summary', '');
     title.style.cursor = 'pointer';
@@ -437,9 +448,11 @@
       display: 'inline-block', padding: '.1em .65em', borderRadius: '1em', fontWeight: 'bold',
       backgroundColor: pending ? '#545b66' : background, color: pending ? '#fff' : foreground,
     });
-    const provisional = !pending && posts.length < policy.regular;
-    title.append((provisional ? label(' 暫定', ' Provisional') : '') + (pending ? '' : label('（', ' (') + level + label('）', ')')) +
-      label('　参考値・対象', ' · Sample: ') + posts.length + label('件', '') + (hits.some(p => p.matches[0].weight >= .9) ?
+    const provisional = !pending && (posts.length < policy.regular || held >= posts.length);
+    const verdict = !hits.length ? label('攻撃表現の検出なし', 'No flagged expressions') : level;
+    title.append((provisional ? label(' 暫定', ' Provisional') : '') + (pending ? '' : label('（', ' (') + verdict + label('）', ')')) +
+      label('　参考値・対象', ' · Sample: ') + posts.length + label('件', '') +
+      label('／検出', ' · Flagged: ') + hits.length + label('件', '') + (hits.some(p => p.matches[0].weight >= .9) ?
         label('　重大表現候補あり', ' · Severe expression detected') : ''));
     const line = text => add(details, 'div', text);
     line(label('閲覧した範囲の参考値。人格・将来の行動の予測や安全の保証ではありません。',
@@ -449,15 +462,18 @@
     line(label('検出 ', 'Flagged: ') + hits.length + (posts.length ? ' (' + Math.round(fraction * 100) + '%)' : '') +
       label('／同種最多 ', ' · Same category max: ') + repeat + label('／同一宛先最多 ', ' · Same recipient max: ') + focus +
       label('／検出期間（日） ', ' · Span in days: ') + span);
+    if (!pending) line(parts.map(([name, value]) => name + ' ' + Math.round(value * 10) / 10).join(' + '));
     const dates = posts.map(p => p.date);
     const date = ms => new Date(ms).toLocaleDateString();
     if (dates.length) line(date(Math.min(...dates)) + ' – ' + date(Math.max(...dates)));
     line(label('信頼度（件数目安）：', 'Confidence by sample size: ') +
-      (!pending && posts.length >= policy.moderate ? label('中', 'moderate') : label('低', 'low')) +
+      (!pending && !provisional && posts.length >= policy.moderate ? label('中', 'moderate') : label('低', 'low')) +
       label('／最終分析 ', ' · Analyzed: ') + new Date(now).toLocaleString());
-    for (const hit of hits) {
-      const link = add(details, 'a', date(hit.date) + ' · ' + hit.matches.map(m =>
+    for (const hit of [...hits, ...all.filter(p => p.held)]) {
+      const prefix = hit.held ? label('保留・加点なし ', 'Excluded from score: ') : '';
+      const link = add(details, 'a', prefix + date(hit.date) + ' · ' + (hit.matches || hit.candidates).map(m =>
         m.category + ' (' + m.weight + ') ' + m.term).join(' / '));
+      if (hit.held) link.dataset.held = 'true';
       link.href = '/' + data.handle + '/status/' + hit.id;
       link.style.display = 'block';
     }
