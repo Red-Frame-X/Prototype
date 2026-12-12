@@ -2,7 +2,7 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612121957
+// @version      202612122010
 // @description  Xの一覧で勧誘に関連する語句と点数を表示し、プロフィールと動画に日時の目安を補足し、閲覧した本人の投稿件数と攻撃表現の傾向を示します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
