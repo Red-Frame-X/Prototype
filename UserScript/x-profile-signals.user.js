@@ -161,24 +161,58 @@
     }, info.refs);
   }
 
+  // ヘッダー内の総数だけを使い、自己紹介、投稿、関連アカウントの数値を除く。
+  function postTotal(main, anchor) {
+    const values = new Set();
+    const units = { '': 1, '万': 1e4, '億': 1e8, K: 1e3, M: 1e6, B: 1e9 };
+    const format = /^(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*([万億KMB]?)\s*(?:件のポスト|ポスト|posts?)$/i;
+    const walker = document.createTreeWalker(main, NodeFilter.SHOW_ELEMENT, {
+      acceptNode(el) {
+        if (el.matches('article,aside,li,nav,button,[role=article],[role=link],[role=tablist],[hidden],[aria-hidden=true],' + own)) {
+          return NodeFilter.FILTER_REJECT;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      },
+    });
+    for (let el; (el = walker.nextNode());) {
+      if (el === anchor || !(el.compareDocumentPosition(anchor) & Node.DOCUMENT_POSITION_FOLLOWING)) break;
+      if (!el.matches('div,span,p') || el.closest('a') || el.querySelector('div,p,a,button')) continue;
+      const match = el.textContent.normalize('NFKC').trim().match(format);
+      if (!match || (match[2] && !match[3])) continue;
+      const n = Number(match[1].replaceAll(',', '') + (match[2] || '')) * units[match[3].toUpperCase()];
+      if (Number.isSafeInteger(Math.round(n))) values.add(Math.round(n));
+    }
+    return values.size === 1 ? [...values][0] : null;
+  }
+
   function profile(main, handle, keep) {
-    const about = [...main.querySelectorAll('a[href$="/about"]')].find(a =>
-      a.origin === location.origin && a.pathname === '/' + handle + '/about' && !a.closest('li,article,aside'));
-    if (!about) return;
-    const month = about.textContent.match(/(\d{4})年(\d{1,2})月/);
-    const english = about.textContent.match(/Joined ([A-Za-z]+) (\d{4})/);
+    const path = '/' + handle.toLowerCase();
+    const links = [...main.querySelectorAll('a[href*="/about" i],a[href*="/photo" i],a[href*="/following" i]')].filter(a =>
+      a.origin === location.origin && !a.closest('li,article,aside,[role=article],[role=link],' + own));
+    const target = a => a.pathname.toLowerCase().replace(/\/$/, '');
+    const aboutLinks = links.filter(a => target(a) === path + '/about');
+    const photo = links.find(a => target(a) === path + '/photo');
+    // 登録日がリンクでない場合は、同じプロフィールの画像とフォロー一覧で照合する。
+    if (!aboutLinks.length && photo && links.some(a => target(a) === path + '/following')) {
+      const dates = [...main.querySelectorAll('[data-testid="UserJoinDate"]')].filter(el =>
+        !el.matches('a') && !el.closest('li,article,aside,[role=article],[role=link],a'));
+      aboutLinks.push(...dates);
+    }
+    if (aboutLinks.length !== 1) return;
+    const about = aboutLinks[0];
+    const month = about.textContent.match(/(\d{4})\s*年\s*(\d{1,2})\s*月/);
+    const english = about.textContent.match(/Joined\s+([A-Za-z]+)\s+(\d{4})/);
     const months = 'January February March April May June July August September October November December'.split(' ');
     const year = Number(month?.[1] ?? english?.[2]);
     const index = month ? Number(month[2]) - 1 : months.indexOf(english?.[1]);
-    const count = [...main.querySelectorAll('div')].find(el => !el.childElementCount &&
-      !el.closest('li,article,aside,' + own) && /^[\d,]+(?:件のポスト| posts)$/i.test(el.textContent.trim()));
-    const summary = [];
+    let summary;
     if (index >= 0 && index < 12 && year >= 2006) {
       const start = Date.UTC(year, index);
       const days = (Date.now() - start) / 86400000;
-      if (days >= 31 && count) {
-        const posts = Number(count.textContent.replace(/\D/g, ''));
-        summary.push(label('月初から概算 ', 'From month start ≈ ') + (posts / days).toFixed(2) + label('件/日', ' posts/day'));
+      const photoFirst = photo && (photo.compareDocumentPosition(about) & Node.DOCUMENT_POSITION_FOLLOWING);
+      const posts = days >= 31 ? postTotal(main, photoFirst ? photo : about) : null;
+      if (posts !== null) {
+        summary = label('1日平均 約', 'Daily average ≈ ') + (posts / days).toFixed(2) + label('件/日', ' posts/day');
       }
     }
     keep.add(about);
@@ -186,7 +220,13 @@
       const search = document.createElement('a');
       search.href = '/search?q=' + encodeURIComponent('from:' + handle + ' -filter:retweets');
       search.textContent = label('リポストを除いて検索', 'Search original posts');
-      bar.append(search, ...summary);
+      bar.append(search);
+      if (summary) {
+        const average = document.createElement('strong');
+        average.textContent = summary;
+        average.title = label('総ポスト数 ÷ 登録月初からの経過日数（概算）', 'Total posts divided by days since the start of the join month');
+        bar.append(average);
+      }
     });
   }
 
@@ -270,7 +310,7 @@
   });
   observer.observe(document.body, {
     childList: true, subtree: true, characterData: true, attributes: true,
-    attributeFilter: ['href', 'data-href', 'aria-selected', 'aria-label', 'data-icon', 'data-slot', 'role', 'dir'],
+    attributeFilter: ['href', 'data-href', 'aria-selected', 'aria-label', 'data-icon', 'data-slot', 'role', 'dir', 'hidden', 'aria-hidden', 'data-testid'],
   });
   document.addEventListener('visibilitychange', schedule);
   window.addEventListener('popstate', schedule);
