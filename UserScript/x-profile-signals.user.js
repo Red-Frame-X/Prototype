@@ -6,6 +6,7 @@
 // @description  Xの一覧で勧誘に関連する語句と点数を表示し、プロフィールと動画に日時の目安を補足します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=x.com
 // @match        https://x.com/*
 // @noframes
 // @run-at       document-end
