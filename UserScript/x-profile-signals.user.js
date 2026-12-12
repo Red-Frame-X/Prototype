@@ -151,9 +151,10 @@
     active.delete(node);
   }
 
-  function display(node, signature, render, refs = []) {
+  function display(node, signature, render, { refs = [], before = false } = {}) {
     const current = active.get(node);
-    if (current && current.signature === signature && current.bar.previousElementSibling === node &&
+    const adjacent = before ? node.previousElementSibling : node.nextElementSibling;
+    if (current && current.signature === signature && current.bar === adjacent &&
         refs.every((ref, i) => ref === current.refs[i])) return;
     clear(node);
     const bar = document.createElement('div');
@@ -161,7 +162,8 @@
     const state = { bar, signature, refs, ranges: [] };
     active.set(node, state);
     render(state);
-    node.after(bar);
+    if (before) node.before(bar);
+    else node.after(bar);
   }
 
   const originalPatterns = signals.map(([, pattern]) => pattern);
@@ -237,7 +239,7 @@
       });
       state.paint = paint;
       paint();
-    }, info.refs);
+    }, { refs: info.refs, before: true });
   }
 
   // ヘッダー内の総数だけを使い、自己紹介、投稿、関連アカウントの数値を除く。

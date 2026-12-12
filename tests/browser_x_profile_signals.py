@@ -69,18 +69,20 @@ def run():
         toggle.click()
         page.evaluate("document.querySelector('#bio').textContent = '現金配布'")
         page.get_by_text("要確認 6点", exact=False).wait_for(timeout=3000)
-        page.evaluate("document.querySelector('button').setAttribute('aria-label', '@other')")
+        page.evaluate("document.querySelector('button[data-slot]').setAttribute('aria-label', '@other')")
         bar.wait_for(state="detached", timeout=3000)
         page.evaluate("""() => {
-          document.querySelector('button').setAttribute('aria-label', '@sample');
+          document.querySelector('button[data-slot]').setAttribute('aria-label', '@sample');
           const list = document.querySelector('ul');
           for (let i = 0; i < 30; i++) list.append(list.firstChild.cloneNode(true));
         }""")
         page.wait_for_function("document.querySelectorAll('[data-rfx-signals]').length === 31", timeout=3000)
+        assert page.locator('[data-rfx-signals] + [role=link][data-href]').count() == 31
         page.evaluate("history.pushState({}, '', '/demo')")
         bar.first.wait_for(state="detached", timeout=3000)
         page.go_back()
         page.wait_for_function("document.querySelectorAll('[data-rfx-signals]').length === 31", timeout=3000)
+        assert page.locator('[data-rfx-signals] + [role=link][data-href]').count() == 31
         # 登録月初から100日後に固定して、他の人のプロフィールへの遷移を検証する。
         page.evaluate("""() => {
           Date.now = () => Date.UTC(2026, 0, 1) + 100 * 86400000;
