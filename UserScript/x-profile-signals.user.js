@@ -132,6 +132,10 @@
     [data-rfx-signals] { display:flex; flex-wrap:wrap; align-items:center; gap:.4em;
       padding:.25em .6em; font:normal .8rem/1.5 system-ui; overflow-wrap:anywhere;
       color:CanvasText; background:Canvas; color-scheme:light dark; }
+    :has(> [data-rfx-signals="profile"]) { flex-wrap:wrap !important; }
+    [data-rfx-signals="profile"] { flex:none; width:100%; min-width:0; box-sizing:border-box;
+      display:grid; grid-template-columns:minmax(0, 1fr); grid-column:1 / -1; justify-items:start; }
+    [data-rfx-signals="profile"] details { width:100%; min-width:0; }
     [data-rfx-signals="alert"] { border-inline-start:4px solid #d97706; }
     [data-rfx-signals] mark { background:#ffe197; color:#382400; padding:0 .22em; }
     [data-rfx-signals] button { font:inherit; color:inherit; background:transparent;
@@ -244,7 +248,7 @@
 
   // ヘッダー内の総数だけを使い、自己紹介、投稿、関連アカウントの数値を除く。
   function postTotal(main, anchor) {
-    const values = new Set();
+    const values = new Map();
     const units = { '': 1, '万': 1e4, '億': 1e8, K: 1e3, M: 1e6, B: 1e9 };
     const format = /^(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s*([万億KMB]?)\s*(?:件のポスト|ポスト|posts?)$/i;
     const walker = document.createTreeWalker(main, NodeFilter.SHOW_ELEMENT, {
@@ -261,9 +265,11 @@
       const match = el.textContent.normalize('NFKC').trim().match(format);
       if (!match || (match[2] && !match[3])) continue;
       const n = Number(match[1].replaceAll(',', '') + (match[2] || '')) * units[match[3].toUpperCase()];
-      if (Number.isSafeInteger(Math.round(n))) values.add(Math.round(n));
+      if (Number.isSafeInteger(Math.round(n))) values.set(Math.round(n), match[3]);
     }
-    return values.size === 1 ? [...values][0] : null;
+    if (values.size !== 1) return null;
+    const [[count, unit]] = values;
+    return { count, approximate: !!unit };
   }
 
   // 勧誘点数とは独立した、閲覧範囲内の参考指標。
@@ -341,7 +347,18 @@
       /^\d{17,19}$/.test(id) ? Number((BigInt(id) >> 22n) + 1288834974657n) : NaN;
     if (!Number.isFinite(date) || date > Date.now()) return;
     const fields = inside('[data-testid=tweetText],[data-slot=post-text]');
-    if (!fields.length) fields.push(...inside('div[lang]').filter(el => !el.closest('a,button,[data-testid=User-Name]')));
+    // 本文専用属性がない場合は、投稿者欄や操作部を除いた一意の本文候補に限る。
+    for (const selector of ['div[lang],span[lang],p[lang]', 'div[dir=auto],p[dir=auto]']) {
+      if (fields.length) break;
+      const candidates = inside(selector).filter(el => el.textContent.trim() &&
+        !el.closest('a,button,header,footer,[role=button],[data-testid=User-Name],[data-slot=author]') &&
+        !el.querySelector('time,button,article,[role=article],[role=button]'));
+      if (candidates.length) {
+        const first = candidates[0];
+        if (!candidates.every(el => first.contains(el))) return { id, date, text: '' };
+        fields.push(first);
+      }
+    }
     const field = fields.length === 1 && !fields[0].querySelector('blockquote,article,[role=article],[role=link]:not(a[href]),[data-testid=quoteTweet],[data-slot=quote]') ? fields[0] : null;
     const text = field && !inside('[data-testid=tweet-text-show-more-link]').length ? field.textContent.trim() : '';
     const words = text.replace(url, ' ').replace(/@\w+/gu, ' ');
@@ -417,7 +434,7 @@
     return sample;
   }
 
-  function panel(bar, data) {
+  function panel(bar, data, total) {
     const all = [...data.rows.values()];
     const posts = all.filter(p => p.text && !p.held);
     const held = all.filter(p => p.held).length;
@@ -429,28 +446,34 @@
       parent.append(el);
       return el;
     };
-    add(bar, 'span', label('総ポスト数（リポスト除く）：取得不可', 'Total excluding reposts: unavailable'));
+    bar.setAttribute(owner, 'profile');
+    if (total) {
+      const count = total.count.toLocaleString(ja ? 'ja-JP' : 'en-US');
+      add(bar, 'span', label('総ポスト数（X表示）：', 'Total posts (X): ') +
+        (total.approximate ? label('約', '≈ ') : '') + count + label('件', ''));
+    } else if (limit) {
+      add(bar, 'span', label('総ポスト数（確認下限）：', 'Total posts (lower bound): ') + all.length + label('件以上', '+'));
+    }
     if (!limit) return;
     add(bar, 'span', label('確認済み（リポスト除く）：', 'Observed excluding reposts: ') + all.length + '/' + limit);
     const details = add(bar, 'details', '');
     bar.prepend(details);
-    details.style.flexBasis = '100%';
-    const pending = data.error ? label('取得失敗', 'Read failed') :
+    const note = data.error ? label('取得失敗', 'Read failed') :
       !posts.length && mainBusy() ? label('取得中', 'Loading') :
-      !hits.length && held && held >= posts.length ? label('判定保留', 'Inconclusive') :
+      !posts.length && held ? label('文脈確認が必要', 'Check context') :
       posts.length ? '' : all.length ? label('判定可能な本文なし', 'No assessable text') :
       label('本人の投稿未確認', 'No verified posts');
     const [, background, foreground, level] = policy.bands.find(([min]) => score >= min);
     const title = add(details, 'summary', '');
     title.style.cursor = 'pointer';
-    const badge = add(title, 'span', label('危険度：', 'Risk: ') + (pending || score + '%'));
+    const badge = add(title, 'span', label('危険度：', 'Risk: ') + (posts.length ? score + '%' : label('検出' + score + '点', score + ' points detected')));
     Object.assign(badge.style, {
       display: 'inline-block', padding: '.1em .65em', borderRadius: '1em', fontWeight: 'bold',
-      backgroundColor: pending ? '#545b66' : background, color: pending ? '#fff' : foreground,
+      backgroundColor: background, color: foreground,
     });
-    const provisional = !pending && (posts.length < policy.regular || held >= posts.length);
-    const verdict = !hits.length ? label('攻撃表現の検出なし', 'No flagged expressions') : level;
-    title.append((provisional ? label(' 暫定', ' Provisional') : '') + (pending ? '' : label('（', ' (') + verdict + label('）', ')')) +
+    const provisional = posts.length > 0 && (posts.length < policy.regular || held >= posts.length || data.error);
+    const verdict = note || (hits.length ? level : label('攻撃表現の検出なし', 'No flagged expressions'));
+    title.append((provisional ? label(' 暫定', ' Provisional') : '') + label('（', ' (') + verdict + label('）', ')') +
       label('　参考値・対象', ' · Sample: ') + posts.length + label('件', '') +
       label('／検出', ' · Flagged: ') + hits.length + label('件', '') + (hits.some(p => p.matches[0].weight >= .9) ?
         label('　重大表現候補あり', ' · Severe expression detected') : ''));
@@ -462,12 +485,12 @@
     line(label('検出 ', 'Flagged: ') + hits.length + (posts.length ? ' (' + Math.round(fraction * 100) + '%)' : '') +
       label('／同種最多 ', ' · Same category max: ') + repeat + label('／同一宛先最多 ', ' · Same recipient max: ') + focus +
       label('／検出期間（日） ', ' · Span in days: ') + span);
-    if (!pending) line(parts.map(([name, value]) => name + ' ' + Math.round(value * 10) / 10).join(' + '));
+    if (posts.length) line(parts.map(([name, value]) => name + ' ' + Math.round(value * 10) / 10).join(' + '));
     const dates = posts.map(p => p.date);
     const date = ms => new Date(ms).toLocaleDateString();
     if (dates.length) line(date(Math.min(...dates)) + ' – ' + date(Math.max(...dates)));
     line(label('信頼度（件数目安）：', 'Confidence by sample size: ') +
-      (!pending && !provisional && posts.length >= policy.moderate ? label('中', 'moderate') : label('低', 'low')) +
+      (!note && !provisional && posts.length >= policy.moderate ? label('中', 'moderate') : label('低', 'low')) +
       label('／最終分析 ', ' · Analyzed: ') + new Date(now).toLocaleString());
     for (const hit of [...hits, ...all.filter(p => p.held)]) {
       const prefix = hit.held ? label('保留・加点なし ', 'Excluded from score: ') : '';
@@ -508,18 +531,18 @@
     const months = 'January February March April May June July August September October November December'.split(' ');
     const year = Number(month?.[1] ?? english?.[2]);
     const index = month ? Number(month[2]) - 1 : months.indexOf(english?.[1]);
+    const photoFirst = photo && (photo.compareDocumentPosition(about) & Node.DOCUMENT_POSITION_FOLLOWING);
+    let total = postTotal(main, photoFirst ? photo : about);
     let summary;
     if (index >= 0 && index < 12 && year >= 2006) {
       const start = Date.UTC(year, index);
       const days = (Date.now() - start) / 86400000;
-      const photoFirst = photo && (photo.compareDocumentPosition(about) & Node.DOCUMENT_POSITION_FOLLOWING);
-      let posts = days >= 31 ? postTotal(main, photoFirst ? photo : about) : null;
       // タブ側の見出しがメディア件数などに変わっても、同じ登録月の総ポスト数を使う。
-      if (posts !== null) lastTotal = { handle, start, posts };
-      else if (tab && days >= 31 && lastTotal?.start === start) posts = lastTotal.posts;
+      if (total) lastTotal = { handle, start, total };
+      else if (tab && lastTotal?.start === start) total = lastTotal.total;
       else lastTotal = undefined;
-      if (posts !== null) {
-        summary = label('1日平均 約', 'Daily average ≈ ') + (posts / days).toFixed(2) + label('件/日', ' posts/day');
+      if (total && days >= 31) {
+        summary = label('1日平均 約', 'Daily average ≈ ') + (total.count / days).toFixed(2) + label('件/日', ' posts/day');
       }
     }
     keep.add(about);
@@ -527,14 +550,16 @@
     const previousPanel = active.get(about)?.bar;
     const expanded = previousPanel?.querySelector('details')?.open;
     const focused = previousPanel?.contains(document.activeElement) && document.activeElement;
-    display(about, JSON.stringify([handle, summary, data.revision, limit, data.error, mainBusy()]), ({ bar }) => {
-      panel(bar, data);
+    display(about, JSON.stringify([handle, total, summary, data.revision, limit, data.error, mainBusy()]), ({ bar }) => {
+      panel(bar, data, total);
       if (expanded && bar.querySelector('details')) bar.querySelector('details').open = true;
       if (summary) {
         const average = document.createElement('strong');
         average.textContent = summary;
         average.title = label('総ポスト数 ÷ 登録月初からの経過日数（概算）', 'Total posts divided by days since the start of the join month');
-        bar.append(average, label('（プロフィール総数基準）', ' (profile total)'));
+        const daily = document.createElement('span');
+        daily.append(average, label('（プロフィール総数基準）', ' (profile total)'));
+        bar.append(daily);
       }
     }, { refs: [data] });
     const nextPanel = active.get(about).bar;

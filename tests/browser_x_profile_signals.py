@@ -93,12 +93,20 @@ def run():
           document.querySelector('main').innerHTML = `
             <div id="total"><span>1.2万</span><span> 件のポスト</span></div>
             <a href="/other/photo"></a><div>900件のポスト</div>
-            <a id="joined" href="/other/about?ref=profile">2026年1月からXを利用しています</a>
+            <div style="display:flex;flex-wrap:nowrap">
+              <a id="joined" href="/other/about?ref=profile">2026年1月からXを利用しています</a>
+            </div>
             <article><div>123件のポスト</div></article>`;
         }""")
         average = bar.locator("strong")
         average.wait_for(timeout=3000)
         assert average.text_content() == "1日平均 約120.00件/日"
+        for width in (360, 1280):
+            page.set_viewport_size({"width": width, "height": 720})
+            joined_box = page.locator("#joined").bounding_box()
+            assert bar.bounding_box()["y"] >= joined_box["y"] + joined_box["height"]
+            assert bar.locator("summary").bounding_box()["y"] < average.bounding_box()["y"]
+        page.set_viewport_size({"width": 360, "height": 720})
         for tab in ("with_replies", "retweets", "reposts", "media"):
             page.evaluate("""tab => {
               history.pushState({}, '', '/Other/' + tab);
@@ -109,7 +117,7 @@ def run():
             }""", tab)
             page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))")
             assert bar.count() == 1, tab
-            assert "総ポスト数（リポスト除く）：取得不可" in bar.inner_text()
+            assert "総ポスト数（X表示）：約12,000件" in bar.inner_text()
             assert bar.locator('a').count() == 0
             assert average.text_content() == "1日平均 約120.00件/日"
         page.evaluate("history.pushState({}, '', '/visitor/media')")
@@ -131,6 +139,8 @@ def run():
         }""")
         average.wait_for(timeout=3000)
         assert average.text_content() == "1日平均 約12.50件/日"
+        page.evaluate("document.querySelector('#total').textContent = '6,082件のポスト'")
+        page.get_by_text("総ポスト数（X表示）：6,082件", exact=True).wait_for(timeout=3000)
         for count, expected in [('12K posts', '120.00'), ('0 posts', '0.00'), ('1 post', '0.01')]:
             page.evaluate("s => document.querySelector('#total').textContent = s", count)
             page.wait_for_function("n => document.querySelector('[data-rfx-signals] strong')?.textContent.includes(n)",
@@ -163,7 +173,7 @@ def run():
         def badge_color():
             return title.locator("span").evaluate("el => getComputedStyle(el).backgroundColor")
 
-        assert badge_color() == "rgb(84, 91, 102)"
+        assert badge_color() == "rgb(7, 94, 174)"
         title.press("Enter")
 
         def batch(rows, expected):
@@ -171,6 +181,20 @@ def run():
             page.wait_for_function("""n => document.querySelector('[data-rfx-signals] summary')
                 ?.textContent.includes('参考値・対象' + n + '件')""", arg=expected)
 
+        # 本文専用属性がない7件。投稿者名や操作ボタンは数えない。
+        page.evaluate("""() => {
+          batch(Array.from({length: 7}, (_, i) => [i + 1, i ? '通常' : '@abc 殺すぞ']));
+          document.querySelectorAll('article div[lang]').forEach(el => {
+            el.removeAttribute('lang');
+            el.dir = 'auto';
+            el.insertAdjacentHTML('beforebegin', '<a href="/visitor"><div dir="auto">殺すぞ</div></a>');
+          });
+        }""")
+        page.wait_for_function("document.querySelector('summary').textContent.includes('対象7件／検出1件')")
+        assert "総ポスト数（確認下限）：7件以上" in bar.inner_text()
+        assert "危険度：46%" in title.inner_text()
+        page.evaluate("batch([]); window.prompt = () => '100'; limitMenu()")
+        page.wait_for_function("document.querySelector('summary').textContent.includes('本人の投稿未確認')")
         neutral = [[i, "その意見には反対です"] for i in range(1, 6)]
         batch(neutral + [
             [1, neutral[0][1], '<span data-testid="socialContext">固定</span>'],
@@ -204,7 +228,7 @@ def run():
         page.evaluate("batch([])")
         page.evaluate("window.prompt = () => '50'; limitMenu()")
         batch([[1, "被害報告：殺すぞ"]], 0)
-        page.get_by_text("判定保留", exact=False).wait_for()
+        page.get_by_text("文脈確認が必要", exact=False).wait_for()
         # 同一IDの本文更新。宛先・日時を固定し、1件ごとの判定と保留を比較する。
         def verdict(text, expected):
             page.evaluate("text => batch([[1, text]])", text)
@@ -219,7 +243,7 @@ def run():
         title.press("Enter")
         assert "重み付き頻度 40" in bar.inner_text()
         for report in ["お前を殺すつもりはない", "お前を殺すと脅された", "He told me I’ll kill you", "「殺すぞ」と言われた"]:
-            verdict(report, "判定保留")
+            verdict(report, "文脈確認が必要")
             assert evidence.count() == 0 and bar.locator("a[data-held]").count() == 1
             verdict("I’ll kill you", "危険度：80%")
         batch([[2, "被害報告：殺すぞ"]], 1)
@@ -239,7 +263,7 @@ def run():
           document.querySelector('a[href="/visitor/following"]').href = '/next/following';
         }""")
         bar.wait_for()
-        assert "危険度：本人の投稿未確認" in bar.inner_text()
+        assert "危険度：検出0点（本人の投稿未確認）" in bar.inner_text()
         assert "0/50" in bar.inner_text()
         # 日時リンクがない投稿、role=link の日時、行に data-href がない本文。
         page.evaluate("""() => {
