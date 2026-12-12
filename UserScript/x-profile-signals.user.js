@@ -2,8 +2,8 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612122101
-// @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで1日平均のポスト数と画面で確認できた本人の投稿件数や攻撃表現の傾向を示します。メディアタブで動画付きポストの投稿日を推定します。
+// @version      202612122110
+// @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで1日平均のポスト数と画面で確認できた本人の投稿件数や攻撃表現の傾向を示します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=x.com
@@ -342,7 +342,7 @@
     const href = link?.href || link?.dataset.href;
     const id = postId(row.dataset.href || href, handle);
     if (!id || (href && postId(href, handle) !== id)) return;
-    // 日時リンクがない行は、本人の投稿URLと既存の動画日時と同じID形式を確認する。
+    // 日時リンクがない行は、本人の投稿URLと投稿IDの形式を確認する。
     const date = time ? Date.parse(time.dateTime) :
       /^\d{17,19}$/.test(id) ? Number((BigInt(id) >> 22n) + 1288834974657n) : NaN;
     if (!Number.isFinite(date) || date > Date.now()) return;
@@ -569,21 +569,6 @@
     }
   }
 
-  function videoDates(main, keep) {
-    for (const post of main.querySelectorAll('[role=article][data-href]')) {
-      const match = post.dataset.href.match(/^\/\w+\/status\/(\d{17,19})$/);
-      if (!match || !post.querySelector('video') || ![...post.querySelectorAll('a[href]')].some(a =>
-        a.origin === location.origin && a.pathname === post.dataset.href)) continue;
-      // ポストのSnowflake ID上位ビットからUTCミリ秒を求める。
-      const timestamp = Number((BigInt(match[1]) >> 22n) + 1288834974657n);
-      if (timestamp > Date.now()) continue;
-      keep.add(post);
-      display(post, post.dataset.href, ({ bar }) => {
-        bar.textContent = label('推定投稿日 ', 'Estimated post date ') + new Date(timestamp).toLocaleDateString();
-      });
-    }
-  }
-
   let previous = '';
   function refresh() {
     const route = location.pathname;
@@ -608,7 +593,6 @@
       }
     } else if (main) {
       if (match) profile(main, match[1], match[2], keep);
-      if (match?.[2] === 'media' && main.querySelector('a[href$="/' + match[1] + '/about"]')) videoDates(main, keep);
     }
     active.forEach((_, node) => { if (!keep.has(node)) clear(node); });
   }
