@@ -1,6 +1,8 @@
+import io
 import json
 import subprocess
 import unittest
+import zipfile
 from unittest.mock import patch
 
 import yaml
@@ -43,6 +45,36 @@ class Incidents(unittest.TestCase):
         with patch.object(monitor, "pages", return_value=[JOB]), patch.object(
                 monitor, "api", side_effect=RuntimeError("GitHub API失敗 403")):
             self.assertIn("403", next(monitor.inspect_run(dict(RUN, conclusion="success")))["log"])
+
+    @staticmethod
+    def archive(*names, content=b"2026-12-10T14:09:56Z FAIL: test_example"):
+        data = io.BytesIO()
+        with zipfile.ZipFile(data, "w", zipfile.ZIP_DEFLATED) as archive:
+            for name in names:
+                archive.writestr(name, content)
+        return data.getvalue()
+
+    def test_attempt_log_fallback(self):
+        replies = [RuntimeError("GitHub API失敗 応答不明"), self.archive("0_test.txt")]
+        with patch.object(monitor, "pages", return_value=[JOB]), patch.object(
+                monitor, "api", side_effect=replies) as api:
+            report = next(monitor.inspect_run(dict(RUN, run_attempt=2)))
+            self.assertEqual(api.call_args.args[0], "actions/runs/12/attempts/2/logs")
+            self.assertEqual(report["category"], "Lint・Test")
+            self.assertNotIn("test_example", json.dumps(report))
+        direct = self.report("2026-12-10T14:09:56Z FAIL: test_example")
+        self.assertEqual(report["key"], direct["key"])
+
+    def test_reject_ambiguous_or_oversized_log(self):
+        for data in [self.archive("0_test.txt", "1_test.txt"), self.archive("../0_test.txt"),
+                     self.archive("0_test.txt", content=b"x" * (16 * 1024 * 1024 + 1))]:
+            with patch.object(monitor, "api", return_value=data):
+                self.assertEqual(monitor.attempt_log(12, 1, "test"), "")
+
+    def test_broken_archive(self):
+        with patch.object(monitor, "pages", return_value=[JOB]), patch.object(
+                monitor, "api", side_effect=["", b"broken"]):
+            self.assertIn("実行ログ取得失敗", next(monitor.inspect_run(RUN))["log"])
 
     def test_translation_owner(self):
         jobs = [dict(JOB, name="translate-review-merge"),
