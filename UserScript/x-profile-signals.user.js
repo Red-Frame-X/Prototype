@@ -268,7 +268,7 @@
 
   // 勧誘点数とは独立した、閲覧範囲内の参考指標。
   const policy = {
-    limits: [0, 50, 100, 200], minimum: 5, moderate: 20, recentDays: 14, spanDays: 7,
+    limits: [0, 50, 100, 200], minimum: 3, regular: 5, moderate: 20, recentDays: 14, spanDays: 7,
     frequency: 40, severity: 30, repeat: 10, duration: 5, directed: 5, focus: 5, recent: 5,
     bands: [
       [80, '#881337', '#fff', label('特に注意が必要', 'Very high caution')],
@@ -306,29 +306,44 @@
   }
 
   const article = 'article,[role=article]';
+  function postId(href, handle) {
+    if (!href || !URL.canParse(href, location.origin)) return;
+    const parsed = new URL(href, location.origin);
+    const match = parsed.pathname.match(/^\/(\w+)\/status\/(\d{1,20})\/?$/);
+    if (parsed.origin === location.origin && match?.[1].toLowerCase() === handle) return match[2];
+  }
+
   function readPost(row, handle) {
     if (row.matches('[hidden],[aria-hidden=true],[data-testid=placementTracking]') ||
         row.parentElement.closest(article + ',aside,[hidden],[aria-hidden=true],[data-testid=placementTracking]') ||
         row.querySelector('[data-testid=promotedIndicator],[data-testid=recommendation],[data-slot=promoted]')) return;
-    const inside = selector => [...row.querySelectorAll(selector)].filter(el =>
-      el.closest(article) === row && !el.closest('[data-testid=quoteTweet],[data-slot=quote],blockquote,[hidden],[aria-hidden=true]') &&
-      (!el.closest('[role=link]') || el.closest('[role=link]').contains(row)));
+    const inside = selector => [...row.querySelectorAll(selector)].filter(el => {
+      if (el.closest(article) !== row ||
+          el.closest('[data-testid=quoteTweet],[data-slot=quote],blockquote,[hidden],[aria-hidden=true]')) return false;
+      // 日時自身のリンクは許可し、引用カード内のリンクは除外する。
+      const stamp = el.matches('time') && el.closest('a[href],[role=link][data-href]');
+      const timestampOnly = stamp && stamp !== row && !stamp.querySelector('div[lang],[data-testid=tweetText],[data-slot=post-text]');
+      const card = (timestampOnly ? stamp.parentElement : el).closest('[role=link]');
+      return !card || card.contains(row);
+    });
     if (inside('[data-testid=socialContext],[data-slot=social-context]').some(el =>
       !/^(固定|固定済み|Pinned)$/i.test(el.textContent.trim()))) return;
     const times = inside('time[datetime]');
-    if (times.length !== 1) return;
+    if (times.length > 1) return;
     const time = times[0];
-    const link = time.closest('a[href]');
-    const match = link?.pathname.match(/^\/(\w+)\/status\/(\d{1,20})\/?$/);
-    if (!match || link.origin !== location.origin || match[1].toLowerCase() !== handle ||
-        (row.dataset.href && row.dataset.href.toLowerCase() !== link.pathname.toLowerCase())) return;
-    const date = Date.parse(time.dateTime);
+    const link = time?.closest('a[href],[role=link][data-href]');
+    const href = link?.href || link?.dataset.href;
+    const id = postId(row.dataset.href || href, handle);
+    if (!id || (href && postId(href, handle) !== id)) return;
+    // 日時リンクがない行は、本人の投稿URLと既存の動画日時と同じID形式を確認する。
+    const date = time ? Date.parse(time.dateTime) :
+      /^\d{17,19}$/.test(id) ? Number((BigInt(id) >> 22n) + 1288834974657n) : NaN;
     if (!Number.isFinite(date) || date > Date.now()) return;
     const fields = inside('[data-testid=tweetText],[data-slot=post-text]');
-    if (!fields.length && row.dataset.href) fields.push(...inside('div[lang]'));
-    const field = fields.length === 1 && !fields[0].querySelector('blockquote,article,[role=link]') ? fields[0] : null;
+    if (!fields.length) fields.push(...inside('div[lang]').filter(el => !el.closest('a,button,[data-testid=User-Name]')));
+    const field = fields.length === 1 && !fields[0].querySelector('blockquote,article,[role=article],[role=link]:not(a[href]),[data-testid=quoteTweet],[data-slot=quote]') ? fields[0] : null;
     const text = field && !inside('[data-testid=tweet-text-show-more-link]').length ? field.textContent.trim() : '';
-    return { id: match[2], date, text: text && text.length <= 5000 ? text : '' };
+    return { id, date, text: text && text.length <= 5000 ? text : '' };
   }
 
   function summarize(posts, now) {
@@ -422,7 +437,8 @@
       display: 'inline-block', padding: '.1em .65em', borderRadius: '1em', fontWeight: 'bold',
       backgroundColor: pending ? '#545b66' : background, color: pending ? '#fff' : foreground,
     });
-    title.append((pending ? '' : label('（', ' (') + level + label('）', ')')) +
+    const provisional = !pending && posts.length < policy.regular;
+    title.append((provisional ? label(' 暫定', ' Provisional') : '') + (pending ? '' : label('（', ' (') + level + label('）', ')')) +
       label('　参考値・対象', ' · Sample: ') + posts.length + label('件', '') + (hits.some(p => p.matches[0].weight >= .9) ?
         label('　重大表現候補あり', ' · Severe expression detected') : ''));
     const line = text => add(details, 'div', text);
@@ -465,7 +481,11 @@
         !el.matches('a') && !el.closest('li,article,aside,[role=article],[role=link],a'));
       aboutLinks.push(...dates);
     }
-    if (aboutLinks.length !== 1) return;
+    if (aboutLinks.length !== 1) {
+      // 仮想スクロールで登録日が外れても、照合済みのプロフィールだけ集計を続ける。
+      if (!aboutLinks.length && sample?.handle === handle.toLowerCase()) collect(main, sample.handle);
+      return;
+    }
     const about = aboutLinks[0];
     const month = about.textContent.match(/(\d{4})\s*年\s*(\d{1,2})\s*月/);
     const english = about.textContent.match(/Joined\s+([A-Za-z]+)\s+(\d{4})/);
