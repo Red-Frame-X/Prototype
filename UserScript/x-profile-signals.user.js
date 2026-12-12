@@ -14,6 +14,7 @@
 // @grant        GM_setValue
 // @grant        GM_addValueChangeListener
 // @grant        GM_registerMenuCommand
+// @updateURL    https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js
 // @downloadURL  https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js
 // @homepageURL  https://github.com/Red-Frame-X/Prototype/tree/main/UserScript
 // ==/UserScript==
