@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612102249
+! Version: 202612121845
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -8,17 +8,17 @@
 ! Note: 日本のコミュニティ主導ルールと自作ルールを組み合わせたものです。
 
 ! Global
-! すべてのサイトで、reCAPTCHA v3が画面右下に表示するプライバシーポリシー・利用規約へのバッジ（.grecaptcha-badge）を非表示
+! 全サイトで画面右下のreCAPTCHA v3バッジ（.grecaptcha-badge、プライバシーポリシー・利用規約へのリンク）を非表示
 ##.grecaptcha-badge
-! srv.clickfuse.comへのリンクを、全サイト共通の要素非表示ルールから除外（この例外自体は通信を許可しない）
+! 全サイトでsrv.clickfuse.comへのリンクを要素非表示の対象から除外（この例外自体は通信を許可しない）
 #@#a[href^="https://srv.clickfuse.com/"]
 
 ! ads-twitter.com
-! かっぱ寿司アプリ（jp.kappasushi.app）からstatic.ads-twitter.comへの通信を許可するアプリ限定の例外
+! かっぱ寿司アプリ（jp.kappasushi.app）限定でstatic.ads-twitter.comへの通信を許可
 @@||static.ads-twitter.com^$app=jp.kappasushi.app
 
 ! ads-x.com
-! かっぱ寿司アプリ（jp.kappasushi.app）からstatic.ads-x.comへの通信を許可するアプリ限定の例外
+! かっぱ寿司アプリ（jp.kappasushi.app）限定でstatic.ads-x.comへの通信を許可
 @@||static.ads-x.com^$app=jp.kappasushi.app
 
 ! aimanavo.com
@@ -55,17 +55,18 @@ aya-aiba.com##.article__footer > ul.social-media--block > li.social-media__item.
 @@||baremetrics.com^$domain=baremetrics.com
 
 ! blog.hatena.ne.jp
-! はてなブログの購読管理画面に表示される購読案内の見出しを非表示
+! 購読管理画面の購読案内の見出しを非表示
 blog.hatena.ne.jp##.admin-subscribe-heading
 ! はてなブログのアンテナ一覧（antenna-circle-list）を非表示
 blog.hatena.ne.jp##.antenna-circle-list
-! はてなブログのグローバルページに表示される広告枠を非表示
+! グローバルページの広告枠を非表示
 blog.hatena.ne.jp##.globalPage-ad
-! はてなブログの購読管理画面に表示されるおすすめブログ枠を非表示
+
+! 購読管理画面のおすすめブログ枠を非表示
 blog.hatena.ne.jp##.js-admin-subscribe-recommended-wrapper
 ! はてなブログのおすすめ記事一覧を非表示
 blog.hatena.ne.jp##.recommendList-wrapper
-! はてなブログのサイドバーに表示されるスタッフおすすめ枠を非表示
+! サイドバーのスタッフおすすめ枠を非表示
 blog.hatena.ne.jp##aside.antenna-staffPicks
 
 ! chartbeat.com
@@ -74,11 +75,11 @@ blog.hatena.ne.jp##aside.antenna-staffPicks
 @@||chartbeat.com^$domain=chartbeat.com
 
 ! chatgpt.com
-! ChatGPTで閉じるボタンを持つaside型の案内バナー（プラグイン・ChatGPT Work案内など）を非表示
+! 閉じるボタンのある案内バナー（aside、プラグイン・ChatGPT Workなど）を非表示
 chatgpt.com##aside:has(button[data-testid="close-button"])
-! ChatGPTの「Thinking でより詳しい回答を得る」案内バナーを、閉じるボタン固有のaria-labelで識別して非表示
+! 「Thinking でより詳しい回答を得る」案内バナーを閉じるボタンのaria-labelで識別して非表示
 chatgpt.com##aside:has(button[aria-label="ChatGPT ビーコンバナーを閉じる"])
-! ChatGPTの入力欄上部に表示される案内バナー領域を直接非表示にし、描画時のチラつきを回避
+! 入力欄上部の案内バナー領域を直接非表示にして描画時のちらつきを防止
 chatgpt.com##[data-prompt-textarea-header]
 
 ! chunichi.co.jp
@@ -99,7 +100,7 @@ diamond.jp###recommend-member-articles
 diamond.jp##.sub-column:has(> #cx-recommend)
 
 ! doubleclick.net
-! かっぱ寿司アプリ（jp.kappasushi.app）からstats.g.doubleclick.netへの通信を許可するアプリ限定の例外
+! かっぱ寿司アプリ（jp.kappasushi.app）限定でstats.g.doubleclick.netへの通信を許可
 @@||stats.g.doubleclick.net^$app=jp.kappasushi.app
 
 ! eiga.com
@@ -112,6 +113,7 @@ eiga.com##div.adBox-a:has(> #div-gpt-ad-es-contents-1st_320x100)
 @@||fullstory.com^$domain=fullstory.com
 
 ! gigazine.net
+! カテゴリへのリンク
 ! 「試食」カテゴリへのリンクを非表示
 gigazine.net##a[href="https://gigazine.net/news/C13/"]
 ! 「広告」カテゴリへのリンクを非表示
@@ -124,22 +126,25 @@ gigazine.net##a[href="https://gigazine.net/news/C15/"]
 gigazine.net##a[href="https://gigazine.net/news/C16/"]
 ! 「ヘッドライン」カテゴリへのリンクを非表示
 gigazine.net##a[href="https://gigazine.net/news/C19/"]
-! 「試食」カテゴリーの記事を非表示
+
+! カテゴリ別の記事
+! 「試食」カテゴリの記事を非表示
 gigazine.net#?#section:has(> .card .catab:contains(/^試食$/))
-! 「広告」カテゴリーの記事を非表示
+! 「広告」カテゴリの記事を非表示
 gigazine.net#?#section:has(> .card .catab:contains(/^広告$/))
-! 「有料メンバー」カテゴリーの記事を非表示
+! 「有料メンバー」カテゴリの記事を非表示
 gigazine.net#?#section:has(> .card .catab:contains(/^有料メンバー$/))
-! 「食」カテゴリーの記事を非表示
+! 「食」カテゴリの記事を非表示
 gigazine.net#?#section:has(> .card .catab:contains(/^食$/))
-! 「コラム」カテゴリーの記事を非表示
+! 「コラム」カテゴリの記事を非表示
 gigazine.net#?#section:has(> .card .catab:contains(/^コラム$/))
-! 「ヘッドライン」カテゴリーの記事を非表示
+! 「ヘッドライン」カテゴリの記事を非表示
 gigazine.net#?#section:has(> .card .catab:contains(/^ヘッドライン$/))
 
 ! google-analytics.com
 ! かっぱ寿司アプリで必要な通信を許可し、起動・通信エラーを回避（他のアプリ・Webサイトには適用しない）
 @@||www.google-analytics.com^$app=jp.kappasushi.app
+
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
 ! Google Analytics管理画面（analytics.google.com）上での計測関連通信を許可する例外
 ! Google Analytics管理画面からgoogle-analytics.comとそのサブドメインへの通信だけを許可（全サイト向けの許可ではない）
@@ -199,16 +204,19 @@ klz9.com#?#div:has(> h2:contains(最近のコメント))
 @@||linksynergy.com^$domain=linksynergy.com
 
 ! m.youtube.com
+! モバイル版YouTubeの投稿・動画棚・チャット関連要素
 ! モバイル版YouTubeで、チャンネル投稿に使われるコンパクト型フィード項目（.YtmCompactChannelRendererFeedItem）を非表示
 m.youtube.com##.YtmCompactChannelRendererFeedItem
 ! モバイル版YouTubeで、動画棚と一体になったトピック選択チップの棚を非表示
 m.youtube.com##chips-shelf-with-video-shelf-renderer
-! モバイル版YouTubeで、クラス名がytm-live-chat-で始まるライブチャット関連の要素を非表示
+! class属性がytm-live-chat-で始まるライブチャット関連のdivを非表示
 m.youtube.com##div[class^="ytm-live-chat-"]
 ! Shortsへのリンクを含むグリッド型動画棚を非表示
 m.youtube.com##grid-shelf-view-model:has([href*="/shorts/"])
 ! コミュニティ投稿カードを非表示
 m.youtube.com##ytm-backstage-post-renderer
+
+! コメント欄とライブチャット
 ! 動画ページのコメント欄を非表示
 m.youtube.com##ytm-comment-section-renderer
 ! コメント欄への入口セクションを非表示
@@ -217,6 +225,8 @@ m.youtube.com##ytm-item-section-renderer[section-identifier="comments-entry-poin
 m.youtube.com#?#ytm-item-section-renderer:has(.ytCarouselTitleViewModelTitle:contains(コメント))
 ! ライブチャット本体を非表示
 m.youtube.com##ytm-live-chat-renderer
+
+! Shortsとホームのリッチセクション
 ! 下部ナビゲーションのShortsタブを非表示
 m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-shorts)
 ! モバイル版YouTubeのホーム画面などに挿入されるリッチセクション（ytm-rich-section-renderer）を非表示
@@ -251,10 +261,13 @@ news.google.com##[role="tablist"] [role="tab"][aria-label="科学＆テクノロ
 news.google.com##[role="tablist"] [role="tab"][aria-label="ショーケース"]
 
 ! news.yahoo.co.jp
+! 記事内の画像案内と広告
 ! 記事本文に挿入される関連画像への誘導リンクを非表示
 news.yahoo.co.jp##article#uamods .article_body p.yjSlinkDirectlink > a[data-cl-params^="_cl_vmodule:related;_cl_link:photo;"]
 ! エキスパート記事の間に挿入される広告枠を、adで始まるIDのdivだけを持つliごと非表示
 news.yahoo.co.jp##body:matches-path(/^\/expert(?:\/|\?|$)/) li:has(> div[id^="ad"]:only-child)
+
+! カテゴリナビとタブ
 ! カテゴリーナビの「エンタメ」を、リンク先とsnavi属性で識別して項目ごと非表示
 news.yahoo.co.jp##li:has(> a:is([href="/categories/entertainment"], [href="https://news.yahoo.co.jp/categories/entertainment"])[data-cl-params*="_cl_vmodule:snavi;"])
 ! カテゴリーナビの「スポーツ」を、リンク先とsnavi属性で識別して項目ごと非表示
@@ -265,9 +278,11 @@ news.yahoo.co.jp##li:has(> button[role="tab"][data-cl-params*="_cl_vmodule:t_cmt
 news.yahoo.co.jp##li:has(> button[role="tab"][data-cl-params*="_cl_vmodule:t_ent;"])
 ! タブナビの「スポーツ」を非表示
 news.yahoo.co.jp##li:has(> button[role="tab"][data-cl-params*="_cl_vmodule:t_spo;"])
+
+! 関連記事とおすすめ記事
 ! 記事ページの「あわせて読みたい記事」と同種の推薦記事フィードを見出し・余白ごと非表示
 news.yahoo.co.jp##aside.articleNewsFeed
-! 記事ページの「あわせて読みたい記事」をタイムラインのIDで識別して見出しごと非表示
+! 記事ページの「あわせて読みたい記事」をタイムラインのID（adaptiveArticleTimeLine）で識別し、見出しごと非表示
 news.yahoo.co.jp##aside#adaptiveArticleTimeLine
 ! トピックスページなどの「あわせて読みたい記事」をnewsFeedを直下に持つsectionごと非表示
 news.yahoo.co.jp##section:has(> div#newsFeed > ol#ualmods-timeline)
@@ -275,10 +290,12 @@ news.yahoo.co.jp##section:has(> div#newsFeed > ol#ualmods-timeline)
 news.yahoo.co.jp##section#uamods-pickupfeed
 ! エキスパート記事などの「あわせて読みたい記事」を、uamods-recommendを直下に持つsectionごと非表示
 news.yahoo.co.jp##section:has(> ul#uamods-recommend)
-! 記事ページの「こんな記事も読まれています」をモジュール固有のIDで識別して非表示
+! 記事ページの「こんな記事も読まれています」（#uamods-also_read）を非表示
 news.yahoo.co.jp##section#uamods-also_read
 ! 「こんな記事もリアクションされています」をlk_recを直下に持つsectionごと非表示
 news.yahoo.co.jp##section:has(> div#lk_rec)
+
+! 投票・コメント・リアクション
 ! 「みんなの意見」の投票欄を、viewable_pollsと後続sectionを直下に持つ外枠ごと非表示
 news.yahoo.co.jp##div:has(> div#viewable_polls + section)
 ! 記事ページのコメント概要・フローティング表示を非表示
@@ -296,11 +313,13 @@ news.yahoo.co.jp##aside:has(#CommentShortCheckboxHide)
 news.yahoo.co.jp###tab-panel-major > div:has(> div > a[data-cl-params*="_cl_vmodule:cmt_tl;_cl_link:title;"])
 ! 「みんなのスレッド」セクションを非表示
 news.yahoo.co.jp##section[aria-label="みんなのスレッド"]
-! Yahoo!ニュースのフォロータブへ誘導するリンク（uf_mod内のflw_tab）を非表示
+
+! フォロー・キャンペーン・サービスの案内
+! フォロータブへの誘導リンク（uf_mod内のflw_tab）を非表示
 news.yahoo.co.jp##a[data-cl-params*="_cl_vmodule:uf_mod;"][data-cl-params*="_cl_link:flw_tab"]
 ! ヘッダーのキャンペーン案内リンク（LOHACOの寄付案内など）を非表示
 news.yahoo.co.jp###mhHeadLine a[data-mhd="promotionLink"]
-! Yahoo!ニュースの右カラムにあるright_middle位置の案内枠を内容にかかわらず非表示。専用の親コンテナも対象
+! 右カラムのright_middle枠を内容にかかわらず非表示（枠だけを直接含む親divも対象）
 news.yahoo.co.jp###yjnSub div[data-position="right_middle"], #yjnSub div:has(> div[data-position="right_middle"]:only-child)
 ! 「Yahoo!ニュースにPR掲載」など、Yahoo!ニュースの案内枠（inf_mid）を外枠ごと非表示
 news.yahoo.co.jp###inf_mid
@@ -430,14 +449,15 @@ translate.google.com##[role="tab"][data-language-code="ko"]
 @@||ads.twitter.com^$app=com.twitter.android
 
 ! web.nhk
-! NHK ONEの登録必須状態を返すregistrationEnforcement.jsonへのXHR通信を、web.nhk配下からの要求に限ってブロック
-! NHK ONEの登録案内と、利用同意・地域選択のポップアップを抑止するためのルール群
+! NHK ONEの登録案内と利用同意・地域選択ポップアップの抑止
 ! 保守上の注意：以下のAPIブロックとCookie設定は単なる要素非表示ではなく、登録案内や同意状態に影響する。製品互換性・実機動作は未検証
+! NHK ONEの登録必須状態を返すregistrationEnforcement.jsonへのXHR通信を、web.nhk配下からの要求に限ってブロック
 ||apps.web.nhk/ops/api/v1/common/registrationEnforcement.json$xhr,domain=web.nhk
 ! NHK ONEアカウントページへのリンクを直下に含むアカウント登録案内を非表示
 web.nhk##div:has(> a[href*="/nhkone/account/"])
 ! consentToUse Cookieに利用同意済み状態と非実在の地域値を設定し、同意・地域入力ポップアップを抑止
 web.nhk#%#//scriptlet('trusted-set-cookie', 'consentToUse', '{"status":"optedin","entity":"household","area":{"areaId":"0","jisx0402":"0","postal":"0000000","pref":"0"}}')
+! efm Cookieにsdとedの日時を設定
 web.nhk#%#//scriptlet('trusted-set-cookie', 'efm', '{"sd":"2025-10-01T00:00:00.000Z","ed":"2050-12-31T23:59:59.999Z"}')
 
 ! news.web.nhkの「ご利用にあたって」、緊急時告知、NHK公式アプリ案内を対象とした表示調整
@@ -458,30 +478,39 @@ news.web.nhk$$div[role="region"]:contains(NHKの公式アプリ)
 news.web.nhk##div[role="region"]:has(img[src*="/appbanner/artworkImages/news_app_icon.png"])
 
 ! www.youtube.com
+! デスクトップ版YouTubeの動画情報とタイトルの文字サイズ
 ! デスクトップ版YouTubeの動画カードのメタデータ（再生回数・投稿日時など）の文字を1.2rem、行高を1.8remに変更（Enhancer for YouTube™併用時）
 www.youtube.com###metadata-line.ytd-video-meta-block:style(font-size: 1.2rem !important; line-height: 1.8rem !important;)
 ! ホーム等の動画タイトルを1.4rem・行高2remへ拡大
 www.youtube.com###video-title.ytd-rich-grid-media, #video-title.ytd-rich-grid-slim-media:style(font-size: 1.4rem !important; line-height: 2rem !important;)
-! デスクトップ版YouTubeで、検索結果に表示されるチャンネルカード（ytd-channel-renderer）を非表示
+
+! チャンネルカードとShorts動画
+! 検索結果などのチャンネルカード（ytd-channel-renderer）を非表示
 www.youtube.com##ytd-channel-renderer
 ! チャンネル一覧ページに挿入されるShorts棚を非表示
 www.youtube.com##[page-subtype="channels"] ytd-item-section-renderer:not([use-height-hack]):has(ytd-reel-shelf-renderer)
-! ホームでタイトルにShorts用ハッシュタグを含む動画カードを非表示
+! ホームでタイトルに「#short」を含む動画カードを非表示（#Shortsなど、大文字・小文字を区別しない）
 www.youtube.com##[page-subtype="home"] ytd-rich-item-renderer:has(#video-title-link[title*="#short" i])
 ! 登録チャンネルでShortsオーバーレイを持つ動画カードを非表示
 www.youtube.com##[page-subtype="subscriptions"] ytd-rich-item-renderer:has([overlay-style="SHORTS"])
+
+! 横スクロールと特集欄
 ! デスクトップ版YouTubeのbodyとスクロール中のytd-appで横方向のスクロールを無効化
 www.youtube.com##body, ytd-app[scrolling]:style(overflow-x: hidden !important;)
 ! ホームに挿入される特集型リッチセクションを非表示
 www.youtube.com##ytd-browse[page-subtype="home"] ytd-rich-section-renderer
 ! 登録チャンネルに挿入される特集型リッチセクションを非表示
 www.youtube.com##ytd-browse[page-subtype="subscriptions"] ytd-rich-section-renderer
+
+! ガイドとミニガイド
 ! ガイド内のShorts項目を非表示
 www.youtube.com##ytd-guide-entry-renderer:has(a[title="ショート"])
 ! ガイド内の「YouTube の他のサービス」セクションを非表示
 www.youtube.com#?#ytd-guide-section-renderer:has(#guide-section-title:contains(YouTube の他のサービス))
 ! ミニガイド内のShorts項目を非表示
 www.youtube.com##ytd-mini-guide-entry-renderer:has(a[href="/shorts/"])
+
+! Shorts棚・検索結果・動画ページ
 ! Shorts棚を非表示
 www.youtube.com##ytd-reel-shelf-renderer
 ! デスクトップ版YouTubeの検索結果から、動画・チャンネル・再生リスト・ラジオ以外の項目を非表示
@@ -494,7 +523,7 @@ www.youtube.com##ytd-watch-metadata #teaser-carousel
 www.youtube.com##ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer:has(a[href^="/shorts/"])
 
 ! x.com
-! デスクトップ版Xのサイドバー・各種メニューの項目
+! デスクトップ版のサイドバーとメニュー
 ! サイドバーの「通話」を非表示
 x.com##a[class~="group/sidebar-item"][href="/i/calls"]
 ! サイドバーの「Grok」を非表示
@@ -513,6 +542,8 @@ x.com##a[role="menuitem"][href^="/i/premium-business?"]
 x.com##a[role="menuitem"][href^="https://ads.x.com/"]
 ! メニューの「スペースを作成」を非表示
 x.com##a[role="menuitem"][href="/i/spaces/start"]
+
+! モバイル版のナビゲーションとメニュー
 ! モバイル版ナビゲーションの「Grok」を非表示
 x.com##div.flex-1:has(> a[aria-label="Grok"][href="/i/grok"])
 ! モバイル版メニューの「プレミアム」を非表示
@@ -525,10 +556,11 @@ x.com##a[class~="p-4"][href="/i/jf/creators/studio"]
 x.com##a[class~="p-4"][href^="https://ads.x.com/"]
 ! モバイル版のアプリダウンロード誘導を非表示
 x.com##div.border-t:has(> a[data-slot="xds-button"][href^="https://m.x.com/home?launch_app_store=true"])
-! Xのプロフィール画面・おすすめアカウント欄に関する表示調整
+
+! プロフィールとおすすめアカウント
 ! プロフィールの認証案内を、余白を持つ外枠ごと非表示
 x.com##div.mx-4.my-3:has(> [data-slot="xds-callout"] a[href="/i/premium_sign_up"])
-! Xのdata-who-to-follow属性を含む、おすすめアカウント用セクションを非表示
+! data-who-to-follow属性を持つ要素を含むおすすめアカウント欄を非表示
 x.com##section:has([data-who-to-follow])
 ! Xの「おすすめユーザー」欄で、「さらに表示」のリンク先が/i/connect_peopleの場合に欄全体を非表示
 x.com##div:has(> [role="link"][data-navigation-stop] ~ a[href="/i/connect_people"])
@@ -540,7 +572,8 @@ x.com##div:has(> [role="link"][data-navigation-stop] ~ a[href^="/i/connect_peopl
 x.com##li[data-index]:has(> div > [role="link"][data-navigation-stop] ~ a[href^="/i/connect_people?"]):style(min-height: 1px !important;)
 ! 「関連性の高いアカウント」を非表示
 x.com#?#section:has(> div > h2:contains(/^関連性の高いアカウント$/))
-! Xのタイムライン切替タブ・「話題を検索」画面のタブに関する表示調整
+
+! タイムラインと「話題を検索」のタブ・おすすめ投稿
 ! タイムラインの「おすすめ」タブを非表示
 x.com##button[role="tab"][data-pinned-timeline="for-you"]
 ! 話題を検索の「スポーツ」タブを非表示
@@ -551,7 +584,8 @@ x.com##a[role="tab"][href="/explore/tabs/entertainment"]
 x.com#?#li[data-index] div.px-4.py-3:has(> div > h2 > span:contains(/^おすすめ投稿$/))
 ! 「もっと見つける」欄をおすすめポストごと非表示
 x.com#?#div.flex.flex-col:has(> div > div > h2 > span:contains(/^もっと見つける$/))
-! Xのトレンド一覧・ニュース紹介・ライブ放送案内に関する表示調整
+
+! トレンド・ニュース・ライブ放送案内
 ! トレンド検索リンクと、直下に「さらに表示」リンクを持つ「いまどうしてる？」欄を非表示
 x.com##section:has(> a[href="/explore"]):has(a[href^="/search?"][href*="&src=trend_click"])
 ! 見出しとニュース詳細へのリンクを持つ「本日のニュース」欄を非表示
@@ -560,7 +594,8 @@ x.com##section:has(> div > h2):has(> div > div > a[href^="/i/trending/"])
 x.com##section:has(> ul[data-fleetline-rows] > li > a[href^="/i/broadcasts/"])
 ! 「Xでライブ放送する」欄のスペースを見出しごと非表示
 x.com##section:has(> ul[data-fleetline-rows] > li > a[href^="/i/spaces/"])
-! XのGrok・チャットの起動ドックおよび関連ボタンに関する表示調整
+
+! Grokとチャットの起動ドック・関連ボタン
 ! Grokの起動アイコンを含むドックを非表示
 x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-icon="icon-logo-grok"])
 ! チャットの起動アイコンを含むドックを非表示
@@ -569,7 +604,8 @@ x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-i
 x.com##button[aria-label="Grok"]:has([data-icon="icon-logo-grok"])
 ! ツールバーの「画像を生成」ボタンを、その項目ごと非表示
 x.com##[data-truncated-item]:has(> button[aria-label="画像を生成"] [data-icon="icon-logo-grok"])
-! Xのおすすめコミュニティ紹介欄に関する表示調整
+
+! おすすめコミュニティ
 ! 「新しいコミュニティを見つける」欄を非表示（「さらに表示」が相対URL）
 x.com##div:has(> div > div > h2):has(> a[href="/i/communities/suggested"])
 ! 「新しいコミュニティを見つける」欄を非表示（「さらに表示」が絶対URL）
