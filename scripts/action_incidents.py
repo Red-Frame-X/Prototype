@@ -6,6 +6,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import zipfile
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -27,19 +28,44 @@ PATTERNS = {
 }
 
 
+def prevention(r):
+    if r["result"] == "timed_out":
+        return "最も時間がかかった処理を計測し、外部通信の待ち時間と再試行回数に上限を設けます。"
+    return {
+        "利用制限": "重複するAPI呼び出しをまとめ、利用上限の回復時刻まで再送を控えます。",
+        "認証・権限": "失敗した操作の必要権限と実行イベントを照合し、開始時に権限不足を検出します。",
+        "通信・外部応答": "外部サービスの稼働状況を確認し、一時障害時の読み取りだけを回数限定で再試行します。",
+        "依存関係": "失敗時の依存関係を再現し、固定したバージョンで新規環境からの導入を検証します。",
+        "構文": "失敗したファイルの構文検査を変更時に実行し、同じ誤りを事前に検出します。",
+        "Lint・Test": "失敗した入力と期待結果を回帰テストに残し、修正前後で同じ検査を実行します。",
+        "Git競合": "書き込み直前に対象Branchの先端を照合し、更新があれば最新状態から再計算します。",
+    }.get(r["category"], "失敗Stepの再現条件を記録し、原因の特定後に同じ条件で再発を検出する検査を追加します。")
+
+
 def api(path, data=None, method="POST", raw=False):
     cmd = ["gh", "api", f"repos/{REPO}/{path}"]
     if data is not None:
         cmd += ["--method", method, "--input", "-"]
     result = subprocess.run(cmd, input=json.dumps(data).encode() if data else None,
                             capture_output=True, timeout=60)
+    # 一時的な応答の読み取りだけを1回再試行する。投稿の自動再送はしない。
+    if data is None and result.returncode and re.search(rb"\(HTTP 50[234]\)", result.stderr):
+        time.sleep(2)
+        result = subprocess.run(cmd, capture_output=True, timeout=60)
+        if not result.returncode:
+            print("GitHub APIの一時障害から読み取りが復旧しました。")
     if result.returncode:
         # エラー応答には署名付きURLが含まれる場合がある。
         status = re.search(rb"HTTP (\d{3})", result.stderr)
         raise RuntimeError("GitHub API失敗 " + (status[1].decode() if status else "応答不明"))
     if raw == "archive":
         return result.stdout
-    return result.stdout.decode(errors="replace") if raw else json.loads(result.stdout)
+    if raw:
+        return result.stdout.decode(errors="replace")
+    response = json.loads(result.stdout)
+    if data and any(response.get(k) != data[k] for k in ("body", "state") if k in data):
+        raise RuntimeError("GitHubの応答と送信内容が一致しません。再送前にIssueを確認してください。")
+    return response
 
 
 def pages(path, key=None):
@@ -200,16 +226,17 @@ def reconcile(r, apply=False):
                 api(path, {"state": "open"}, "PATCH")
             change = "同じCommit" if r["sha"] in (history or [body])[-1] else "別のCommit"
             note = f"再発（{len(history) + 2}回目、前回と{change}）を調査中です。"
-            api(path + "/comments", {"body": f"{event}\n{note}\n" + summary(r)})
+            api(path + "/comments", {"body": f"{event}\n{note}\n{summary(r)}\n### 再発防止案\n{prevention(r)}"})
         return f"再発 #{number}"
     title = f"{r['name']} ({r['workflow']}) の障害（{r['result']}・{r['category']}）"
     body = (f"{marker}\n{event}\n### 発生概要\n{summary(r)}\n"
             "### 原因調査\n分類は調査の手掛かりです。根本原因は未確認です。\n"
-            "### 修正方針\n失敗Stepと直前の正常なCommitとの差分、外部障害を確認してください。\n"
-            "### 再発防止策\n原因の特定後に回帰テストの要否を判断します。\n"
+            "### 修正方針\n失敗Stepと直前の正常なCommitとの差分、外部障害を調査し、確認できた原因と修正結果をこのIssueに追記してください。\n"
+            f"### 再発防止策\n原因の確認後に検討する案です。{prevention(r)}\n"
             "### 対応状況\n調査中です。自動修復は未実施です。")
     if apply:
         api("issues", {"title": title, "body": body, "labels": ["help wanted"]})
+        return "投稿確認済み"
     return "新規候補"
 
 
