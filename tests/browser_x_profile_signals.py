@@ -28,7 +28,10 @@ def run():
         page.evaluate("""() => {
           window.GM_getValue = () => 4;
           window.GM_setValue = (_, n) => window.saved = n;
-          window.GM_registerMenuCommand = (_, fn) => window.menu = fn;
+          window.GM_registerMenuCommand = (name, fn) => {
+            if (name.includes('危険度')) window.limitMenu = fn;
+            else window.menu = fn;
+          };
           window.GM_addValueChangeListener = (_, fn) => window.changed = fn;
           window.prompt = () => '6';
         }""")
@@ -106,7 +109,8 @@ def run():
             }""", tab)
             page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))")
             assert bar.count() == 1, tab
-            assert bar.locator('a').get_attribute('href') == '/search?q=from%3AOther%20-filter%3Aretweets'
+            assert "総ポスト数（リポスト除く）：取得不可" in bar.inner_text()
+            assert bar.locator('a').count() == 0
             assert average.text_content() == "1日平均 約120.00件/日"
         page.evaluate("history.pushState({}, '', '/visitor/media')")
         bar.wait_for(state="detached", timeout=3000)
@@ -133,7 +137,91 @@ def run():
                                    arg=expected, timeout=3000)
         page.evaluate("document.querySelector('#total').textContent = '1,2 posts'")
         average.wait_for(state="detached", timeout=3000)
-        assert bar.locator('a').count() == 1
+        assert bar.locator('a').count() == 0
+        page.set_default_timeout(3000)
+        page.emulate_media(color_scheme="dark")
+        page.evaluate("""() => {
+          window.batch = rows => {
+            document.querySelector('section')?.remove();
+            const list = document.createElement('section');
+            document.querySelector('main').append(list);
+            for (const [id, body, extra = '', user = 'visitor', day = 9] of rows) {
+              const row = document.createElement('article');
+              row.dataset.href = '/' + user + '/status/' + id;
+              row.innerHTML = `<a href="${row.dataset.href}"><time datetime="2026-04-${String(day).padStart(2,'0')}"></time></a>
+                <div lang="ja"></div>${extra}`;
+              row.querySelector('div').textContent = body;
+              list.append(row);
+            }
+          };
+          batch([]);
+        }""")
+        assert bar.locator("button").count() == 0
+        title = bar.locator("summary")
+        title.wait_for()
+        assert "データ不足" in title.inner_text()
+        title.press("Enter")
+
+        def batch(rows, expected):
+            page.evaluate("rows => batch(rows)", rows)
+            page.wait_for_function("""n => document.querySelector('[data-rfx-signals] summary')
+                ?.textContent.includes('参考値・対象' + n + '件')""", arg=expected)
+
+        neutral = [[i, "その意見には反対です"] for i in range(1, 6)]
+        batch(neutral + [
+            [1, neutral[0][1], '<span data-testid="socialContext">固定</span>'],
+            [6, "お前は無能", "", "elsewhere"],
+            [7, "お前は無能", '<span data-testid="socialContext">Reposted</span>'],
+            [8, "お前は無能", '<span data-testid="promotedIndicator"></span>'],
+            [9, "お前は無能", '<span data-testid="recommendation"></span>'],
+            [10, "引用への反論", '<div role="link"><div lang="ja">殺すぞ</div></div>'],
+            [11, "", "<video></video>"],
+            [12, "ニュース：殺すぞ"], [13, "「殺すぞ」と言われた"], [14, "冗談だよ、殺すぞ"],
+        ], 6)
+        assert "0%" in title.inner_text() and "10/100" in bar.inner_text()
+        assert "文脈保留 3" in bar.inner_text() and bar.locator("a").count() == 0
+        batch([[15, "@abc ＢＡＤ バ・カ バカ"]], 7)
+        assert "25%" in title.inner_text() and bar.locator("a").count() == 1
+        batch([[16, "@abc バ\u200bカ", "", "visitor", 1], [17, "@abc バ〇"]], 9)
+        assert "同一宛先最多 3" in bar.inner_text() and "検出期間（日） 8" in bar.inner_text()
+        batch([[18, "I'll kill you"], [19, "you i.d.i.o.t"]], 11)
+        assert "重大表現" in title.inner_text() and bar.locator("a").count() == 5
+        assert bar.locator("a").last.get_attribute("href") == "/visitor/status/19"
+        batch([[i, "通常"] for i in range(20, 150)], 96)
+        assert "100/100" in bar.inner_text()
+        page.evaluate("window.prompt = () => '0'; limitMenu()")
+        title.wait_for(state="detached")
+        page.evaluate("batch([])")
+        page.evaluate("window.prompt = () => '50'; limitMenu()")
+        batch([[1, "被害報告：殺すぞ"]], 0)
+        page.get_by_text("判定保留", exact=False).wait_for()
+        severe = [[i, "@abc 殺すぞ", "", "visitor", i] for i in range(1, 10)]
+        batch(severe, 9)
+        assert "100%" in title.inner_text()
+        page.evaluate("history.pushState({}, '', '/next')")
+        bar.wait_for(state="detached")
+        page.evaluate("""() => {
+          batch([]);
+          document.querySelector('a[href="/visitor/photo"]').href = '/next/photo';
+          document.querySelector('a[href="/visitor/following"]').href = '/next/following';
+        }""")
+        bar.wait_for()
+        assert "危険度：データ不足" in bar.inner_text()
+        assert "0/50" in bar.inner_text()
+        page.emulate_media(color_scheme="light")
+        page.goto("https://x.com/demo")
+        page.evaluate("""() => {
+          document.documentElement.lang = 'en';
+          document.querySelector('main').innerHTML = '<a href="/demo/about">Joined January 2020</a>' +
+            Array.from({length: 5}, (_, i) => `<article><a href="/demo/status/${i}">
+              <time datetime="2020-08-12"></time></a><div data-testid="tweetText">I disagree</div></article>`).join('');
+          window.GM_getValue = (_, fallback) => fallback;
+          window.GM_setValue = window.GM_registerMenuCommand = window.GM_addValueChangeListener = () => {};
+        }""")
+        page.add_script_tag(path=str(SCRIPT))
+        title.wait_for()
+        assert "Risk: 0% (Few signals)" in title.inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         assert not errors, errors
         browser.close()
 
