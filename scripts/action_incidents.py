@@ -1,10 +1,12 @@
 """main上の監視コードだけを使い、公開用データを読み取りJobで限定する。"""
 import hashlib
+import io
 import json
 import os
 import re
 import subprocess
 import sys
+import zipfile
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -20,7 +22,7 @@ PATTERNS = {
     "通信・外部応答": r"ECONNRESET|HTTP (502|503|504)|connection timed out",
     "依存関係": r"no matching distribution|ERESOLVE|ModuleNotFoundError",
     "構文": r"SyntaxError|Invalid workflow file",
-    "Lint・Test": r"AssertionError|FAILED \(failures|markdownlint|AGLint",
+    "Lint・Test": r"FAIL: test_|AssertionError|FAILED \(failures|markdownlint|AGLint",
     "Git競合": r"non-fast-forward|CONFLICT \(",
 }
 
@@ -35,6 +37,8 @@ def api(path, data=None, method="POST", raw=False):
         # エラー応答には署名付きURLが含まれる場合がある。
         status = re.search(rb"HTTP (\d{3})", result.stderr)
         raise RuntimeError("GitHub API失敗 " + (status[1].decode() if status else "応答不明"))
+    if raw == "archive":
+        return result.stdout
     return result.stdout.decode(errors="replace") if raw else json.loads(result.stdout)
 
 
@@ -49,9 +53,28 @@ def pages(path, key=None):
     raise RuntimeError("ページ上限のため確認未完了")
 
 
+def attempt_log(rid, attempt, name):
+    # ファイルは展開せず、同じ実行回にある単一のJobログだけを読む。
+    if not name or "/" in name or "\\" in name:
+        return ""
+    data = api(f"actions/runs/{rid}/attempts/{attempt}/logs", raw="archive")
+    limit = 16 * 1024 * 1024
+    if len(data) > limit:
+        return ""
+    with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        matches = [entry for entry in archive.infolist()
+                   if re.fullmatch(r"[0-9]+_" + re.escape(name) + r"\.txt", entry.filename)]
+        if len(matches) != 1 or matches[0].file_size > limit:
+            return ""
+        return archive.read(matches[0]).decode(errors="replace")
+
+
 def classify(log):
     errors = [line.split("##[error]", 1)[1] for line in log.splitlines()
               if "##[error]" in line and "Process completed with exit code" not in line]
+    if not errors:
+        errors = [line for line in log.splitlines()
+                  if re.search(r"^\S+Z (?:FAIL: test_|AssertionError: )", line)]
     message = errors[0] if errors else log[-1000:]
     message = re.sub(r"^\S+Z |/tmp/\S+|/actions/runs/\d+|\b[0-9a-f]{12,}\b",
                      "*", message, flags=re.M)
@@ -91,10 +114,16 @@ def inspect_run(run):
                 status = "取得済み" if log else "空"
             except (RuntimeError, subprocess.TimeoutExpired) as error:
                 status = str(error) if isinstance(error, RuntimeError) else "時間切れ"
+            if not log and status in {"空", "GitHub API失敗 応答不明"}:
+                try:
+                    log = attempt_log(rid, attempt, job["name"])
+                    status += " / " + ("実行ログで補完" if log else "補完対象なし")
+                except (RuntimeError, subprocess.TimeoutExpired, zipfile.BadZipFile, OSError):
+                    status += " / 実行ログ取得失敗"
         category, message = classify(log)
         result = job.get("conclusion", run["conclusion"])
         parts = [run["workflow_id"], job.get("name"), step.get("name"), result,
-                 category, message, status if log else rid]
+                 category, message, "取得済み" if log else rid]
         key = hashlib.sha256(json.dumps(parts).encode()).hexdigest()
         yield dict(key=key, workflow=run["workflow_id"], run=rid, attempt=attempt,
                    job=job.get("id", 0), step=step.get("number", 0), result=result,
