@@ -217,6 +217,49 @@ def run():
         bar.wait_for()
         assert "危険度：データ不足" in bar.inner_text()
         assert "0/50" in bar.inner_text()
+        # 日時リンクがない投稿、role=link の日時、行に data-href がない本文。
+        page.evaluate("""() => {
+          document.querySelector('main').insertAdjacentHTML('beforeend', `
+            <div role="article" data-href="/next/status/2000000000000000000">
+              <div lang="ja">通常</div>
+            </div>
+            <article data-href="/next/status/2?ref=test">
+              <a role="link" href="/Next/status/2"><time datetime="2026-01-01"></time></a>
+              <div data-testid="tweetText">通常</div>
+            </article>
+            <article><a href="/next/status/3"><time datetime="2026-01-02"></time></a>
+              <div lang="ja">通常</div>
+            </article>
+            <article data-href="/next/status/4">
+              <a href="/other/status/4"><time datetime="2026-01-01"></time></a>
+              <div lang="ja">殺すぞ</div>
+            </article>
+            <article data-href="/other/status/5">
+              <div role="link"><a href="/next/status/5"><time datetime="2026-01-01"></time></a>
+              <div lang="ja">殺すぞ</div></div>
+            </article>
+            <article data-href="/next/status/6"><time datetime="2026-01-01"></time>
+              <div lang="ja"><a role="link" href="/friend">@friend</a> 通常</div><blockquote><div lang="ja">殺すぞ</div></blockquote>
+            </article>`);
+        }""")
+        page.wait_for_function("document.querySelector('summary').textContent.includes('対象4件')")
+        assert "暫定" in title.inner_text() and "危険度：0%" in title.inner_text()
+        page.evaluate("""() => {
+          window.joined = document.querySelector('[data-testid=UserJoinDate]');
+          joined.remove();
+          const row = document.createElement('article');
+          row.dataset.href = '/next/status/7';
+          row.innerHTML = '<time datetime="2026-01-01"></time><div lang="ja">通常</div>';
+          document.querySelector('main').append(row);
+        }""")
+        bar.wait_for(state="detached")
+        page.wait_for_timeout(650)
+        page.evaluate("""() => {
+          document.querySelector('[data-href="/next/status/7"]').remove();
+          document.querySelector('main').append(joined);
+        }""")
+        title.wait_for()
+        assert "対象5件" in title.inner_text() and "暫定" not in title.inner_text()
         page.emulate_media(color_scheme="light")
         page.goto("https://x.com/demo")
         page.evaluate("""() => {
