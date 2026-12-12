@@ -16,7 +16,7 @@
 | [`gigazine-fill-article-grid.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/gigazine-fill-article-grid.user.js) | GIGAZINE | AdGuardユーザールールによる記事の非表示を補完し、次ページの記事で記事一覧の最後の行の空き枠を埋める |
 | [`x-auto-select-community-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-community-latest-sort.user.js) | 𝕏 | コミュニティの投稿一覧で新しい投稿を優先する並べ替えを自動選択 |
 | [`x-auto-select-following-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-following-latest-sort.user.js) | 𝕏 | 対象タイムラインで新しい投稿を優先する並べ替えを自動選択 |
-| [`x-profile-signals.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js) | 𝕏 | 勧誘に関連する語句と点数、1日平均のポスト数、本人の投稿件数と攻撃表現の傾向、動画付きポストの推定投稿日を表示する |
+| [`x-profile-signals.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js) | 𝕏 | 勧誘に関連する語句と点数、1日平均のポスト数、本人の投稿件数と攻撃表現の傾向を表示する |
 | [`youtube-description-auto-expander.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-description-auto-expander.user.js) | YouTube | 動画概要欄を自動展開 |
 | [`youtube-shelf-force-expand.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-shelf-force-expand.user.js) | YouTube | 対象シェルフを展開し、「もっと見る」操作を省略 |
 
@@ -47,13 +47,11 @@ Red-Frame-Xによる独立したUserScriptです。ライセンスは [CC0-1.0](
 
 判定は目安で、スパムであることを確定できません。誤判定や見逃しがあります。自動ブロックや通報、アカウント情報の外部送信は行いません。数値User IDを確認できないため、アカウント単位の永続的な除外やIDからの登録日推定は行いません。他のScriptの安全マークや設定は移行されません。
 
-### プロフィールとメディアタブの表示
+### プロフィールの表示
 
 自分や他の人のプロフィールを開くと、登録年月の下に総ポスト数、確認済みの投稿件数、危険度、1日平均のポスト数を表示します。危険度は画面で確認できた本人の投稿に含まれる攻撃表現の傾向を示す参考値です。一覧の勧誘の点数は使いません。
 
 平均はプロフィールの総ポスト数（「1.2万」「12K」などの概数を含む）を登録月の初日（UTC）からの経過日数で割った目安です。平均はリポストを差し引いていません。月初から31日未満の場合や、登録年月と総ポスト数を特定できない場合は平均を省略します。一覧から他の人のプロフィールを自動取得する通信は行いません。
-
-メディアタブでは、動画と投稿リンクを確認できたポストのIDから投稿日を推定し、ブラウザの現地日付で表示します。このIDから投稿者の登録日や動画の撮影日は分かりません。
 
 ### 危険度の読み方
 
