@@ -84,3 +84,38 @@ class ConverterSourceSafetyTests(unittest.TestCase):
     def test_non_basic_url_scoped_rule_is_active(self):
         rule = "[$url=||example.com/path*]##.ad"
         self.assertEqual(self.optimizer.get_rule_signature([rule]), [rule])
+
+    def test_unresolved_directives_never_publish_both_branches(self):
+        for directive in ("!#if false", "!#if env_firefox", "!#else", "!#endif",
+                          "!#include extra.txt", "!#unknown"):
+            lines = ["! title", "  " + directive, "||x.example^", "!#else",
+                     "@@||x.example^", "!#endif"]
+            with self.subTest(directive=directive), patch.object(self.optimizer, "fetch_source", return_value=lines):
+                with self.assertRaisesRegex(ValueError, "2行目.*!#"):
+                    self.optimizer.run()
+                self.assertEqual(self.output.read_bytes(), self.original)
+
+    def test_disabled_rule_change_is_recorded_without_active_changes(self):
+        lines = self.original.decode().splitlines() + ["example.org##+js(unknown, old)"]
+        with patch.object(self.optimizer, "fetch_source", return_value=lines):
+            self.optimizer.run()
+            lines[-1] = "example.org##+js(unknown, new)"
+            self.optimizer.run()
+        generated = self.output.read_text()
+        self.assertIn("! [未検証のスクリプトレット] " + lines[-1], generated)
+        self.assertNotIn("unknown, old", generated)
+
+    def test_escaped_commas_in_modifier_values_are_literal(self):
+        for prefix in ("", "@@"):
+            for value in (r"foo\,3p", r"foo\,cname", r"foo\,redirect-rule=x", r"foo\,"):
+                rule = prefix + "||example.org^$header=set-cookie:" + value
+                with self.subTest(rule=rule):
+                    self.assertEqual(self.optimizer.optimize_line(rule + ",1p"), rule + ",~third-party")
+            rule = prefix + r"||example.org^$header=x:foo\\"
+            self.assertEqual(self.optimizer.optimize_line(rule + ",3p"), rule + ",third-party")
+
+    def test_escaped_dollar_does_not_hide_real_modifier(self):
+        rule = r"@@||example.org^$3p,header=set-cookie:/foo\, bar\$/"
+        self.assertEqual(self.optimizer.optimize_line(rule), rule.replace("$3p,", "$third-party,"))
+        literal = r"||example.org/path\$3p"
+        self.assertEqual(self.optimizer.optimize_line(literal), literal)
