@@ -19,6 +19,15 @@ JOB = dict(name="test", id=56, conclusion="failure",
 
 
 class Incidents(unittest.TestCase):
+    def test_repository_and_child_endpoints(self):
+        with patch.object(subprocess, "run") as run:
+            run.return_value.returncode = 0
+            run.return_value.stdout = b'{"private": false}'
+            for path, suffix in [("", ""), ("issues", "/issues")]:
+                self.assertIs(monitor.api(path)["private"], False)
+                self.assertEqual(run.call_args.args[0],
+                                 ["gh", "api", f"repos/{monitor.REPO}{suffix}"])
+
     def report(self, log="##[error]AssertionError: /tmp/random"):
         with patch.object(monitor, "pages", return_value=[JOB]), patch.object(
                 monitor, "api", return_value=log):
