@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612121848
+! Version: 202612131930
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -602,6 +602,8 @@ x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-i
 x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-icon="icon-chat"])
 ! 「Grok」ボタンを非表示
 x.com##button[aria-label="Grok"]:has([data-icon="icon-logo-grok"])
+! Grokの「このポストを説明する」ボタンを非表示
+x.com##button[data-slot="xds-button"][aria-label="このポストを説明する"]
 ! ツールバーの「画像を生成」ボタンを、その項目ごと非表示
 x.com##[data-truncated-item]:has(> button[aria-label="画像を生成"] [data-icon="icon-logo-grok"])
 
