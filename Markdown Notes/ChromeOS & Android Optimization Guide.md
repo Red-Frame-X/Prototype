@@ -2367,15 +2367,15 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 **機能・対応の確認**
 
 * Managerでは対象アプリの選択、Downloaderによる元APKの取得、Patchの適用、生成APKのインストール / 保存を行えます。
-* 公式Patchには広告除去、Layout / Themeの変更、機能追加のほか、Package name変更や画面キャプチャ制限の解除などの汎用Patchがあります。利用できる機能は対象アプリとPatchごとに異なります（ [公式Patch README](https://gitlab.com/ReVanced/revanced-patches/-/blob/main/README.md) ）。
-* Patch sourceはReVanced API形式のJSONとして追加します。任意のRepository URLや別形式のBundleを、そのまま読み込めるとは限りません（ [Patch管理](https://github.com/ReVanced/revanced-manager/blob/main/docs/2_3_managing_patches.md) ）。
-* 公式Managerの要件はAndroid 8.0以上です。これはManager自体の要件で、改変対象アプリの対応AndroidやCPU要件とは別です（ [Prerequisites](https://github.com/ReVanced/revanced-manager/blob/main/docs/0_prerequisites.md) ）。
+* 公式Patchには広告除去、Layout / Themeの変更、機能追加のほか、Package name変更や画面キャプチャ制限の解除などの汎用Patchがあります。利用できる機能は対象アプリとPatchごとに異なります（[公式Patch README](https://gitlab.com/ReVanced/revanced-patches/-/blob/main/README.md)）。
+* Patch sourceはReVanced API形式のJSONとして追加します。任意のRepository URLや別形式のBundleを、そのまま読み込めるとは限りません（[Patch管理](https://github.com/ReVanced/revanced-manager/blob/main/docs/2_3_managing_patches.md)）。
+* 公式Managerの要件はAndroid 8.0以上です。これはManager自体の要件で、改変対象アプリの対応AndroidやCPU要件とは別です（[Prerequisites](https://github.com/ReVanced/revanced-manager/blob/main/docs/0_prerequisites.md)）。
 
 **導入の流れ**
 
 1. [公式Download](https://revanced.app/download) または公式ReleaseからManagerを入手します。
 2. `アプリ`から対象を選び、表示される対応Versionと元APKの取得方法を確認します。手元のAPKを使う場合も、改変済みAPKを元にしないでください。
-3. 初回は既定のPatch選択を使い、`パッチ`で処理してから`インストール`または`ファイルに保存`を選びます。手動選択など一部の操作はセーフガードで保護されています（ [公式手順](https://github.com/ReVanced/revanced-manager/blob/main/docs/2_1_patching.md) ）。
+3. 初回は既定のPatch選択を使い、`パッチ`で処理してから`インストール`または`ファイルに保存`を選びます。手動選択など一部の操作はセーフガードで保護されています（[公式手順](https://github.com/ReVanced/revanced-manager/blob/main/docs/2_1_patching.md)）。
 4. YouTubeなどでGmsCoreを要求された場合は、適用したPatchに合う配布元と設定を確認します。 [ReVanced GmsCore](https://github.com/ReVanced/GmsCore) はManagerとは別のアプリです。
 
 * **更新・バックアップ**：Managerは`設定 > 更新`で確認。再Patch前に`インポート & エクスポート`でPatch選択・Option・署名鍵を保存します。 [更新](https://github.com/ReVanced/revanced-manager/blob/main/docs/2_5_updating.md) / [設定](https://github.com/ReVanced/revanced-manager/blob/main/docs/2_6_settings.md)
@@ -2403,7 +2403,7 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 
 **機能・対応の確認**
 
-* YouTubeでは広告除去、SponsorBlock、低評価表示、Shortsなどの表示調整、再生速度・画質・スワイプ操作などを提供します。YouTube MusicやRedditにも、それぞれのPatchがあります（ [公式機能紹介](https://morphe.software/) ）。
+* YouTubeでは広告除去、SponsorBlock、低評価表示、Shortsなどの表示調整、再生速度・画質・スワイプ操作などを提供します。YouTube MusicやRedditにも、それぞれのPatchがあります（[公式機能紹介](https://morphe.software/)）。
 * `Simple mode`は既定の構成で進める方式、`エキスパート モード`は個別Patch・Option・実験的なVersionなどを選ぶ方式です。
 * **対応機能**：Split APK、追加Patch source、ソースごとの`プレリリース版のパッチを使用`、`一括パッチ`、署名鍵のインポート / エクスポート。
 * **Installer**：標準AndroidやShizukuなど。Root環境でRoot mountを使う場合は対応Versionの元アプリをインストールし、Patch前に方式を選びます。変更は元APKに重ねます。 [Manager README](https://github.com/MorpheApp/morphe-manager/blob/v2.10.2/README.md) / [導入方式の違い](https://github.com/MorpheApp/morphe-manager/blob/v2.10.2/docs/installers.md#root-mount-in-detail)
@@ -2414,8 +2414,8 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 
 1. 公式サイトからManagerを入手し、初回はSimple modeで標準の対象アプリを選びます。
 2. 案内に従って対応する元APKを用意し、Patchを適用して生成APKをインストールします。処理は端末内で行われます。
-3. 個別設定や追加sourceが必要ならエキスパート モードを使い、Bundleの配布元と対応Versionを確認します（ [公式ガイド一覧](https://github.com/MorpheApp/morphe-manager/blob/main/docs/README.md) ）。
-4. GmsCoreが必要な構成では、改変後のアプリから案内される公式Downloadを確認します。すべての対象アプリにGmsCoreが必要なわけではありません（ [FAQ](https://morphe.software/faq) ）。
+3. 個別設定や追加sourceが必要ならエキスパート モードを使い、Bundleの配布元と対応Versionを確認します（[公式ガイド一覧](https://github.com/MorpheApp/morphe-manager/blob/main/docs/README.md)）。
+4. GmsCoreが必要な構成では、改変後のアプリから案内される公式Downloadを確認します。すべての対象アプリにGmsCoreが必要なわけではありません（[FAQ](https://morphe.software/faq)）。
 
 **更新・バックアップ**
 
@@ -2430,7 +2430,7 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 
 * **実行方式**： [Morphe Patcher](https://github.com/MorpheApp/morphe-patcher) はReVanced Patcherを基盤とし、Managerと [Morphe Desktop](https://github.com/MorpheApp/morphe-desktop) から利用されます。Reseamと同じEngineではありません。Manager / PatcherはGPLv3とSection 7の追加条件を掲げているため、再配布・派生版では個別のLICENSE・NOTICEを確認します。
 * **追加方法**：追加sourceは`ソース > +`からGitHub / GitLab Repository、BundleのJSON metadata、またはローカルの`.mpp`を登録します。Remote sourceの自動更新と違い、Local sourceは新しいファイルを手動指定して更新します。
-* **競合対策**：Community patchesはMorphe側で審査・検証済みという意味ではありません。同じアプリに複数sourceのPatchを混ぜると競合し得るため、最初は一つに絞ります（ [source管理](https://github.com/MorpheApp/morphe-manager/blob/main/docs/patch-sources.md) ）。
+* **競合対策**：Community patchesはMorphe側で審査・検証済みという意味ではありません。同じアプリに複数sourceのPatchを混ぜると競合し得るため、最初は一つに絞ります（[source管理](https://github.com/MorpheApp/morphe-manager/blob/main/docs/patch-sources.md)）。
 
 **移行・署名鍵の注意**
 
@@ -2494,7 +2494,7 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 
 **不具合・Redditの参照方法**
 
-* **ログと報告先**：Runtime・Bundle・元APK・選択Patch・Installerをログに残します。読み込み失敗時は拡張子、APIとRuntimeの組み合わせ、ManagerのVersionを確認。読み込み・署名・インストールの問題は [UPM Issues](https://github.com/Jman-Github/Universal-Patch-Manager/issues) （ [旧URV Issues URL](https://github.com/Jman-Github/Universal-ReVanced-Manager/issues) も転送）、適用後の症状はBundle開発元の既存報告を調べます。
+* **ログと報告先**：Runtime・Bundle・元APK・選択Patch・Installerをログに残します。読み込み失敗時は拡張子、APIとRuntimeの組み合わせ、ManagerのVersionを確認。読み込み・署名・インストールの問題は [UPM Issues](https://github.com/Jman-Github/Universal-Patch-Manager/issues) （[旧URV Issues URL](https://github.com/Jman-Github/Universal-ReVanced-Manager/issues) も転送）、適用後の症状はBundle開発元の既存報告を調べます。
 * **コミュニティ**： [r/MorpheAppの互換性に関する議論](https://www.reddit.com/r/MorpheApp/comments/1qb9boe/can_i_use_revanced_patches_within_morphe_manager/) にはURV対応が予定段階の情報もあります。 [Manager更新告知のコメント](https://www.reddit.com/r/MorpheApp/comments/1s0fw2j/meet_the_latest_manager_update/) ともども現行READMEと照合します。旧URV・UPMのREADMEはTelegram / Discordを案内しており、公式Subredditは未確認です。
 
 **Runtime・追加source・配布先**
@@ -2504,7 +2504,7 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 * **v2.1.0**：Morphe・Reseam・ReVanced v21・ReVanced v22の4系統がすべて別配布になりました。共有サポートは初回に自動取得します。 [v2.1.0 Release Notes](https://github.com/Jman-Github/Universal-Patch-Manager/releases/tag/v2.1.0) / [Runtime Pluginの仕様](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.1.0/docs/runtimes/README.md)
 * **実行環境**：Reseamと32ビットx86はARTを使います。 [v2.1.0 README](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.1.0/README.md)
 * **更新**：新規追加したRuntimeは既定で自動更新が有効です。Channel `Latest` には互換性のあるPre-releaseも含まれます。
-* **信頼性**：Runtime PluginやDownloaderも追加コードなので、入手元・署名者の信頼・更新Channelを確認します。古いAPI向けBundleが同じ拡張子だから使えるとは限りません（ [公式README](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.0.0/README.md) ）。
+* **信頼性**：Runtime PluginやDownloaderも追加コードなので、入手元・署名者の信頼・更新Channelを確認します。古いAPI向けBundleが同じ拡張子だから使えるとは限りません（[公式README](https://github.com/Jman-Github/Universal-Patch-Manager/blob/v2.0.0/README.md)）。
 * **検索**：開発元の [Patch Bundle Registry](https://github.com/Jman-Github/Patch-Bundle-Registry) と [検索サイト](https://patch-bundles.jmancentral.com/) は追加先を探す資料で、UPM内のDiscoveryにも使われます。旧 [Bundle Catalog](https://github.com/Jman-Github/ReVanced-Patch-Bundles) URLは現行Registryへ転送されます。
 * **保守・License**：Catalogから追加したPatchの保守元、対応アプリ、Option、報告先はBundleごとに確認します。UPMのGPLv3が追加BundleやPluginにも適用されるとは限りません。
 
@@ -2518,14 +2518,14 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 4. URV内部に保存したファイルやAndroidのファイルアクセス権限はJSONでは移りません。必要に応じて背景、Local Bundle、元APK、Option用ファイルを選び直します。**インポートした内容と署名鍵を確認するまで旧URVを削除しないでください。**
 
 * **UPM用Plugin**：Runtime PluginはUPM用を使います。ReVanced v21 / v22のPackage nameは`app.universal.patch.manager.revanced.v21.runtime` / `app.universal.patch.manager.revanced.v22.runtime`です。
-* **外部連携**：旧Runtimeの識別情報を設定から認識できることと、旧名前空間向けPluginをそのまま実行できることは別です。外部自動化・連携も旧ManagerのPackage nameや名前空間を使っていないか確認します（ [改称Commit](https://github.com/Jman-Github/Universal-Patch-Manager/commit/995ae1c9f85c45dcf479c049381085e95e9b652f) ）。
+* **外部連携**：旧Runtimeの識別情報を設定から認識できることと、旧名前空間向けPluginをそのまま実行できることは別です。外部自動化・連携も旧ManagerのPackage nameや名前空間を使っていないか確認します（[改称Commit](https://github.com/Jman-Github/Universal-Patch-Manager/commit/995ae1c9f85c45dcf479c049381085e95e9b652f)）。
 * **署名の確認**：他Managerからの移行時もKeystoreの互換性と生成APKのPackage name・署名を照合します。Signature metadataの複製では元アプリの秘密鍵や正規署名は取得できません。インストール元をGoogle Playに設定しても正規署名は復元されません。
 
 ### Reseam：Rust製エンジンとAndroid・Windows・Linux対応
 
 * **公式サイト・開発元**： [Reseam 公式](https://reseam.app/) / [開発元（Forgejo）](https://git.reseam.app/reseam) / [GitHub mirror](https://github.com/Reseam)
 * **開発背景**：コミュニティのPatchを端末上で適用します。公式サイトによると元ReVanced開発者が参加し、RedditのAMAではReVancedをForkせず新規に構築したと説明しています。
-* **AMAの参加者情報**：AMAでは関係者のGitHubとしてAunali321、Ushie、alexandreteles（afterSt0rm）、madkarmaaが紹介されています。これは参加者全員の名簿や、他プロジェクトの現行体制を示すものではありません（ [公式サイト](https://reseam.app/) / [開発チームのAMA](https://www.reddit.com/r/Piracy/comments/1xb5ys8/reseam_a_new_android_app_patcher_from_most_of_the/) ）。
+* **AMAの参加者情報**：AMAでは関係者のGitHubとしてAunali321、Ushie、alexandreteles（afterSt0rm）、madkarmaaが紹介されています。これは参加者全員の名簿や、他プロジェクトの現行体制を示すものではありません（[公式サイト](https://reseam.app/) / [開発チームのAMA](https://www.reddit.com/r/Piracy/comments/1xb5ys8/reseam_a_new_android_app_patcher_from_most_of_the/)）。
 * **開発への貢献**：Aunali321氏のManagerへの貢献には、 [アプリごとにダウンロード元を選ぶ機能](https://github.com/Reseam/manager/commit/ce3001c4a94f4808e692d5b27997ae9a42c5cc5e) と [日本語リソースの追加](https://github.com/Reseam/manager/commit/63d6c41b6d007d74b7e2cbb0056887e58996b218) があります。 [ManagerのREADME](https://github.com/Reseam/manager) ではAGPL-3.0-or-laterと第7条の追加条件を案内しています。
 
 * **Engine**：Manager・CLI・ブラウザ版で共通です。APK解析・DEX編集・署名はRust、PatchはKotlinで実装。ReVanced Patchの直接互換性は前提にできません。 [エンジンREADME](https://github.com/Reseam/reseam/blob/main/README.md)
@@ -2539,13 +2539,13 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 
 **Reseamの導入・更新時の確認**
 
-1. [公式Download](https://reseam.app/download/) から端末のABIに合うManagerを取得します。Googleアカウントでログインする対象アプリには、同ページで案内されるGmsCoreも確認します。YouTubeの`GmsCore サポート`では`GmsCore のベンダー`の既定値が`app.reseam`なので、別系統のGmsCoreを使う場合は設定との一致を確認します（ [パッチ一覧](https://reseam.app/patches/) ）。
-2. Managerで対象アプリ・対応する元APK・必要なパッチとオプションを選び、適用後に生成されたアプリをインストールします。公式は元アプリとの共存を案内していますが、個別パッチのPackage name設定も確認してください。元アプリの設定・データが自動移行されるとは扱いません（ [公式の概要](https://github.com/Reseam) / [Manager README](https://github.com/Reseam/manager/blob/main/README.md) ）。
+1. [公式Download](https://reseam.app/download/) から端末のABIに合うManagerを取得します。Googleアカウントでログインする対象アプリには、同ページで案内されるGmsCoreも確認します。YouTubeの`GmsCore サポート`では`GmsCore のベンダー`の既定値が`app.reseam`なので、別系統のGmsCoreを使う場合は設定との一致を確認します（[パッチ一覧](https://reseam.app/patches/)）。
+2. Managerで対象アプリ・対応する元APK・必要なパッチとオプションを選び、適用後に生成されたアプリをインストールします。公式は元アプリとの共存を案内していますが、個別パッチのPackage name設定も確認してください。元アプリの設定・データが自動移行されるとは扱いません（[公式の概要](https://github.com/Reseam) / [Manager README](https://github.com/Reseam/manager/blob/main/README.md)）。
 3. ManagerとBrowser patcherはそれぞれ初回の署名鍵を再利用します。経路を変えるときは鍵とPackage nameを照合します。鍵を失うと上書きできません。署名競合時はアンインストールを判断する前に必要なデータを保存してください。 [署名の説明](https://reseam.app/docs/authoring/how_patching_works/)
 
 * **端末要件**：Androidの最小要件とABIは利用する版の配布案内で確認します。Split構成の生成物を `.apks` として別のInstallerに渡す場合の確認例は [ビルド設定](https://github.com/Reseam/manager/blob/v1.6.0/gradle/libs.versions.toml) / [v1.6.0 Release Notes](https://github.com/Reseam/manager/releases/tag/v1.6.0) です。
-* **日本語UI**：Managerの共通UIの既定の文字列は`values/strings.xml`にあり、v1.6.0にも日本語用の`values-ja/strings.xml`があります。パッチ適用後の各アプリの翻訳状況とは区別します（ [Managerの文字列リソース](https://github.com/Reseam/manager/tree/v1.6.0/composeApp/src/commonMain/composeResources/values-ja) ）。
-* **Chromebook**：Android x86_64版にはChromebook向けの配布案内もありますが、本ガイドではAndroid実機・ChromeOSでの導入や各機能の動作Testは行っていません（ [公式Download](https://reseam.app/download/) ）。
+* **日本語UI**：Managerの共通UIの既定の文字列は`values/strings.xml`にあり、v1.6.0にも日本語用の`values-ja/strings.xml`があります。パッチ適用後の各アプリの翻訳状況とは区別します（[Managerの文字列リソース](https://github.com/Reseam/manager/tree/v1.6.0/composeApp/src/commonMain/composeResources/values-ja)）。
+* **Chromebook**：Android x86_64版にはChromebook向けの配布案内もありますが、本ガイドではAndroid実機・ChromeOSでの導入や各機能の動作Testは行っていません（[公式Download](https://reseam.app/download/)）。
 
 **更新情報・Redditの補足**
 
@@ -2605,14 +2605,14 @@ Morphe Patches v2.5.0では、`Spoof video streams`と`PoToken provider`の2系�
 
 **Spoof video streamsの主なクライアント**
 
-v2.5.0のクライアント選択用リソースには、`Android Studio`、`Android VR`、`Android VR Downgraded`、`Android VR Experimental`、`Mobile Web`、`TV`、`TV Simply`、`visionOS`、`visionOS Experimental`、`Web`があります。利用中のVersionで表示される選択肢を確認してください（ [arrays.xml](https://github.com/MorpheApp/morphe-patches/blob/v2.5.0/patches/src/main/resources/addresources/values/youtube/arrays.xml) ）。
+v2.5.0のクライアント選択用リソースには、`Android Studio`、`Android VR`、`Android VR Downgraded`、`Android VR Experimental`、`Mobile Web`、`TV`、`TV Simply`、`visionOS`、`visionOS Experimental`、`Web`があります。利用中のVersionで表示される選択肢を確認してください（[arrays.xml](https://github.com/MorpheApp/morphe-patches/blob/v2.5.0/patches/src/main/resources/addresources/values/youtube/arrays.xml)）。
 
 **再生トラブル時の確認**
 
 * **症状**：約1分での停止、無限バッファリング、画質選択不可だけではSpoof / PoTokenが原因とは断定できません。
 * **確認順**：Morphe Patchesを更新し、通常動画・Shorts・ライブ配信・シーク・必要な画質を個別に確認します。公式Issueでは更新のほか、Spoofクライアントの変更や必要に応じたPoToken providerの利用も案内しています。 [Issue #327](https://github.com/MorpheApp/morphe-patches/issues/327)
 
-> **注意**：YouTube側のPoTokenや再生制限は短期間で変更される可能性があります。古いReVanced / RVXの回避策をそのまま適用せず、Morpheの最新Release・Issue・ソースコードを確認してください。Android VRのVisitor Dataに起因する過去の再生問題（ [Issue #2283](https://github.com/MorpheApp/morphe-patches/issues/2283) ）はClosedで、現在の実装にはVisitor ID更新処理が含まれています。
+> **注意**：YouTube側のPoTokenや再生制限は短期間で変更される可能性があります。古いReVanced / RVXの回避策をそのまま適用せず、Morpheの最新Release・Issue・ソースコードを確認してください。Android VRのVisitor Dataに起因する過去の再生問題（[Issue #2283](https://github.com/MorpheApp/morphe-patches/issues/2283)）はClosedで、現在の実装にはVisitor ID更新処理が含まれています。
 
 * [YouTube 利用規約](https://www.youtube.com/t/terms) / [ヘルプページ](https://support.google.com/youtube/answer/14129599?hl=ja&ref_topic=15848873&sjid=5246634321435162902-NC) / [GIGAZINE記事](https://gigazine.net/news/20240416-youtube-ad-blocker-crackdown-third-party-apps/)
 
