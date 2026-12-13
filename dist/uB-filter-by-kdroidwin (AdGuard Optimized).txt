@@ -1,6 +1,6 @@
 ! Title: uB-filter-by-kdroidwin (AdGuard Optimized)
 ! Description: 詐欺・悪質アフィリエイトサイト向けブロックリスト。
-! Version: 202612130318
+! Version: 202612131057
 ! Syntax: AdGuard
 ! Expires: 12 hours
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -58,10 +58,14 @@
 /^https?:\/\/([^\/]+\.)?ur\d{3}\.jp\//
 /^https?:\/\/1link\.jp\/gofile[a-zA-Z0-9]*/$document
 /^https?:\/\/1link\.jp\/tiktok[a-zA-Z0-9]*/$document
-/^https?:\/\/[^.\/]+\.pages\.dev\/\?PubID=\d{1,10}&SubID=[^&]+&Camp=\d{1,10}&Browser=edge&clid=/$document
+/^https?:\/\/[^.\/]+\.pages\.dev\/\?PubID=\d{1,7}&SubID=[^&]+&Camp=\d{1,10}&Browser=edge&clid=/$document
+/^https?:\/\/[^.\/]+\.pages\.dev\/\?PubID=\d{8,10}&SubID=[^&]+&Camp=\d{1,10}&Browser=edge&clid=/$document
 /^https?:\/\/[^\/]*\.cloudfree\.jp\/hitomi-doujin-raw\/d_\d{6}.*$/$document
-! aglint-disable-next-line invalid-modifiers
-/^https?:\/\/[^\/]*pay(?:[^\/]*\.com[?#][^\/]*\d[^\/]*\d[^\/]*\d|[^\/]*\d[^\/]*\.com[?#][^\/]*\d[^\/]*\d|[^\/]*\d[^\/]*\d[^\/]*\.com[?#][^\/]*\d|[^\/]*\d[^\/]*\d[^\/]*\d[^\/]*\.com(?:[/?#]|$))/
+/^https?:\/\/[^\/]*pay[^\/]*\.com[?#][^\/]*\d[^\/]*\d[^\/]*\d/
+/^https?:\/\/[^\/]*pay[^\/]*\d[^\/]*\.com[?#][^\/]*\d[^\/]*\d/
+/^https?:\/\/[^\/]*pay[^\/]*\d[^\/]*\d[^\/]*\.com[?#][^\/]*\d/
+/^https?:\/\/[^\/]*pay[^\/]*\d[^\/]*\d[^\/]*\d[^\/]*\.com[\/?#]/
+/^https?:\/\/[^\/]*pay[^\/]*\d[^\/]*\d[^\/]*\d[^\/]*\.com$/
 /^https?:\/\/[a-z0-9]{20,}\.[a-z0-9.-]*\.cn\//$document
 /^https?:\/\/[a-z0-9]{25,}\.[a-z0-9.-]*\.br\//$document
 /^https?:\/\/[a-z0-9]{25,}\.[a-z0-9.-]*\.online\//$document

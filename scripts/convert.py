@@ -231,7 +231,21 @@ class AdGuardOptimizer:
         return False
 
     @staticmethod
-    def _rewrite_re2_safe_lookahead(pattern_str: str) -> str:
+    def _pay_patterns() -> List[str]:
+        """DNRの式ごとのサイズ制約に合わせ、終端一致も独立した式にする。"""
+        prefix = r'^https?:\/\/[^\/]*pay'
+        alternatives = []
+        for before in range(4):
+            host = r'[^\/]*\d' * before + r'[^\/]*\.com'
+            if before == 3:
+                alternatives.extend((prefix + host + r'[\/?#]', prefix + host + '$'))
+            else:
+                tail = r'[?#]' + r'[^\/]*\d' * (3 - before)
+                alternatives.append(prefix + host + tail)
+        return alternatives
+
+    @classmethod
+    def _rewrite_re2_safe_lookahead(cls, pattern_str: str) -> str:
         """既知のURLルールの一致集合を維持してRE2互換形へ変換する。
 
         数字3個はホストだけでなく、スラッシュ以前のクエリーや
@@ -243,15 +257,20 @@ class AdGuardOptimizer:
         ending = r'[^\/]*\.com(?:[\/?#]|$)'
         if pattern_str != prefix + lookahead + ending:
             return pattern_str
-        alternatives = []
-        for before in range(4):
-            host = r'[^\/]*\d' * before + r'[^\/]*\.com'
-            if before == 3:
-                tail = r'(?:[/?#]|$)'
-            else:
-                tail = r'[?#]' + r'[^\/]*\d' * (3 - before)
-            alternatives.append(host + tail)
-        return prefix + '(?:' + '|'.join(alternatives) + ')'
+        return '|'.join(cls._pay_patterns())
+
+    @classmethod
+    def _expand_dnr_rule(cls, rule: str) -> List[str]:
+        """既知の2件だけを分割する。例外や別の修飾子には適用しない。"""
+        if rule.startswith(r'/^https?:\/\/[^\/]*pay'):
+            patterns = cls._pay_patterns()
+            if rule == '/' + '|'.join(patterns) + '/':
+                return [f'/{pattern}/' for pattern in patterns]
+        pages = (r'/^https?:\/\/[^.\/]+\.pages\.dev\/\?PubID=\d{1,10}'
+                 r'&SubID=[^&]+&Camp=\d{1,10}&Browser=edge&clid=/$document')
+        if rule == pages:
+            return [rule.replace('{1,10}', bounds, 1) for bounds in ('{1,7}', '{8,10}')]
+        return [rule]
 
     def optimize_line(self, line: str) -> Optional[str]:
         original_line = line.strip()
@@ -327,37 +346,42 @@ class AdGuardOptimizer:
                     if '$' not in line[:-1]:
                         return line
 
-                parts = line.rsplit('$', 1)
-                if len(parts) != 2:
+                boundary = line.rfind('$')
+                while boundary >= 0 and self._count_consecutive_backslashes(line, boundary) % 2:
+                    boundary = line.rfind('$', 0, boundary)
+                if boundary < 0:
                     return line
-                rule, modifiers_str = parts
+                rule, modifiers_str = line[:boundary], line[boundary + 1:]
 
                 if not modifiers_str:
                     return f"{rule}$"
 
-            if re.search(r'(?:^|,)~?redirect-rule(?:=|,|$)', modifiers_str):
-                return f"! [MV3未対応の修飾子: redirect-rule] {original_line}"
+            # 値内のエスケープされたカンマは修飾子の境界ではない。
+            if r'\,' in modifiers_str:
+                parts = []
+                start = 0
+                for idx, char in enumerate(modifiers_str):
+                    if char == ',' and self._count_consecutive_backslashes(modifiers_str, idx) % 2 == 0:
+                        parts.append(modifiers_str[start:idx])
+                        start = idx + 1
+                parts.append(modifiers_str[start:])
+            else:
+                parts = self.re_multi_commas.split(modifiers_str)
 
-            if re.search(r'(?:^|,)~?cname(?:=|,|$)', modifiers_str):
-                return f"! [MV3未対応の修飾子: cname] {original_line}"
-            # 単独で値のない未変換の修飾子には、カンマ整理も置換も不要。
-            if (modifiers_str and ',' not in modifiers_str and '=' not in modifiers_str
-                    and modifiers_str not in self.modifier_replacements):
-                return line
-            modifiers_str = modifiers_str.strip(',')
-            modifiers_str = self.re_multi_commas.sub(',', modifiers_str)
+            converted = []
+            for part in parts:
+                if not part:
+                    continue
+                name, separator, value = part.partition('=')
+                modifier = name.removeprefix('~')
+                if modifier in ('redirect-rule', 'cname'):
+                    return f"! [MV3未対応の修飾子: {modifier}] {original_line}"
+                # 単独で値のない未変換の修飾子には、カンマ整理も置換も不要。
+                if len(parts) == 1 and not separator and name not in self.modifier_replacements:
+                    return line
+                converted.append(self.modifier_replacements.get(name, name) + separator + value)
 
-            if not modifiers_str:
-                return rule
-
-            for ubo_mod, adg_mod in self.modifier_replacements.items():
-                modifiers_str = re.sub(
-                    rf'(?:^|,){re.escape(ubo_mod)}(?=,|=|$)',
-                    lambda m: m.group(0).replace(ubo_mod, adg_mod),
-                    modifiers_str
-                )
-
-            return f"{rule}${modifiers_str}"
+            return f"{rule}${','.join(converted)}" if converted else rule
 
         return line
 
@@ -373,7 +397,9 @@ class AdGuardOptimizer:
         stats = {"converted": 0, "bypassed": 0, "commented": 0}
         optimized_lines: List[str] = []
 
-        for line in lines:
+        for number, line in enumerate(lines, 1):
+            if line.lstrip().startswith('!#'):
+                raise ValueError(f"{number}行目の未評価の指令により生成を中止しました: {line.strip()}")
             optimized = self.optimize_line(line)
             if optimized is None:
                 continue
@@ -382,7 +408,7 @@ class AdGuardOptimizer:
             if (regex_data and not regex_data[2]
                     and self._contains_embedded_end_anchor(regex_data[1][1:-1])):
                 optimized_lines.append('! aglint-disable-next-line invalid-modifiers')
-            optimized_lines.append(optimized)
+            optimized_lines.extend(self._expand_dnr_rule(optimized))
 
             if optimized != line and not optimized.startswith('! ['):
                 stats["converted"] += 1
@@ -420,7 +446,13 @@ class AdGuardOptimizer:
                 )
 
             metadata_matches = all(line in existing_lines[:12] for line in expected_metadata)
-            if new_signature == existing_signature and metadata_matches:
+            # 有効行が同じでも非対応理由や対象ルール、Lint指令は変わり得る。
+            annotations = ('! [', '! aglint-')
+            annotations_match = (
+                [line for line in existing_lines if line.startswith(annotations)]
+                == [line for line in optimized_lines if line.startswith(annotations)]
+            )
+            if new_signature == existing_signature and metadata_matches and annotations_match:
                 print("変更なし: ルール本体と固定Metadataに差分がないため、ファイルの更新をスキップしました。")
                 return
 

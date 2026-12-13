@@ -84,3 +84,75 @@ class ConverterSourceSafetyTests(unittest.TestCase):
     def test_non_basic_url_scoped_rule_is_active(self):
         rule = "[$url=||example.com/path*]##.ad"
         self.assertEqual(self.optimizer.get_rule_signature([rule]), [rule])
+
+    def test_unresolved_directives_never_publish_both_branches(self):
+        for directive in ("!#if false", "!#if env_firefox", "!#else", "!#endif",
+                          "!#include extra.txt", "!#unknown"):
+            lines = ["! title", "  " + directive, "||x.example^", "!#else",
+                     "@@||x.example^", "!#endif"]
+            with self.subTest(directive=directive), patch.object(self.optimizer, "fetch_source", return_value=lines):
+                with self.assertRaisesRegex(ValueError, "2行目.*!#"):
+                    self.optimizer.run()
+                self.assertEqual(self.output.read_bytes(), self.original)
+
+    def test_disabled_rule_change_is_recorded_without_active_changes(self):
+        lines = self.original.decode().splitlines() + ["example.org##+js(unknown, old)"]
+        with patch.object(self.optimizer, "fetch_source", return_value=lines):
+            self.optimizer.run()
+            lines[-1] = "example.org##+js(unknown, new)"
+            self.optimizer.run()
+        generated = self.output.read_text()
+        self.assertIn("! [未検証のスクリプトレット] " + lines[-1], generated)
+        self.assertNotIn("unknown, old", generated)
+
+    def test_escaped_commas_in_modifier_values_are_literal(self):
+        for prefix in ("", "@@"):
+            for value in (r"foo\,3p", r"foo\,cname", r"foo\,redirect-rule=x", r"foo\,"):
+                rule = prefix + "||example.org^$header=set-cookie:" + value
+                with self.subTest(rule=rule):
+                    self.assertEqual(self.optimizer.optimize_line(rule + ",1p"), rule + ",~third-party")
+            rule = prefix + r"||example.org^$header=x:foo\\"
+            self.assertEqual(self.optimizer.optimize_line(rule + ",3p"), rule + ",third-party")
+
+    def test_escaped_dollar_does_not_hide_real_modifier(self):
+        rule = r"@@||example.org^$3p,header=set-cookie:/foo\, bar\$/"
+        self.assertEqual(self.optimizer.optimize_line(rule), rule.replace("$3p,", "$third-party,"))
+        literal = r"||example.org/path\$3p"
+        self.assertEqual(self.optimizer.optimize_line(literal), literal)
+
+    def test_generated_dnr_patterns_preserve_url_and_resource_scope(self):
+        import re
+
+        pay = r"/^https?:\/\/[^\/]*pay(?=[^\/]*\d[^\/]*\d[^\/]*\d)[^\/]*\.com(?:[/?#]|$)/"
+        pages = (r"/^https?:\/\/[^./]+\.pages\.dev\/\?PubID=\d{1,10}"
+                 r"&SubID=[^&]+&Camp=\d{1,10}&Browser=edge&clid=/$document")
+        self.output = Path(self.temp.name) / "split.txt"
+        with patch("scripts.convert.OUTPUT_FILE", str(self.output)), patch.object(
+            self.optimizer, "fetch_source", return_value=[pay, pages]
+        ):
+            self.optimizer.run()
+        output = self.output.read_text()
+        self.assertNotIn("aglint-disable", output)
+        rules = self.optimizer.get_rule_signature(output.splitlines())
+        self.assertEqual(len(rules), 7)
+        self.assertTrue(all(rule.endswith("/") and "$)" not in rule for rule in rules[:5]))
+        self.assertTrue(all(rule.endswith("/$document") for rule in rules[5:]))
+        for rule in rules:
+            self.assertEqual(self.optimizer.optimize_line(rule), rule)
+        for source, group, urls in (
+            (pay, rules[:5], [
+                f"https://pay{digits}.com{separator}{suffix}"
+                for digits in ("", "1", "12", "123", "1234")
+                for separator in ("", "/", "?", "#", ".")
+                for suffix in ("", "1", "12", "123", "1/23")
+            ]),
+            (pages, rules[5:], [
+                f"https://x.pages.dev/?PubID={'1' * n}&SubID=x&Camp={'2' * m}&Browser=edge&clid="
+                for n in range(12) for m in range(12)
+            ]),
+        ):
+            original = re.compile(source[1:source.rindex("/")])
+            patterns = [re.compile(rule[1:rule.rindex("/")]) for rule in group]
+            for url in urls:
+                with self.subTest(url=url):
+                    self.assertEqual(bool(original.search(url)), any(p.search(url) for p in patterns))
