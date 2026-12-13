@@ -156,3 +156,20 @@ class ConverterSourceSafetyTests(unittest.TestCase):
             for url in urls:
                 with self.subTest(url=url):
                     self.assertEqual(bool(original.search(url)), any(p.search(url) for p in patterns))
+
+    def test_document_exceptions_keep_upstream_scope_without_reinsertion(self):
+        # Issue #584 で確認した入力。上流から消えた例外を固定で追加しない。
+        exceptions = [
+            "@@://pyrofork.*.top^$doc",
+            "@@||esta.cbp.dhs.gov$document",
+            "@@||smbc-card.com^$document",
+            "@@||www.mcafee.com/blogs^$document",
+        ]
+        controls = ["||third.example^$script", "@@||other.example^$image"]
+        output = Path(self.temp.name) / "exceptions.txt"
+        for lines in (controls + exceptions, controls):
+            with self.subTest(lines=lines), patch("scripts.convert.OUTPUT_FILE", str(output)), patch.object(
+                self.optimizer, "fetch_source", return_value=lines
+            ):
+                self.optimizer.run()
+                self.assertEqual(self.optimizer.get_rule_signature(output.read_text().splitlines()), lines)
