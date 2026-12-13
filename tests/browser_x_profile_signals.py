@@ -250,6 +250,15 @@ def run():
             ("全員で荒らせ", "61%"),
             ("@abc 本名を晒すぞ", "73%"),
             ("@abc バカ 高額案件、詳細はDM", "59%"),
+            ("高額バイト、テレグラムで応募", "54%"),
+            ("高額案件\n詳細はDM", "危険度：0%"),
+            ("即日即金、Signalに連絡", "54%"),
+            ("@abc バカにしないで", "文脈確認が必要"),
+            ("高額案件、詳細はＤ Ｍ", "54%"),
+            ("高額案件、詳細はDM、応募するな", "文脈確認が必要"),
+            ("注意喚起。お前を殺すぞ", "危険度：80%"),
+            ("注意喚起。お前を殺すぞと脅された", "文脈確認が必要"),
+            ("あなたも高額案件、詳細はDM you", "54%"),
             ("高額案件" * 1250, "0%"),
         ]:
             verdict(text, result)
@@ -326,6 +335,19 @@ def run():
         }""")
         title.wait_for()
         assert "対象5件" in title.inner_text() and "暫定" not in title.inner_text()
+        page.evaluate("""() => {
+          const main = document.querySelector('main');
+          for (let id = 101; id <= 105; id++)
+            main.insertAdjacentHTML('beforeend', `<article><a href="/next/status/${id}">
+              <time datetime="2020-01-01"></time></a><div lang="ja"></div></article>`);
+        }""")
+        page.wait_for_function("document.querySelector('summary').textContent.includes('暫定')")
+        page.evaluate("""() => {
+          for (const field of [...document.querySelectorAll('article div[lang]')].slice(-2))
+            field.textContent = 'お前を殴ってやる';
+        }""")
+        page.wait_for_function("document.querySelector('summary').textContent.includes('対象7件／検出2件')")
+        assert "暫定" not in title.inner_text()
         page.emulate_media(color_scheme="light")
         page.goto("https://x.com/demo")
         page.evaluate("""() => {

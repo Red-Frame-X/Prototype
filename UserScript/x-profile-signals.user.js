@@ -2,7 +2,7 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612130406
+// @version      202612131201
 // @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで1日平均のポスト数と画面で確認できた本人の投稿件数や攻撃表現・勧誘の傾向を示します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
@@ -296,9 +296,9 @@
   // 同じ文で誘いと要求が近接した場合だけ採用。単独の求人や連絡先は加点しない。
   const offers = [
     [.7, label('求人と連絡誘導', 'Recruitment and contact'),
-      /(?:ホワイト案件|ホワイトな高額案件|高額案件|即日即金)[^。!?]{0,32}?(?:DMください|詳細はDM|DMで応募|(?:テレグラム|シグナル|Telegram|Signal)で連絡)/iu],
+      /(?:ホワイト案件|ホワイトな高額案件|高額案件|即日即金|高額バイト|ホワイトバイト)[^。!?\r\n]{0,32}?(?:DMください|詳細はDM|DMで応募|(?:テレグラム|シグナル|Telegram|Signal)(?:で応募|[でに]連絡))/iu],
     [.8, label('配布と送金要求', 'Giveaway and payment request'),
-      /(?:当選確定|現金配布|お金配りますよ)[^。!?]{0,32}?(?:受取手数料を送金|解除手数料を送金)/iu],
+      /(?:当選確定|現金配布|お金配りますよ)[^。!?\r\n]{0,32}?(?:受取手数料を送金|解除手数料を送金)/iu],
   ];
   const uncertain = /報道|ニュース|事件|被害|言われ|言っていた|と脅さ|って脅さ|と書かれ|と送られ|と届い|と叫ばれ|と言うのは|つもりはない|わけがない|わけでは|と言った|と言われた|と書いて|なんて言うな|脅された|通報|注意喚起|やめて|やめろ|反対|許さ|禁止|批判|抗議|解説|教材|研究|ゲーム|小説|映画|冗談|皮肉|自分は|私は|と言われ|と言うな|ではない|じゃない|とは思わ|なんて言|ミーム|そんなこと|[「『“"]|\b(?:news|reported|threatened|told me|received|quoted|said|would never|he wrote|she wrote|called me|game|fiction|joke|sarcasm|meme|never|not|stop|don['’]t|i am(?! going to kill you)|i'm)\b/iu;
   function detect(text, handle) {
@@ -306,31 +306,36 @@
     const mention = clean.match(/^\s*@(\w{1,15})\b/u)?.[1].toLowerCase();
     const target = mention === handle ? null : mention;
     const body = clean.replace(/\bi[._ -]?d[._ -]?i[._ -]?o[._ -]?t\b/giu, 'idiot')
-      .replace(/@\w+/gu, ' ').replace(/([ぁ-ヿ一-龯])[\s・._-]+(?=[ぁ-ヿ一-龯])/gu, '$1');
+      .replace(/@\w+/gu, ' ').replace(/([ぁ-ヿ一-龯])[ \t・._-]+(?=[ぁ-ヿ一-龯])/gu, '$1');
     const matches = [];
+    const invitation = body.replace(/D[ \t]{1,3}M/giu, 'DM');
     for (const [weight, category, pattern] of conduct) {
       const term = body.match(pattern)?.[0];
       if (term) matches.push({ weight, category, term });
     }
     const attackCount = matches.length;
     for (const [weight, category, pattern] of offers) {
-      const term = body.match(pattern)?.[0];
+      const term = invitation.match(pattern)?.[0];
       if (term) matches.push({ weight, category, term });
     }
     if (!matches.length) return {};
     // 引用や被害報告は検出数に含めず、リンクから文脈を確認できるようにする。
     const directed = !!target || /お前|てめえ|あんた|貴様|\byou(?:'re)?\b/iu.test(body);
     const candidates = matches;
-    if (uncertain.test(body) || mention === handle ||
+    // 冒頭の注意書きだけで、独立した直接の脅しまで保留しない。
+    const context = directed && matches[0].weight >= .9 ?
+      body.replace(/^\s*注意喚起[。!]\s*(?=お前|てめえ|貴様)/u, '') : body;
+    if (uncertain.test(context) || /(?:バカ|ばか|アホ)にしないで|(?:殺すぞ|死ねよ)と(?:書く|言う)のは/u.test(body) || mention === handle ||
         /(?:殺すぞ|晒すぞ|殴ってやる|死ねよ)(?:と|って)(?:書くな|言わないで|送るな|言われ|言うな)|(?:バカ|アホ|クズ)なのは(?:私|僕|俺)/u.test(body)) {
       return { held: true, candidates };
     }
     const start = !directed && matches[0].weight < .8 ? attackCount : 0;
     const warned = matches.length > attackCount &&
-      (caution.test(body) || /注意|応募しない|送金しない|と届く|という投稿|に気をつけ/u.test(body));
+      (caution.test(body) || /注意|応募しない|応募するな|連絡しない|送金しない|送金するな|と届く|という投稿|に気をつけ/u.test(body));
     const end = warned ? attackCount : matches.length;
     if (start === end) return { held: true, candidates };
-    return { matches: matches.slice(start, end), target, directed };
+    // 勧誘のみの場合、本文の二人称だけでは特定の宛先を確認できない。
+    return { matches: matches.slice(start, end), target, directed: start < attackCount ? directed : !!target };
   }
 
   const article = 'article,[role=article]';
@@ -425,7 +430,7 @@
     sample = undefined;
   }
   function collect(main, handle) {
-    if (sample?.handle !== handle) sample = { handle, rows: new Map(), revision: 0 };
+    if (sample?.handle !== handle) sample = { handle, rows: new Map(), cache: new WeakMap(), revision: 0 };
     if (!limit || sample.error) return sample;
     // 同じ画面で連続する更新をまとめ、末尾の変更も拾う。
     if (performance.now() < sample.nextScan) {
@@ -440,10 +445,11 @@
     sample.nextScan = performance.now() + 250;
     try {
       for (const row of main.querySelectorAll(article)) {
-        const post = readPost(row, handle);
+        const post = sample.cache.get(row) || readPost(row, handle);
         if (!post) continue;
         const old = sample.rows.get(post.id);
         if (!old && sample.rows.size >= limit) continue;
+        sample.cache.set(row, post);
         if (old && old.text === post.text && old.date === post.date) continue;
         if (post.text) Object.assign(post, detect(post.text, handle));
         sample.rows.set(post.id, post);
@@ -492,13 +498,17 @@
       display: 'inline-block', padding: '.1em .65em', borderRadius: '1em', fontWeight: 'bold',
       backgroundColor: background, color: foreground,
     });
-    const provisional = posts.length > 0 && (posts.length < policy.regular || held >= posts.length || data.error);
+    const reason = data.error ? note :
+      posts.length < policy.regular ? label('対象が5件未満', 'Fewer than five assessed') :
+      all.length - posts.length >= posts.length ? label('対象外が半数以上', 'At least half excluded') : '';
+    const provisional = posts.length > 0 && !!reason;
     const verdict = note || (hits.length ? level : label('攻撃表現・勧誘の検出なし', 'No flagged expressions'));
     title.append((provisional ? label(' 暫定', ' Provisional') : '') + label('（', ' (') + verdict + label('）', ')') +
       label('　参考値・対象', ' · Sample: ') + posts.length + label('件', '') +
       label('／検出', ' · Flagged: ') + hits.length + label('件', '') + (hits.some(p => p.matches[0].weight >= .9) ?
         label('　重大表現候補あり', ' · Severe expression detected') : ''));
     const line = text => add(details, 'div', text);
+    if (provisional) line(label('暫定の理由：', 'Provisional reason: ') + reason);
     line(label('閲覧した範囲の参考値。人格・将来の行動の予測や安全の保証ではありません。',
       'Local sample only. Not a prediction, character assessment or guarantee of safety.'));
     line(label('先着順・全履歴未取得。文脈保留 ', 'First seen, partial history. Ambiguous: ') + held +
@@ -652,6 +662,7 @@
     }
   });
   const observer = new MutationObserver(records => {
+    let changed = false;
     for (const record of records) {
       const element = record.target.nodeType === Node.ELEMENT_NODE ? record.target : record.target.parentElement;
       if (element?.closest(own)) continue;
@@ -659,10 +670,19 @@
           [...record.addedNodes].every(node => node.matches?.(own))) continue;
       if (element?.closest('main') || record.target === document.body ||
           [...record.addedNodes, ...record.removedNodes].some(node => node.matches?.('main') || node.querySelector?.('main'))) {
-        schedule();
-        break;
+        changed = true;
+        // 同一バッチ内の全変更を反映。行の移動や祖先の変更時は再照合する。
+        if (!sample) break;
+        const row = element?.closest(article);
+        if (row && !row.parentElement?.closest(article) &&
+            ![...record.addedNodes].some(node => node.matches?.(article) || node.querySelector?.(article))) {
+          sample.cache.delete(row);
+        } else if (record.type === 'childList' &&
+            [...record.addedNodes, ...record.removedNodes].every(node => node.matches?.(own))) continue;
+        else sample.cache = new WeakMap();
       }
     }
+    if (changed) schedule();
   });
   observer.observe(document.body, {
     childList: true, subtree: true, characterData: true, attributes: true,
