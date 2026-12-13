@@ -58,7 +58,7 @@ UserScriptの日本語表示名は`@name:ja`に定義しています。更新時
 
 `gigazine-fill-article-grid.user.js`はViolentmonkey向けに作成した個人用UserScriptです。
 
-既にチャットで提示されたScriptを登録している場合、重複実行を避けるため、そのScriptを本ファイルの内容で置き換えます。`@name`と`@namespace`はチャットで提示された値を維持しています。更新先URLは本Repositoryのmainを参照します。
+Violentmonkeyに登録済みのUserScriptで、`@name`が`GIGAZINE 記事の空き枠補充`、`@namespace`が`local.gigazine`の場合は、重複実行を避けるため、登録済みの内容を`gigazine-fill-article-grid.user.js`の内容で置き換えてください。更新先URLは本Repositoryのmainを参照します。
 
 #### 記事の除外と空き枠の補充
 
