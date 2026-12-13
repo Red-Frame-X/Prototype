@@ -9,6 +9,21 @@
 > - 誤ブロックやサイトの表示・動作不良が発生する可能性があるため、利用環境での確認が必要です。
 > - 上流プロジェクトおよびAdGuardの公式配布物ではなく、内容の正確性・完全性・最新性も保証していません。
 
+## ページ全体に影響する例外ルール
+
+[Issue #584](https://github.com/Red-Frame-X/Prototype/issues/584) で確認した次の4件は、ページの誤ブロックを避けるため、上流の指定をそのまま保持しています。
+
+```text
+@@://pyrofork.*.top^$doc
+@@||esta.cbp.dhs.gov$document
+@@||smbc-card.com^$document
+@@||www.mcafee.com/blogs^$document
+```
+
+[uBlock Origin](https://github.com/gorhill/uBlock/wiki/Static-filter-syntax#not-supported) では、これらの例外はページへの移動を妨げる strict blocking を解除します。 [AdGuard](https://adguard.com/kb/general/ad-filtering/create-own-filters/#document-modifier) では、一致するページ全体のフィルタリングが解除され、第三者のScriptなども許可される場合があります。
+
+上流の更新で対象が変わることがあります。現在の対象は生成フィルタで確認してください。例外を見直す際は、ページを開けるかどうかと、ページ内の第三者リクエストがブロックされるかどうかを分けて確認します。
+
 ## ファイル
 
 | 項目 | 主な内容 | 参照先 |
