@@ -43,7 +43,7 @@ def prevention(r):
 
 
 def api(path, data=None, method="POST", raw=False):
-    cmd = ["gh", "api", f"repos/{REPO}/{path}"]
+    cmd = ["gh", "api", f"repos/{REPO}/{path}" if path else f"repos/{REPO}"]
     if data is not None:
         cmd += ["--method", method, "--input", "-"]
     result = subprocess.run(cmd, input=json.dumps(data).encode() if data else None,
