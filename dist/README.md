@@ -103,7 +103,6 @@ AdGuard Browser Extension MV3では、v5.4.1系でMV3のカスタムフィルタ
 
 - 原典：[Kdroidwin/uB-filter-by-kdroidwin](https://github.com/Kdroidwin/uB-filter-by-kdroidwin)
 - セキュリティポリシー：[上流プロジェクトへの報告方法](https://github.com/Kdroidwin/uB-filter-by-kdroidwin?tab=security-ov-file)
-- 変換版：[uB-filter-by-kdroidwin (AdGuard Optimized).txt](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/dist/uB-filter-by-kdroidwin%20%28AdGuard%20Optimized%29.txt)
 - ライセンス：[GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html)
 
 第三者由来ファイルのライセンスと、このRepository内の独自部分の扱いは [`LICENSES.md`](../LICENSES.md) に記録しています。
