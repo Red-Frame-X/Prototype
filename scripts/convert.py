@@ -231,7 +231,21 @@ class AdGuardOptimizer:
         return False
 
     @staticmethod
-    def _rewrite_re2_safe_lookahead(pattern_str: str) -> str:
+    def _pay_patterns() -> List[str]:
+        """DNRの式ごとのサイズ制約に合わせ、終端一致も独立した式にする。"""
+        prefix = r'^https?:\/\/[^\/]*pay'
+        alternatives = []
+        for before in range(4):
+            host = r'[^\/]*\d' * before + r'[^\/]*\.com'
+            if before == 3:
+                alternatives.extend((prefix + host + r'[\/?#]', prefix + host + '$'))
+            else:
+                tail = r'[?#]' + r'[^\/]*\d' * (3 - before)
+                alternatives.append(prefix + host + tail)
+        return alternatives
+
+    @classmethod
+    def _rewrite_re2_safe_lookahead(cls, pattern_str: str) -> str:
         """既知のURLルールの一致集合を維持してRE2互換形へ変換する。
 
         数字3個はホストだけでなく、スラッシュ以前のクエリーや
@@ -243,15 +257,20 @@ class AdGuardOptimizer:
         ending = r'[^\/]*\.com(?:[\/?#]|$)'
         if pattern_str != prefix + lookahead + ending:
             return pattern_str
-        alternatives = []
-        for before in range(4):
-            host = r'[^\/]*\d' * before + r'[^\/]*\.com'
-            if before == 3:
-                tail = r'(?:[/?#]|$)'
-            else:
-                tail = r'[?#]' + r'[^\/]*\d' * (3 - before)
-            alternatives.append(host + tail)
-        return prefix + '(?:' + '|'.join(alternatives) + ')'
+        return '|'.join(cls._pay_patterns())
+
+    @classmethod
+    def _expand_dnr_rule(cls, rule: str) -> List[str]:
+        """既知の2件だけを分割する。例外や別の修飾子には適用しない。"""
+        if rule.startswith(r'/^https?:\/\/[^\/]*pay'):
+            patterns = cls._pay_patterns()
+            if rule == '/' + '|'.join(patterns) + '/':
+                return [f'/{pattern}/' for pattern in patterns]
+        pages = (r'/^https?:\/\/[^.\/]+\.pages\.dev\/\?PubID=\d{1,10}'
+                 r'&SubID=[^&]+&Camp=\d{1,10}&Browser=edge&clid=/$document')
+        if rule == pages:
+            return [rule.replace('{1,10}', bounds, 1) for bounds in ('{1,7}', '{8,10}')]
+        return [rule]
 
     def optimize_line(self, line: str) -> Optional[str]:
         original_line = line.strip()
@@ -389,7 +408,7 @@ class AdGuardOptimizer:
             if (regex_data and not regex_data[2]
                     and self._contains_embedded_end_anchor(regex_data[1][1:-1])):
                 optimized_lines.append('! aglint-disable-next-line invalid-modifiers')
-            optimized_lines.append(optimized)
+            optimized_lines.extend(self._expand_dnr_rule(optimized))
 
             if optimized != line and not optimized.startswith('! ['):
                 stats["converted"] += 1
