@@ -173,3 +173,34 @@ class ConverterSourceSafetyTests(unittest.TestCase):
             ):
                 self.optimizer.run()
                 self.assertEqual(self.optimizer.get_rule_signature(output.read_text().splitlines()), lines)
+
+    def test_paths_and_regex_anchors_keep_modifier_scope(self):
+        for prefix in ("", "@@"):
+            for source, expected in (
+                ("/ads/banner.js$3p,~image", "/ads/banner.js$third-party,~image"),
+                ("/ads/banner.js$1p", "/ads/banner.js$~third-party"),
+                (r"/^ads/banner$/", r"/^ads\/banner$/"),
+                (r"||example.org^$3p,removeparam=/^id$/", r"||example.org^$third-party,removeparam=/^id$/"),
+                (r"/foo$/$3p,removeparam=/^id$/", r"/foo$/$third-party,removeparam=/^id$/"),
+            ):
+                with self.subTest(prefix=prefix, source=source):
+                    converted = self.optimizer.optimize_line(prefix + source)
+                    self.assertEqual(converted, prefix + expected)
+                    self.assertEqual(self.optimizer.optimize_line(converted), converted)
+
+    def test_error_pages_and_binary_data_use_fallback(self):
+        for body in (b"<!DOCTYPE html>\n<html>", b"\xef\xbb\xbf <HTML lang='en'>", b"bad\x00data"):
+            with self.subTest(body=body), patch(
+                "scripts.convert.urllib.request.urlopen",
+                side_effect=[response(body), response(b"\xef\xbb\xbf||valid.example^\r\n")],
+            ):
+                self.assertEqual(self.optimizer.fetch_source(), ["||valid.example^"])
+
+    def test_failed_publication_preserves_existing_bytes(self):
+        with patch.object(self.optimizer, "fetch_source", return_value=self.original.decode().splitlines()), patch(
+            "scripts.convert.os.replace", side_effect=OSError("publication failed")
+        ):
+            with self.assertRaisesRegex(OSError, "publication failed"):
+                self.optimizer.run()
+        self.assertEqual(self.output.read_bytes(), self.original)
+        self.assertEqual(list(self.output.parent.iterdir()), [self.output])
