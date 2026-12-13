@@ -14,6 +14,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional, Pattern, Tuple
@@ -123,7 +124,10 @@ class AdGuardOptimizer:
             try:
                 req = urllib.request.Request(url, headers=req_headers)
                 with urllib.request.urlopen(req, timeout=15) as res:
-                    lines = res.read().decode('utf-8-sig').splitlines()
+                    body = res.read().decode('utf-8-sig')
+                    if '\x00' in body or re.match(r'\s*<(?:!doctype\s+html|html)\b', body, re.I):
+                        raise ValueError("変換元にHTMLまたはNULを検出しました")
+                    lines = body.splitlines()
                     if not self.get_rule_signature(lines):
                         raise ValueError("変換元に有効ルールがありません")
                     return lines
@@ -153,6 +157,9 @@ class AdGuardOptimizer:
         idx = 1
         length = len(check_line)
         modifier_boundary = check_line.find('/$', 1)
+        # /ads/banner.js$3p のような通常のURLパターンは正規表現ではない。
+        if modifier_boundary < 0 and not check_line.endswith('/'):
+            return None
         in_character_class = False
         normalized_pattern: List[str] = ['/']
 
@@ -178,14 +185,14 @@ class AdGuardOptimizer:
 
                 # 正規表現中の候補となる `/` の直後が modifier 開始、行末、
                 # または正規表現として自然な終端である場合だけ区切りとみなす。
-                rest = check_line[idx + 1:]
-                if rest and not rest.startswith('$') and re.match(r'[|)$?*+\]}]', rest[0]):
-                    normalized_pattern.append('/')
+                if idx + 1 < length and check_line[idx + 1] != '$':
+                    following = check_line[idx + 1]
+                    normalized_pattern.append('/' if following in '|)?*+]}' else r'\/')
                     idx += 1
                     continue
 
                 normalized_pattern.append('/')
-                return prefix, ''.join(normalized_pattern), rest
+                return prefix, ''.join(normalized_pattern), check_line[idx + 1:]
             normalized_pattern.append(char)
             idx += 1
 
@@ -347,7 +354,10 @@ class AdGuardOptimizer:
                         return line
 
                 boundary = line.rfind('$')
-                while boundary >= 0 and self._count_consecutive_backslashes(line, boundary) % 2:
+                while boundary >= 0 and (
+                    self._count_consecutive_backslashes(line, boundary) % 2
+                    or line.startswith('$/', boundary)  # removeparam=/^id$/ の終端アンカー
+                ):
                     boundary = line.rfind('$', 0, boundary)
                 if boundary < 0:
                     return line
@@ -355,6 +365,12 @@ class AdGuardOptimizer:
 
                 if not modifiers_str:
                     return f"{rule}$"
+
+            # 単独で値のない未変換の修飾子には、カンマ整理も置換も不要。
+            if (modifiers_str and ',' not in modifiers_str and '=' not in modifiers_str
+                    and modifiers_str not in self.modifier_replacements
+                    and modifiers_str.removeprefix('~') not in ('redirect-rule', 'cname')):
+                return line
 
             # 値内のエスケープされたカンマは修飾子の境界ではない。
             if r'\,' in modifiers_str:
@@ -376,9 +392,6 @@ class AdGuardOptimizer:
                 modifier = name.removeprefix('~')
                 if modifier in ('redirect-rule', 'cname'):
                     return f"! [MV3未対応の修飾子: {modifier}] {original_line}"
-                # 単独で値のない未変換の修飾子には、カンマ整理も置換も不要。
-                if len(parts) == 1 and not separator and name not in self.modifier_replacements:
-                    return line
                 converted.append(self.modifier_replacements.get(name, name) + separator + value)
 
             return f"{rule}${','.join(converted)}" if converted else rule
@@ -387,9 +400,9 @@ class AdGuardOptimizer:
 
     def get_rule_signature(self, lines: List[str]) -> List[str]:
         return [
-            l.strip() for l in lines
-            if l.strip() and not l.strip().startswith('!')
-            and not re.fullmatch(r'\[Adblock(?: Plus)?(?: \d+(?:\.\d+)*)?\]', l.strip())
+            rule for rule in map(str.strip, lines)
+            if rule and not rule.startswith('!')
+            and not (rule.startswith('[Adblock') and re.fullmatch(r'\[Adblock(?: Plus)?(?: \d+(?:\.\d+)*)?\]', rule))
         ]
 
     def run(self) -> None:
@@ -404,7 +417,7 @@ class AdGuardOptimizer:
             if optimized is None:
                 continue
 
-            regex_data = self._parse_regex_rule(optimized)
+            regex_data = self._parse_regex_rule(optimized) if optimized.endswith('/') else None
             if (regex_data and not regex_data[2]
                     and self._contains_embedded_end_anchor(regex_data[1][1:-1])):
                 optimized_lines.append('! aglint-disable-next-line invalid-modifiers')
@@ -471,8 +484,12 @@ class AdGuardOptimizer:
         if output_dir and not os.path.exists(output_dir):
             os.makedirs(output_dir, exist_ok=True)
 
-        with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
-            f.write('\n'.join(header + optimized_lines) + '\n')
+        # 同じファイルシステムで書き込みとcloseが成功した後にだけ公開する。
+        with tempfile.TemporaryDirectory(dir=output_dir or '.') as staging:
+            candidate = os.path.join(staging, 'filter.txt')
+            with open(candidate, 'w', encoding='utf-8') as f:
+                f.write('\n'.join(header + optimized_lines) + '\n')
+            os.replace(candidate, OUTPUT_FILE)
 
         print(f"完了: {OUTPUT_FILE} (v{current_version})")
         print(f"統計: 変換 {stats['converted']} | パージ {stats['commented']} | パス {stats['bypassed']}")
