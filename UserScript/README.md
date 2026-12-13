@@ -1,6 +1,6 @@
 # UserScript
 
-𝕏・YouTube・GIGAZINEの表示・操作を自分の環境向けに調整するための個人用UserScriptと、その設定メモです。主な目的は、学習・検証の記録と、再設定時に参照できるバックアップを残すことです。
+𝕏・YouTube・GIGAZINEの表示や操作を自分の環境に合わせるための個人用UserScriptと設定メモです。学習・検証の記録や、再設定時のバックアップとして残しています。
 
 > [!IMPORTANT]
 > - このディレクトリは、一般向けのUserScriptの配布や導入方法の案内を目的としていません。
@@ -13,9 +13,9 @@
 
 | UserScript | 対象 | 主な内容 |
 | --- | --- | --- |
-| [`gigazine-fill-article-grid.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/gigazine-fill-article-grid.user.js) | GIGAZINE | AdGuardユーザールールによる記事の非表示を補完し、次ページの記事で記事一覧の最後の行の空き枠を埋める |
+| [`gigazine-fill-article-grid.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/gigazine-fill-article-grid.user.js) | GIGAZINE | AdGuardユーザールールなどで記事を非表示にした後、一覧の最終行の空きを次ページの記事で埋める |
 | [`x-auto-select-community-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-community-latest-sort.user.js) | 𝕏 | コミュニティの投稿一覧で新しい投稿を優先する並べ替えを自動選択 |
-| [`x-auto-select-following-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-following-latest-sort.user.js) | 𝕏 | 対象タイムラインで新しい投稿を優先する並べ替えを自動選択 |
+| [`x-auto-select-following-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-following-latest-sort.user.js) | 𝕏 | ホームで「フォロー中」を、並べ替えメニューで「最新」を自動選択 |
 | [`x-profile-signals.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js) | 𝕏 | 勧誘に関連する語句と点数、1日平均のポスト数、本人の投稿件数と攻撃表現・勧誘の傾向を表示する |
 | [`youtube-description-auto-expander.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-description-auto-expander.user.js) | YouTube | 動画概要欄を自動展開 |
 | [`youtube-shelf-force-expand.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-shelf-force-expand.user.js) | YouTube | 対象シェルフを展開し、「もっと見る」操作を省略 |
@@ -26,15 +26,17 @@
 
 ### 使用するUserScriptマネージャー
 
-ViolentmonkeyやTampermonkeyなど、UserScript Metadataを扱えるUserScriptマネージャーで使用しています。
+ViolentmonkeyやTampermonkeyなど、UserScriptのMetadataを扱えるマネージャーを使っています。
 
 UserScriptは対象ページ上でJavaScriptを実行するため、保存したUserScriptであっても内容と権限を確認し、必要なものだけを有効にします。
 
 ### Metadataと処理を照合する
 
-再設定時は`.user.js`の`@match` / `@include`、要求権限、`@updateURL`、`@downloadURL`などを確認してから有効化します。
+再設定時は、有効にする前に `.user.js` の実行条件、要求権限、更新先（`@updateURL` と `@downloadURL`）を確認します。
 
-`@match` や `@include` は実行対象のURL、 `@run-at` は実行を始める時期、 `@grant` は使用するUserScriptマネージャーのAPIを指定します。
+- `@match` / `@include` で実行対象のURLを指定します。
+- `@run-at` で実行開始のタイミングを指定します。
+- `@grant` で使用するUserScriptマネージャーのAPIを指定します。
 
 たとえばYouTubeのシェルフを展開するScriptでは、 `@run-at document-start` を指定し、 `GM_addStyle` でCSSを追加します。 `@grant none` のScriptも、ページ上の要素を読み取ったり変更したりできます。 [ViolentmonkeyのMetadata仕様](https://violentmonkey.github.io/api/metadata-block/)
 
@@ -42,9 +44,9 @@ UserScriptの日本語表示名は`@name:ja`に定義しています。更新時
 
 ### 更新と互換性
 
-`@updateURL`や`@downloadURL`を持つUserScriptの更新確認・更新方法は、使用するUserScriptマネージャーの実装と設定に従います。Metadataに更新先が指定されていること自体は、すべてのマネージャーで同じ周期・同じ方法で自動更新されることを意味しません。
+更新の確認方法や自動更新の周期・方法は、更新先を指定していてもUserScriptマネージャーの実装や設定によって異なります。
 
-𝕏・YouTube・GIGAZINEのDOM、属性、表示文言は予告なく変更されることがあり、サイト側の変更によってUserScriptが動作しなくなる可能性があります。
+𝕏・YouTube・GIGAZINEのDOM、属性、表示文言が予告なく変わると、UserScriptが動作しなくなることがあります。
 
 ### 動作確認と問題の切り分け
 
@@ -54,11 +56,13 @@ UserScriptの日本語表示名は`@name:ja`に定義しています。更新時
 
 ## UserScript別の利用メモ
 
-### GIGAZINEの利用メモ
+### Gigazine Fill Article Grid の利用メモ
 
-`gigazine-fill-article-grid.user.js`はViolentmonkey向けに作成した個人用UserScriptです。
+Gigazine Fill Article Gridの `@name` と `@name:ja` はどちらも `GIGAZINE 記事の空き枠補充`、`@namespace` は `local.gigazine` です。
 
-Violentmonkeyに登録済みのUserScriptで、`@name`が`GIGAZINE 記事の空き枠補充`、`@namespace`が`local.gigazine`の場合は、重複実行を避けるため、登録済みの内容を`gigazine-fill-article-grid.user.js`の内容で置き換えてください。更新先URLは本Repositoryのmainを参照します。
+同じ `@name` と `@namespace` のUserScriptを登録済みの場合は、重複実行を避けるため、新規に追加せず、登録済みの内容を `gigazine-fill-article-grid.user.js` の内容で置き換えてください。
+
+`@updateURL` と `@downloadURL` は、どちらも本Repositoryの `main` Branchにある同じファイルを参照します。
 
 #### 記事の除外と空き枠の補充
 
@@ -77,7 +81,7 @@ AdGuardで同じカテゴリーを非表示にしている場合も併用を想�
 
 #### 検証状況
 
-添付された保存HTMLの構造を基に作成しています。実サイトでの取得・表示とViolentmonkey上の動作は未確認です。
+添付された保存HTMLの構造を基に、Violentmonkey向けに作成しました。実サイトでの取得・表示とViolentmonkey上の動作は未確認です。
 
 ### X Profile Signals の利用メモ
 
@@ -112,7 +116,7 @@ Red-Frame-Xによる独立したUserScriptです。ライセンスは [CC0-1.0](
 
 ##### 総ポスト数と確認済み件数
 
-総ポスト数は X の見出しの値です。見出しが読めない場合は確認件数を下限として表示します。リポストを除く全期間の総数は画面から検証できないため、別に確認済み件数を表示します。
+総ポスト数には X の見出しの値を使い、読み取れない場合は確認済み件数を下限として表示します。画面からはリポストを除く全期間の総数を検証できないため、確認済み件数も別に表示します。
 
 確認済み件数は、閲覧中に投稿行のURLまたは日時リンクが本人と一致した投稿IDの数です。返信や引用の本人部分、メディア投稿を含みます。固定の重複、識別できたリポスト、広告、おすすめ、引用元は除外します。
 
@@ -120,7 +124,7 @@ Red-Frame-Xによる独立したUserScriptです。ライセンスは [CC0-1.0](
 
 ##### 1日平均のポスト数
 
-平均はプロフィールの総ポスト数（「1.2万」「12K」などの概数を含む）を登録月の初日（UTC）からの経過日数で割った目安です。平均はリポストを差し引いていません。月初から31日未満の場合や、登録年月と総ポスト数を特定できない場合は平均を省略します。
+総ポスト数（「1.2万」「12K」などの概数を含む）を登録月の初日（UTC）からの経過日数で割った目安です。リポストは差し引きません。登録月の初日から31日未満の場合や、登録年月または総ポスト数が不明な場合は表示しません。
 
 #### 危険度の読み方
 
@@ -146,7 +150,7 @@ Red-Frame-Xによる独立したUserScriptです。ライセンスは [CC0-1.0](
 
 1～4件は暫定表示です。文脈による除外数と本文未確認件数の合計が判定対象件数以上なら、判定できる本文がある場合も暫定表示です。本人の投稿や判定できる本文がない場合は理由を表示します。
 
-信頼度は暫定を除く判定可能な20件以上で中、それ以外は低という件数の目安です。
+信頼度は判定対象の件数に基づく目安です。暫定表示でなく、判定対象が20件以上なら「中」、それ以外は「低」です。
 
 ##### 攻撃表現と勧誘の重み
 
@@ -171,15 +175,16 @@ Violentmonkeyのメニュー「要確認のしきい値」でしきい値を1～
 
 初期設定では、本人の投稿を画面で確認した順に100件まで集計します。
 
-メニュー「危険度の表示設定・再集計」で50、100、200件を指定すると画面の内容から再集計し、0で危険度の集計を停止し、集計結果を消去します。総ポスト数と1日平均は取得できれば引き続き表示します。
+メニュー「危険度の表示設定・再集計」で確認件数を変更できます。
+
+- 50、100、200件のいずれかを選ぶと、画面の内容から再集計します。
+- 0を指定すると、危険度の集計を停止して結果を消去します。総ポスト数と1日平均は、取得できれば引き続き表示します。
 
 #### データの取得・処理とプライバシー
 
 同じプロフィール内のポスト、返信、リポスト、メディアの各タブ間で結果を引き継ぎ、別のページに移ると破棄します。投稿本文はメモリ内でのみ処理し、追加通信や自動スクロールはしません。
 
-一覧から他の人のプロフィールを自動取得する通信は行いません。
-
-自動ブロックや通報、アカウント情報の外部送信は行いません。
+一覧から他の人のプロフィールを自動取得する通信や、自動ブロック、通報、アカウント情報の外部送信は行いません。
 
 #### 判定の限界と注意事項
 
