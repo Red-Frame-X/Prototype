@@ -107,12 +107,18 @@
 
 ! x.com
 ! Web版𝕏のUI刷新に伴い、従来のルールを無効化して保存。
+
+! タイムラインのタブ
 ! ホーム上部の「おすすめ」タブを非表示
 ! x.com#?#div[role="presentation"]:has(> div[role="tab"] span:contains(/^おすすめ$/))
+
+! ポップアップ通信
 ! x.comから開かれるtwitter.undefinedドメインへのポップアップをブロック
 ! ||twitter.undefined^$popup,domain=x.com
 ! x.com上でURLに.phpを含むポップアップをブロック
 ! ||x.com/*.php*$popup,domain=x.com
+
+! サイドバーとメニュー
 ! 左サイドバーの「チャット」を表示するため、同じリンクに一致する以下の2ルールを無効化
 ! Chatリンクはhref="/i/chat"とdata-testid="AppTabBar_DirectMessage_Link"を併せ持つ（aria-labelは「ダイレクトメッセージ」）
 ! x.com##a[data-testid="AppTabBar_DirectMessage_Link"]
@@ -129,17 +135,23 @@
 ! x.com##a[href="/explore"][role="link"]
 ! x.com##a[href$="/lists"][role="link"]
 ! x.com##a[href$="/communities"][role="link"]
+
+! プロフィールと「話題を検索」のタブ
 ! プロフィール等の「記事」「ハイライト」とExploreのエンタメ・スポーツ・おすすめ各タブを非表示
 ! x.com##div[role="presentation"]:has(> a[href$="/articles"])
 ! x.com##div[role="presentation"]:has(> a[href$="/highlights"])
 ! x.com##div[role="presentation"]:has(> a[href="/explore/tabs/entertainment"])
 ! x.com##div[role="presentation"]:has(> a[href="/explore/tabs/sports"])
 ! x.com##div[role="presentation"]:has(> a[href="/explore/tabs/for-you"])
+
+! 右カラムのおすすめアカウントとニュース
 ! 右カラムの関連アカウント・おすすめユーザー・ニュース・速報タイムラインを非表示
 ! x.com##aside[aria-label="関連性の高いアカウント"]
 ! x.com##div:has(> aside[aria-label="おすすめユーザー"])
 ! x.com##div:has(> div[data-testid="news_sidebar"])
 ! x.com##div:has(> section > div[aria-label="タイムライン: 速報"])
+
+! Premium・チャット・分析
 ! Premium加入導線、認証バッジ訴求、DM/Chatドロワー、分析プレビュー、プロフィール訪問者訴求を非表示
 ! x.com##a[href*="/i/premium_tier_switch"]
 ! x.com##div[aria-label*="認証済みバッジを獲得する"]
@@ -150,6 +162,8 @@
 ! x.com##div:has(> a[href="/i/premium_sign_up"])
 ! x.com##div:has(> div > img[src*="premium-badge-card"])
 ! x.com##div:has(a[href$="/verified-profile-visits"])
+
+! Grokの関連ボタンと入力欄
 ! Grokのアクション・プロフィール要約・外部Grok案内・画像生成・ドロワー・インライン入力欄を非表示
 ! x.com##[aria-label="Grokのアクション"]
 ! x.com##[aria-label="プロフィールの要約"]
@@ -157,6 +171,8 @@
 ! x.com##button[data-testid="grokImgGen"]
 ! x.com##div[data-testid="GrokDrawer"]
 ! x.com##div[data-testid="inlinePrompt"]
+
+! タイムラインのおすすめ投稿と広告
 ! タイムライン内のおすすめユーザー、トピック、イベント、広告、トレンド、関連ユーザー各カードを非表示
 ! x.com##[aria-label="おすすめユーザー"] button[data-testid="UserCell"]
 ! x.com##[data-testid="cellInnerDiv"]:has(a[href^="/i/topics/"])
@@ -172,8 +188,12 @@
 ! x.com##div[aria-label="タイムライン: 関連性の高いユーザー"]
 ! x.com#?#[data-testid="cellInnerDiv"]:has(span:contains(関連性の高いユーザー))
 ! x.com##[data-testid="primaryColumn"] [data-testid="cellInnerDiv"] > div:has([data-testid$="-impression-pixel"])
+
+! トレンド詳細のフォロー候補
 ! トレンド詳細の中央列に表示されるフォロー候補を非表示
 ! x.com##html:has(link[rel="canonical"][href^="https://x.com/i/trending/"]) [data-testid="primaryColumn"] [data-testid="UserCell"]:has([data-testid$="-follow"])
+
+! ホームと「話題を検索」のおすすめユーザー
 ! ホームとExploreで挿入される認証済みおすすめユーザー、フォロー候補、ユーザー推薦カードと付随する空要素を非表示
 ! x.com##[aria-label="タイムライン: 話題を検索"] div[data-testid="cellInnerDiv"]:has(button[data-testid="UserCell"] svg[data-testid="icon-verified"])
 ! x.com##[aria-label^="タイムライン: ホーム"] div[data-testid="cellInnerDiv"]:has(+ div [data-testid="UserCell"]):not([aria-label="タイムライン: フォロー中"] *)
@@ -181,6 +201,8 @@
 ! x.com##[aria-label^="タイムライン: ホーム"] div[data-testid="cellInnerDiv"]:has(a[href^="/i/connect_people"]) + div:has(> div > div:empty):not([aria-label="タイムライン: フォロー中"] *)
 ! x.com##div[data-testid="cellInnerDiv"]:has(a[href^="/i/connect_people"])
 ! x.com##:is([aria-label^="タイムライン: ホーム"], [aria-label="タイムライン: 話題を検索"], [aria-label="タイムライン: 会話"], [aria-label$="さんのポスト"]) [data-testid="cellInnerDiv"]:has([data-testid="UserCell"] [data-testid$="-follow"])
+
+! 個別ポスト・会話・検索結果
 ! 個別ポスト・会話・検索結果に挿入されるフォロー候補、「もっと見つける」、ユーザー見出しを非表示
 ! x.com##[aria-label$="さんのポスト"] div[data-testid="cellInnerDiv"]:has(+ div [data-testid="UserCell"])
 ! x.com##[aria-label$="さんのポスト"] div[data-testid="cellInnerDiv"]:has([data-testid="UserCell"])
@@ -189,6 +211,8 @@
 ! x.com#?#div[aria-label="タイムライン: 会話"] [data-testid="cellInnerDiv"]:has(h2:contains(もっと見つける))
 ! x.com#?#div[aria-label="タイムライン: 会話"] [data-testid="cellInnerDiv"]:has(h2:contains(もっと見つける)) ~ div
 ! x.com#?#div[data-testid="cellInnerDiv"]:has(h2[role="heading"] > div span:contains(ユーザー))
+
+! おすすめコミュニティ
 ! コミュニティ検索・一覧に挿入されるおすすめコミュニティ、探索導線、記事を含まないコミュニティカードを非表示
 ! x.com##[aria-label="タイムライン: タイムラインを検索"] [data-testid="cellInnerDiv"]:has(+ div > div > div > a[href^="/i/communities/"])
 ! x.com##[aria-label="タイムライン: タイムラインを検索"] [data-testid="cellInnerDiv"]:has(> div > div > a[href^="/i/communities/"])
