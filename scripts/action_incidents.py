@@ -203,26 +203,38 @@ def owned(path):
             yield item
 
 
-def reconcile(r, apply=False):
+OCCURRENCE = re.compile(r"<!-- occurrence [0-9]+[.][0-9]+[.][0-9]+ -->")
+
+
+def reconcile(r, apply=False, reported=None):
     rid, attempt, job = r["run"], r["attempt"], r["job"]
     url = f"{WEB}/actions/runs/{rid}"
     marker = f"<!-- incident-v1 {r['key']} -->"
     event = f"<!-- occurrence {rid}.{attempt}.{job} -->"
+    # 同じ報告JobでBotの投稿を確認済みの発生記録だけ再利用する。
+    # 未確認の障害は投稿直前に必ず最新のIssueとコメントを照合する。
+    if reported is None:
+        reported = set()
+    if event in reported:
+        return "報告済み"
     issues = "issues?state=all&creator=github-actions%5Bbot%5D"
     match = None
     for issue in owned(issues):
         body = issue["body"] or ""
         if r["translation"] and body.startswith("<!-- commit-ja-maintenance:") and url in body:
             return "専用Issueあり"
-        if body.startswith("<!-- incident-v1 ") and event in body:
-            return "報告済み"
         if not body.startswith("<!-- incident-v1 "):
             continue
+        reported.update(OCCURRENCE.findall(body))
+        if event in reported:
+            return "報告済み"
         number = issue["number"]
         path = f"issues/{number}"
         history = [c["body"] or "" for c in owned(path + "/comments")
                    if (c["body"] or "").startswith("<!-- occurrence ")] if issue.get("comments", 1) else []
-        if any(event in text for text in history):
+        for text in history:
+            reported.update(OCCURRENCE.findall(text))
+        if event in reported:
             return "報告済み"
         if body.startswith(marker) and match is None:
             match = issue, history
@@ -271,5 +283,6 @@ if __name__ == "__main__":
         reports = json.loads(os.environ["REPORTS"])
         if os.getenv("APPLY") == "true" and api("")["private"] is not False:
             raise RuntimeError("公開状態を確認できないため停止")
+        reported = set()
         for report in reports:
-            print(report["run"], reconcile(report, os.getenv("APPLY") == "true"))
+            print(report["run"], reconcile(report, os.getenv("APPLY") == "true", reported))

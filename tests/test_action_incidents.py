@@ -169,6 +169,21 @@ class Incidents(unittest.TestCase):
             self.assertEqual(monitor.reconcile(report, True), "報告済み")
             api.assert_not_called()
 
+    def test_reuse_only_confirmed_occurrences(self):
+        report = self.report()
+        issue = {"body": "<!-- incident-v1 other -->\n<!-- occurrence 13.1.56 -->", "number": 1}
+        comment = {"body": "<!-- occurrence 12.1.56 -->"}
+        reported = set()
+        with patch.object(monitor, "owned", side_effect=[[issue], [comment], []]) as owned, patch.object(
+                monitor, "api") as api:
+            self.assertEqual(monitor.reconcile(report, True, reported), "報告済み")
+            self.assertEqual(monitor.reconcile(dict(report, run=13), True, reported), "報告済み")
+            self.assertEqual(owned.call_count, 2)
+            api.assert_not_called()
+            monitor.reconcile(dict(report, attempt=2), True, reported)
+            self.assertEqual(owned.call_count, 3)
+            api.assert_called_once()
+
     def test_fingerprint(self):
         self.assertEqual(self.report()["key"], self.report("##[error]AssertionError: /tmp/b")["key"])
         self.assertNotEqual(self.report()["key"], self.report("##[error]AssertionError: b")["key"])
