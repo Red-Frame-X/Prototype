@@ -43,7 +43,7 @@ jobs:
           node-version: '24.24.0'
 
       - name: 変換・検証・反映
-        run: |
+        run: |-
           set -euo pipefail
           output='dist/uB-filter-by-kdroidwin (AdGuard Optimized).txt'
           git config user.name "github-actions[bot]"
@@ -89,3 +89,50 @@ jobs:
             echo "反映中にmainが更新されたため、最新mainから再生成します ($attempt/5)."
             sleep $((attempt * 2))
           done
+
+  inspect-incident:
+    needs: [build]
+    if: >-
+      failure() && github.ref == 'refs/heads/main' &&
+      github.repository == 'Red-Frame-X/Prototype' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      reports: ${{ steps.inspect.outputs.reports }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - id: inspect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ github.run_id }}
+        run: python3 scripts/action_incidents.py inspect
+
+  report-incident:
+    needs: inspect-incident
+    if: >-
+      !cancelled() && needs.inspect-incident.result == 'success' &&
+      needs.inspect-incident.outputs.reports != '' && needs.inspect-incident.outputs.reports != '[]'
+    concurrency:
+      group: prototype-incident-writer
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPORTS: ${{ needs.inspect-incident.outputs.reports }}
+          APPLY: 'true'
+        run: python3 scripts/action_incidents.py report

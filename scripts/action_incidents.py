@@ -163,19 +163,21 @@ def inspect_run(run):
                    log=status, translation=translation, name=workflow_name(run["path"]))
 
 
+READ_ONLY = {".github/workflows/" + name for name in (
+    "quality.yml", "check-adguard-version.yml", "argos-translation-test.yml",
+)}
+
+
 def recent():
-    # 作成日時の検索では古いRunの再実行が漏れるため全ページの更新日時を見る。
-    previous = pages("actions/workflows/incidents.yml/runs?event=schedule&status=success",
+    # 日次Jobが失敗した場合は、それ以前の成功時点から再確認する。
+    previous = pages("actions/workflows/update-adguard-changelogs.yml/runs?event=schedule&status=success",
                      "workflow_runs")
     last = next(previous, None)
-    if last:
-        since = datetime.fromisoformat(last["created_at"]) - timedelta(minutes=10)
-    else:
-        first = min(r["created_at"] for r in pages("actions/workflows/incidents.yml/runs",
-                                                   "workflow_runs"))
-        since = datetime.fromisoformat(first)
+    since = datetime.fromisoformat(last["created_at"]) - timedelta(minutes=10) if last else None
+    # 古いRunの再実行も更新日時で拾う。PR側の出力やArtifactは使用しない。
     for run in pages("actions/runs", "workflow_runs"):
-        if datetime.fromisoformat(run["updated_at"]) >= since:
+        if (run["path"] in READ_ONLY and run["status"] == "completed"
+                and (since is None or datetime.fromisoformat(run["updated_at"]) >= since)):
             yield run
 
 
@@ -188,12 +190,8 @@ def scan(target):
         seen.add(run["id"])
         for n in range(1, run["run_attempt"] + 1):
             item = run if n == run["run_attempt"] else api(f"actions/runs/{run['id']}/attempts/{n}")
-            # 日次照合では監視自身の全Jobがスキップされた回だけ照会を省く。
-            if (not target and item["conclusion"] == "skipped"
-                    and run["path"] == ".github/workflows/incidents.yml"
-                    and run.get("event") == "workflow_run"):
-                continue
-            if item["conclusion"] in BAD or item["status"] == "completed":
+            # 呼び出し元のRunは解析Job自身が動作中のため、結論がまだない。
+            if target or item["conclusion"] in BAD or item["status"] == "completed":
                 yield from inspect_run(item)
 
 
@@ -274,6 +272,10 @@ def summary(r):
 if __name__ == "__main__":
     if sys.argv[1] == "inspect":
         reports = list(scan(os.getenv("TARGET")))
+        if os.getenv("DAILY") == "true":
+            reports.extend(scan(None))
+        for report in reports:
+            print(report["run"], report["job"], report["category"], report["log"])
         if len(reports) > 50:
             raise RuntimeError("報告上限を超過。Run単位で確認してください")
         print("検出件数", len(reports))

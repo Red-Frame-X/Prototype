@@ -38,3 +38,50 @@ jobs:
         env:
           ARGOS_MODEL_CACHE_DIR: ${{ runner.temp }}/commit-ja-model-cache
         run: python scripts/check_argos_model_cache.py --require
+
+  inspect-incident:
+    needs: [verify-cache]
+    if: >-
+      failure() && github.ref == 'refs/heads/main' &&
+      github.repository == 'Red-Frame-X/Prototype' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      reports: ${{ steps.inspect.outputs.reports }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - id: inspect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ github.run_id }}
+        run: python3 scripts/action_incidents.py inspect
+
+  report-incident:
+    needs: inspect-incident
+    if: >-
+      !cancelled() && needs.inspect-incident.result == 'success' &&
+      needs.inspect-incident.outputs.reports != '' && needs.inspect-incident.outputs.reports != '[]'
+    concurrency:
+      group: prototype-incident-writer
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPORTS: ${{ needs.inspect-incident.outputs.reports }}
+          APPLY: 'true'
+        run: python3 scripts/action_incidents.py report
