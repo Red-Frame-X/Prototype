@@ -28,6 +28,21 @@ PATTERNS = {
 }
 
 
+def proposal(r):
+    # 公開する提案は固定文から選び、ログ原文やPR由来の文字列を埋め込まない。
+    if r["result"] == "timed_out":
+        return "処理時間をStep別に比較し、外部応答待ちなら該当通信にTimeoutを設定して再検証してください。"
+    return {
+        "利用制限": "制限の解除時刻を確認し、重複したAPI照会をまとめてから未完了の操作を再開してください。",
+        "認証・権限": "失敗したAPIとTokenの権限を照合し、認証先の誤りや期限切れを修正してください。PRに書き込み権限を追加しないでください。",
+        "通信・外部応答": "接続先と障害情報を確認し、復旧後に失敗した読み取りを再試行してください。書き込みは反映済みか先に確認してください。",
+        "依存関係": "RunnerのVersionと固定した依存関係を照合し、不足したパッケージの導入手順を修正して新規環境で検証してください。",
+        "構文": "同じ処理系で構文検査を実行し、最初に報告された構文エラーを修正して再検査してください。",
+        "Lint・Test": "同じ検査を対象Commitで再現し、期待値と実際の出力を照合して仕様に反する箇所を修正してください。",
+        "Git競合": "最新のmainと変更対象を照合し、未反映の変更を保持して生成処理をやり直してください。",
+    }.get(r["category"], "該当Stepのログと直前の成功時の入力を比較し、再現できた差分に絞って修正してください。")
+
+
 def prevention(r):
     if r["result"] == "timed_out":
         return "最も時間がかかった処理を計測し、外部通信の待ち時間と再試行回数に上限を設けます。"
@@ -181,7 +196,7 @@ def recent():
             yield run
 
 
-def scan(target):
+def attempts(target):
     runs = [api(f"actions/runs/{int(target)}")] if target else recent()
     seen = set()
     for run in runs:
@@ -192,7 +207,22 @@ def scan(target):
             item = run if n == run["run_attempt"] else api(f"actions/runs/{run['id']}/attempts/{n}")
             # 呼び出し元のRunは解析Job自身が動作中のため、結論がまだない。
             if target or item["conclusion"] in BAD or item["status"] == "completed":
-                yield from inspect_run(item)
+                yield item
+
+
+def daily_failures():
+    # 日次の判定ではログを読まず、成功扱いのRun内の失敗Jobも拾う。
+    for item in attempts(None):
+        rid, attempt = item["id"], item["run_attempt"]
+        if item["conclusion"] in BAD or any(
+                job["conclusion"] in BAD
+                for job in pages(f"actions/runs/{rid}/attempts/{attempt}/jobs", "jobs")):
+            yield rid, attempt
+
+
+def scan(target):
+    for item in attempts(target):
+        yield from inspect_run(item)
 
 
 def owned(path):
@@ -247,12 +277,13 @@ def reconcile(r, apply=False, reported=None):
                 api(path, {"state": "open"}, "PATCH")
             change = "同じCommit" if r["sha"] in (history or [body])[-1] else "別のCommit"
             note = f"再発（{len(history) + 2}回目、前回と{change}）を調査中です。"
-            api(path + "/comments", {"body": f"{event}\n{note}\n{summary(r)}\n### 再発防止案\n{prevention(r)}"})
+            api(path + "/comments", {"body": f"{event}\n{note}\n{summary(r)}\n### 修正案（要検証）\n{proposal(r)}\n### 再発防止案\n{prevention(r)}"})
         return f"再発 #{number}"
     title = f"{r['name']} ({r['workflow']}) の障害（{r['result']}・{r['category']}）"
     body = (f"{marker}\n{event}\n### 発生概要\n{summary(r)}\n"
             "### 原因調査\n分類は調査の手掛かりです。根本原因は未確認です。\n"
             "### 修正方針\n失敗Stepと直前の正常なCommitとの差分、外部障害を調査し、確認できた原因と修正結果をこのIssueに追記してください。\n"
+            f"### 修正案（要検証）\n{proposal(r)}\n"
             f"### 再発防止策\n原因の確認後に検討する案です。{prevention(r)}\n"
             "### 対応状況\n調査中です。自動修復は未実施です。")
     if apply:
@@ -270,10 +301,15 @@ def summary(r):
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "inspect":
-        reports = list(scan(os.getenv("TARGET")))
-        if os.getenv("DAILY") == "true":
-            reports.extend(scan(None))
+    if sys.argv[1] == "detect":
+        failures = list(daily_failures())
+        with open(os.environ["GITHUB_OUTPUT"], "a") as output:
+            print("failures=" + json.dumps(failures), file=output)
+    elif sys.argv[1] == "inspect":
+        reports = list(scan(os.environ["TARGET"])) if os.getenv("TARGET") else []
+        for rid, attempt in json.loads(os.getenv("FAILURES") or "[]"):
+            item = api(f"actions/runs/{int(rid)}/attempts/{int(attempt)}")
+            reports.extend(inspect_run(item))
         for report in reports:
             print(report["run"], report["job"], report["category"], report["log"])
         if len(reports) > 50:

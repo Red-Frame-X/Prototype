@@ -90,10 +90,32 @@ jobs:
             sleep $((attempt * 2))
           done
 
-  inspect-incident:
-    needs: [update]
+  detect-daily-failures:
     if: >-
-      (failure() || github.event_name == 'schedule') && !cancelled() && github.ref == 'refs/heads/main' &&
+      github.event_name == 'schedule' && github.ref == 'refs/heads/main' &&
+      github.repository == 'Red-Frame-X/Prototype' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      failures: ${{ steps.detect.outputs.failures }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - id: detect
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/action_incidents.py detect
+
+  inspect-incident:
+    needs: [update, detect-daily-failures]
+    if: >-
+      (failure() || (needs.detect-daily-failures.outputs.failures != '' &&
+      needs.detect-daily-failures.outputs.failures != '[]')) && !cancelled() && github.ref == 'refs/heads/main' &&
       github.repository == 'Red-Frame-X/Prototype' && !github.event.repository.private
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -110,8 +132,8 @@ jobs:
       - id: inspect
         env:
           GH_TOKEN: ${{ github.token }}
-          TARGET: ${{ github.run_id }}
-          DAILY: ${{ github.event_name == 'schedule' }}
+          TARGET: ${{ (needs.update.result == 'failure' || needs.detect-daily-failures.result == 'failure') && github.run_id || '' }}
+          FAILURES: ${{ needs.detect-daily-failures.outputs.failures }}
         run: python3 scripts/action_incidents.py inspect
 
   report-incident:
