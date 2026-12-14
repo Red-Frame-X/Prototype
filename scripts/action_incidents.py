@@ -182,6 +182,11 @@ def scan(target):
         seen.add(run["id"])
         for n in range(1, run["run_attempt"] + 1):
             item = run if n == run["run_attempt"] else api(f"actions/runs/{run['id']}/attempts/{n}")
+            # 日次照合では監視自身の全Jobがスキップされた回だけ照会を省く。
+            if (not target and item["conclusion"] == "skipped"
+                    and run["path"] == ".github/workflows/incidents.yml"
+                    and run.get("event") == "workflow_run"):
+                continue
             if item["conclusion"] in BAD or item["status"] == "completed":
                 yield from inspect_run(item)
 

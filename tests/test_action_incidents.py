@@ -36,6 +36,7 @@ class Incidents(unittest.TestCase):
     def test_events_and_lock(self):
         config = yaml.safe_load((monitor.WORKFLOWS / "incidents.yml").read_text())
         self.assertEqual(config["jobs"]["report"]["concurrency"]["cancel-in-progress"], False)
+        self.assertEqual(config["jobs"]["report"]["concurrency"]["queue"], "max")
         self.assertNotIn("issues", config["jobs"]["inspect"]["permissions"])
         self.assertTrue(config[True]["workflow_dispatch"]["inputs"]["dry_run"]["default"])
         self.assertNotIn(config["name"], config[True]["workflow_run"]["workflows"])
@@ -109,6 +110,25 @@ class Incidents(unittest.TestCase):
                 monitor, "api", side_effect=[RUN, "log"]), patch.object(
                 monitor, "pages", side_effect=[[JOB], []]):
             self.assertEqual([r["attempt"] for r in monitor.scan(None)], [1])
+
+    def test_daily_skipped_monitor_keeps_previous_failure(self):
+        run = dict(RUN, path=".github/workflows/incidents.yml", event="workflow_run")
+        skipped = dict(run, run_attempt=2, conclusion="skipped")
+        other = dict(RUN, id=13, conclusion="skipped", event="workflow_run")
+        with patch.object(monitor, "recent", return_value=[skipped, other]), patch.object(
+                monitor, "api", return_value=run), patch.object(
+                monitor, "pages", return_value=[]) as jobs:
+            self.assertEqual([r["run"] for r in monitor.scan(None)], [12])
+            self.assertEqual([c.args[0] for c in jobs.call_args_list],
+                             ["actions/runs/12/attempts/1/jobs", "actions/runs/13/attempts/1/jobs"])
+
+    def test_manual_skipped_monitor(self):
+        run = dict(RUN, path=".github/workflows/incidents.yml", event="workflow_run",
+                   conclusion="skipped")
+        with patch.object(monitor, "api", return_value=run), patch.object(
+                monitor, "pages", return_value=[]) as jobs:
+            self.assertEqual(list(monitor.scan("12")), [])
+            jobs.assert_called_once()
 
     def test_cancel_after_failure(self):
         cancelled = dict(RUN, conclusion="cancelled")
