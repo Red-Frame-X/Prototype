@@ -34,12 +34,40 @@ class Incidents(unittest.TestCase):
             return next(monitor.inspect_run(RUN))
 
     def test_events_and_lock(self):
-        config = yaml.safe_load((monitor.WORKFLOWS / "incidents.yml").read_text())
-        self.assertEqual(config["jobs"]["report"]["concurrency"]["cancel-in-progress"], False)
-        self.assertEqual(config["jobs"]["report"]["concurrency"]["group"], "prototype-incident-writer")
-        self.assertNotIn("issues", config["jobs"]["inspect"]["permissions"])
-        self.assertTrue(config[True]["workflow_dispatch"]["inputs"]["dry_run"]["default"])
-        self.assertNotIn(config["name"], config[True]["workflow_run"]["workflows"])
+        readers = set()
+        writers = set()
+        for path in monitor.WORKFLOWS.glob("*.yml"):
+            config = yaml.safe_load(path.read_text())
+            jobs = config["jobs"]
+            inspect = jobs["inspect-incident"]
+            self.assertEqual(set(inspect["needs"]), set(jobs) - {"inspect-incident", "report-incident"})
+            self.assertIn("failure()", inspect["if"])
+            self.assertEqual(inspect["permissions"], {"actions": "read", "contents": "read"})
+            self.assertEqual(inspect["steps"][0]["with"]["ref"], "refs/heads/main")
+            self.assertEqual(inspect["steps"][1]["env"]["TARGET"], "${{ github.run_id }}")
+            if "pull_request" in config[True]:
+                readers.add(".github/workflows/" + path.name)
+                self.assertNotIn("report-incident", jobs)
+                continue
+            writers.add(path.name)
+            report = jobs["report-incident"]
+            self.assertIn("!cancelled()", report["if"])
+            self.assertEqual(report["needs"], "inspect-incident")
+            self.assertEqual(report["permissions"], {"contents": "read", "issues": "write"})
+            self.assertEqual(report["steps"][0]["with"]["ref"], "refs/heads/main")
+            self.assertEqual(report["concurrency"]["cancel-in-progress"], False)
+            self.assertEqual(report["concurrency"]["group"], "prototype-incident-writer")
+            if path.name == "update-adguard-changelogs.yml":
+                self.assertIn("github.event_name == 'schedule'", inspect["if"])
+                self.assertIn("DAILY", inspect["steps"][1]["env"])
+        self.assertEqual(readers, monitor.READ_ONLY)
+        self.assertEqual(len(writers), 6)
+
+    def test_failed_job_in_active_run(self):
+        active = dict(RUN, status="in_progress", conclusion=None)
+        with patch.object(monitor, "api", side_effect=[active, "AssertionError"]), patch.object(
+                monitor, "pages", return_value=[JOB]):
+            self.assertEqual([r["job"] for r in monitor.scan("12")], [56])
 
     def test_success_skip_cancel(self):
         for state in ("success", "cancelled", "neutral", "skipped"):
@@ -49,8 +77,8 @@ class Incidents(unittest.TestCase):
     def test_timeout_and_monitor_failure(self):
         with patch.object(monitor, "pages", return_value=[]):
             for state in ("timed_out", "startup_failure", "failure"):
-                run = dict(RUN, conclusion=state, path=".github/workflows/incidents.yml")
-                self.assertEqual(next(monitor.inspect_run(run))["name"], "incidents.yml")
+                run = dict(RUN, conclusion=state, path=".github/workflows/update-adguard-changelogs.yml")
+                self.assertEqual(next(monitor.inspect_run(run))["name"], "update-adguard-changelogs.yml")
 
     def test_hidden_failure(self):
         with patch.object(monitor, "pages", return_value=[JOB]), patch.object(
@@ -90,6 +118,9 @@ class Incidents(unittest.TestCase):
     def test_daily_recovers_concurrent_failures(self):
         previous = {"created_at": "2026-12-12T00:05:00Z"}
         runs = [dict(RUN, id=i) for i in (12, 13, 14, 12)]
+        runs.extend([dict(RUN, id=15, path=".github/workflows/sync.yml"),
+                     dict(RUN, id=16, status="in_progress"),
+                     dict(RUN, id=17, updated_at="2026-12-11T23:54:00Z")])
         with patch.object(monitor, "pages", side_effect=[
                 iter([previous]), runs, [], [], []]) as pages:
             self.assertEqual([r["run"] for r in monitor.scan(None)], [12, 13, 14])
@@ -130,8 +161,8 @@ class Incidents(unittest.TestCase):
                 monitor, "pages", side_effect=[[JOB], []]):
             self.assertEqual([r["attempt"] for r in monitor.scan(None)], [1])
 
-    def test_daily_skipped_monitor_keeps_previous_failure(self):
-        run = dict(RUN, path=".github/workflows/incidents.yml", event="workflow_run")
+    def test_daily_skipped_rerun_keeps_previous_failure(self):
+        run = dict(RUN, event="pull_request")
         skipped = dict(run, run_attempt=2, conclusion="skipped")
         other = dict(RUN, id=13, conclusion="skipped", event="workflow_run")
         with patch.object(monitor, "recent", return_value=[skipped, other]), patch.object(
@@ -139,10 +170,11 @@ class Incidents(unittest.TestCase):
                 monitor, "pages", return_value=[]) as jobs:
             self.assertEqual([r["run"] for r in monitor.scan(None)], [12])
             self.assertEqual([c.args[0] for c in jobs.call_args_list],
-                             ["actions/runs/12/attempts/1/jobs", "actions/runs/13/attempts/1/jobs"])
+                             ["actions/runs/12/attempts/1/jobs", "actions/runs/12/attempts/2/jobs",
+                              "actions/runs/13/attempts/1/jobs"])
 
-    def test_manual_skipped_monitor(self):
-        run = dict(RUN, path=".github/workflows/incidents.yml", event="workflow_run",
+    def test_target_skipped_job(self):
+        run = dict(RUN, event="pull_request",
                    conclusion="skipped")
         with patch.object(monitor, "api", return_value=run), patch.object(
                 monitor, "pages", return_value=[]) as jobs:

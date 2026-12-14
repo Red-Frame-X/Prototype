@@ -278,3 +278,24 @@ jobs:
         run: |
           echo 'Commit titleの表記検査が失敗しました。後続の品質検査結果も上記で確認してください。' >&2
           exit 1
+
+  inspect-incident:
+    needs: [quality]
+    if: >-
+      failure() &&
+      github.repository == 'Red-Frame-X/Prototype' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - id: inspect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ github.run_id }}
+        run: python3 scripts/action_incidents.py inspect
