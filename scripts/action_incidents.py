@@ -79,15 +79,20 @@ def pages(path, key=None):
     raise RuntimeError("ページ上限のため確認未完了")
 
 
-def attempt_log(rid, attempt, name):
+def attempt_log(rid, attempt, name, cache=None):
     # ファイルは展開せず、同じ実行回にある単一のJobログだけを読む。
     if not name or "/" in name or "\\" in name:
         return ""
-    data = api(f"actions/runs/{rid}/attempts/{attempt}/logs", raw="archive")
+    path = f"actions/runs/{rid}/attempts/{attempt}/logs"
+    data = cache.get(path) if cache is not None else None
+    if data is None:
+        data = api(path, raw="archive")
     limit = 16 * 1024 * 1024
     if len(data) > limit:
         return ""
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
+        if cache is not None:
+            cache[path] = data
         matches = [entry for entry in archive.infolist()
                    if re.fullmatch(r"[0-9]+_" + re.escape(name) + r"\.txt", entry.filename)]
         if len(matches) != 1 or matches[0].file_size > limit:
@@ -126,6 +131,7 @@ def inspect_run(run):
     translation = run["path"] == ".github/workflows/japanese-commits.yml"
     delegated = translation and any(j["name"] == "失敗を保守用Issueへ引き継ぐ"
                                     and j["conclusion"] == "success" for j in jobs)
+    archive_cache = {}
     for job in failed or [{}]:
         if delegated and job.get("name") == "translate-review-merge":
             print(rid, "専用の保守Jobが処理済み")
@@ -142,7 +148,7 @@ def inspect_run(run):
                 status = str(error) if isinstance(error, RuntimeError) else "時間切れ"
             if not log and status in {"空", "GitHub API失敗 応答不明"}:
                 try:
-                    log = attempt_log(rid, attempt, job["name"])
+                    log = attempt_log(rid, attempt, job["name"], archive_cache)
                     status += " / " + ("実行ログで補完" if log else "補完対象なし")
                 except (RuntimeError, subprocess.TimeoutExpired, zipfile.BadZipFile, OSError):
                     status += " / 実行ログ取得失敗"

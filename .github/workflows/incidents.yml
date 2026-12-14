@@ -55,7 +55,6 @@ jobs:
     concurrency:
       group: prototype-incident-writer
       cancel-in-progress: false
-      queue: max
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

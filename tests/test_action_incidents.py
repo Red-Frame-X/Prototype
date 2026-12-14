@@ -36,7 +36,7 @@ class Incidents(unittest.TestCase):
     def test_events_and_lock(self):
         config = yaml.safe_load((monitor.WORKFLOWS / "incidents.yml").read_text())
         self.assertEqual(config["jobs"]["report"]["concurrency"]["cancel-in-progress"], False)
-        self.assertEqual(config["jobs"]["report"]["concurrency"]["queue"], "max")
+        self.assertEqual(config["jobs"]["report"]["concurrency"]["group"], "prototype-incident-writer")
         self.assertNotIn("issues", config["jobs"]["inspect"]["permissions"])
         self.assertTrue(config[True]["workflow_dispatch"]["inputs"]["dry_run"]["default"])
         self.assertNotIn(config["name"], config[True]["workflow_run"]["workflows"])
@@ -75,6 +75,25 @@ class Incidents(unittest.TestCase):
             self.assertNotIn("test_example", json.dumps(report))
         direct = self.report("2026-12-10T14:09:56Z FAIL: test_example")
         self.assertEqual(report["key"], direct["key"])
+
+    def test_archive_reused_only_within_attempt(self):
+        jobs = [JOB, dict(JOB, id=57, name="build")]
+        archive = self.archive("0_test.txt", "1_build.txt")
+        with patch.object(monitor, "pages", return_value=jobs), patch.object(
+                monitor, "api", side_effect=["", archive, ""] * 2) as api:
+            for attempt in (1, 2):
+                reports = list(monitor.inspect_run(dict(RUN, run_attempt=attempt)))
+                self.assertEqual([r["category"] for r in reports], ["Lint・Test"] * 2)
+            self.assertEqual([c.args[0] for c in api.call_args_list if c.kwargs["raw"] == "archive"],
+                             ["actions/runs/12/attempts/1/logs", "actions/runs/12/attempts/2/logs"])
+
+    def test_daily_recovers_concurrent_failures(self):
+        previous = {"created_at": "2026-12-12T00:05:00Z"}
+        runs = [dict(RUN, id=i) for i in (12, 13, 14, 12)]
+        with patch.object(monitor, "pages", side_effect=[
+                iter([previous]), runs, [], [], []]) as pages:
+            self.assertEqual([r["run"] for r in monitor.scan(None)], [12, 13, 14])
+            self.assertIn("event=schedule&status=success", pages.call_args_list[0].args[0])
 
     def test_existing_issue_key(self):
         fields = [45, "test", "check", "failure", "調査中", "example", "取得済み"]
