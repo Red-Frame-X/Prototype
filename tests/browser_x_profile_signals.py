@@ -55,6 +55,13 @@ def run():
             ("セフレ募集 🔞動画販売 詳細はDM", 6, ["セフレ募集", "🔞動画販売", "詳細はDM"]),
             ("ＦＸ自動売買 Ｌ・Ｉ・Ｎ・Ｅ追\u200b加", 4, ["FX自動売買", "L・I・N・E追加"]),
             ("ホワイトな高額案件 テレグラムで連絡", 6, ["ホワイトな高額案件", "テレグラムで連絡"]),
+            ("必ずもうかる 必ず儲けが出ます", 6, ["必ずもうかる", "必ず儲けが出ます"]),
+            ("即日即金 海外で儲かる仕事", 4, ["即金", "海外で儲かる仕事"]),
+            ("電子マネーカードのコード番号を送って", 6, ["電子マネーカードのコード番号を送って"]),
+            ("🌱Xアカウント販売 Twitterアカウント販売", 3, ["Xアカウント販売", "Twitterアカウント販売"]),
+            ("必ずもうかるわけではない", 2, []),
+            ("FXアカウント販売", 2, []),
+            ("必ず儲かりますという手口", 2, []),
             ("注意喚起 ホワイト案件", 2, []),
             ("BUY followers   📷", 3, ["BUY followers"]),
             ("원금 보장 保证收益 保證收益", 6, ["원금보장", "保证收益", "保證收益"]),
@@ -68,6 +75,9 @@ def run():
               return JSON.stringify(marks.map(m => m.textContent).sort()) === JSON.stringify(expected.sort());
             }""", arg=["投資", *terms], timeout=3000)
             assert f"{score}点" in bar.inner_text()
+            if "Xアカウント販売" in terms:
+                assert page.evaluate("""() => [...CSS.highlights.get('rfx-profile-terms')]
+                  .some(range => range.toString() === 'Xアカウント販売' && range.startOffset === 2)""")
             if "セフレ募集" in terms:
                 assert page.evaluate("""() => [...CSS.highlights.get('rfx-profile-terms')]
                   .some(range => range.toString() === 'セフレ募集')""")
@@ -238,6 +248,21 @@ def run():
             return title.inner_text()
 
         for text, result in [
+            ("海外で儲かる仕事、Ｄ・Ｍで連絡", "54%"),
+            ("楽で、簡単、高収入 詳細はDM", "54%"),
+            ("必ずも\u200bうかる、ＬＩＮＥ追加して", "54%"),
+            ("必ず儲かります、詳細はDM", "54%"),
+            ("絶対お得でもうかります、ライン追加して", "54%"),
+            ("出金には保証金を送金して", "61%"),
+            ("出金するために税金を振り込んでください", "61%"),
+            ("出金には手数料を送金してはいけません", "文脈確認が必要"),
+            ("必ず儲かる、詳細はDMという手口", "文脈確認が必要"),
+            ("必ず儲かる。詳細はDM", "危険度：0%"),
+            ("必ず儲かる" + "🌱" * 33 + "詳細はDM", "危険度：0%"),
+            ("@abc アホウドリとクズリの写真", "危険度：0%"),
+            ("@abc 国際バカロレア", "危険度：0%"),
+            ("@abc 無能力者という法律用語", "危険度：0%"),
+            ("必ず儲かる、詳細はDM 高額案件 DMください", "54%"),
             ("ホワイト案件、詳細はＤＭ", "54%"),
             ("高額案件。詳細はDM", "0%"),
             ("即日即金 シグナルで連絡", "54%"),
@@ -319,6 +344,18 @@ def run():
         }""")
         page.wait_for_function("document.querySelector('summary').textContent.includes('対象4件')")
         assert "暫定" in title.inner_text() and "危険度：0%" in title.inner_text()
+        # 切り離した行の本文を変更して再挿入しても、以前の判定を再利用しない。
+        page.evaluate("""() => {
+          window.moved = document.querySelector('[role=article]');
+          moved.remove();
+        }""")
+        for value, count in [("利益保証 詳細はDM", 1), ("通常", 0)]:
+            page.evaluate("""value => {
+              moved.firstElementChild.textContent = value;
+              document.querySelector('main').append(moved);
+            }""", value)
+            page.wait_for_function("""n => document.querySelector('summary').textContent
+                .includes('対象4件／検出' + n + '件')""", arg=count)
         page.evaluate("""() => {
           window.joined = document.querySelector('[data-testid=UserJoinDate]');
           joined.remove();

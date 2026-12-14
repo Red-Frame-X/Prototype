@@ -43,13 +43,13 @@
       /\b(?:claim your winnings|claim your cash prize|send a processing fee|cash prize giveaway)\b/giu],
     // 保証・送金や秘密情報の要求
     [4, /元本保証|利益保証|必ず稼げ|guaranteedreturns|riskfreeprofit/giu,
-      /元金保証|利益確約|絶対儲かる|絶対に儲かる|損失ゼロ保証|必ず儲かる|勝率100%|元本割れなし|出金手数料を振込|認証コードを送って|確認コードを教えて|パスワードを送って|解除手数料を送金/giu,
+      /元金保証|利益確約|絶対儲かる|絶対に儲かる|損失ゼロ保証|必ず儲かる|勝率100%|元本割れなし|出金手数料を振込|認証コードを送って|確認コードを教えて|パスワードを送って|解除手数料を送金|必ずもうかる|必ず儲かります|必ず儲けが出ます|絶対お得でもうかります|電子マネーカードのコード番号を送って/giu,
       /稳赚不赔|穩賺不賠|保证收益|保證收益|发送验证码|發送驗證碼/giu,
       /원금보장|수익보장|인증번호보내주세요/giu,
       /\b(?:guaranteed profits|guaranteed profit|double your money|send your verification code|send me your code|share your seed phrase|pay to unlock funds)\b/giu],
     // 高額報酬・求人
     [2, /副業|日給|即金|不労所得|月収|passiveincome|dailyprofit/giu,
-      /スマホで稼ぐ|スマホだけで稼ぐ|在宅で高収入|高収入案件|高額報酬案件|ホワイト案件|ホワイトな高額案件|高額案件|即日入金|即日払い高収入|簡単に稼げる|誰でも稼げる|登録だけで稼ぐ|口座買取|口座買い取り|口座売買|高額バイト募集|コピペで稼ぐ|ネットワークビジネス勧誘|情報商材販売/giu,
+      /スマホで稼ぐ|スマホだけで稼ぐ|在宅で高収入|高収入案件|高額報酬案件|ホワイト案件|ホワイトな高額案件|高額案件|即日入金|即日払い高収入|簡単に稼げる|誰でも稼げる|登録だけで稼ぐ|口座買取|口座買い取り|口座売買|高額バイト募集|コピペで稼ぐ|ネットワークビジネス勧誘|情報商材販売|海外で儲かる仕事|ホワイトバイト|楽で、簡単、高収入/giu,
       /日结工资|日結工資|在家赚钱|在家賺錢|高薪兼职|高薪兼職/giu,
       /고수익알바|당일고수익/giu,
       /\b(?:earn cash daily|earn money from home|get paid instantly|easy money online|no experience high pay)\b/giu],
@@ -73,13 +73,13 @@
       /\b(?:message me on whatsapp|contact me on whatsapp|add me on snapchat|join my discord server|dm for prices|dm for private content|sign up via my bio|register through my link)\b/giu],
     // 限定宣伝・反応の売買
     [1, /期間限定|先着\d+名|今だけ|limitedoffer/giu,
-      /フォロワー販売|フォロワー購入|いいね販売|リポスト販売|インプレッション販売|相互フォロー100%|フォロバ100%|自動フォローツール|自動投稿ツール販売|アフィリエイター募集中|拡散でプレゼント|フォローで現金|本日限定募集|残り枠わずか/giu,
+      /フォロワー販売|フォロワー購入|いいね販売|リポスト販売|インプレッション販売|相互フォロー100%|フォロバ100%|自動フォローツール|自動投稿ツール販売|アフィリエイター募集中|拡散でプレゼント|フォローで現金|本日限定募集|残り枠わずか|\bXアカウント販売|\bTwitterアカウント販売/giu,
       /粉丝出售|粉絲出售|互关必回|互關必回/giu,
       /팔로워판매|좋아요판매/giu,
       /\b(?:buy followers|followers for sale|buy likes|buy retweets|follow for follow|instant followers|limited slots left)\b/giu],
   ];
   // 注意喚起や被害報告では追加分だけを抑制し、従来の点数は維持する。
-  const caution = /注意喚起|要注意|に注意|詐欺|被害|通報|お断り|勧誘禁止|禁止事項|対策|募集していません|募集停止|募集終了|送ってはいけ|送ってはダメ|送ってしま|\b(?:scams?|warning|beware|avoid|fraud|never|don't)\b|诈骗|詐騙|警惕|사기|주의/iu;
+  const caution = /注意喚起|要注意|に注意|詐欺|被害|通報|お断り|勧誘禁止|禁止事項|対策|募集していません|募集停止|募集終了|にご用心|に気をつけ|を信じない|という手口|と誘われ|とは限ら|と断言できない|わけでは|わけがない|送ってはいけ|送ってはダメ|送ってしま|\b(?:scams?|warning|beware|avoid|fraud|never|don't)\b|诈骗|詐騙|警惕|사기|주의/iu;
   const url = /(?:https?:\/\/|www\.)\S+/giu;
   const compact = text => text.replace(/[\s\u200b-\u200d\ufeff]/gu, '');
 
@@ -291,32 +291,42 @@
     [.9, label('暴露の脅し', 'Doxing threat'), /住所(?:を)?晒すぞ|住所を晒してやる|本名を晒すぞ|本名(?:を)?晒してやる|\bi(?:'ll| will) dox you\b/iu],
     [.8, label('集団攻撃', 'Harassment'), /みんなで荒らせ|全員で荒らせ|みんなで凸れ|全員で凸れ|粘着してやる|\beveryone harass\b/iu],
     [.6, label('侮蔑・威圧', 'Degradation'), /人間のクズ|人間のくず|生きる価値(?:が)?ない|黙れよ|覚悟しろ|\byou are vermin\b/iu],
-    [.3, label('侮辱', 'Insult'), /バ[カ〇○*](?!ンス|ラ|リ)|ばか(?!り|し)|アホ|クズ|無能|\b(?:idiot|moron|loser|stfu)\b/iu],
+    [.3, label('侮辱', 'Insult'), /バ[カ〇○*](?!ンス|ラ|リ|ロレア|ボン)|ばか(?!り|し|げた|すか)|アホ(?!ウドリ)|クズ(?!リ)|無能(?!力)|\b(?:idiot|moron|loser|stfu)\b/iu],
   ];
   // 同じ文で誘いと要求が近接した場合だけ採用。単独の求人や連絡先は加点しない。
   const offers = [
     [.7, label('求人と連絡誘導', 'Recruitment and contact'),
-      /(?:ホワイト案件|ホワイトな高額案件|高額案件|即日即金|高額バイト|ホワイトバイト)[^。!?\r\n]{0,32}?(?:DMください|詳細はDM|DMで応募|(?:テレグラム|シグナル|Telegram|Signal)(?:で応募|[でに]連絡))/iu],
+      /(?:海外で儲かる仕事|楽で、簡単、高収入|ホワイト案件|ホワイトな高額案件|高額案件|即日即金|高額バイト|ホワイトバイト)[^。!?\r\n]{0,32}?(?:DMください|詳細はDM|DMで応募|DMで連絡|(?:テレグラム|シグナル|Telegram|Signal)(?:で応募|[でに]連絡))/iu],
     [.8, label('配布と送金要求', 'Giveaway and payment request'),
       /(?:当選確定|現金配布|お金配りますよ)[^。!?\r\n]{0,32}?(?:受取手数料を送金|解除手数料を送金)/iu],
+    [.7, label('利益保証と連絡誘導', 'Guaranteed profit and contact'),
+      /(?:必ずもうかる|必ず儲かる|必ず儲かります|必ず儲けが出ます|絶対お得でもうかります|利益保証)[^。!?\r\n]{0,32}?(?:詳細はDM|DMください|LINE追加して|LINEグループに参加して|ライン追加して)/iu],
+    [.8, label('出金と送金要求', 'Withdrawal and payment request'),
+      /(?:出金するために|出金には|全額引出のために)[^。!?\r\n]{0,32}?(?:保証金|税金|手数料)を(?:振り込んで|振込んで|送金して)/iu],
   ];
   const uncertain = /報道|ニュース|事件|被害|言われ|言っていた|と脅さ|って脅さ|と書かれ|と送られ|と届い|と叫ばれ|と言うのは|つもりはない|わけがない|わけでは|と言った|と言われた|と書いて|なんて言うな|脅された|通報|注意喚起|やめて|やめろ|反対|許さ|禁止|批判|抗議|解説|教材|研究|ゲーム|小説|映画|冗談|皮肉|自分は|私は|と言われ|と言うな|ではない|じゃない|とは思わ|なんて言|ミーム|そんなこと|[「『“"]|\b(?:news|reported|threatened|told me|received|quoted|said|would never|he wrote|she wrote|called me|game|fiction|joke|sarcasm|meme|never|not|stop|don['’]t|i am(?! going to kill you)|i'm)\b/iu;
   function detect(text, handle) {
-    const clean = text.normalize('NFKC').replace(url, ' ').replace(/[\u200b-\u200d\ufeff]/gu, '');
+    let clean = text.normalize('NFKC');
+    if (clean.includes('://') || /www\./iu.test(clean)) clean = clean.replace(url, ' ');
+    if (/[\u200b-\u200d\ufeff]/u.test(clean)) clean = clean.replace(/[\u200b-\u200d\ufeff]/gu, '');
     const mention = clean.match(/^\s*@(\w{1,15})\b/u)?.[1].toLowerCase();
     const target = mention === handle ? null : mention;
-    const body = clean.replace(/\bi[._ -]?d[._ -]?i[._ -]?o[._ -]?t\b/giu, 'idiot')
-      .replace(/@\w+/gu, ' ').replace(/([ぁ-ヿ一-龯])[ \t・._-]+(?=[ぁ-ヿ一-龯])/gu, '$1');
+    let body = /i/iu.test(clean) ? clean.replace(/\bi[._ -]?d[._ -]?i[._ -]?o[._ -]?t\b/giu, 'idiot') : clean;
+    if (body.includes('@')) body = body.replace(/@\w+/gu, ' ');
+    if (/[ \t・._-]/u.test(body)) body = body.replace(/([ぁ-ヿ一-龯])[ \t・._-]+(?=[ぁ-ヿ一-龯])/gu, '$1');
     const matches = [];
-    const invitation = body.replace(/D[ \t]{1,3}M/giu, 'DM');
     for (const [weight, category, pattern] of conduct) {
       const term = body.match(pattern)?.[0];
       if (term) matches.push({ weight, category, term });
     }
     const attackCount = matches.length;
-    for (const [weight, category, pattern] of offers) {
-      const term = invitation.match(pattern)?.[0];
-      if (term) matches.push({ weight, category, term });
+    // すべての勧誘条件に必要な連絡・送金表現がない投稿では近接検索を省く。
+    if (/D|LINE|ライン|テレグラム|シグナル|Telegram|Signal|送金|振り?込/iu.test(body)) {
+      const invitation = body.replace(/D[ \t・._-]{1,3}M/giu, 'DM');
+      for (const [weight, category, pattern] of offers) {
+        const term = invitation.match(pattern)?.[0];
+        if (term) matches.push({ weight, category, term });
+      }
     }
     if (!matches.length) return {};
     // 引用や被害報告は検出数に含めず、リンクから文脈を確認できるようにする。
@@ -331,7 +341,7 @@
     }
     const start = !directed && matches[0].weight < .8 ? attackCount : 0;
     const warned = matches.length > attackCount &&
-      (caution.test(body) || /注意|応募しない|応募するな|連絡しない|送金しない|送金するな|と届く|という投稿|に気をつけ/u.test(body));
+      (caution.test(body) || /注意|応募しない|応募するな|連絡しない|送金しない|送金するな|振り込まない|振り込むな|はいけません|はいけない|必要はない|必要ありません|しないで|しません|送金しても出金できない|振り込んでしま|と届く|という投稿|に気をつけ/u.test(body));
     const end = warned ? attackCount : matches.length;
     if (start === end) return { held: true, candidates };
     // 勧誘のみの場合、本文の二人称だけでは特定の宛先を確認できない。
@@ -677,9 +687,13 @@
         if (row && !row.parentElement?.closest(article) &&
             ![...record.addedNodes].some(node => node.matches?.(article) || node.querySelector?.(article))) {
           sample.cache.delete(row);
-        } else if (record.type === 'childList' &&
-            [...record.addedNodes, ...record.removedNodes].every(node => node.matches?.(own))) continue;
-        else sample.cache = new WeakMap();
+        } else if (!row && record.type === 'childList') {
+          // 投稿の外側で兄弟が増減しても既存行の本文は変わらない。再挿入した行は再取得する。
+          for (const node of record.addedNodes) {
+            if (node.matches?.(article)) sample.cache.delete(node);
+            node.querySelectorAll?.(article).forEach(child => sample.cache.delete(child));
+          }
+        } else sample.cache = new WeakMap();
       }
     }
     if (changed) schedule();
