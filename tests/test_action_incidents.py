@@ -36,6 +36,7 @@ class Incidents(unittest.TestCase):
     def test_events_and_lock(self):
         config = yaml.safe_load((monitor.WORKFLOWS / "incidents.yml").read_text())
         self.assertEqual(config["jobs"]["report"]["concurrency"]["cancel-in-progress"], False)
+        self.assertEqual(config["jobs"]["report"]["concurrency"]["group"], "prototype-incident-writer")
         self.assertNotIn("issues", config["jobs"]["inspect"]["permissions"])
         self.assertTrue(config[True]["workflow_dispatch"]["inputs"]["dry_run"]["default"])
         self.assertNotIn(config["name"], config[True]["workflow_run"]["workflows"])
@@ -75,6 +76,25 @@ class Incidents(unittest.TestCase):
         direct = self.report("2026-12-10T14:09:56Z FAIL: test_example")
         self.assertEqual(report["key"], direct["key"])
 
+    def test_archive_reused_only_within_attempt(self):
+        jobs = [JOB, dict(JOB, id=57, name="build")]
+        archive = self.archive("0_test.txt", "1_build.txt")
+        with patch.object(monitor, "pages", return_value=jobs), patch.object(
+                monitor, "api", side_effect=["", archive, ""] * 2) as api:
+            for attempt in (1, 2):
+                reports = list(monitor.inspect_run(dict(RUN, run_attempt=attempt)))
+                self.assertEqual([r["category"] for r in reports], ["Lint・Test"] * 2)
+            self.assertEqual([c.args[0] for c in api.call_args_list if c.kwargs["raw"] == "archive"],
+                             ["actions/runs/12/attempts/1/logs", "actions/runs/12/attempts/2/logs"])
+
+    def test_daily_recovers_concurrent_failures(self):
+        previous = {"created_at": "2026-12-12T00:05:00Z"}
+        runs = [dict(RUN, id=i) for i in (12, 13, 14, 12)]
+        with patch.object(monitor, "pages", side_effect=[
+                iter([previous]), runs, [], [], []]) as pages:
+            self.assertEqual([r["run"] for r in monitor.scan(None)], [12, 13, 14])
+            self.assertIn("event=schedule&status=success", pages.call_args_list[0].args[0])
+
     def test_existing_issue_key(self):
         fields = [45, "test", "check", "failure", "調査中", "example", "取得済み"]
         legacy = hashlib.sha256(json.dumps(fields).encode()).hexdigest()
@@ -110,6 +130,25 @@ class Incidents(unittest.TestCase):
                 monitor, "pages", side_effect=[[JOB], []]):
             self.assertEqual([r["attempt"] for r in monitor.scan(None)], [1])
 
+    def test_daily_skipped_monitor_keeps_previous_failure(self):
+        run = dict(RUN, path=".github/workflows/incidents.yml", event="workflow_run")
+        skipped = dict(run, run_attempt=2, conclusion="skipped")
+        other = dict(RUN, id=13, conclusion="skipped", event="workflow_run")
+        with patch.object(monitor, "recent", return_value=[skipped, other]), patch.object(
+                monitor, "api", return_value=run), patch.object(
+                monitor, "pages", return_value=[]) as jobs:
+            self.assertEqual([r["run"] for r in monitor.scan(None)], [12])
+            self.assertEqual([c.args[0] for c in jobs.call_args_list],
+                             ["actions/runs/12/attempts/1/jobs", "actions/runs/13/attempts/1/jobs"])
+
+    def test_manual_skipped_monitor(self):
+        run = dict(RUN, path=".github/workflows/incidents.yml", event="workflow_run",
+                   conclusion="skipped")
+        with patch.object(monitor, "api", return_value=run), patch.object(
+                monitor, "pages", return_value=[]) as jobs:
+            self.assertEqual(list(monitor.scan("12")), [])
+            jobs.assert_called_once()
+
     def test_cancel_after_failure(self):
         cancelled = dict(RUN, conclusion="cancelled")
         with patch.object(monitor, "recent", return_value=[cancelled]), patch.object(
@@ -129,6 +168,21 @@ class Incidents(unittest.TestCase):
         with patch.object(monitor, "owned", return_value=issues), patch.object(monitor, "api") as api:
             self.assertEqual(monitor.reconcile(report, True), "報告済み")
             api.assert_not_called()
+
+    def test_reuse_only_confirmed_occurrences(self):
+        report = self.report()
+        issue = {"body": "<!-- incident-v1 other -->\n<!-- occurrence 13.1.56 -->", "number": 1}
+        comment = {"body": "<!-- occurrence 12.1.56 -->"}
+        reported = set()
+        with patch.object(monitor, "owned", side_effect=[[issue], [comment], []]) as owned, patch.object(
+                monitor, "api") as api:
+            self.assertEqual(monitor.reconcile(report, True, reported), "報告済み")
+            self.assertEqual(monitor.reconcile(dict(report, run=13), True, reported), "報告済み")
+            self.assertEqual(owned.call_count, 2)
+            api.assert_not_called()
+            monitor.reconcile(dict(report, attempt=2), True, reported)
+            self.assertEqual(owned.call_count, 3)
+            api.assert_called_once()
 
     def test_fingerprint(self):
         self.assertEqual(self.report()["key"], self.report("##[error]AssertionError: /tmp/b")["key"])
