@@ -435,7 +435,7 @@ class AdGuardOptimizer:
             raise ValueError("有効ルールがない生成フィルターは書き込みません")
         expected_metadata = [
             f"! Title: {FILTER_TITLE}",
-            "! Description: 詐欺・悪質アフィリエイトサイト向けブロックリスト。",
+            "! Description: 詐欺サイト・偽サイト・悪質なアフィリエイトサイト向けブロックリスト。",
             "! Syntax: AdGuard",
             "! Expires: 12 hours",
             "! Homepage: https://github.com/Red-Frame-X/Prototype",
