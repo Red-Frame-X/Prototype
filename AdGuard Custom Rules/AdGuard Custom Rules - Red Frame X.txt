@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612141756
+! Version: 202612141803
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -574,6 +574,8 @@ x.com##li[data-index]:has(> div > [role="link"][data-navigation-stop] ~ a[href^=
 x.com#?#section:has(> div > h2:contains(/^関連性の高いアカウント$/))
 ! Xのトレンド詳細で「関連性の高いユーザー」の見出しとユーザー行を含む欄全体を非表示
 x.com#?#div.border-b.border-divider:has(> [role="link"][data-navigation-stop]):has(> div > div > h2 > span:contains(/^関連性の高いユーザー$/))
+! 「関連性の高いユーザー」欄が非表示のとき、仮想リスト行の最小高さを1pxにして余白を抑制
+x.com#$?#li[data-index] > div.border-b.border-divider:has(> [role="link"][data-navigation-stop]):has(> div > div > h2 > span):matches-css(display: none):upward(1) { min-height: 1px !important; }
 
 ! タイムラインと「話題を検索」のタブ・おすすめ投稿
 ! タイムラインの「おすすめ」タブを非表示
