@@ -44,7 +44,8 @@ class Incidents(unittest.TestCase):
             self.assertIn("failure()", inspect["if"])
             self.assertEqual(inspect["permissions"], {"actions": "read", "contents": "read"})
             self.assertEqual(inspect["steps"][0]["with"]["ref"], "refs/heads/main")
-            self.assertEqual(inspect["steps"][1]["env"]["TARGET"], "${{ github.run_id }}")
+            if path.name != "update-adguard-changelogs.yml":
+                self.assertEqual(inspect["steps"][1]["env"]["TARGET"], "${{ github.run_id }}")
             if "pull_request" in config[True]:
                 readers.add(".github/workflows/" + path.name)
                 self.assertNotIn("report-incident", jobs)
@@ -58,8 +59,13 @@ class Incidents(unittest.TestCase):
             self.assertEqual(report["concurrency"]["cancel-in-progress"], False)
             self.assertEqual(report["concurrency"]["group"], "prototype-incident-writer")
             if path.name == "update-adguard-changelogs.yml":
-                self.assertIn("github.event_name == 'schedule'", inspect["if"])
-                self.assertIn("DAILY", inspect["steps"][1]["env"])
+                detect = jobs["detect-daily-failures"]
+                self.assertIn("github.event_name == 'schedule'", detect["if"])
+                self.assertNotIn("schedule", inspect["if"])
+                self.assertIn("needs.detect-daily-failures.outputs.failures != '[]'", inspect["if"])
+                self.assertIn("FAILURES", inspect["steps"][1]["env"])
+                self.assertIn("needs.update.result == 'failure'", inspect["steps"][1]["env"]["TARGET"])
+                self.assertEqual(detect["permissions"], inspect["permissions"])
         self.assertEqual(readers, monitor.READ_ONLY)
         self.assertEqual(len(writers), 6)
 
@@ -125,6 +131,21 @@ class Incidents(unittest.TestCase):
                 iter([previous]), runs, [], [], []]) as pages:
             self.assertEqual([r["run"] for r in monitor.scan(None)], [12, 13, 14])
             self.assertIn("event=schedule&status=success", pages.call_args_list[0].args[0])
+
+    def test_daily_detection_without_logs(self):
+        ok = dict(RUN, conclusion="success")
+        with patch.object(monitor, "recent", return_value=[ok, dict(ok, id=13), dict(RUN, id=14)]), patch.object(
+                monitor, "pages", side_effect=[[dict(JOB, conclusion="success")], [JOB]]), patch.object(
+                monitor, "api") as api:
+            self.assertEqual(list(monitor.daily_failures()), [(13, 1), (14, 1)])
+            api.assert_not_called()
+
+    def test_proposals(self):
+        report = self.report()
+        proposals = {monitor.proposal(dict(report, category=c)) for c in monitor.PATTERNS}
+        self.assertEqual(len(proposals), len(monitor.PATTERNS))
+        self.assertIn("Timeout", monitor.proposal(dict(report, result="timed_out")))
+        self.assertIn("ログ", monitor.proposal(dict(report, category="調査中")))
 
     def test_existing_issue_key(self):
         fields = [45, "test", "check", "failure", "調査中", "example", "取得済み"]
@@ -272,6 +293,7 @@ class Incidents(unittest.TestCase):
             monitor.reconcile(report)
             api.assert_not_called()
             monitor.reconcile(report, True)
+            self.assertIn(monitor.proposal(report), api.call_args.args[1]["body"])
             self.assertIn(monitor.prevention(report), api.call_args.args[1]["body"])
             issues.append(dict(api.call_args.args[1], state="closed", number=1))
             api.reset_mock()
@@ -286,6 +308,7 @@ class Incidents(unittest.TestCase):
             api.side_effect = None
             monitor.reconcile(new, True)
             comments.append(api.call_args.args[1])
+            self.assertIn(monitor.proposal(new), comments[0]["body"])
             self.assertIn(monitor.prevention(new), comments[0]["body"])
             api.reset_mock()
             monitor.reconcile(new, True)
