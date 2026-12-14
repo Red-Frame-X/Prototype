@@ -105,6 +105,14 @@ class ConverterSourceSafetyTests(unittest.TestCase):
         self.assertIn("! [未検証のスクリプトレット] " + lines[-1], generated)
         self.assertNotIn("unknown, old", generated)
 
+    def test_moved_annotation_keeps_its_position_among_active_rules(self):
+        lines = self.original.decode().splitlines() + ["example.org##+js(unknown)"]
+        with patch.object(self.optimizer, "fetch_source", return_value=lines):
+            self.optimizer.run()
+            lines.insert(1, lines.pop())
+            self.optimizer.run()
+        self.assertIn("! [未検証のスクリプトレット] " + lines[1] + "\n" + lines[2], self.output.read_text())
+
     def test_escaped_commas_in_modifier_values_are_literal(self):
         for prefix in ("", "@@"):
             for value in (r"foo\,3p", r"foo\,cname", r"foo\,redirect-rule=x", r"foo\,"):

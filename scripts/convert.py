@@ -178,7 +178,8 @@ class AdGuardOptimizer:
                     continue
 
                 # /$ の前にあるパス区切りは正規表現の一部。修飾子の前に余分な$を挿入しない。
-                if idx < modifier_boundary:
+                # /$ の $ が終端アンカーの場合は、後続の区切りまで解析を続ける。
+                if idx < modifier_boundary or check_line.startswith(('/$/', '/$)', '/$|'), idx):
                     normalized_pattern.append(r'\/')
                     idx += 1
                     continue
@@ -461,10 +462,14 @@ class AdGuardOptimizer:
             metadata_matches = all(line in existing_lines[:12] for line in expected_metadata)
             # 有効行が同じでも非対応理由や対象ルール、Lint指令は変わり得る。
             annotations = ('! [', '! aglint-')
-            annotations_match = (
-                [line for line in existing_lines if line.startswith(annotations)]
-                == [line for line in optimized_lines if line.startswith(annotations)]
-            )
+            # 指令の適用先が変わるため、有効行との相対位置も比較する。
+            def annotated_rules(lines: List[str]) -> List[str]:
+                return [
+                    rule for rule in map(str.strip, lines)
+                    if rule and (not rule.startswith('!') or rule.startswith(annotations))
+                ]
+
+            annotations_match = annotated_rules(existing_lines) == annotated_rules(optimized_lines)
             if new_signature == existing_signature and metadata_matches and annotations_match:
                 print("変更なし: ルール本体と固定Metadataに差分がないため、ファイルの更新をスキップしました。")
                 return

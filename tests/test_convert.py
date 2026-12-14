@@ -308,6 +308,9 @@ class ModifierConversionTests(unittest.TestCase):
 
     def test_regex_path_before_modifier_is_not_a_delimiter(self):
         for source, expected in (
+            (r"/foo/$/$3p", r"/foo\/$/$third-party"),
+            (r"@@/foo(/$|bar)/$1p", r"@@/foo(\/$|bar)/$~third-party"),
+            (r"/foo/$/", r"/foo\/$/"),
             (r"/^a(/b)?$/$doc", r"/^a(\/b)?$/$doc"),
             (r"@@/a/b\/c/$3p", r"@@/a\/b\/c/$third-party"),
             (r"/a/b/$redirect-rule=noopjs", "! [MV3未対応の修飾子: redirect-rule] /a/b/$redirect-rule=noopjs"),
