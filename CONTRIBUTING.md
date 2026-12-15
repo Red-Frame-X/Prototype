@@ -123,6 +123,10 @@ npm run check:local
 2. Issue番号を含む作業用Branchで根本原因を修正し、Pull Request本文で `Refs #123` のように参照します。マージ後の検証までIssueをOpenに保つため、PR本文・各Commit message・最終的なSquash messageに `Closes #123`、`Fixes #123`、`Resolves #123` などを使わず、マージ時に自動Closeされるリンクも設定しません。 [GitHub公式の関連付け仕様](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue)
 3. マージ後は `main` のMerge Commitと関連Workflowの結果を確認し、後続処理も含めて修正と再発防止の効果を検証します。原因、修正内容、PR、Merge Commit SHA、Workflow Run、Lint・Test・CIの結果をIssueに記録してから手動でCloseします。検証待ちや阻害要因がある場合はIssueをOpenのままにし、残作業と再開条件を記録します。
 
+## Codex Review中断時の継続
+
+利用上限による中断が確認できた場合は、 [AGENTS.mdの代替検証と作業継続](AGENTS.md#codex-review中断時の代替検証と作業継続) に従います。必須Review・承認・Checkを維持したうえで、独立した代替査読と検証が完了したPRは通常のマージ経路で処理します。専用のCommit日本語化Workflowの自動マージ条件は変更しません。
+
 ## Rulesetsと保護設定
 
 ### 現在の連携で行うマージ前の確認
