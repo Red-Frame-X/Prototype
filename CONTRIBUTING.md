@@ -50,25 +50,25 @@ python scripts/check_commit_titles.py --message-file .git/COMMIT_EDITMSG
 python scripts/check_commit_titles.py --base-ref origin/main --head-ref HEAD
 ```
 
-検査は空title、固定名称の誤表記、`update`・`fix`・`修正`など対象のない定型titleを失敗にします。
-既存の検査は日本語の有無だけでは判定せず、明確な英語titleも通過します。
-bodyやPull Requestの文面はこの検査の対象外であり、検査成功だけでは言語方針への準拠を保証しません。
-日本語が含まれていても適切とは限らず、意味の正確さと日本語の優先は人が確認します。
-定型語以外の曖昧なtitleや不適切な英語をすべて自動検出する仕組みではありません。
+- **検査対象と限界**：検査は空title、固定名称の誤表記、`update`・`fix`・`修正`など対象のない定型titleを失敗にします。
+  既存の検査は日本語の有無だけでは判定せず、明確な英語titleも通過します。
+  bodyやPull Requestの文面はこの検査の対象外であり、検査成功だけでは言語方針への準拠を保証しません。
+  日本語が含まれていても適切とは限らず、意味の正確さと日本語の優先は人が確認します。
+  定型語以外の曖昧なtitleや不適切な英語をすべて自動検出する仕組みではありません。
 
-PRではベースにないCommitを検査し、mainへのPushではbeforeからheadまでを検査します。
-手動実行やゼロSHAの場合はheadのみを検査します。古い履歴全体を再判定しません。
-検査失敗は`continue-on-error`や`|| true`で隠しません。他の品質検査も継続します。
+- **検査範囲**：PRではベースにないCommitを検査し、mainへのPushではbeforeからheadまでを検査します。
+  手動実行やゼロSHAの場合はheadのみを検査します。古い履歴全体を再判定しません。
+  検査失敗は`continue-on-error`や`|| true`で隠しません。他の品質検査も継続します。
 
-失敗した場合、作成前なら入力欄・`-m`・APIの`message`を修正します。
-共有済みCommitは書き換えず、PRをSquashする場合は管理者と検査条件を確認し、
-最終titleを修正します。Squash予定でもPR内の不適切なCommitの検査は成功に変わりません。
-mainに記録済みなら履歴を保持し、次回から改善します。
+- **失敗時の対応**：失敗した場合、作成前なら入力欄・`-m`・APIの`message`を修正します。
+  共有済みCommitは書き換えず、PRをSquashする場合は管理者と検査条件を確認し、
+  最終titleを修正します。Squash予定でもPR内の不適切なCommitの検査は成功に変わりません。
+  mainに記録済みなら履歴を保持し、次回から改善します。
 
-Actionsは翻訳・生成・Pushの事前阻止を行いません。
-必須チェックとして保護されていない場合、失敗してもMergeは阻止できません。
-また、`GITHUB_TOKEN`によるPushは通常、新たなPush Workflowを起動しません。
-既存の自動更新Workflowの生成元でも適切なmessageを維持してください。
+- **自動検査の制約**：Actionsは翻訳・生成・Pushの事前阻止を行いません。
+  必須チェックとして保護されていない場合、失敗してもMergeは阻止できません。
+  また、`GITHUB_TOKEN`によるPushは通常、新たなPush Workflowを起動しません。
+  既存の自動更新Workflowの生成元でも適切なmessageを維持してください。
 
 ## 変更を検証する順序
 
@@ -79,9 +79,9 @@ Actionsは翻訳・生成・Pushの事前阻止を行いません。
 
 ## ローカル検証の事前確認
 
-全Testの前に、現在使うPython環境へ `requirements-ci.txt` の依存を導入し、
-Repositoryルートで `npm ci` を実行してください。Pythonの依存は別の仮想環境へ
-導入しただけでは有効になりません。検証するシェルでその環境を有効にします。
+- **依存関係**：全Testの前に、現在使うPython環境へ `requirements-ci.txt` の依存を導入し、
+  Repositoryルートで `npm ci` を実行してください。Pythonの依存は別の仮想環境へ
+  導入しただけでは有効になりません。検証するシェルでその環境を有効にします。
 
 ```sh
 python -m pip install -r requirements-ci.txt
@@ -89,22 +89,22 @@ npm ci --cache /tmp/prototype-npm-cache
 npm run check:local
 ```
 
-`check:local` は現在のPython環境（依存のVersionと実際のimport）、Node.jsの依存、AGLintの起動を先に確認し、
-成功した場合だけ既存のAGLintと全Python Testを順に実行します。事前確認だけなら
-`npm run check:environment` を使います。依存不足をTestの不具合と誤認したり、
-多数の同じImportErrorが出るまでTestを続けたりしないための補助です。
-単独で実行するTestやCIの検証を省略する仕組みではありません。
+- **事前確認**：`check:local` は現在のPython環境（依存のVersionと実際のimport）、Node.jsの依存、AGLintの起動を先に確認し、
+  成功した場合だけ既存のAGLintと全Python Testを順に実行します。事前確認だけなら
+  `npm run check:environment` を使います。依存不足をTestの不具合と誤認したり、
+  多数の同じImportErrorが出るまでTestを続けたりしないための補助です。
+  単独で実行するTestやCIの検証を省略する仕組みではありません。
 
-- AGLintはRepositoryルートから実行し、このRepositoryの設定を読み込みます。
+- **実行場所**：AGLintはRepositoryルートから実行し、このRepositoryの設定を読み込みます。
   別ディレクトリの下書きも、Repositoryの設定を使用する場合は同じ場所から
   対象ファイルのパスを渡します。
-- npmの既定キャッシュに書き込めない環境では、上の `--cache` のように
+- **キャッシュ**：npmの既定キャッシュに書き込めない環境では、上の `--cache` のように
   書き込み可能な作業用ディレクトリを指定します。`HOME` は変更しません。
-- 編集開始前に未Commitの変更を確認し、最新mainの対象ファイルを取得します。
+- **編集前確認**：編集開始前に未Commitの変更を確認し、最新mainの対象ファイルを取得します。
   mainが進んだ場合は既存内容を保持して差分だけを移し、Versionも同じ変更に含めます。
-- HTTP 403、404、GitHub CLIの認証失敗は、依存不足やルールの不具合と区別します。
+- **取得エラー**：HTTP 403、404、GitHub CLIの認証失敗は、依存不足やルールの不具合と区別します。
   参照Path・Branch・利用可能な連携を確認し、取得できていない本文を補完しません。
-- ブラウザ検証では、最初に拡張機能を読み込めるか確認します。管理者ポリシーの
+- **実環境検証**：ブラウザ検証では、最初に拡張機能を読み込めるか確認します。管理者ポリシーの
   拒否後に同じ読み込みを繰り返したり、制限を回避したりしません。
   自動化で起動したブラウザは例外時も `finally` で閉じ、使用中のprofileを再利用しません。
   公式converterの検証と、拡張機能・実サイトでの検証は分けて報告します。
@@ -115,7 +115,7 @@ npm run check:local
 - Versionごとの解説を整理する場合も、検証環境との照合に必要な対応APK一覧は保持してください。対応状況を変更する際は公式情報を確認し、関連する記載をそろえます。
 - 「導入・更新方法」以降を保持する依頼では、変更前後の該当範囲が完全一致することも確認します。
 
-専用の自動整合性検査は廃止しました。全Python Test・Markdownlint・内容消失防止検査は引き続き実行します。
+- **廃止済みの検査**：専用の自動整合性検査は廃止しました。全Python Test・Markdownlint・内容消失防止検査は引き続き実行します。
 
 ## 障害をIssueで追跡する手順
 
@@ -125,16 +125,16 @@ npm run check:local
 
 ## Codex Review中断時の継続
 
-利用上限による中断が確認できた場合は、 [AGENTS.mdの代替検証と作業継続](AGENTS.md#codex-review中断時の代替検証と作業継続) に従います。必須Review・承認・Checkを維持したうえで、独立した代替査読と検証が完了したPRは通常のマージ経路で処理します。専用のCommit日本語化Workflowの自動マージ条件は変更しません。
+- **代替査読**：利用上限による中断が確認できた場合は、 [AGENTS.mdの代替検証と作業継続](AGENTS.md#codex-review中断時の代替検証と作業継続) に従います。必須Review・承認・Checkを維持したうえで、独立した代替査読と検証が完了したPRは通常のマージ経路で処理します。専用のCommit日本語化Workflowの自動マージ条件は変更しません。
 
 ## Rulesetsと保護設定
 
 ### 現在の連携で行うマージ前の確認
 
-現在のGitHub連携は管理権限を取得しないため、Branch protection詳細API
-`GET /repos/{owner}/{repo}/branches/{branch}/protection` の取得を通常運用の必須項目から外します。
-この403を解消するための追加権限やPATの導入は、通常のWorkflow検証・マージの完了条件にしません。
-以下の手順は日常のマージ判断を代替するもので、保護設定の詳細取得や変更と同等の機能ではありません。
+- **権限の制約**：現在のGitHub連携は管理権限を取得しないため、Branch protection詳細API
+  `GET /repos/{owner}/{repo}/branches/{branch}/protection` の取得を通常運用の必須項目から外します。
+  この403を解消するための追加権限やPATの導入は、通常のWorkflow検証・マージの完了条件にしません。
+  以下の手順は日常のマージ判断を代替するもので、保護設定の詳細取得や変更と同等の機能ではありません。
 
 1. 通常のBranch API `GET /repos/{owner}/{repo}/branches/{branch}` で対象Branchの
    `protected` を確認します。取得失敗・項目欠落・判定不能を `false` とみなさず、判定できるまでマージを保留します。
@@ -148,21 +148,21 @@ npm run check:local
    SHAの変更、保護条件による拒否、権限不足等で受け付けられない場合は停止し、保護設定を弱めて再試行しません。
 5. マージ後のCommit、差分、mainのCIと関連Workflowを確認します。
 
-2026年11月8日の確認では、通常のBranch APIは `main.protected=false`、Rulesets一覧は0件でした。
-これは確認時点の状態であり、将来も保護なしであることを保証しません。既存の自動マージScriptは
-Branch protection詳細APIに依存していないため、検査や停止条件を削除する実装修正は不要です。
-ここでのBranch情報とSettingsの確認は作業者が行う運用手順であり、Scriptに新しい自動検査を追加したものではありません。
-下記の過去の403・保護設定に関する記録は履歴として保持します。
+- **確認記録**：2026年11月8日の確認では、通常のBranch APIは `main.protected=false`、Rulesets一覧は0件でした。
+  これは確認時点の状態であり、将来も保護なしであることを保証しません。既存の自動マージScriptは
+  Branch protection詳細APIに依存していないため、検査や停止条件を削除する実装修正は不要です。
+  ここでのBranch情報とSettingsの確認は作業者が行う運用手順であり、Scriptに新しい自動検査を追加したものではありません。
+  下記の過去の403・保護設定に関する記録は履歴として保持します。
 
 公式仕様：[Branch情報の取得](https://docs.github.com/en/rest/branches/branches#get-a-branch)、
 [Pull Requestのマージ](https://docs.github.com/en/rest/pulls/pulls#merge-a-pull-request)。
 
 ### 内容消失の再発防止と必須チェック
 
-2026年11月2日の再確認では、Rulesets一覧は0件、Branch protectionの読取は
-`Resource not accessible by integration`（403）でした。現在の連携には保護設定の
-変更用ツールがなく、設定の強制化は未実施です。CIの成功だけで、失敗したPRの
-マージやmainへの直接Pushまで禁止できているとは判断しないでください。
+- **確認記録**：2026年11月2日の再確認では、Rulesets一覧は0件、Branch protectionの読取は
+  `Resource not accessible by integration`（403）でした。現在の連携には保護設定の
+  変更用ツールがなく、設定の強制化は未実施です。CIの成功だけで、失敗したPRの
+  マージやmainへの直接Pushまで禁止できているとは判断しないでください。
 
 - 内容消失防止検査は、PRでは共通祖先から、mainへのPushではイベントの
   `before`からHEADまでを比較します。比較元が取得できないPushは失敗にし、
@@ -189,17 +189,17 @@ Branch protection詳細APIに依存していないため、検査や停止条件
    なること、自動更新が継続することを確認します。設定の保存とAPIでの再取得、
    この動作確認まで終えてから「強制化済み」と報告します。
 
-2026年10月25日のAPI確認では、この公開RepositoryのRulesets一覧は0件でした。
-連携ではRepositoryのadmin権限が表示されましたが、Branch protectionの読取は
-`Resource not accessible by integration`（403）で、既存の必須チェックは未確認です。
-契約プランとCommit metadata restrictionsの利用可否は確認できていません。
-Rulesets・Branch protection・Merge方式の設定は変更していません。
+- **確認記録**：2026年10月25日のAPI確認では、この公開RepositoryのRulesets一覧は0件でした。
+  連携ではRepositoryのadmin権限が表示されましたが、Branch protectionの読取は
+  `Resource not accessible by integration`（403）で、既存の必須チェックは未確認です。
+  契約プランとCommit metadata restrictionsの利用可否は確認できていません。
+  Rulesets・Branch protection・Merge方式の設定は変更していません。
 
-日本語必須の正規表現は正当な英語titleやGitHub生成titleを誤拒否するため採用しません。
-Commit metadata restrictionsは意味を理解した言語判定や自動翻訳ではありません。
-導入を検討する場合は、SettingsのRulesetsで契約・管理権限・評価モードの利用可否を確認し、
-mainを対象に、Web直接編集、各Merge方式、許容する英語を検証してから有効化してください。
-利用可否が不明な状態で「導入済み」「評価済み」と扱いません。
+- **言語制限**：日本語必須の正規表現は正当な英語titleやGitHub生成titleを誤拒否するため採用しません。
+  Commit metadata restrictionsは意味を理解した言語判定や自動翻訳ではありません。
+  導入を検討する場合は、SettingsのRulesetsで契約・管理権限・評価モードの利用可否を確認し、
+  mainを対象に、Web直接編集、各Merge方式、許容する英語を検証してから有効化してください。
+  利用可否が不明な状態で「導入済み」「評価済み」と扱いません。
 
 仕様を確認する際の公式資料：
 
@@ -209,14 +209,14 @@ mainを対象に、Web直接編集、各Merge方式、許容する英語を検�
 
 ## AdGuardのVersion更新漏れの防止
 
-ルール変更時は、日本標準時の `! Version: YYYYMMDDHHMM` を同じCommitで更新します。
-`npm run hooks:install` で有効になる `pre-commit` Hookが、HEADとステージ済み内容を比較します。
-作業ファイルだけVersionを更新しても、`git add` していなければCommitを拒否します。
-手動実行は `python scripts/check_adguard_version_timestamp.py --staged` です。
+- **同時更新**：ルール変更時は、日本標準時の `! Version: YYYYMMDDHHMM` を同じCommitで更新します。
+  `npm run hooks:install` で有効になる `pre-commit` Hookが、HEADとステージ済み内容を比較します。
+  作業ファイルだけVersionを更新しても、`git add` していなければCommitを拒否します。
+  手動実行は `python scripts/check_adguard_version_timestamp.py --staged` です。
 
-GitHub Web UIやGitHub APIではHookが動きません。ルールとVersionを同じ書き込みに含め、
-PR作成前にCommitの差分を確認してください。PRの `AdGuardのVersion日時検査` は引き続き必須の確認です。
-後続CommitによるVersion更新では、先行Commitの更新漏れは解消しません。
+- **API・Web編集**：GitHub Web UIやGitHub APIではHookが動きません。ルールとVersionを同じ書き込みに含め、
+  PR作成前にCommitの差分を確認してください。PRの `AdGuardのVersion日時検査` は引き続き必須の確認です。
+  後続CommitによるVersion更新では、先行Commitの更新漏れは解消しません。
 
 GitHub APIでCommitを作成する場合は、予定している親Commitをローカルで取得し、ルールとVersionを
 ステージします。次のコマンドで候補Treeを固定して検査し、成功したTreeと同じ内容を送信します。
@@ -227,33 +227,33 @@ tree=$(git write-tree) &&
   python scripts/check_adguard_version_timestamp.py --base "$BASE_SHA" --tree "$tree"
 ```
 
-ルールの変更とVersion更新を一括で送信できない場合は、Hookを有効にしたローカルGitからpushします。
-すでにVersion未更新のCommitを公開していて履歴を保持する場合は、現在のmainから新しいBranchを作り、
-必要な差分とVersion更新を同じCommitに含めて新しいPRで検査します。
+- **一括更新できない場合**：ルールの変更とVersion更新を一括で送信できない場合は、Hookを有効にしたローカルGitからpushします。
+  すでにVersion未更新のCommitを公開していて履歴を保持する場合は、現在のmainから新しいBranchを作り、
+  必要な差分とVersion更新を同じCommitに含めて新しいPRで検査します。
 
 ## NG Word Regex for ChMateのVersion同期
 
-対象は `NG Word Regex for ChMate/NG Word Regex for ChMate.txt` です。
-Chat / Work / Codexも本文変更と現在のJSTのVersionを同じCommitに含めます。
-ローカルでは `datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y%m%d%H%M")`
-または `TZ=Asia/Tokyo date +%Y%m%d%H%M` で取得します。内容変更がなければ更新しません。
+- **対象と日時**：対象は `NG Word Regex for ChMate/NG Word Regex for ChMate.txt` です。
+  Chat / Work / Codexも本文変更と現在のJSTのVersionを同じCommitに含めます。
+  ローカルでは `datetime.now(ZoneInfo("Asia/Tokyo")).strftime("%Y%m%d%H%M")`
+  または `TZ=Asia/Tokyo date +%Y%m%d%H%M` で取得します。内容変更がなければ更新しません。
 
-品質検査はPRの各Commitとmainへのpushを検査します。Version行の欠落・重複・形式不正、
-存在しない日時、更新漏れ、不要なVersionのみの更新、Commit日時をJSTへ変換した値との
-ずれを検出します。処理からCommitまで5分未満を許容し、同じ分の編集は同値を許容します。
-数値だけの日時から元のタイムゾーンや実際の処理時刻を証明することはできません。
-Commit日時との照合でUTC等の9時間のずれを検出しますが、Commit日時の偽装までは防げません。
-Squash mergeは時間差にかかわらず、GitHub APIのマージ済みPRとMerge SHA、
-変更前後のTXTの一致を確認してから、元PRの全CommitのVersionと編集日時を再検査します。
-API取得や履歴取得に失敗した場合はCIを失敗させます。
-自動同期の例外にはBotのCommitter情報と、同じCommit内の内容チェックポイントも必要です。
-Commit titleだけでは例外を許可しません。
+- **検査条件**：品質検査はPRの各Commitとmainへのpushを検査します。Version行の欠落・重複・形式不正、
+  存在しない日時、更新漏れ、不要なVersionのみの更新、Commit日時をJSTへ変換した値との
+  ずれを検出します。処理からCommitまで5分未満を許容し、同じ分の編集は同値を許容します。
+  数値だけの日時から元のタイムゾーンや実際の処理時刻を証明することはできません。
+  Commit日時との照合でUTC等の9時間のずれを検出しますが、Commit日時の偽装までは防げません。
+  Squash mergeは時間差にかかわらず、GitHub APIのマージ済みPRとMerge SHA、
+  変更前後のTXTの一致を確認してから、元PRの全CommitのVersionと編集日時を再検査します。
+  API取得や履歴取得に失敗した場合はCIを失敗させます。
+  自動同期の例外にはBotのCommitter情報と、同じCommit内の内容チェックポイントも必要です。
+  Commit titleだけでは例外を許可しません。
 
-既存の共通Workflow `update-version-timestamps.yml` はmainへのpush、品質検査完了、
-定期実行、手動実行で内容ハッシュとチェックポイントを比較し、未同期の編集を実行時のJSTで補完します。
-ChMate専用の手動Workflowも同じScriptを使い、同じconcurrency groupで直列化します。
-push競合時は最新mainから再生成し、3回失敗した場合はCIを失敗させます。
-欠落・重複・不正なVersion行は推測で修復せず、明確なエラーで停止します。
+- **自動同期**：既存の共通Workflow `update-version-timestamps.yml` はmainへのpush、品質検査完了、
+  定期実行、手動実行で内容ハッシュとチェックポイントを比較し、未同期の編集を実行時のJSTで補完します。
+  ChMate専用の手動Workflowも同じScriptを使い、同じconcurrency groupで直列化します。
+  push競合時は最新mainから再生成し、3回失敗した場合はCIを失敗させます。
+  欠落・重複・不正なVersion行は推測で修復せず、明確なエラーで停止します。
 
 | 編集経路 | 対応と制約 |
 | --- | --- |
@@ -263,8 +263,9 @@ push競合時は最新mainから再生成し、3回失敗した場合はCIを失
 | Pull Request | 各Commitの更新漏れを検出してCIを失敗させる。外部PRへ権限付きで自動書き込みしない |
 | GitHub Actions / API | 編集主体に関係なくハッシュで検出。GITHUB_TOKENのpushでWorkflowが起動しない場合は定期実行で回収 |
 
-mainの補完は別Commitとなり、チェックポイントも同時に記録します。同じ内容への再実行はCommitを作りません。
-Versionだけの手動変更はハッシュを変えないため自動同期の対象外であり、品質検査で検出します。
-Actions停止、権限不足、Branch保護、定期実行の遅延時は即時反映を保証できません。
-失敗したPRのマージを禁止するには品質検査を必須チェックにする保護設定が別途必要です。
-補完成功で過去の失敗したRunの結果が書き換わることもありません。
+- **補完の制約**：mainの補完は別Commitとなり、チェックポイントも同時に記録します。同じ内容への再実行はCommitを作りません。
+  Versionだけの手動変更はハッシュを変えないため自動同期の対象外であり、品質検査で検出します。
+  Actions停止、権限不足、Branch保護、定期実行の遅延時は即時反映を保証できません。
+  失敗したPRのマージを禁止するには品質検査を必須チェックにする保護設定が別途必要です。
+  補完成功で過去の失敗したRunの結果が書き換わることもありません。
+  
