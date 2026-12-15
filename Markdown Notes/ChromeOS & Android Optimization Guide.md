@@ -2582,6 +2582,8 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 **❗️留意点**
 
 > **注意**：利用規約違反によるアカウント凍結のリスクがあります。 [Reddit体験談1](https://www.reddit.com/r/revancedapp/comments/132ojbg/my_account_has_been_suspended_today_and_i_am_no/) / [Reddit体験談2](https://www.reddit.com/r/revancedapp/comments/17a6iqj/can_google_suspend_my_account_if_i_use_revanced/)
+>
+> なお、これらの体験談では、非公式の改造版 YouTube クライアントアプリの使用がアカウント凍結の直接的な原因であるとは確認されておらず、アカウントの不正利用など、別の理由による措置であった可能性があります。
 
 **YouTube Morphe：動画ストリーム偽装とPoToken**
 
