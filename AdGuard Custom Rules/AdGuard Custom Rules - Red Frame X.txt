@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612141807
+! Version: 202612151758
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -523,6 +523,10 @@ www.youtube.com##ytd-watch-metadata #teaser-carousel
 www.youtube.com##ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer:has(a[href^="/shorts/"])
 
 ! x.com
+! 広告ポスト
+! 広告リンク付きの画像・動画ポストを非表示
+x.com##[role="article"]:has(> article > div [id$="-attachments"] > div > a[href^="https://"][href*="twclid="] > div.text-subtext2)
+
 ! デスクトップ版のサイドバーとメニュー
 ! サイドバーの「通話」を非表示
 x.com##a[class~="group/sidebar-item"][href="/i/calls"]
