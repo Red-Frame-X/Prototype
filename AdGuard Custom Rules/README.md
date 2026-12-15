@@ -33,6 +33,20 @@ AdGuard for Androidでの登録先：
 
 AdGuard ブラウザ拡張機能ではカスタムフィルタとして扱います。MV3対応版ではUser Scripts APIなどブラウザ側の制約が関係するため、必要な権限や挙動は使用中バージョンの公式資料と実際のUIで確認します。
 
+#### AdGuard Browser Extension MV3での登録手順
+
+AdGuard Browser Extension 5.2以降では、User Scripts APIを利用してカスタムフィルタを登録します。Chromeでは事前に次の設定が必要です。
+
+- **Chrome 138以降**：`chrome://extensions/` を開き、AdGuardの「詳細」で「ユーザースクリプトを許可する」を有効にします。
+- **Chrome 138未満**：`chrome://extensions/` を開き、「デベロッパー モード」を有効にします。
+
+1. AdGuardの「設定」→「フィルタ」→「カスタム」を開きます。
+2. 権限設定を促す通知が表示された場合は、上記のブラウザ側の設定を確認します。
+3. 「カスタム」の右上のスイッチを有効にし、「カスタムフィルタを追加する」を選択します。
+4. 上記のコンテンツブロックフィルタのURLを入力して追加し、フィルタが有効になっていることを確認します。
+
+信頼できる配布元のフィルタのみを登録します。権限設定の詳細は [User Scripts API](https://adguard.com/kb/ja/adguard-browser-extension/user-scripts-api/) と [AdGuard Browser Extensionの公式バージョン履歴（5.2.77）](https://adguard.com/ja/versions/browser-extension/release.html) を参照してください。
+
 ### DNSフィルタ
 
 - **登録先**：AdGuardのカスタムDNSフィルタ。
