@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612151955
+! Version: 202612152029
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -524,10 +524,12 @@ www.youtube.com##ytd-watch-next-secondary-results-renderer ytd-compact-video-ren
 
 ! x.com
 ! 広告ポスト
-! 広告リンク付きの画像・動画ポストを非表示
-x.com##[role="article"]:has(> article > div [id$="-attachments"] > div > a[href^="https://"][href*="twclid="] > div.text-subtext2)
-! 新UIの追跡リンク付き広告カードをポストごと非表示
-x.com##[role="article"]:has(> article [id$="-attachments"] a[href*="twclid="] img):has(> article [id$="-attachments"] a[href*="twclid="] svg[data-icon="icon-chevron-right-md"])
+! 新UIの広告リンク付きポストと格納枠を非表示
+x.com##ul > li[data-index]:has(> div > div > [role="article"] > article [id$="-attachments"] a[href^="https://"][href*="twclid="] > div.text-subtext2)
+! 新UIの追跡リンク付き広告カードと格納枠を非表示
+x.com##ul > li[data-index]:has(> div > div > [role="article"] > article [id$="-attachments"] a[href*="twclid="] img):has(> div > div > [role="article"] > article [id$="-attachments"] a[href*="twclid="] svg[data-icon="icon-chevron-right-md"])
+! タイムラインの配置アニメーションを無効化（試験用）
+x.com#$#ul > li[data-index][style*="--x-virtual-row-glide"] { transition: none !important; }
 
 ! デスクトップ版のサイドバーとメニュー
 ! サイドバーの「通話」を非表示
