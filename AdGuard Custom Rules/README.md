@@ -1,6 +1,6 @@
 # AdGuard Custom Rules
 
-AdGuard向けに自分の環境で使用・検証している個人用フィルタと、その保守メモです。通常のコンテンツブロック用フィルタとDNSフィルタは処理する層・構文・適用場所が異なるため、このREADMEでは自分の設定を再現するときに混同しないための記録として整理しています。
+AdGuard向けの個人用フィルタと保守メモです。コンテンツブロック用フィルタとDNSフィルタは処理する層・構文・適用場所が異なります。
 
 > [!IMPORTANT]
 > - このディレクトリは、個人のAdGuard設定のバックアップと検証結果の記録を目的としています。
@@ -17,17 +17,11 @@ AdGuard向けに自分の環境で使用・検証している個人用フィル�
 | AdGuard DNS Custom Rules | DNSレベルのブロックに使用している個人用AdGuard DNSフィルタ | [`AdGuard DNS Custom Rules - Red Frame X.txt`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/AdGuard%20Custom%20Rules/AdGuard%20DNS%20Custom%20Rules%20-%20Red%20Frame%20X.txt) |
 | 変更履歴 | AdGuard Browser Extension / AdGuard for Androidの公式更新情報を追跡するミラー | [`ChangeLog/README.md`](ChangeLog/README.md) / [`ChangeLog/`](ChangeLog/) |
 
-## ルールを読むときの目印
-
-コンテンツブロックでは、通信を止めるルールと、ページにある要素を隠すルールを使います。DNSフィルタは名前解決の段階でドメインを照合します。ページ内の要素やURLのPathを条件にする場合は、コンテンツブロック側の対応構文を確認します。 [AdGuardのフィルタ構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/) / [DNSフィルタのガイド](../Markdown%20Notes/DNS%20Blocklist%20Guide.md)
-
-通常ルールのファイルで `!` から始まる説明やコメントアウトしたルールは、設定の背景を読む手がかりです。 `!#` から始まる行には前処理指令があるため、通常のコメントと区別します。 [Archive](AdGuard%20Custom%20Rules%20-%20Archive.txt) は過去のルールを確認するための参照資料です。
-
 ## 自分の環境での登録先メモ
 
 ### コンテンツブロックフィルタ
 
-自分の環境では、AdGuardのカスタムフィルタとして次のRaw URLを登録しています。
+- **登録先**：AdGuardのカスタムフィルタ。
 
 ```text
 https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/AdGuard%20Custom%20Rules/AdGuard%20Custom%20Rules%20-%20Red%20Frame%20X.txt
@@ -41,7 +35,7 @@ AdGuard ブラウザ拡張機能ではカスタムフィルタとして扱いま
 
 ### DNSフィルタ
 
-自分の環境では、カスタムDNSフィルタとして次のRaw URLを使用しています。
+- **登録先**：AdGuardのカスタムDNSフィルタ。
 
 ```text
 https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/AdGuard%20Custom%20Rules/AdGuard%20DNS%20Custom%20Rules%20-%20Red%20Frame%20X.txt
@@ -51,17 +45,28 @@ AdGuard for Androidでの登録先：
 
 **ボトムバーの 🛡️ → 「DNS通信を保護」→「DNSフィルタ」→「＋ DNSフィルターを追加する」**
 
+## ルールを読むときの目印
+
+- **コンテンツブロック**：通信の遮断やページ内の要素非表示に使用します。
+- **DNSフィルタ**：名前解決の段階でドメインを照合します。
+- **構文の確認**：ページ内の要素やURLのPathを条件にする場合は、コンテンツブロック側の対応構文を確認します。 [AdGuardのフィルタ構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/) / [DNSフィルタのガイド](../Markdown%20Notes/DNS%20Blocklist%20Guide.md)
+
+- **コメント**：`!` から始まる説明やコメントアウトしたルールで設定の背景を確認します。
+- **前処理指令**：`!#` から始まる行は通常のコメントと区別します。
+- **過去のルール**： [Archive](AdGuard%20Custom%20Rules%20-%20Archive.txt) は過去のルールを確認するための参照資料です。
+
 ## 検証時の注意
 
-`$app`のようなアプリ固有ルール、高度な整形ルール、scriptlet、許可ルールなどは、製品・プラットフォーム・フィルタリングエンジンによって対応状況や副作用が異なります。変更時は自分の環境で誤ブロック、表示崩れ、機能不全がないかを確認します。
+- **互換性**：`$app`、高度な整形ルール、Scriptlet、許可ルールなどは製品・Platform・フィルタリングエンジンによって対応状況や副作用が異なります。
+- **動作確認**：変更後は誤ブロック、表示崩れ、機能不全がないか使用環境で確認します。
 
 ## 編集時の品質確認
 
-`AdGuard Custom Rules - Red Frame X.txt`または`AdGuard DNS Custom Rules - Red Frame X.txt`のルールを追加・削除・変更する場合は、変更した各ファイルと同じCommit内で、そのヘッダーの`! Version:`を日本標準時（JST）の現在時刻に合わせ、`YYYYMMDDHHMM`形式で必ず更新します。
+- **Version更新**：`AdGuard Custom Rules - Red Frame X.txt`または`AdGuard DNS Custom Rules - Red Frame X.txt`のルールを追加・削除・変更する場合は、変更した各ファイルと同じCommit内で、そのヘッダーの`! Version:`を日本標準時（JST）の現在時刻に合わせ、`YYYYMMDDHHMM`形式で必ず更新します。
 
-この要件は [`check_adguard_version_timestamp.py`](../scripts/check_adguard_version_timestamp.py) とGitHub Actionsの [`AdGuardのVersion日時検査`](../.github/workflows/check-adguard-version.yml) で検証します。対象フィルタの内容が変更されたにもかかわらず`! Version:`が同じ場合、またはVersionヘッダーが`YYYYMMDDHHMM`形式の有効な日時でない場合はCIを失敗させ、更新漏れを検出します。
+- **Version検査**：この要件は [`check_adguard_version_timestamp.py`](../scripts/check_adguard_version_timestamp.py) とGitHub Actionsの [`AdGuardのVersion日時検査`](../.github/workflows/check-adguard-version.yml) で検証します。対象フィルタの内容が変更されたにもかかわらず`! Version:`が同じ場合、またはVersionヘッダーが`YYYYMMDDHHMM`形式の有効な日時でない場合はCIを失敗させ、更新漏れを検出します。
 
-Repositoryの品質チェックでは、原本フィルタの破損防止に加えて、重複した有効ルール、末尾空白、改行形式、意図しない大量削除などを検査します。ローカルで確認する場合は次を実行します。
+- **品質検査**：Repositoryの品質チェックでは、原本フィルタの破損防止に加えて、重複した有効ルール、末尾空白、改行形式、意図しない大量削除などを検査します。ローカルで確認する場合は次を実行します。
 
 ```bash
 npm ci
@@ -74,7 +79,8 @@ python -m unittest discover -s tests -v
 
 ### 承認されたルール削除
 
-既存ルールを別のセレクターに置き換える場合も、元のルールの削除として検査します。たとえばdiamond.jpの内部枠を隠すルールに親コンテナーを隠すルールを追加する場合、従来のルールを保持すれば削除承認は不要です。従来のルールを取り除く必要がある場合は、置き換えであっても以下の承認手順を先に実施してください。
+- **承認対象**：既存ルールの削除や別のセレクターへの置き換えには事前承認が必要です。
+- **追加のみ**：従来のルールを保持する場合（例：diamond.jpの内部枠に加えて親コンテナーを隠すルールを追加）は削除承認は不要です。
 
 有効ルールの削除は、ローカル検査だけでなくPRとmainへのpushでも比較元と照合します。比較元を取得できない場合は失敗します。ルールを削除する前に、次の2段階で承認を記録します。
 
@@ -91,11 +97,11 @@ CIが参照するのは比較元に収録された承認です。削除用PRで�
 
 ## 変更履歴追跡とコンバータ更新
 
-[`update_adguard_changelogs.py`](../scripts/update_adguard_changelogs.py) は、AdGuard Browser Extensionの公式変更履歴とAdGuard for Androidの公式GitHub Releasesを毎日取得し、[`ChangeLog/`](ChangeLog/) へ英語原文のミラーを生成します。Metadataと互換性レビュー候補は`upstream/adguard/`へ生成します。
+- **取得・生成**：[`update_adguard_changelogs.py`](../scripts/update_adguard_changelogs.py) は、AdGuard Browser Extensionの公式変更履歴とAdGuard for Androidの公式GitHub Releasesを毎日取得し、[`ChangeLog/`](ChangeLog/) へ英語原文のミラーを生成します。Metadataと互換性レビュー候補は`upstream/adguard/`へ生成します。
 
-取得処理では、`GITHUB_TOKEN`が設定されている場合も、認証情報を付与するのは`https://api.github.com`への直接のリクエストだけです。Raw URLや外部サイトには付与せず、同一ホストを含むリダイレクト先にも転送しません。認証が必要な取得先を指定する場合は、リダイレクトを経由しないGitHub API URLを使用します。
+- **認証情報の保護**：取得処理では、`GITHUB_TOKEN`が設定されている場合も、認証情報を付与するのは`https://api.github.com`への直接のリクエストだけです。Raw URLや外部サイトには付与せず、同一ホストを含むリダイレクト先にも転送しません。認証が必要な取得先を指定する場合は、リダイレクトを経由しないGitHub API URLを使用します。
 
-変更履歴は人が更新内容を確認するための資料であり、フィルタ構文の実行可能な仕様そのものではありません。このため、変更履歴の文章だけからコンバータコードを自己変更する処理は行いません。新しい構文や挙動は、AdGuard公式のフィルタリングルール仕様、公開ソース、上流Issuesなどで確認し、回帰テストを追加してから [`adguard-converter-capabilities.json`](../config/adguard-converter-capabilities.json) を更新します。
+- **仕様確認・更新**：変更履歴は人が更新内容を確認するための資料であり、フィルタ構文の実行可能な仕様そのものではありません。このため、変更履歴の文章だけからコンバータコードを自己変更する処理は行いません。新しい構文や挙動は、AdGuard公式のフィルタリングルール仕様、公開ソース、上流Issuesなどで確認し、回帰テストを追加してから [`adguard-converter-capabilities.json`](../config/adguard-converter-capabilities.json) を更新します。
 
 ## 関連情報
 
