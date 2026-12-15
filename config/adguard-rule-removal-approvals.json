@@ -1,4 +1,13 @@
 {
   "version": 1,
-  "approvals": []
+  "approvals": [
+    {
+      "rules_sha256": "8c1c4102f73ec808ba4d9aa99c9b62839d27b4e86f0c7c9ff25d0f4968630646",
+      "rules": [
+        "x.com##[role=\"article\"]:has(> article > div [id$=\"-attachments\"] > div > a[href^=\"https://\"][href*=\"twclid=\"] > div.text-subtext2)"
+      ],
+      "reason": "ユーザーの明示指示により旧版の広告非表示ルールを格納枠対応版に置換する。",
+      "reference": "https://github.com/Red-Frame-X/Prototype/pull/633"
+    }
+  ]
 }
