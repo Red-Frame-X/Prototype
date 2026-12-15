@@ -71,6 +71,30 @@ class ReviewGateTests(unittest.TestCase):
                        + json.dumps(state) + ' -->')
         self.assertFalse(automation.codex_passed([item], SHA))
 
+    def test_quota_handoff_requires_latest_bot_failure_and_notice(self):
+        failed = codex_comment(status='failed', has_any_findings=True,
+                               has_unresolved_findings=True)
+        notice = comment(automation.CODEX_LOGIN,
+                         'You have reached your Codex usage limits for code reviews.')
+        self.assertTrue(automation.codex_quota_interrupted([failed, notice], SHA))
+        self.assertFalse(automation.codex_passed([failed, notice], SHA))
+        for items in ([failed], [notice], [notice, failed],
+                      [failed, notice, codex_comment(status='running')],
+                      [failed, comment('owner', notice['body'], 'User')],
+                      [codex_comment(BASE, status='failed'), notice]):
+            self.assertFalse(automation.codex_quota_interrupted(items, SHA))
+
+    def test_quota_handoff_is_not_repeated_for_same_sha(self):
+        gh = Mock()
+        comments = [codex_comment(status='failed'),
+                    comment(automation.CODEX_LOGIN,
+                            'You have reached your Codex usage limits for code reviews.')]
+        automation.handoff_codex_quota(gh, 1, comments, SHA)
+        gh.comment.assert_called_once()
+        comments.append(comment(automation.BOT_LOGIN, gh.comment.call_args.args[1]))
+        automation.handoff_codex_quota(gh, 1, comments, SHA)
+        gh.comment.assert_called_once()
+
     def test_pending_review_blocks_merge(self):
         self.assertFalse(automation.reviews_clear([
             {'user': {'login': 'reviewer'}, 'state': 'PENDING'}]))

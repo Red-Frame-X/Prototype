@@ -181,6 +181,46 @@ def codex_passed(comments: list[dict], sha: str) -> bool:
     return False
 
 
+def codex_quota_interrupted(comments: list[dict], sha: str) -> bool:
+    """実際のBotの失敗状態と利用上限通知を照合する。承認には使用しない。"""
+    failed = False
+    quota = False
+    for comment in comments:
+        user = comment.get('user', {})
+        if user.get('login') != CODEX_LOGIN or user.get('type') != 'Bot':
+            continue
+        body = comment.get('body') or ''
+        match = re.search(r'<!-- codex-review-state:v1 (\{[^\n]*\}) -->', body)
+        if match:
+            failed = quota = False
+            try:
+                state = json.loads(match[1])
+                review = state['code_review']
+                failed = (review['commit_sha'] == sha
+                          and review['status'] in {'failed', 'cancelled'}
+                          and not state.get('security_review', {}).get('status'))
+            except (KeyError, TypeError, AttributeError, json.JSONDecodeError):
+                continue
+        elif failed and body.startswith('You have reached your Codex usage limits for code reviews.'):
+            quota = True
+    return failed and quota
+
+
+def handoff_codex_quota(gh: GitHub, number: int, comments: list[dict], sha: str):
+    if not codex_quota_interrupted(comments, sha):
+        return
+    marker = f'<!-- codex-quota-handoff:{sha} -->'
+    if any(c.get('user', {}).get('login') == BOT_LOGIN
+           and c.get('user', {}).get('type') == 'Bot'
+           and marker in (c.get('body') or '') for c in comments):
+        return
+    gh.comment(number, 'Codex Reviewが利用上限で中断されました。対象SHA: ' + sha
+               + '\n\n代替査読が必要です。ChatGPT Chat / Work等で最新差分、CI、未解決指摘、'
+               '承認と保護設定を確認し、AGENTS.mdの継続方針に従ってください。'
+               'この通知はReview承認ではなく、自動マージ条件は変更しません。'
+               + '\n\n' + marker)
+
+
 def validate_translation(original: dict, translated: dict) -> dict:
     if not isinstance(translated, dict) or set(translated) != {'title', 'body', 'commits'}:
         raise AutomationError('翻訳結果の形式が不正です。')
@@ -524,6 +564,8 @@ def process_pr(gh: GitHub, number: int, default_branch: str, dry_run: bool = Fal
     comments = gh.pages(f'/issues/{number}/comments')
     state = read_state(comments)
     head = pr['head']['sha']
+    if not dry_run:
+        handoff_codex_quota(gh, number, comments, head)
     current = fingerprint(head, pr['title'], pr['body'] or '')
     if dry_run or state.get('fingerprint') != current:
         # PR側のScriptやHookを実行しない。Git objectは既定Branchの作業領域へ取得する。
