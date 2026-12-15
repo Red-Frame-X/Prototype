@@ -11,20 +11,16 @@
 > - 誤ブロックやサイトの表示・動作不良が発生する可能性があるため、利用環境での確認が必要です。
 > - 上流プロジェクトおよびAdGuardの公式配布物ではなく、内容の正確性・完全性・最新性も保証していません。
 
-## ページ全体に影響する例外ルール
+**各項目への案内**
 
-[Issue #584](https://github.com/Red-Frame-X/Prototype/issues/584) で確認した次の4件は、ページの誤ブロックを避けるため、上流の指定をそのまま保持しています。
-
-```text
-@@://pyrofork.*.top^$doc
-@@||esta.cbp.dhs.gov$document
-@@||smbc-card.com^$document
-@@||www.mcafee.com/blogs^$document
-```
-
-[uBlock Origin](https://github.com/gorhill/uBlock/wiki/Static-filter-syntax#not-supported) では、これらの例外はページへの移動を妨げる strict blocking を解除します。 [AdGuard](https://adguard.com/kb/general/ad-filtering/create-own-filters/#document-modifier) では、一致するページ全体のフィルタリングが解除され、第三者のScriptなども許可される場合があります。
-
-上の4件はIssueで確認した例です。対象は上流の更新で変わるため、生成フィルタで `@@` から始まり `$doc` または `$document` を含む行を確認してください。例外を見直す際は、ページを開けるかどうかと、ページ内の第三者リクエストがブロックされるかどうかを分けて確認します。
+- [生成フィルタ・関連ファイル](#ファイル)
+- [登録先・設定方法](#自分の環境での登録先メモ)
+- [変換方針・互換性](#変換方針と検証メモ)
+- [ページ全体に影響する例外ルール](#ページ全体に影響する例外ルール)
+- [自動更新・不具合の切り分け](#更新記録)
+- [原典・ライセンス](#原典ライセンス)
+- [関連情報](#関連情報)
+- [公式資料](#参照している公式資料)
 
 ## ファイル
 
@@ -66,16 +62,6 @@ AdGuard for AndroidでHTTPS通信のパスやクエリーまで判定するに�
 
 変換を調べるときは、上流のルールを入力、 `config/adguard-converter-capabilities.json` を変換時の判断材料、生成フィルタを出力として読み比べます。定期実行と変更の反映は [同期Workflow](../.github/workflows/sync.yml) 、変換条件の回帰テストは [`tests/test_convert.py`](../tests/test_convert.py) で確認できます。
 
-## 更新記録
-
-GitHub Actionsで上流フィルタを定期的に確認します。変換Scriptは、有効ルールの並び、固定Metadata、コメントアウトしたルール（`! [`）とAGLint指令（`! aglint-`）を、有効行と注釈の相対位置も含めて既存の生成物と比較します。これらが同じなら、その他のコメントだけが変わっても更新しません。生成物のMetadataでは、購読側に示す更新間隔を12時間としています。
-
-取得結果がHTML文書で始まる場合やNULを含む場合、有効ルールがない場合は、次の取得先を試します。全取得先で失敗した場合、未評価の `!#` 指令を検出した場合、変換後の有効ルールが空になるか規定数以上減る場合は、既存の生成物を保持します。新しいファイルは一時ディレクトリへの書き込みが完了してから置き換えます。
-
-Workflowは回帰Testを実行してから変換し、差分がある生成物はAGLintに合格した場合にCommitします。失敗した場合は、Runのログで、上流の取得、ルール数の比較、AGLintのどこで止まったかを調べます。
-
-AdGuard Browser Extension MV3では、v5.4.1系でMV3のカスタムフィルタを拡張機能本体とは独立して更新する機能が追加されています。実際の取得時刻は通信状況、配布元の応答、AdGuard側の更新処理などにより前後するため、保存している説明だけで更新状態を判断しません。
-
 ## 変換方針と検証メモ
 
 - AdGuard Browser Extension MV3で安全に対応付けられない一部の正規表現や未検証のScriptletは、有効ルールから除外し、理由と原文をコメントに残します。共通の生成物を使うため、AdGuard for Androidでもこれらは適用されません。
@@ -86,6 +72,39 @@ AdGuard Browser Extension MV3では、v5.4.1系でMV3のカスタムフィルタ
 - `/ads/banner.js$3p` のようなURLパターンではパスを保ち、修飾子だけを変換します。正規表現の末尾に修飾子が続く場合、終端の `/$` より前にあるパス区切りの `/` は `\/` に変換します。パスの途中に余分な `$` が入るのを防ぎます。`$removeparam=/^id$/` の末尾アンカーは修飾子の区切りとして扱いません。
 - 正規表現の構文検査対策として`$document`を自動追加しません。AGLint 3.0.2が正規表現内の終端アンカーを修飾子と誤認する場合だけ、該当行の`invalid-modifiers`診断をコメントで抑制します。その他の検査は維持します。
 - 変換処理の詳細は [`scripts/convert.py`](../scripts/convert.py) に残しています。
+
+## ページ全体に影響する例外ルール
+
+[Issue #584](https://github.com/Red-Frame-X/Prototype/issues/584) で確認した次の4件は、ページの誤ブロックを避けるため、上流の指定をそのまま保持しています。
+
+```text
+@@://pyrofork.*.top^$doc
+@@||esta.cbp.dhs.gov$document
+@@||smbc-card.com^$document
+@@||www.mcafee.com/blogs^$document
+```
+
+[uBlock Origin](https://github.com/gorhill/uBlock/wiki/Static-filter-syntax#not-supported) では、これらの例外はページへの移動を妨げる strict blocking を解除します。 [AdGuard](https://adguard.com/kb/general/ad-filtering/create-own-filters/#document-modifier) では、一致するページ全体のフィルタリングが解除され、第三者のScriptなども許可される場合があります。
+
+上の4件はIssueで確認した例です。対象は上流の更新で変わるため、生成フィルタで `@@` から始まり `$doc` または `$document` を含む行を確認してください。例外を見直す際は、ページを開けるかどうかと、ページ内の第三者リクエストがブロックされるかどうかを分けて確認します。
+
+## 更新記録
+
+GitHub Actionsで上流フィルタを定期的に確認します。変換Scriptは、有効ルールの並び、固定Metadata、コメントアウトしたルール（`! [`）とAGLint指令（`! aglint-`）を、有効行と注釈の相対位置も含めて既存の生成物と比較します。これらが同じなら、その他のコメントだけが変わっても更新しません。生成物のMetadataでは、購読側に示す更新間隔を12時間としています。
+
+取得結果がHTML文書で始まる場合やNULを含む場合、有効ルールがない場合は、次の取得先を試します。全取得先で失敗した場合、未評価の `!#` 指令を検出した場合、変換後の有効ルールが空になるか規定数以上減る場合は、既存の生成物を保持します。新しいファイルは一時ディレクトリへの書き込みが完了してから置き換えます。
+
+Workflowは回帰Testを実行してから変換し、差分がある生成物はAGLintに合格した場合にCommitします。失敗した場合は、Runのログで、上流の取得、ルール数の比較、AGLintのどこで止まったかを調べます。
+
+AdGuard Browser Extension MV3では、v5.4.1系でMV3のカスタムフィルタを拡張機能本体とは独立して更新する機能が追加されています。実際の取得時刻は通信状況、配布元の応答、AdGuard側の更新処理などにより前後するため、保存している説明だけで更新状態を判断しません。
+
+## 原典・ライセンス
+
+- 原典：[Kdroidwin/uB-filter-by-kdroidwin](https://github.com/Kdroidwin/uB-filter-by-kdroidwin)
+- セキュリティポリシー：[上流プロジェクトへの報告方法](https://github.com/Kdroidwin/uB-filter-by-kdroidwin?tab=security-ov-file)
+- ライセンス：[GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html)
+
+第三者由来ファイルのライセンスと、このRepository内の独自部分の扱いは [`LICENSES.md`](../LICENSES.md) に記録しています。
 
 ## 関連情報
 
@@ -98,11 +117,3 @@ AdGuard Browser Extension MV3では、v5.4.1系でMV3のカスタムフィルタ
 - [AdGuard Browser Extension MV3](https://adguard.com/kb/ja/adguard-browser-extension/mv3-version/)
 - [AdGuardフィルタリングルール構文](https://adguard.com/kb/ja/general/ad-filtering/create-own-filters/)
 - [AdGuardブラウザ拡張機能のリリース](https://github.com/AdguardTeam/AdguardBrowserExtension/releases)
-
-## 原典・ライセンス
-
-- 原典：[Kdroidwin/uB-filter-by-kdroidwin](https://github.com/Kdroidwin/uB-filter-by-kdroidwin)
-- セキュリティポリシー：[上流プロジェクトへの報告方法](https://github.com/Kdroidwin/uB-filter-by-kdroidwin?tab=security-ov-file)
-- ライセンス：[GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html)
-
-第三者由来ファイルのライセンスと、このRepository内の独自部分の扱いは [`LICENSES.md`](../LICENSES.md) に記録しています。
