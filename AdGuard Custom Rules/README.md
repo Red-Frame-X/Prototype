@@ -9,6 +9,17 @@ AdGuard向けに自分の環境で使用・検証している個人用フィル�
 > - 記述には誤りや古い情報、使用環境によって異なる挙動についての説明が含まれる可能性があります。
 > - 重要な仕様はAdGuardの公式資料と公開ソースを参照し、実際の使用環境でも再確認します。
 
+**各項目への案内**
+
+- [収録フィルタ・関連ファイル](#ファイル)
+- [登録先・設定方法](#自分の環境での登録先メモ)
+- [ルールの読み方](#ルールを読むときの目印)
+- [互換性・動作確認](#検証時の注意)
+- [品質確認・ルール削除の承認](#編集時の品質確認)
+- [変更履歴・コンバータ更新](#変更履歴追跡とコンバータ更新)
+- [関連情報](#関連情報)
+- [公式資料](#公式資料)
+
 ## ファイル
 
 | 項目 | 主な内容 | 参照先 |
@@ -16,12 +27,6 @@ AdGuard向けに自分の環境で使用・検証している個人用フィル�
 | AdGuard Custom Rules | 広告・不要要素の非表示、ネットワーク通信制御、互換性のための例外などを含む個人用AdGuardフィルタ | [`AdGuard Custom Rules - Red Frame X.txt`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/AdGuard%20Custom%20Rules/AdGuard%20Custom%20Rules%20-%20Red%20Frame%20X.txt) |
 | AdGuard DNS Custom Rules | DNSレベルのブロックに使用している個人用AdGuard DNSフィルタ | [`AdGuard DNS Custom Rules - Red Frame X.txt`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/AdGuard%20Custom%20Rules/AdGuard%20DNS%20Custom%20Rules%20-%20Red%20Frame%20X.txt) |
 | 変更履歴 | AdGuard Browser Extension / AdGuard for Androidの公式更新情報を追跡するミラー | [`ChangeLog/README.md`](ChangeLog/README.md) / [`ChangeLog/`](ChangeLog/) |
-
-## ルールを読むときの目印
-
-コンテンツブロックでは、通信を止めるルールと、ページにある要素を隠すルールを使います。DNSフィルタは名前解決の段階でドメインを照合します。ページ内の要素やURLのPathを条件にする場合は、コンテンツブロック側の対応構文を確認します。 [AdGuardのフィルタ構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/) / [DNSフィルタのガイド](../Markdown%20Notes/DNS%20Blocklist%20Guide.md)
-
-通常ルールのファイルで `!` から始まる説明やコメントアウトしたルールは、設定の背景を読む手がかりです。 `!#` から始まる行には前処理指令があるため、通常のコメントと区別します。 [Archive](AdGuard%20Custom%20Rules%20-%20Archive.txt) は過去のルールを確認するための参照資料です。
 
 ## 自分の環境での登録先メモ
 
@@ -50,6 +55,12 @@ https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/AdGuard%20Custom%20
 AdGuard for Androidでの登録先：
 
 **ボトムバーの 🛡️ → 「DNS通信を保護」→「DNSフィルタ」→「＋ DNSフィルターを追加する」**
+
+## ルールを読むときの目印
+
+コンテンツブロックでは、通信を止めるルールと、ページにある要素を隠すルールを使います。DNSフィルタは名前解決の段階でドメインを照合します。ページ内の要素やURLのPathを条件にする場合は、コンテンツブロック側の対応構文を確認します。 [AdGuardのフィルタ構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/) / [DNSフィルタのガイド](../Markdown%20Notes/DNS%20Blocklist%20Guide.md)
+
+通常ルールのファイルで `!` から始まる説明やコメントアウトしたルールは、設定の背景を読む手がかりです。 `!#` から始まる行には前処理指令があるため、通常のコメントと区別します。 [Archive](AdGuard%20Custom%20Rules%20-%20Archive.txt) は過去のルールを確認するための参照資料です。
 
 ## 検証時の注意
 
