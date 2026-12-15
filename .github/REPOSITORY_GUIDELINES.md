@@ -119,9 +119,9 @@ Repository内のREADMEや説明用ドキュメントを新規作成・更新す�
 
 - **技術用語**：一方、IT・ソフトウェア開発・GitHub・コンテンツブロック等の分野で英語表記が一般的な用語、製品名、機能名、プロジェクト名、ディレクトリ名、ファイル名、コード識別子については、無理に日本語化せず原則として英語表記を優先します。
 
-特に以下の名称は正式な英語表記を維持します。
+- **正式な英語表記**：以下の名称は正式な英語表記を維持します。
 
-AdGuard Custom Rules / uB-filter-by-kdroidwin (AdGuard Optimized) / UserScript / NG Word Regex for ChMate / Markdown Notes / GitHub Actions / Workflow / Commit / Pull Request / Issue / Branch / CI / Lint / Script / Test
+  AdGuard Custom Rules / uB-filter-by-kdroidwin (AdGuard Optimized) / UserScript / NG Word Regex for ChMate / Markdown Notes / GitHub Actions / Workflow / Commit / Pull Request / Issue / Branch / CI / Lint / Script / Test
 
 - **Commit・PRの表記**：Commit messageおよびPull Requestのtitleとbodyでは、日本語の説明文と英語の正式名称を組み合わせることを必須とします。[AGENTS.md](../AGENTS.md)と[CONTRIBUTING.md](../CONTRIBUTING.md)に従い、新しく作成する一般説明は日本語にします。既存の自動検査が英語titleを通過させる場合も、この作成方針への適合を保証するものではありません。
 
