@@ -30,6 +30,7 @@ https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/dist/uB-filter-by-k
 
 - **登録先**：AdGuard アイコン → ⚙ → フィルタ → カスタムフィルタ → カスタムフィルタを追加する
 - **権限**：v5.2以降ではカスタムフィルタにUser Scripts APIが使用されます。登録後は使用中VersionのUIと公式資料で権限・APIの状態を確認します。 [User Scripts API](https://adguard.com/kb/ja/adguard-browser-extension/user-scripts-api/) を参照します。
+- **登録手順**：Chrome安定版での権限設定とカスタムフィルタの追加方法は、 [AdGuard Browser Extension MV3での登録手順](https://github.com/Red-Frame-X/Prototype/blob/main/AdGuard%20Custom%20Rules/README.md#adguard-browser-extension-mv3%E3%81%A7%E3%81%AE%E7%99%BB%E9%8C%B2%E6%89%8B%E9%A0%86) を参照してください。
 
 ### AdGuard for Android
 
