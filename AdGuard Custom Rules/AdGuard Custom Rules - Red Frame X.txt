@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612152039
+! Version: 202612152113
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -524,6 +524,8 @@ www.youtube.com##ytd-watch-next-secondary-results-renderer ytd-compact-video-ren
 
 ! x.com
 ! 広告ポスト
+! AdGuard Browser Extension MV3の更新をお待ちください。
+! Source: https://github.com/AdguardTeam/AdguardFilters/issues/246874#issuecomment-7732625015
 ! 新UIの広告リンク付きポストと格納枠を非表示
 x.com##ul > li[data-index]:has(> div > div > [role="article"] > article [id$="-attachments"] a[href^="https://"][href*="twclid="] > div.text-subtext2)
 ! 新UIの追跡リンク付き広告カードと格納枠を非表示
