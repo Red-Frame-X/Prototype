@@ -120,6 +120,7 @@ CIが参照するのは比較元に収録された承認です。削除用PRで�
 
 - [RepositoryのルートREADME](../README.md)
 - [AdGuardの変更履歴](ChangeLog/README.md)
+- [AdGuard for Androidのインストール & 初期設定ガイド（GIGAZINE）](https://gigazine.net/news/20261102-adguard-adblocking/#android-install)
 
 ## 公式資料
 
