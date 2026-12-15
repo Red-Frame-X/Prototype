@@ -35,17 +35,16 @@ AdGuard ブラウザ拡張機能ではカスタムフィルタとして扱いま
 
 #### AdGuard Browser Extension MV3での登録手順
 
-AdGuard Browser Extension 5.2以降では、User Scripts APIを利用してカスタムフィルタを登録します。Chromeでは事前に次の設定が必要です。
+Chrome安定版でAdGuard Browser Extension MV3のカスタムフィルタを登録する手順です。AdGuard Browser Extension 5.2以降ではUser Scripts APIを利用するため、最初にChrome側で権限を有効にします。
 
-- **Chrome 138以降**：`chrome://extensions/` を開き、AdGuardの「詳細」で「ユーザースクリプトを許可する」を有効にします。
-- **Chrome 138未満**：`chrome://extensions/` を開き、「デベロッパー モード」を有効にします。
+1. Chromeのアドレスバーに `chrome://extensions/` を入力して開きます。
+2. 「AdGuard 広告ブロッカー」の「詳細」を開き、「ユーザースクリプトを許可する」を有効にします。
+3. AdGuard Browser Extension MV3の「設定」→「フィルタ」→「カスタム」を開きます。
+4. 「カスタム」の右上のスイッチを有効にし、「カスタムフィルタを追加する」を選択します。
+5. 上記のコンテンツブロックフィルタのURLを入力して「次へ」を選択し、画面の案内に沿って追加します。
+6. 「カスタム」の一覧に追加したフィルタが表示され、有効になっていることを確認します。
 
-1. AdGuardの「設定」→「フィルタ」→「カスタム」を開きます。
-2. 権限設定を促す通知が表示された場合は、上記のブラウザ側の設定を確認します。
-3. 「カスタム」の右上のスイッチを有効にし、「カスタムフィルタを追加する」を選択します。
-4. 上記のコンテンツブロックフィルタのURLを入力して追加し、フィルタが有効になっていることを確認します。
-
-信頼できる配布元のフィルタのみを登録します。権限設定の詳細は [User Scripts API](https://adguard.com/kb/ja/adguard-browser-extension/user-scripts-api/) と [AdGuard Browser Extensionの公式バージョン履歴（5.2.77）](https://adguard.com/ja/versions/browser-extension/release.html) を参照してください。
+「ユーザースクリプトを許可する」よう求める通知が出た場合は、手順2の設定を確認します。信頼できる配布元のフィルタのみを登録してください。権限設定の詳細は [User Scripts API](https://adguard.com/kb/ja/adguard-browser-extension/user-scripts-api/) と [AdGuard Browser Extensionの公式バージョン履歴（5.2.77）](https://adguard.com/ja/versions/browser-extension/release.html) を参照してください。
 
 ### DNSフィルタ
 
