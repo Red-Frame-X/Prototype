@@ -22,6 +22,8 @@ class RepositoryTerminologyTests(unittest.TestCase):
 
     def test_official_ui_exception_is_limited_to_the_exact_label_and_document(self):
         self.assertEqual(violations(UI_DOCUMENT, OFFICIAL_UI_LABEL), [])
+        self.assertEqual(violations("AdGuard Custom Rules/README.md", OFFICIAL_UI_LABEL), [])
+        self.assertTrue(violations("AdGuard Custom Rules/README.md", OFFICIAL_UI_LABEL + " / ユーザースクリプトの説明"))
         self.assertTrue(violations("README.md", OFFICIAL_UI_LABEL))
         self.assertTrue(violations(UI_DOCUMENT, OFFICIAL_UI_LABEL + " / ユーザースクリプトの説明"))
 
