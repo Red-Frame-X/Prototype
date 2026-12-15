@@ -28,7 +28,7 @@ def violations(path: str, text: str) -> list[tuple[int, str, str]]:
         return []
     result = []
     for number, line in enumerate(text.splitlines(), 1):
-        if path == UI_DOCUMENT:
+        if path in {UI_DOCUMENT, "AdGuard Custom Rules/README.md"}:
             line = line.replace(OFFICIAL_UI_LABEL, "")
         result.extend((number, old, canonical) for old, canonical in invalid_names(line))
     return result
