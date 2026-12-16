@@ -3,7 +3,7 @@
 // @name:ja      Xのフォロー中・最新順を自動選択
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202612170259
+// @version      202612170305
 // @description  Xのホームで「フォロー中」を既定選択し、並べ替えメニューではタブを開くたびに初回のみ「直近」「最新」「Latest」を自動選択し、その後は手動で変更できます。
 // @author       Red-Frame-X
 // @match        https://x.com/*
