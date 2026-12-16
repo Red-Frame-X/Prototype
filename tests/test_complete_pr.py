@@ -26,7 +26,7 @@ class CompletionTests(unittest.TestCase):
         self.writes = 0
 
     def comments(self):
-        state = dict(code_review=self.code, security_review=dict(status=None, commit_sha=None))
+        state = dict(code_review=self.code, security_review=dict(status=None))
         translation = dict(managed=False, fingerprint=cp.fingerprint('h', self.pr['title'], ''))
         return [dict(id=1, user=dict(type='Bot', login='github-actions[bot]'),
                      body=f'<!-- commit-ja-automation:v1 {json.dumps(translation)} -->'),
@@ -78,6 +78,17 @@ class CompletionTests(unittest.TestCase):
         self.assertTrue(cp.reviewed(self.comments() + [record], 'h', 3, 'author'))
         self.code['status'] = 'pending'
         self.assertFalse(cp.reviewed(self.comments() + [record], 'h', 3, 'author'))
+
+    def test_separate_quota_notice(self):
+        self.code['status'] = 'failed'
+        record = dict(id=4, user=dict(login='other'), author_association='MEMBER',
+                      created_at='3', body='代替査読完了 h 指摘なし')
+        notice = dict(id=3, user=dict(login=cp.CODEX_LOGIN, type='Bot'), created_at='2',
+                      body='You have reached your Codex usage limits for code reviews.')
+        self.assertFalse(cp.reviewed(self.comments() + [record], 'h', 4, 'author'))
+        self.assertTrue(cp.reviewed(self.comments() + [notice, record], 'h', 4, 'author'))
+        self.code['has_unresolved_findings'] = True
+        self.assertFalse(cp.reviewed(self.comments() + [notice, record], 'h', 4, 'author'))
 
     @patch('complete_pr.time.sleep')
     @patch('complete_pr.subprocess.run', side_effect=subprocess.TimeoutExpired('gh', 30))

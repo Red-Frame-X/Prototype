@@ -13,6 +13,7 @@ import subprocess
 import time
 
 from automate_japanese_commits import (
+    codex_passed, codex_quota_interrupted,
     CODEX_LOGIN, JAPANESE, SHA_PATTERN, fingerprint, read_state, reviews_clear, valid_title,
 )
 from verify_squash_merge import git, verify
@@ -56,18 +57,27 @@ def reviewed(comments, sha, fallback, author):
         if not match:
             continue
         state = json.loads(match[1])
-        security = state['security_review']
-        if security['status'] is not None or security['commit_sha'] is not None:
+        security = state.get('security_review', {})
+        if security.get('status') is not None or security.get('commit_sha') is not None:
             require(clean(security, sha), 'Security Reviewを確認してください')
         code = state['code_review']
-        if clean(code, sha):
+        if codex_passed(comments, sha):
             return True
-        if (fallback and code['commit_sha'] == sha and code['status'] in ('canceled', 'cancelled')
-                and code['has_any_findings'] is False and code['has_unresolved_findings'] is False
-                and re.search(r'usage limit|token limit|利用上限|トークン不足', item['body'], re.I)):
+        quota = codex_quota_interrupted(comments, sha)
+        inline = (code['status'] in ('canceled', 'cancelled')
+                  and re.search(r'usage limit|token limit|利用上限|トークン不足', item['body'], re.I))
+        if (fallback and code['commit_sha'] == sha and (quota or inline)
+                and code['has_any_findings'] is False and code['has_unresolved_findings'] is False):
+            cutoff = item['updated_at']
+            if quota:
+                notice = next(c for c in reversed(comments)
+                              if c['user']['login'] == CODEX_LOGIN and c['user']['type'] == 'Bot'
+                              and c['body'].startswith('You have reached your Codex usage limits for code reviews.'))
+                require(notice['created_at'] >= cutoff, '利用上限通知が古いため確認が必要です')
+                cutoff = notice['created_at']
             return any(c['id'] == fallback and c['user']['login'] != author
                        and c['author_association'] in ('OWNER', 'MEMBER', 'COLLABORATOR')
-                       and c['created_at'] > item['updated_at']
+                       and c['created_at'] > cutoff
                        and c['body'].rstrip().endswith(f'代替査読完了 {sha} 指摘なし')
                        for c in comments)
         return False
