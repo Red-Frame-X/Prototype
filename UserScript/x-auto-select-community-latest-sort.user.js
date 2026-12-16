@@ -4,7 +4,7 @@
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
 // @version      202612170259
-// @description  Xの並べ替えメニューで「新しい順」「直近」「Latest」のいずれかが未選択なら自動で選びます。コミュニティページの訪問中は初回のみ自動選択し、その後は手動で変更できます。
+// @description  Xの並べ替えメニューで「新しい順」「直近」「Latest」のいずれかが未選択なら自動で選びます。コミュニティのタブを開くたびに初回のみ自動選択し、その後は手動で変更できます。
 // @author       Red-Frame-X
 // @match        https://x.com/*
 // @match        https://twitter.com/*
@@ -19,17 +19,19 @@
     'use strict';
 
     const TARGET_TEXTS = new Set(['新しい順', '直近', 'Latest']);
-    const processedMenus = new WeakSet();
+    let processedMenus = new WeakSet();
     const pendingMenus = new Set();
     let frameId = 0;
     let currentPath = location.pathname;
     let initialized = false;
     let opened = false;
-    const RADIO = 'input[type="radio"][name="sort"]';
+    let currentTabKey = null;
+    const RADIO = '[data-testid="sheetDialog"] [data-testid="radioGroupsort"] input[type="radio"][name="sort"]';
     const isCommunityHome = () => /^\/[\w]+\/communities\/?$/.test(location.pathname);
     const initializeRadio = () => {
         syncPath();
-        if (initialized || !isCommunityHome()) return;
+        syncTab();
+        if (initialized || !isCommunityHome() || !currentTabKey) return;
         for (const radio of document.querySelectorAll(RADIO)) {
             const label = radio.closest('label');
             if (!label || !TARGET_TEXTS.has(label.textContent.trim()) || radio.disabled) continue;
@@ -51,12 +53,31 @@
             currentPath = location.pathname;
             initialized = false;
             opened = false;
+            currentTabKey = null;
+            processedMenus = new WeakSet();
+        }
+    };
+
+    const syncTab = () => {
+        if (!isCommunityHome()) return;
+        const tabs = [...document.querySelectorAll('[role="tablist"] [role="tab"][aria-selected="true"]')];
+        if (tabs.length !== 1) return;
+        const tab = tabs[0];
+        const label = tab.textContent.trim();
+        if (!label) return;
+        const key = JSON.stringify([tab.getAttribute('href') || '', label]);
+        if (key !== currentTabKey) {
+            currentTabKey = key;
+            initialized = false;
+            opened = false;
+            processedMenus = new WeakSet();
         }
     };
 
     // 並べ替えメニューの「新しい順」（旧表記「直近」）を自動選択
     const handleMenu = (menu) => {
         syncPath();
+        syncTab();
         if (location.pathname === '/home') return;
         if (initialized || !menu.isConnected || processedMenus.has(menu)) return;
         // 新しいUIでは #layers の外にもメニューが配置される。
@@ -116,6 +137,7 @@
     const attachObserver = (root) => {
         const observer = new MutationObserver((mutations) => {
             syncPath();
+            syncTab();
             if (!initialized && isCommunityHome() && !frameId) frameId = requestAnimationFrame(flushMenus);
             for (const mutation of mutations) {
                 for (const node of mutation.addedNodes) {
@@ -123,7 +145,7 @@
                 }
             }
         });
-        observer.observe(root, { childList: true, subtree: true });
+        observer.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
         // 監視開始時に既に表示されているメニューも処理する。
         for (const menu of root.querySelectorAll('[role="menu"]')) {
             queueMenu(menu);

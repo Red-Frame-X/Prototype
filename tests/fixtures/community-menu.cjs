@@ -35,7 +35,7 @@ for (const scenario of ['existing', 'late', 'portal', 'late-portal', 'unrelated'
         let mounted = lateLayers ? null : layers;
         const body = new Element();
         body.querySelectorAll = () => lateLayers && !mounted ? [] : [menu];
-        const document = { body, documentElement: {}, getElementById: () => portal ? null : mounted };
+        const document = { body, documentElement: {}, getElementById: () => portal ? null : mounted, querySelectorAll: () => [] };
         class MutationObserver {
             constructor(callback) { this.callback = callback; observers.push(this); }
             observe(target) { this.target = target; }
@@ -58,4 +58,31 @@ for (const scenario of ['existing', 'late', 'portal', 'late-portal', 'unrelated'
         while (frames.length) frames.shift()();
         assert.equal(clicks, selected || scenario === 'unrelated' ? 0 : 1, '同じメニュー内の手動変更を維持する');
     }
+}
+
+ // 新UIのradioとタブ再訪を検証する。
+{
+    let active = 'ホーム', checked = false, clicks = 0, observer;
+    let frames = [];
+    const location = {pathname: '/Red_Frame_X/communities'};
+    const radio = {disabled: false, get checked() {return checked;},
+        closest: () => ({textContent: '新しい順'}),
+        click() {clicks++; checked = true;}};
+    const document = {body: {querySelectorAll: () => []}, querySelectorAll(selector) {
+        if (selector.includes('radioGroupsort')) return [radio];
+        if (selector.includes('tablist')) return [{textContent: active, getAttribute: () => null}];
+        return [];
+    }};
+    vm.runInNewContext(source, {document, location, Element: class {},
+        MutationObserver: class {constructor(cb) {observer = cb;} observe() {}},
+        requestAnimationFrame(cb) {frames.push(cb); return frames.length;}});
+    function flush() {while (frames.length) {const batch = frames; frames = []; batch.forEach(cb => cb());}}
+    function change() {observer([{addedNodes: []}]); flush();}
+    flush(); assert.equal(clicks, 1);
+    checked = false; change(); assert.equal(clicks, 1);
+    active = '別タブ'; change(); assert.equal(clicks, 2);
+    checked = false; active = 'ホーム'; change(); assert.equal(clicks, 3);
+    active = '別タブ'; change(); assert.equal(clicks, 3);
+    location.pathname = '/home'; checked = false; change(); assert.equal(clicks, 3);
+    location.pathname = '/Red_Frame_X/communities'; change(); assert.equal(clicks, 4);
 }
