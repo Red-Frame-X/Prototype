@@ -1,6 +1,6 @@
 ! Title: uB-filter-by-kdroidwin (AdGuard Optimized)
 ! Description: 詐欺サイト・偽サイト・悪質なアフィリエイトサイト向けブロックリスト。
-! Version: 202612151633
+! Version: 202612161655
 ! Syntax: AdGuard
 ! Expires: 12 hours
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -9,6 +9,7 @@
 ! Note: このフィルタは、AdGuard Browser Extension MV3 向けに最適化した非公式フォークです。
 ! Compatibility: AdGuard for Androidはベストエフォート対応。CoreLibs固有機能は省略される場合があります。
 
+anime-age.pages.dev##.adres
 *-jp.com/*.apk$document
 *click.php?key*type*age*$document
 *gad_source=*&gad_campaignid$document
@@ -212,6 +213,7 @@ nswpedia.com##a[href^="https://ertdfe.com/direct/"]:nth-of-type(2)
 nswpedia.com##center
 nxbrew.net##.code-block
 nxbrew.net##.wp-element-button
+pages.dev#?#.mt-auto:has-text(Xにログイン)
 romsns.com##.idb-btn
 searxng.site,search.rhscz.eu,searx.tiekoetter.com,search.hbubli.cc,searx.dresden.network,search.inetol.net,searx.rhscz.eu,search.zina.dev,search.bladerunn.in,search.indst.eu,ooglester.com,opnxng.com,search.rowie.at,priv.au,search.internetsucks.net,search.charliewhiskey.net,searxng.canine.tools,s.mble.dk,searxng.shreven.org,kantan.cat,search.freestater.org,search.abohiccups.com,search.ipsys.bf,search.minus27315.dev,grep.vim.wtf,searxng.cups.moe,search.mdosch.de,search.catboy.house,search.ethibox.fr,search.femboy.ad,search.2b9t.xyz,searx.party,search.ononoki.org,www.gruble.de,searx.sev.monster,searx.ro,searxng.website,searx.namejeff.xyz,search.sapti.me,search.privacyredirect.com,paulgo.io,copp.gg,searx.perennialte.ch,search.undertale.uk,etsi.me,search.wdpserver.com,baresearch.org,searx.oloke.xyz,search.im-in.space,searx.stream,search.einfachzocken.eu,searx.tuxcloud.net,find.xenorio.xyz,search.pi.vps.pw,search.unredacted.org,o5.gg,searx.ankha.ac,searx.ox2.fr,seek.fyi,search.anoni.net,searx.mxchange.org,searx.mbuf.net,search.darkness.services,search.url4irl.com,sx.catgirl.cloud,searx.lunar.icu#?#article.category-general.result-default.result:has-text(/HOT\s?[!！]/)
 socialxup.com##.lg\:hidden.sm\:mt-8.mt-6.order-\[40\] > div > .space-y-1 > .hover\:bg-slate-50.transition-colors.shadow-sm.p-2.bg-white.border-slate-900.border-l-4.rounded-none.gap-2\.5.items-center.flex
@@ -2502,6 +2504,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||corowaku-memo.com^$document
 ||corp.omake.co.jp^$document
 ||corpsync365.pro^$document
+||cortool.pages.dev^$document
 ||cosmos-anime.com^$document
 ||cosmosports.jp^$document
 ||costawindows.com^$document
@@ -4915,6 +4918,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||himawari-record.com^$document
 ||himeji-sdgs-expo.com^$document
 ||himemizu.com^$document
+||himihon.com^$document
 ||himitsu-ch.com^$document
 ||himmel-ellipse.com^$document
 ||hina-interest.com^$document
@@ -5005,6 +5009,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||hitomiraw-manga01.com^$document
 ||hitomiraw.cloudfree.jp^$document
 ||hitomiraw.com^$document
+||hitomiraw08.cloudfree.jp^$document
 ||hitomiraw4*.cloudfree.jp^$document
 ||hitomiraw41.cloudfree.jp^$document
 ||hitomiraw43.cloudfree.jp^$document
@@ -7007,6 +7012,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||matomeplus.sakura.ne.jp^$document
 ||matomeru7.com^$document
 ||matomesan.jp^$document
+||matomesite.click^$document
 ||matomesokuhou.tokyo^$document
 ||matometanews.com^$document
 ||matometatta-news.net^$document
@@ -7201,6 +7207,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||milk-key.com^$document
 ||millelog.com^$document
 ||millenvpn.jp^$document
+||millida.net^$document
 ||millionvlog.com^$document
 ||milumilu-zakki.com^$document
 ||mimc-eg.com^$document
@@ -11972,6 +11979,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||twitterche*.pages.dev^$document
 ||twittertoool.github.io^$document
 ||twn-rt.onelink.me^$document
+||twostrangers.social^$document
 ||twr.mobi^$document
 ||twtwmatome.hatenablog.com^$document
 ||txp.fxisvpiw.my^$document
