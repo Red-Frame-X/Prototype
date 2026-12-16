@@ -3,6 +3,7 @@
 𝕏・YouTube・GIGAZINEの表示や操作を調整する個人用UserScriptと、検証・再設定のためのメモです。
 
 > [!IMPORTANT]
+> - 𝕏関連のUserScriptを使用する際は、 [Control Panel for Twitter](https://github.com/insin/control-panel-for-twitter) との併用が必要です。
 > - このディレクトリは、一般向けのUserScriptの配布や導入方法の案内を目的としていません。
 > - READMEの文章やUserScriptのコメントの下書きは、ChatGPTで推敲・整理しています。
 > - 説明が古い場合や、対象サイトのDOM・仕様、使用環境によって動作が異なる場合があります。使用前にScriptと実際のページを確認します。
@@ -19,8 +20,6 @@
 | [`youtube-shelf-force-expand.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-shelf-force-expand.user.js) | YouTube | 対象シェルフを展開し、「もっと見る」操作を省略 |
 
 一覧のリンクは、UserScriptファイル本体を取得するRaw URLです。
-
-𝕏関連のUserScriptを使用する際は、 [Control Panel for Twitter](https://github.com/insin/control-panel-for-twitter) との併用が必要です。
 
 ## 自分の環境での利用メモ
 
