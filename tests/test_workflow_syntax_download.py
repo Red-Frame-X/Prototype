@@ -47,7 +47,8 @@ class WorkflowSyntaxDownloadTests(unittest.TestCase):
                 pass
 
         server = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
-        thread = threading.Thread(target=server.serve_forever, daemon=True)
+        # HTTP Retryの間隔は維持し、終了要求を確認する間隔だけを短縮する。
+        thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': 0.05}, daemon=True)
         thread.start()
         try:
             with tempfile.TemporaryDirectory() as directory:
