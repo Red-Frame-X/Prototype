@@ -477,6 +477,10 @@ news.web.nhk$$div[role="region"]:contains(NHKの公式アプリ)
 ! HTMLフィルタリング非対応製品向け：NHK公式アプリアイコンを含むアプリ案内領域をCSSで非表示
 news.web.nhk##div[role="region"]:has(img[src*="/appbanner/artworkImages/news_app_icon.png"])
 
+! x.com
+! Web版𝕏（x.com）のコンテンツの表示・非表示やUIのカスタマイズは、Control Panel for Twitterで設定する。
+! Source: https://github.com/insin/control-panel-for-twitter
+
 ! www.youtube.com
 ! デスクトップ版YouTubeの動画情報とタイトルの文字サイズ
 ! デスクトップ版YouTubeの動画カードのメタデータ（再生回数・投稿日時など）の文字を1.2rem、行高を1.8remに変更（Enhancer for YouTube™併用時）
