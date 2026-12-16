@@ -54,6 +54,11 @@
 - GitHub APIなどHookが動かない編集では、最新Branchのファイル全文を取得し、ルールとVersionを同じ書き込みに含める。PR作成前にCommitの差分で両方の変更を確認する。
 - PR作成後は `AdGuardのVersion日時検査` の成功を確認する。後続CommitでVersionだけ更新しても、先行Commitの更新漏れは解消しない。検査を無効化して通さない。
 
+## GitHub APIでのAdGuard編集前検査
+
+- Git Data APIでCommitを作成する場合は、親Commitと候補Treeを固定し、Commit作成・Branch更新前に `python scripts/check_adguard_version_timestamp.py --base PARENT --tree TREE` と `python scripts/check_adguard_user_rule_edit.py --base-ref PARENT --tree TREE` を実行する。
+- 両方の検査に成功した同一TreeだけをCommitに使用する。候補Treeの検査を実行できない連携では、対象フィルターの書き込みを保留し、検査可能な環境で再開する。Contents APIの直接書き込みで検査を省略しない。
+
 ## NG Word Regex for ChMateのVersion更新
 
 - ChatGPT Chat / Work / Codexを含むすべての編集で、対象TXTの正規表現やコメントを変更するときは、同じCommitに現在のJST（Asia/Tokyo）の `! Version: YYYYMMDDHHMM` を含める。既存の1行だけを更新し、本文の順序・条件・Metadata・リンクは維持する。
