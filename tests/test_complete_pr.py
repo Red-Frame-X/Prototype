@@ -15,6 +15,7 @@ class CompletionTests(unittest.TestCase):
                        title='説明を修正', body='', user=dict(login='author'), draft=False,
                        merged=False, state='open')
         self.closed = dict(self.pr, merged=True, state='closed', merge_commit_sha='m')
+        self.security = dict(status=None)
         self.code = dict(commit_sha='h', status='completed', has_any_findings=False,
                          has_unresolved_findings=False)
         self.snapshot = dict(title=self.pr['title'], body='', state='OPEN', isDraft=False, headRefOid='h', baseRefOid='b',
@@ -26,7 +27,7 @@ class CompletionTests(unittest.TestCase):
         self.writes = 0
 
     def comments(self):
-        state = dict(code_review=self.code, security_review=dict(status=None))
+        state = dict(code_review=self.code, security_review=self.security)
         translation = dict(managed=False, fingerprint=cp.fingerprint('h', self.pr['title'], ''))
         return [dict(id=1, user=dict(type='Bot', login='github-actions[bot]'),
                      body=f'<!-- commit-ja-automation:v1 {json.dumps(translation)} -->'),
@@ -87,6 +88,12 @@ class CompletionTests(unittest.TestCase):
                       body='You have reached your Codex usage limits for code reviews.')
         self.assertFalse(cp.reviewed(self.comments() + [record], 'h', 4, 'author'))
         self.assertTrue(cp.reviewed(self.comments() + [notice, record], 'h', 4, 'author'))
+        self.security = dict(self.code, status='completed')
+        self.assertFalse(cp.reviewed(self.comments() + [record], 'h', 4, 'author'))
+        self.assertTrue(cp.reviewed(self.comments() + [notice, record], 'h', 4, 'author'))
+        for change in (dict(status='running'), dict(commit_sha='old'), dict(has_any_findings=True)):
+            with patch.dict(self.security, change), self.assertRaises(RuntimeError):
+                cp.reviewed(self.comments() + [notice, record], 'h', 4, 'author')
         self.code['has_unresolved_findings'] = True
         self.assertFalse(cp.reviewed(self.comments() + [notice, record], 'h', 4, 'author'))
 

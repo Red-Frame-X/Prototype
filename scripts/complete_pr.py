@@ -50,7 +50,8 @@ def api(path, *args, write=False):
 
 def reviewed(comments, sha, fallback, author):
     require(read_state(comments).get('managed') is False, '日本語化Workflowの判定待ちまたは専用処理の対象です')
-    for item in reversed(comments):
+    for index in range(len(comments) - 1, -1, -1):
+        item = comments[index]
         if item['user']['login'] != CODEX_LOGIN or item['user']['type'] != 'Bot':
             continue
         match = re.search(r'<!-- codex-review-state:v1 (\{[^\n]*\}) -->', item['body'])
@@ -63,18 +64,25 @@ def reviewed(comments, sha, fallback, author):
         code = state['code_review']
         if codex_passed(comments, sha):
             return True
-        quota = codex_quota_interrupted(comments, sha)
+        # 既存の通知判定はSecurity Review未依頼の場合に限定される。
+        # 完了済みの場合も上記で同じSHAと指摘なしを確認してから通知を照合する。
+        if not fallback or code['commit_sha'] != sha:
+            return False
+        if code.get('has_any_findings') is not False or code.get('has_unresolved_findings') is not False:
+            return False
+        cutoff = item['updated_at']
+        notice = next((c for c in reversed(comments[index + 1:])
+                       if c['user']['login'] == CODEX_LOGIN and c['user']['type'] == 'Bot'
+                       and c['body'].startswith('You have reached your Codex usage limits for code reviews.')), None)
+        quota = (codex_quota_interrupted(comments, sha)
+                 or code['status'] == 'canceled'
+                 or (security.get('status') == 'completed' and code['status'] in ('failed', 'cancelled')))
         inline = (code['status'] in ('canceled', 'cancelled')
                   and re.search(r'usage limit|token limit|利用上限|トークン不足', item['body'], re.I))
-        if (fallback and code['commit_sha'] == sha and (quota or inline)
-                and code['has_any_findings'] is False and code['has_unresolved_findings'] is False):
-            cutoff = item['updated_at']
-            if quota:
-                notice = next(c for c in reversed(comments)
-                              if c['user']['login'] == CODEX_LOGIN and c['user']['type'] == 'Bot'
-                              and c['body'].startswith('You have reached your Codex usage limits for code reviews.'))
-                require(notice['created_at'] >= cutoff, '利用上限通知が古いため確認が必要です')
-                cutoff = notice['created_at']
+        if quota and notice:
+            require(notice['created_at'] >= cutoff, '利用上限通知が古いため確認が必要です')
+            cutoff = notice['created_at']
+        if (quota and notice) or inline:
             return any(c['id'] == fallback and c['user']['login'] != author
                        and c['author_association'] in ('OWNER', 'MEMBER', 'COLLABORATOR')
                        and c['created_at'] > cutoff
