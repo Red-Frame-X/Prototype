@@ -185,7 +185,7 @@ Chrome 138以降でViolentmonkeyを使用する場合は、`chrome://extensions`
 * **[Google Chatの改行・送信キー設定](https://chromewebstore.google.com/detail/google-chat%E3%81%AE%E6%94%B9%E8%A1%8C%E3%83%BB%E9%80%81%E4%BF%A1%E3%82%AD%E3%83%BC%E8%A8%AD%E5%AE%9A/kabocfciobpmopkcbiphmgdljpdlighk)**：Google Chatのキー設定をカスタマイズする。
 * **[GitHub UI Translator](https://chromewebstore.google.com/detail/github-ui-translator/igdplojdbbpfbedgoaokfcagpkofmngk)**：GitHubのWeb画面上のメニュー、ボタン、説明文などのUIを日本語に翻訳して表示する。
 * **[5CH STYLE FORMAT](https://chromewebstore.google.com/detail/5ch-style-format/aidnencnedgaflbgacmcbcokcpancdac?hl=ja)**：5chのスレッド記事の整形、URL直リンク化、画像・レスのPOP表示など。
-* **[Control Panel for Twitter](https://chromewebstore.google.com/detail/control-panel-for-twitter/kpmjjdhbcfebfjgdnpjagcndoelnidfj)**：Web版𝕏のタイムラインやUIをカスタマイズする拡張機能。「フォロー中」のタイムラインの既定化、「おすすめ」の非表示、リポストや不要なUI要素の非表示などが可能。
+* **[Control Panel for Twitter](https://chromewebstore.google.com/detail/control-panel-for-twitter/kpmjjdhbcfebfjgdnpjagcndoelnidfj)**：「フォロー中」のタイムラインの既定化や「おすすめ」、リポスト、不要なUI要素の非表示など、Web版𝕏のタイムラインやUIをカスタマイズする拡張機能。
 * **[X-Posed: Account Location & Country Filter for X](https://chromewebstore.google.com/detail/x-posed-account-location/oodhljjldjdhcdopjpmfgbaoibpancfk)**：𝕏が提供するアカウントの所在国・地域情報を国旗などで表示し、所在国・地域やアカウント作成時期などの条件に基づいて投稿を非表示または強調表示する。
 * **[Shadowban Scanner for Twitter / X](https://chromewebstore.google.com/detail/shadowban-scanner-for-twi/enlganfikppbjhabhkkilafmkhifadjd)**：𝕏のアカウントやツイートのシャドウバン、センシティブ判定を検出する。
   *  [ろぼいんブログ](https://roboin.io/)：X・SNSを中心に、Webサービスやアプリのニュース・使い方・不具合の対処法をわかりやすく解説
