@@ -3,7 +3,7 @@
 // @name:ja      Xのコミュニティを直近順に自動選択
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202612170240
+// @version      202612170255
 // @description  Xの並べ替えメニューで「新しい順」「直近」「Latest」のいずれかが未選択なら自動で選びます。コミュニティページの訪問中は初回のみ自動選択し、その後は手動で変更できます。
 // @author       Red-Frame-X
 // @match        https://x.com/*
@@ -24,10 +24,33 @@
     let frameId = 0;
     let currentPath = location.pathname;
     let initialized = false;
+    let opened = false;
+    const RADIO = 'input[type="radio"][name="sort"]';
+    const isCommunityHome = () => /^\/[\w]+\/communities\/?$/.test(location.pathname);
+    const initializeRadio = () => {
+        syncPath();
+        if (initialized || !isCommunityHome()) return;
+        for (const radio of document.querySelectorAll(RADIO)) {
+            const label = radio.closest('label');
+            if (!label || !TARGET_TEXTS.has(label.textContent.trim()) || radio.disabled) continue;
+            initialized = true;
+            if (!radio.checked) radio.click();
+            return;
+        }
+        if (opened) return;
+        const tab = [...document.querySelectorAll('a[role="tab"][aria-selected="true"]')].find(el =>
+            el.pathname === location.pathname && el.origin === location.origin &&
+            /^(ホーム|Home)$/.test(el.textContent.trim()) && el.querySelector('svg'));
+        if (tab) {
+            opened = true;
+            tab.click();
+        }
+    };
     const syncPath = () => {
         if (currentPath !== location.pathname) {
             currentPath = location.pathname;
             initialized = false;
+            opened = false;
         }
     };
 
@@ -67,6 +90,7 @@
             handleMenu(menu);
         }
         pendingMenus.clear();
+        initializeRadio();
     };
 
     const queueMenu = (menu) => {
@@ -91,6 +115,7 @@
     const attachObserver = (root) => {
         const observer = new MutationObserver((mutations) => {
             syncPath();
+            if (!initialized && isCommunityHome() && !frameId) frameId = requestAnimationFrame(flushMenus);
             for (const mutation of mutations) {
                 for (const node of mutation.addedNodes) {
                     inspectAddedNode(node);
@@ -106,4 +131,5 @@
 
     // 旧UIの #layers と新UIのポータルを同じ監視処理で扱う。
     attachObserver(document.body);
+    if (!frameId) frameId = requestAnimationFrame(flushMenus);
 })();
