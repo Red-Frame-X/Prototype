@@ -2205,7 +2205,7 @@ Android の「プライベート DNS」でプロバイダのホスト名を指�
 | マルウェア・フィッシング対策を重視したい | [Quad9](https://quad9.net/) | 広告ブロックよりも悪性ドメイン対策を優先したい |
 | フィッシング対策や成人向けサイトのブロックを手軽に使いたい | [OpenDNS](https://www.opendns.com/) | アカウント登録なしで、用途に合うフィルタを選びたい |
 | ブロックリストやAllowlist / Denylistを細かく調整したい | [NextDNS](https://nextdns.io/) / [Control D](https://controld.com/) / [Private AdGuard DNS](https://adguard-dns.io/) | 端末ごとの設定、ログ、カスタムルールなどを管理したい |
-| 多数のブロックリストから選びたい | [RethinkDNS](https://rethinkdns.com/) | 多数のリストを組み合わせたい。※Android標準Private DNS用DoTホスト名は一次情報で未確認 |
+| 多数のブロックリストから選びたい | [RethinkDNS](https://rethinkdns.com/) | 複数のブロックリストを組み合わせられ、MaxはAndroidのプライベートDNSで使うDoTに対応 |
 
 #### 各サービスの詳細
 
@@ -2270,8 +2270,8 @@ Android の「プライベート DNS」でプロバイダのホスト名を指�
 * **用途**：多数のブロックリストから選択したい
 * **特徴**：190以上のブロックリストを選択でき、広告、トラッカー、マルウェア等のDNSレベルブロックに対応します。無料利用ではDNSログを保存しないと説明されています。
 * **カスタマイズ性**：高い
-* **AndroidのプライベートDNS**：**公式DoTホスト名を一次情報で確認できず**
-* **注意点**：公式ドキュメントで確認できるクラウドDNS設定は主にDoH URLです。Android標準のPrivate DNS候補としてはDoTホスト名を確認できるまで保留します。
+* **AndroidのプライベートDNS**：[RethinkDNS Max](https://github.com/serverless-dns/serverless-dns#the-rethinkdns-resolver) はDoTに対応し、フィルタ付きの例として [HaGeZi Light + TIF](https://github.com/hagezi/dns-blocklists#-rethinkdns-free) の `1-aaeqacaeaa.max.rethinkdns.com` が公開されています。
+* **注意点**：`max.rethinkdns.com` 単体は [フィルタなし](https://adguard-dns.io/kb/general/dns-providers/#rethinkdns) で、Androidの「プライベート DNS プロバイダのホスト名」には `tls://` を付けずにホスト名だけを入力します。
 
 #### 補足
 
