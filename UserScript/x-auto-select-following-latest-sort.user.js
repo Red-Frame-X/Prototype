@@ -4,7 +4,7 @@
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
 // @version      202612170259
-// @description  Xのホームで「フォロー中」を既定選択し、並べ替えメニューでは訪問中のタブごとの初回のみ「直近」「最新」「Latest」を自動選択し、その後は手動で変更できます。
+// @description  Xのホームで「フォロー中」を既定選択し、並べ替えメニューではタブを開くたびに初回のみ「直近」「最新」「Latest」を自動選択し、その後は手動で変更できます。
 // @author       Red-Frame-X
 // @match        https://x.com/*
 // @match        https://twitter.com/*
@@ -19,14 +19,15 @@
     'use strict';
 
     const TARGET_TEXTS = new Set(['直近', '最新', 'Latest']);
-    const processedMenus = new WeakSet();
+    let processedMenus = new WeakSet();
     const pendingMenus = new Set();
     let frameId = 0;
 
     let followingFrameId = 0;
     let lastPathname = location.pathname;
     let followingSelectionRequested = false;
-    const initializedTabs = new Set();
+    let currentTabKey = null;
+    let sortInitialized = false;
     const activeTabKey = () => {
         const tabs = [...document.querySelectorAll('[role="tablist"] [role="tab"][aria-selected="true"]')];
         if (tabs.length !== 1) return null;
@@ -39,8 +40,21 @@
         if (location.pathname !== lastPathname) {
             lastPathname = location.pathname;
             followingSelectionRequested = false;
-            initializedTabs.clear();
+            currentTabKey = null;
+            sortInitialized = false;
+            processedMenus = new WeakSet();
         }
+    };
+
+    const syncTab = () => {
+        if (location.pathname !== '/home') return null;
+        const key = activeTabKey();
+        if (key && key !== currentTabKey) {
+            currentTabKey = key;
+            sortInitialized = false;
+            processedMenus = new WeakSet();
+        }
+        return key;
     };
 
     // ホームの「フォロー中」を自動選択
@@ -77,8 +91,8 @@
         syncPath();
         if (location.pathname !== '/home' || !menu.isConnected || processedMenus.has(menu)) return;
 
-        const tabKey = activeTabKey();
-        if (!tabKey || initializedTabs.has(tabKey)) return;
+        const tabKey = syncTab();
+        if (!tabKey || sortInitialized) return;
         let latestItem = null;
         for (const item of menu.querySelectorAll('[role^="menuitem"]')) {
             const text = item.textContent ? item.textContent.trim() : '';
@@ -91,7 +105,7 @@
         if (!latestItem) return;
 
         processedMenus.add(menu);
-        initializedTabs.add(tabKey);
+        sortInitialized = true;
         const checked = latestItem.getAttribute('aria-checked');
         const isLatestSelected = checked !== null ? checked === 'true'
             : [...latestItem.querySelectorAll('svg path')].some(path => path.getAttribute('d') === 'M9.64 18.952l-5.55-4.861 1.317-1.504 3.951 3.459 8.459-10.948L19.4 6.32 9.64 18.952z');
@@ -130,6 +144,7 @@
     // DOM更新時に選択状態を再確認
     const observer = new MutationObserver((mutations) => {
         syncPath();
+        syncTab();
         for (const mutation of mutations) {
             for (const node of mutation.addedNodes) {
                 inspectAddedNode(node);
@@ -138,7 +153,8 @@
         queueFollowingTabSelection();
     });
 
-    observer.observe(document.body, { childList: true, subtree: true });
+    observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+    syncTab();
     queueFollowingTabSelection();
     for (const menu of document.querySelectorAll('[role="menu"]')) {
         queueMenu(menu);
