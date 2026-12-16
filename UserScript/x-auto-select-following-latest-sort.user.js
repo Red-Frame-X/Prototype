@@ -3,8 +3,8 @@
 // @name:ja      Xのフォロー中・最新順を自動選択
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202610241010
-// @description  Xのホームで「フォロー中」を既定選択し、並べ替えメニューでは自動的に「最新」を選択します。
+// @version      202612170300
+// @description  Xのホームで「フォロー中」を既定選択し、並べ替えメニューでは訪問中の初回のみ「直近」「最新」「Latest」を自動選択し、その後は手動で変更できます。
 // @author       Red-Frame-X
 // @match        https://x.com/*
 // @match        https://twitter.com/*
@@ -18,7 +18,7 @@
 (function () {
     'use strict';
 
-    const TARGET_TEXTS = new Set(['最新', 'Latest']);
+    const TARGET_TEXTS = new Set(['直近', '最新', 'Latest']);
     const processedMenus = new WeakSet();
     const pendingMenus = new Set();
     let frameId = 0;
@@ -26,15 +26,21 @@
     let followingFrameId = 0;
     let lastPathname = location.pathname;
     let followingSelectionRequested = false;
+    let sortInitialized = false;
+
+    const syncPath = () => {
+        if (location.pathname !== lastPathname) {
+            lastPathname = location.pathname;
+            followingSelectionRequested = false;
+            sortInitialized = false;
+        }
+    };
 
     // ホームの「フォロー中」を自動選択
     const selectFollowingTab = () => {
         followingFrameId = 0;
 
-        if (location.pathname !== lastPathname) {
-            lastPathname = location.pathname;
-            followingSelectionRequested = false;
-        }
+        syncPath();
         if (location.pathname !== '/home') return;
 
         for (const tab of document.querySelectorAll('[role="tab"]')) {
@@ -61,7 +67,8 @@
 
     // 並べ替えメニューの「最新」を自動選択
     const handleMenu = (menu) => {
-        if (processedMenus.has(menu)) return;
+        syncPath();
+        if (location.pathname !== '/home' || sortInitialized || !menu.isConnected || processedMenus.has(menu)) return;
 
         let latestItem = null;
         for (const item of menu.querySelectorAll('[role^="menuitem"]')) {
@@ -75,6 +82,7 @@
         if (!latestItem) return;
 
         processedMenus.add(menu);
+        sortInitialized = true;
         const isLatestSelected = latestItem.getAttribute('aria-checked') === 'true'
             || latestItem.querySelector('svg') !== null;
 
@@ -111,6 +119,7 @@
 
     // DOM更新時に選択状態を再確認
     const observer = new MutationObserver((mutations) => {
+        syncPath();
         for (const mutation of mutations) {
             for (const node of mutation.addedNodes) {
                 inspectAddedNode(node);
@@ -121,4 +130,7 @@
 
     observer.observe(document.body, { childList: true, subtree: true });
     queueFollowingTabSelection();
+    for (const menu of document.querySelectorAll('[role="menu"]')) {
+        queueMenu(menu);
+    }
 })();
