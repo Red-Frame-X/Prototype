@@ -59,6 +59,8 @@ ChromeOS・Android・Linux向けの設定、コンテンツブロックフィル
 | Repositoryの編集・更新・品質管理方針 | Repositoryの編集・更新、品質管理、表記、Commit・Pull Request運用の方針 | [ディレクトリ](./.github/) / [運用方針](./.github/REPOSITORY_GUIDELINES.md) / [AGENTS.md](./AGENTS.md) / [CONTRIBUTING.md](./CONTRIBUTING.md) |
 | License | Repository全体のライセンス情報 | [ディレクトリ](./) / [LICENSE](./LICENSE) / [LICENSES.md](./LICENSES.md) |
 
+Web版𝕏では、タイムラインやUIの調整に [Control Panel for Twitter](https://github.com/insin/control-panel-for-twitter) を、勧誘関連の語句と点数の確認に [X Profile Signals](./UserScript/README.md#x-profile-signals-の利用メモ) を併用します。
+
 フィルタ、UserScript、NG Word Regex for ChMateなど、ソフトウェアへの購読・登録・コピーに使うファイルのリンクはRaw URLに統一しています。
 
 > [!NOTE]
