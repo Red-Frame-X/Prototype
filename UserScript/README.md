@@ -88,8 +88,6 @@
 1. 一覧のRaw URLを開き、Violentmonkeyで内容と権限を確認してインストールします。更新先はこのRepositoryの `main` です。表示が重複しないよう、同様のScriptは停止します。
 2. フォロワー、フォロー中、認証済みフォロワー、自分がフォローしているフォロワー（`followers_you_follow`）のいずれかの一覧を開きます。
 
-Web版𝕏のタイムラインやUIの調整には [Control Panel for Twitter](https://github.com/insin/control-panel-for-twitter) を併用し、勧誘関連の語句と点数の確認には X Profile Signals を使用します。
-
 #### フォロー・フォロワー一覧の表示
 
 - **対応DOM**：従来の一覧構造と `data-testid="UserCell"` の一覧構造に対応します。
