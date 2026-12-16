@@ -126,7 +126,7 @@ class AdGuardRemovalApprovalTests(unittest.TestCase):
             }],
         }
 
-    def exercise(self, base_approval=None, head_approval=None, after=None, workflow_event=None, missing_base=False, cli_approval=None, staged=False, unstaged_after=None, unstaged_approval=None):
+    def exercise(self, base_approval=None, head_approval=None, after=None, workflow_event=None, missing_base=False, cli_approval=None, staged=False, unstaged_after=None, unstaged_approval=None, tree=False):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             (root / "scripts").mkdir()
@@ -155,6 +155,16 @@ class AdGuardRemovalApprovalTests(unittest.TestCase):
                 config.write_text(json.dumps({"version": 1, "approvals": []}), encoding="utf-8")
             if head_approval is not None:
                 config.write_text(json.dumps(head_approval), encoding="utf-8")
+            if tree:
+                git("add", ".")
+                candidate = git("write-tree")
+                if unstaged_after is not None:
+                    target.write_text(unstaged_after, encoding="utf-8")
+                    git("add", ".")
+                return subprocess.run(
+                    ["python", str(script), "--base-ref", base, "--tree", candidate],
+                    cwd=root, text=True, capture_output=True,
+                )
             if staged:
                 git("add", ".")
                 if unstaged_after is not None:
@@ -229,6 +239,26 @@ class AdGuardRemovalApprovalTests(unittest.TestCase):
         result = self.exercise(after="example.net##.banner\n", staged=True)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("(2件）", result.stderr)
+
+    def test_candidate_tree_rejects_unapproved_removal_even_after_index_restore(self):
+        result = self.exercise(tree=True, unstaged_after=self.baseline)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("明示的な承認がない", result.stderr)
+
+    def test_candidate_tree_accepts_exact_approval_and_consumption(self):
+        result = self.exercise(tree=True, base_approval=self.approval())
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_candidate_tree_rejects_self_approval_and_reuse(self):
+        for base in (None, self.approval()):
+            with self.subTest(base=base):
+                result = self.exercise(tree=True, base_approval=base, head_approval=self.approval())
+                self.assertNotEqual(result.returncode, 0)
+
+    def test_candidate_tree_rejects_crlf(self):
+        result = self.exercise(tree=True, after=self.baseline.replace("\n", "\r\n"))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("CR文字を検出", result.stderr)
 
     def test_staged_accepts_exact_approval_and_consumption(self):
         result = self.exercise(base_approval=self.approval(), staged=True)

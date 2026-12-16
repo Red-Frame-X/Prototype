@@ -67,11 +67,12 @@ def active_rules(text: str) -> list[str]:
     ]
 
 
-def read(path: Path, *, staged: bool = False) -> str:
+def read(path: Path, *, staged: bool = False, tree: str | None = None) -> str:
     try:
-        if staged:
+        if staged or tree is not None:
+            ref = "" if staged else tree
             raw = subprocess.check_output(
-                ["git", "show", f":{path.relative_to(ROOT).as_posix()}"],
+                ["git", "show", f"{ref}:{path.relative_to(ROOT).as_posix()}"],
                 cwd=ROOT, stderr=subprocess.DEVNULL,
             )
         else:
@@ -103,6 +104,7 @@ def git_show(ref: str, path: Path) -> str | None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-ref", default=None)
+    parser.add_argument("--tree", help="Commit作成前の候補Treeを検査します")
     parser.add_argument("--staged", action="store_true", help="作業ツリーではなくindexをHEADと比較します")
     parser.add_argument("--print-rules-sha256", action="store_true", help="有効ルール群の承認用SHA-256を表示します")
     parser.add_argument(
@@ -114,7 +116,22 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    if args.staged:
+    if args.tree is not None:
+        if not args.base_ref or args.staged or args.allow_rule_removal or args.print_rules_sha256:
+            parser.error("--treeには--base-refが必要です。その他の検査モードや削除許可とは併用できません")
+        try:
+            args.base_ref = subprocess.check_output(
+                ["git", "rev-parse", "--verify", "--end-of-options", f"{args.base_ref}^{{commit}}"],
+                cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
+            args.tree = subprocess.check_output(
+                ["git", "rev-parse", "--verify", "--end-of-options", f"{args.tree}^{{tree}}"],
+                cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
+        except subprocess.CalledProcessError:
+            parser.error("親Commitまたは候補Treeを取得できません")
+        text = read(FILTER, tree=args.tree)
+        raw_approvals = git_show(args.tree, APPROVALS)
+        current_approvals = parse_approvals(read(APPROVALS, tree=args.tree)) if raw_approvals is not None else {}
+    elif args.staged:
         if args.base_ref or args.allow_rule_removal:
             parser.error("--staged は --base-ref / --allow-rule-removal と併用できません")
         # HookでもCIと同じ承認記録を使う。未ステージの復元や承認消費で隠さない。
