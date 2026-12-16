@@ -478,7 +478,7 @@ news.web.nhk$$div[role="region"]:contains(NHKの公式アプリ)
 news.web.nhk##div[role="region"]:has(img[src*="/appbanner/artworkImages/news_app_icon.png"])
 
 ! x.com
-! Web版𝕏（x.com）のコンテンツの表示・非表示やUIのカスタマイズは、Control Panel for Twitterで設定する。
+! Web版𝕏（x.com）のコンテンツの表示・非表示やUIのカスタマイズは、ブラウザ拡張機能Control Panel for Twitterで管理する。
 ! Source: https://github.com/insin/control-panel-for-twitter
 
 ! www.youtube.com
