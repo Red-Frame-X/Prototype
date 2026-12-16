@@ -2,7 +2,7 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612170223
+// @version      202612170240
 // @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで1日平均のポスト数と画面で確認できた本人の投稿件数や攻撃表現・勧誘の傾向を示します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
@@ -238,7 +238,15 @@
       a.pathname.toLowerCase() === path.toLowerCase());
     const handles = links.filter(a => a.textContent.trim().toLowerCase() === '@' + handle.toLowerCase());
     const names = links.filter(a => a.textContent.trim() && !handles.includes(a));
-    const bios = select('div[dir=auto]').filter(el => !el.closest('a,button,[role=button]'));
+    // UserCell自身は操作可能な行。行内の操作部だけを除外する。
+    if (handles.length !== 1) return;
+    let header = buttons[0].parentElement;
+    while (header && header !== row && !header.contains(handles[0])) header = header.parentElement;
+    if (!header || header === row) return;
+    const bios = select('div[dir=auto]').filter(el => {
+      const control = el.closest('a,button,[role=button]');
+      return !header.contains(el) && (!control || control === row || !row.contains(control));
+    });
     if (names.length !== 1 || handles.length !== 1 || bios.length > 1) return;
     const refs = [names[0], bios[0], buttons[0], handles[0]];
     const fields = refs.slice(0, 2).map(el => el?.textContent.trim() || '');
