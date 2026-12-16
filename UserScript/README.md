@@ -20,6 +20,8 @@
 
 一覧のリンクは、UserScriptファイル本体を取得するRaw URLです。
 
+𝕏関連のUserScriptを使用する際は、 [Control Panel for Twitter](https://github.com/insin/control-panel-for-twitter) との併用が必要です。
+
 ## 自分の環境での利用メモ
 
 ### 使用するUserScriptマネージャー
