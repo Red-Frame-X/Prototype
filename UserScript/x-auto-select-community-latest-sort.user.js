@@ -3,8 +3,8 @@
 // @name:ja      Xのコミュニティを直近順に自動選択
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202612101907
-// @description  Xの並べ替えメニューで「新しい順」「直近」「Latest」のいずれかが未選択なら自動で選びます。同じメニュー要素への自動選択は一度で、その後は手動で変更できます。
+// @version      202612170245
+// @description  Xの並べ替えメニューで「新しい順」「直近」「Latest」のいずれかが未選択なら自動で選びます。コミュニティページの訪問中は初回のみ自動選択し、その後は手動で変更できます。
 // @author       Red-Frame-X
 // @match        https://x.com/*
 // @match        https://twitter.com/*
@@ -22,10 +22,19 @@
     const processedMenus = new WeakSet();
     const pendingMenus = new Set();
     let frameId = 0;
+    let currentPath = location.pathname;
+    let initialized = false;
+    const syncPath = () => {
+        if (currentPath !== location.pathname) {
+            currentPath = location.pathname;
+            initialized = false;
+        }
+    };
 
     // 並べ替えメニューの「新しい順」（旧表記「直近」）を自動選択
     const handleMenu = (menu) => {
-        if (!menu.isConnected || processedMenus.has(menu)) return;
+        syncPath();
+        if (initialized || !menu.isConnected || processedMenus.has(menu)) return;
         // 新しいUIでは #layers の外にもメニューが配置される。
         if (!menu.closest('#layers') && !/^\/[\w]+\/communities\/?$|^\/i\/communities(?:\/|$)/.test(location.pathname)) return;
 
@@ -41,6 +50,7 @@
         if (!latestItem) return;
 
         processedMenus.add(menu);
+        initialized = true;
         const checked = latestItem.getAttribute('aria-checked');
         const isSelected = checked !== null
             ? checked === 'true'
@@ -80,6 +90,7 @@
     // #layers の有無にかかわらず、追加されたメニューを監視する。
     const attachObserver = (root) => {
         const observer = new MutationObserver((mutations) => {
+            syncPath();
             for (const mutation of mutations) {
                 for (const node of mutation.addedNodes) {
                     inspectAddedNode(node);
