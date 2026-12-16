@@ -57,6 +57,7 @@
     // 並べ替えメニューの「新しい順」（旧表記「直近」）を自動選択
     const handleMenu = (menu) => {
         syncPath();
+        if (location.pathname === '/home') return;
         if (initialized || !menu.isConnected || processedMenus.has(menu)) return;
         // 新しいUIでは #layers の外にもメニューが配置される。
         if (!menu.closest('#layers') && !/^\/[\w]+\/communities\/?$|^\/i\/communities(?:\/|$)/.test(location.pathname)) return;

@@ -4,7 +4,7 @@
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
 // @version      202612170254
-// @description  Xのホームで「フォロー中」を既定選択し、並べ替えメニューでは訪問中の初回のみ「直近」「最新」「Latest」を自動選択し、その後は手動で変更できます。
+// @description  Xのホームで「フォロー中」を既定選択し、並べ替えメニューでは訪問中のタブごとの初回のみ「直近」「最新」「Latest」を自動選択し、その後は手動で変更できます。
 // @author       Red-Frame-X
 // @match        https://x.com/*
 // @match        https://twitter.com/*
@@ -26,13 +26,20 @@
     let followingFrameId = 0;
     let lastPathname = location.pathname;
     let followingSelectionRequested = false;
-    let sortInitialized = false;
+    const initializedTabs = new Set();
+    const activeTabKey = () => {
+        const tabs = [...document.querySelectorAll('[role="tablist"] [role="tab"][aria-selected="true"]')];
+        if (tabs.length !== 1) return null;
+        const tab = tabs[0];
+        const label = tab.textContent.trim();
+        return label ? JSON.stringify([tab.getAttribute('href') || '', label]) : null;
+    };
 
     const syncPath = () => {
         if (location.pathname !== lastPathname) {
             lastPathname = location.pathname;
             followingSelectionRequested = false;
-            sortInitialized = false;
+            initializedTabs.clear();
         }
     };
 
@@ -68,8 +75,10 @@
     // 並べ替えメニューの「最新」を自動選択
     const handleMenu = (menu) => {
         syncPath();
-        if (location.pathname !== '/home' || sortInitialized || !menu.isConnected || processedMenus.has(menu)) return;
+        if (location.pathname !== '/home' || !menu.isConnected || processedMenus.has(menu)) return;
 
+        const tabKey = activeTabKey();
+        if (!tabKey || initializedTabs.has(tabKey)) return;
         let latestItem = null;
         for (const item of menu.querySelectorAll('[role^="menuitem"]')) {
             const text = item.textContent ? item.textContent.trim() : '';
@@ -82,9 +91,10 @@
         if (!latestItem) return;
 
         processedMenus.add(menu);
-        sortInitialized = true;
-        const isLatestSelected = latestItem.getAttribute('aria-checked') === 'true'
-            || latestItem.querySelector('svg') !== null;
+        initializedTabs.add(tabKey);
+        const checked = latestItem.getAttribute('aria-checked');
+        const isLatestSelected = checked !== null ? checked === 'true'
+            : [...latestItem.querySelectorAll('svg path')].some(path => path.getAttribute('d') === 'M9.64 18.952l-5.55-4.861 1.317-1.504 3.951 3.459 8.459-10.948L19.4 6.32 9.64 18.952z');
 
         if (!isLatestSelected && latestItem.isConnected) {
             latestItem.click();
