@@ -521,3 +521,108 @@ www.youtube.com##ytd-search ytd-secondary-search-container-renderer
 www.youtube.com##ytd-watch-metadata #teaser-carousel
 ! 関連動画欄のShortsカードを非表示
 www.youtube.com##ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer:has(a[href^="/shorts/"])
+
+! x.com
+! 広告ポスト
+! Source: https://github.com/AdguardTeam/AdguardFilters/issues/246874#issuecomment-7732625015
+! AdGuard Browser Extension MV3の更新をお待ちください。
+! 新UIの広告リンク付きポストと格納枠を非表示
+x.com##ul > li[data-index]:has(> div > div > [role="article"] > article [id$="-attachments"] a[href^="https://"][href*="twclid="] > div.text-subtext2)
+! 新UIの追跡リンク付き広告カードと格納枠を非表示
+x.com##ul > li[data-index]:has(> div > div > [role="article"] > article [id$="-attachments"] a[href*="twclid="] img):has(> div > div > [role="article"] > article [id$="-attachments"] a[href*="twclid="] svg[data-icon="icon-chevron-right-md"])
+! タイムラインの配置アニメーションを無効化（試験用）
+x.com#$#ul > li[data-index][style*="--x-virtual-row-glide"] { transition: none !important; }
+
+! デスクトップ版のサイドバーとメニュー
+! サイドバーの「通話」を非表示
+x.com##a[class~="group/sidebar-item"][href="/i/calls"]
+! サイドバーの「Grok」を非表示
+x.com##a[class~="group/sidebar-item"][href="/i/grok"]
+! サイドバーの「サブスクリプション」を非表示
+x.com##a[class~="group/sidebar-item"][href="/i/premium"]
+! メニューの「クリエイタースタジオ」を非表示
+x.com##a[role="menuitem"][href="/i/jf/creators/studio"]
+! メニューの「記事」を非表示
+x.com##a[role="menuitem"][href="/compose/articles"]
+! メニューの「ビジネス」を非表示（クエリなし）
+x.com##a[role="menuitem"][href="/i/premium-business"]
+! メニューの「ビジネス」を非表示（クエリ付き）
+x.com##a[role="menuitem"][href^="/i/premium-business?"]
+! メニューの「広告」を非表示
+x.com##a[role="menuitem"][href^="https://ads.x.com/"]
+! メニューの「スペースを作成」を非表示
+x.com##a[role="menuitem"][href="/i/spaces/start"]
+
+! モバイル版のナビゲーションとメニュー
+! モバイル版ナビゲーションの「Grok」を非表示
+x.com##div.flex-1:has(> a[aria-label="Grok"][href="/i/grok"])
+! モバイル版メニューの「プレミアム」を非表示
+x.com##a[class~="p-4"][href="/i/premium"]
+! モバイル版メニューの「記事」を非表示
+x.com##a[class~="p-4"][href="/compose/articles"]
+! モバイル版メニューの「クリエイタースタジオ」を非表示
+x.com##a[class~="p-4"][href="/i/jf/creators/studio"]
+! モバイル版メニューの「広告」を非表示
+x.com##a[class~="p-4"][href^="https://ads.x.com/"]
+! モバイル版のアプリダウンロード誘導を非表示
+x.com##div.border-t:has(> a[data-slot="xds-button"][href^="https://m.x.com/home?launch_app_store=true"])
+
+! プロフィールとおすすめアカウント
+! プロフィールの認証案内を、余白を持つ外枠ごと非表示
+x.com##div.mx-4.my-3:has(> [data-slot="xds-callout"] a[href="/i/premium_sign_up"])
+! data-who-to-follow属性を持つ要素を含むおすすめアカウント欄を非表示
+x.com##section:has([data-who-to-follow])
+! Xの「おすすめユーザー」欄で、「さらに表示」のリンク先が/i/connect_peopleの場合に欄全体を非表示
+x.com##div:has(> [role="link"][data-navigation-stop] ~ a[href="/i/connect_people"])
+! 「おすすめユーザー」欄（クエリなしのリンク）を含む仮想リスト行の最小高さを1pxに変更し、一覧の余白を抑制
+x.com##li[data-index]:has(> div > [role="link"][data-navigation-stop] ~ a[href="/i/connect_people"]):style(min-height: 1px !important;)
+! Xの「おすすめユーザー」欄で、「さらに表示」のリンク先が/i/connect_people?で始まる場合に欄全体を非表示
+x.com##div:has(> [role="link"][data-navigation-stop] ~ a[href^="/i/connect_people?"])
+! 「おすすめユーザー」欄（クエリ付きリンク）を含む仮想リスト行の最小高さを1pxに変更し、一覧の余白を抑制
+x.com##li[data-index]:has(> div > [role="link"][data-navigation-stop] ~ a[href^="/i/connect_people?"]):style(min-height: 1px !important;)
+! 「関連性の高いアカウント」を非表示
+x.com#?#section:has(> div > h2:contains(/^関連性の高いアカウント$/))
+! Xのトレンド詳細で「関連性の高いユーザー」の見出しとユーザー行を含む欄全体を非表示
+x.com#?#div.border-b.border-divider:has(> [role="link"][data-navigation-stop]):has(> div > div > h2 > span:contains(/^関連性の高いユーザー$/))
+! 「関連性の高いユーザー」欄が非表示のとき、仮想リスト行の最小高さを1pxにして余白を抑制
+x.com#$?#li[data-index] > div.border-b.border-divider:has(> [role="link"][data-navigation-stop]):has(> div > div > h2 > span):matches-css(display: none):upward(1) { min-height: 1px !important; }
+
+! タイムラインと「話題を検索」のタブ・おすすめ投稿
+! タイムラインの「おすすめ」タブを非表示
+x.com##button[role="tab"][data-pinned-timeline="for-you"]
+! 話題を検索の「スポーツ」タブを非表示
+x.com##a[role="tab"][href="/explore/tabs/sports"]
+! 話題を検索の「エンターテイメント」タブを非表示
+x.com##a[role="tab"][href="/explore/tabs/entertainment"]
+! 「おすすめ投稿」の見出しを、上下の余白を持つ外枠ごと非表示
+x.com#?#li[data-index] div.px-4.py-3:has(> div > h2 > span:contains(/^おすすめ投稿$/))
+! 「もっと見つける」欄をおすすめポストごと非表示
+x.com#?#div.flex.flex-col:has(> div > div > h2 > span:contains(/^もっと見つける$/))
+
+! トレンド・ニュース・ライブ放送案内
+! トレンド検索リンクと、直下に「さらに表示」リンクを持つ「いまどうしてる？」欄を非表示
+x.com##section:has(> a[href="/explore"]):has(a[href^="/search?"][href*="&src=trend_click"])
+! 見出しとニュース詳細へのリンクを持つ「本日のニュース」欄を非表示
+x.com##section:has(> div > h2):has(> div > div > a[href^="/i/trending/"])
+! 「Xでライブ放送する」欄を見出しごと非表示
+x.com##section:has(> ul[data-fleetline-rows] > li > a[href^="/i/broadcasts/"])
+! 「Xでライブ放送する」欄のスペースを見出しごと非表示
+x.com##section:has(> ul[data-fleetline-rows] > li > a[href^="/i/spaces/"])
+
+! Grokとチャットの起動ドック・関連ボタン
+! Grokの起動アイコンを含むドックを非表示
+x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-icon="icon-logo-grok"])
+! チャットの起動アイコンを含むドックを非表示
+x.com##[data-slot="xds-dock-window"]:has([data-slot="xds-dock-launcher"] [data-icon="icon-chat"])
+! 「Grok」ボタンを非表示
+x.com##button[aria-label="Grok"]:has([data-icon="icon-logo-grok"])
+! Grokの「このポストを説明する」ボタンを非表示
+x.com##button[data-slot="xds-button"][aria-label="このポストを説明する"]
+! ツールバーの「画像を生成」ボタンを、その項目ごと非表示
+x.com##[data-truncated-item]:has(> button[aria-label="画像を生成"] [data-icon="icon-logo-grok"])
+
+! おすすめコミュニティ
+! 「新しいコミュニティを見つける」欄を非表示（「さらに表示」が相対URL）
+x.com##div:has(> div > div > h2):has(> a[href="/i/communities/suggested"])
+! 「新しいコミュニティを見つける」欄を非表示（「さらに表示」が絶対URL）
+x.com##div:has(> div > div > h2):has(> a[href="https://x.com/i/communities/suggested"])
