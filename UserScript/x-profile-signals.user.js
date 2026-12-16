@@ -2,7 +2,7 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612141704
+// @version      202612170216
 // @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで1日平均のポスト数と画面で確認できた本人の投稿件数や攻撃表現・勧誘の傾向を示します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
@@ -192,7 +192,30 @@
     }
   }
 
+  // React Native Web版の一覧。フォローボタンとプロフィールリンクを照合する。
+  function readUserCell(row) {
+    if (row.closest('aside,article,[role=article],[hidden],[aria-hidden=true]')) return;
+    const select = selector => [...row.querySelectorAll(selector)].filter(el =>
+      el.closest('[data-testid=UserCell]') === row && !el.closest(own));
+    const buttons = select('button[data-testid]').filter(b => /^\d+-(?:un)?follow$/.test(b.dataset.testid));
+    if (buttons.length !== 1) return;
+    const handle = buttons[0].getAttribute('aria-label')?.match(/@(\w{1,15})(?!\w)/)?.[1];
+    if (!handle) return;
+    const path = '/' + handle;
+    const links = select('a[href]').filter(a => a.origin === location.origin &&
+      a.pathname.toLowerCase() === path.toLowerCase());
+    const handles = links.filter(a => a.textContent.trim().toLowerCase() === '@' + handle.toLowerCase());
+    const names = links.filter(a => a.textContent.trim() && !handles.includes(a));
+    const bios = select('div[dir=auto]').filter(el => !el.closest('a,button,[role=button]'));
+    if (names.length !== 1 || handles.length !== 1 || bios.length > 1) return;
+    const refs = [names[0], bios[0], buttons[0], handles[0]];
+    const fields = refs.slice(0, 2).map(el => el?.textContent.trim() || '');
+    const locked = !!row.querySelector('[data-testid=icon-lock],[data-icon=icon-lock-locked]');
+    return { fields, locked, refs, signature: JSON.stringify([path, fields, locked]) };
+  }
+
   function readRow(row) {
+    if (row.matches('[data-testid=UserCell]')) return readUserCell(row);
     const path = row.dataset.href;
     if (!/^\/\w{1,15}$/.test(path) || row.closest('aside,article,[role=article]')) return;
     const select = s => [...row.querySelectorAll(s)].filter(el => el.closest('[role=link][data-href]') === row);
@@ -625,7 +648,7 @@
     if (main && /^\/\w+\/(followers|following|verified_followers|followers_you_follow)$/.test(route)) {
       const tabs = main.querySelectorAll('a[role=tab][aria-selected=true]');
       if (tabs.length === 1 && tabs[0].pathname === route && tabs[0].origin === location.origin) {
-        for (const row of main.querySelectorAll('section ul > li > [role=link][data-href]')) {
+        for (const row of main.querySelectorAll('section ul > li > [role=link][data-href], section [data-testid=cellInnerDiv] [data-testid=UserCell]')) {
           const info = readRow(row);
           if (!info) continue;
           keep.add(row);
