@@ -59,6 +59,9 @@ class WorkflowSyntaxDownloadTests(unittest.TestCase):
                 script = script.replace(
                     'https://api.github.com/repos/rhysd/actionlint/releases/assets/384924896',
                     f'http://127.0.0.1:{server.server_port}/asset-api')
+                # ローカル模擬サーバーのHTTP Retry待機だけを短縮する。
+                # Retry回数・取得失敗時の判定・本番Scriptは変更しない。
+                script = script.replace('--retry-delay 2', '--retry-delay 0')
                 digest = hashlib.sha256(payload).hexdigest() if correct_hash else '0' * 64
                 script = script.replace(
                     '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8', digest)
