@@ -33,6 +33,12 @@ class ArgosTranslationTests(unittest.TestCase):
                 validate_translation(source, source)
                 engine.assert_not_called()
 
+    def test_pr654_japanese_title_preserves_control_panel_for_twitter(self):
+        title = 'Control Panel for Twitter の説明を一文に修正'
+        engine = Mock(side_effect=AssertionError('日本語のPR titleを翻訳しています。'))
+        self.assertEqual(argos.translate_text(title, engine), title)
+        engine.assert_not_called()
+
     def test_pr425_japanese_title_preserves_qa_without_translation(self):
         title = 'AdGuard実践ガイドの付録HをQ&A形式に整える'
         engine = Mock(side_effect=lambda source: source)
