@@ -2,7 +2,7 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612170218
+// @version      202612170230
 // @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで1日平均のポスト数と画面で確認できた本人の投稿件数や攻撃表現・勧誘の傾向を示します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
@@ -174,21 +174,53 @@
 
   function emphasize(field, state, additions) {
     if (!highlights || !field) return;
-    const patterns = additions?.patterns.size ? [...originalPatterns, ...additions.patterns] : originalPatterns;
     const walker = document.createTreeWalker(field, NodeFilter.SHOW_TEXT);
-    for (let text; (text = walker.nextNode());) {
-      // URLを同じ長さの空白で覆い、元のテキスト上のRange位置を保つ。
-      const masked = additions?.patterns.size ? text.data.replace(url, value => ' '.repeat(value.length)) : '';
-      for (const pattern of patterns) {
-        const source = additions?.patterns.has(pattern) ? masked : text.data;
-        for (const match of source.matchAll(pattern)) {
-          const range = new Range();
-          range.setStart(text, match.index);
-          range.setEnd(text, match.index + match[0].length);
-          state.ranges.push(range);
-          highlights.add(range);
-        }
+    const nodes = [];
+    let raw = '';
+    for (let node; (node = walker.nextNode());) {
+      nodes.push({ node, start: raw.length, end: raw.length + node.length });
+      raw += node.data;
+    }
+    // 書記素単位で正規化し、元のDOM上のUTF-16位置を保持する。
+    const offsets = [];
+    let normalized = '';
+    for (const { segment, index } of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(raw)) {
+      const value = segment.normalize('NFKC');
+      normalized += value;
+      for (let i = 0; i < value.length; i++) offsets.push([index, index + segment.length]);
+    }
+    if (normalized !== raw.normalize('NFKC')) return;
+    function scan(source, pattern, spaced = false) {
+      let input = '';
+      const map = [];
+      for (let i = 0; i < source.length; i++) {
+        const char = source[i];
+        if (/[\u200b-\u200d\ufeff]/u.test(char)) continue;
+        if (/\s/u.test(char)) {
+          if (!spaced || input.endsWith(' ')) continue;
+          input += ' ';
+        } else input += char;
+        map.push(offsets[i]);
       }
+      for (const match of input.matchAll(pattern)) {
+        const from = map[match.index][0];
+        const to = map[match.index + match[0].length - 1][1];
+        const first = nodes.find(item => item.end > from);
+        const last = nodes.find(item => item.end >= to);
+        if (!first || !last) continue;
+        const range = new Range();
+        range.setStart(first.node, from - first.start);
+        range.setEnd(last.node, to - last.start);
+        state.ranges.push(range);
+        highlights.add(range);
+      }
+    }
+    for (const pattern of originalPatterns) scan(normalized, pattern);
+    for (const pattern of additions?.patterns || []) {
+      const english = signals.some(group => group[5] === pattern);
+      // URLは検出処理と同様に区切りとして扱う。
+      const source = normalized.replace(url, value => '|'.repeat(value.length));
+      scan(source, pattern, english);
     }
   }
 
