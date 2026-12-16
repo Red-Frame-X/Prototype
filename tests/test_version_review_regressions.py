@@ -109,6 +109,12 @@ class TimestampPublicationTests(unittest.TestCase):
         workflow = yaml.load((ROOT / '.github/workflows/update-version-timestamps.yml').read_text(), Loader=yaml.BaseLoader)
         command = next(s['run'] for s in workflow['jobs']['update-version-timestamps']['steps'] if 'run' in s)
         command = command.replace('${{ github.event_name }}', event)
+        # 競合側のpushは同期的に完了する。初回の待機指定を記録し、実時間だけ短縮する。
+        command = """sleep() {
+    printf '%s\\n' "$@" >> "$RETRY_LOG"
+    command sleep 0.05
+}
+""" + command
         real_git = shutil.which('git')
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -162,10 +168,13 @@ os.execv(real, [real, *sys.argv[1:]])
 ''')
             wrapper.chmod(0o755)
             env = dict(os.environ, BEFORE_SHA=base, PATH=str(wrapper_dir) + os.pathsep + os.environ['PATH'])
+            retry_log = root / 'retry.log'
+            env['RETRY_LOG'] = str(retry_log)
             result = subprocess.run(['bash', '-c', command], cwd=checkout, env=env, text=True, capture_output=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             self.assertTrue(marker.exists())
             self.assertIn('[rejected]', result.stderr)
+            self.assertEqual(retry_log.read_text(), '2\n')
             published = git(root, '--git-dir', str(remote), 'show', f'main:{rel}')
             self.assertRegex(published, r'^\| \*\*Version\*\* \| \d{12} \|')
             self.assertIn('Original body.\nEvent edit.\nConcurrent body edit.', published)
@@ -178,6 +187,7 @@ os.execv(real, [real, *sys.argv[1:]])
             repeated = subprocess.run(['bash', '-c', command], cwd=checkout, env=env, text=True, capture_output=True)
             self.assertEqual(repeated.returncode, 0, repeated.stdout + repeated.stderr)
             self.assertEqual(git(checkout, 'rev-parse', 'HEAD'), first_head)
+            self.assertEqual(retry_log.read_text(), '2\n')
             self.assertEqual(git(checkout, 'status', '--porcelain'), '')
 
 
