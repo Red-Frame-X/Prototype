@@ -15,6 +15,13 @@ import argos_commit_translation as argos
 
 
 class ArgosTranslationTests(unittest.TestCase):
+    def test_pr697_preserves_enhancer_product_name(self):
+        engine = Mock(side_effect=AssertionError('日本語のPR titleを再翻訳'))
+        for name in ('Enhancer for YouTube™', 'Enhancer for YouTube'):
+            title = f'AdGuard Custom Rules に {name} の参照URLを追加'
+            self.assertEqual(argos.translate_text(title, engine), title)
+        engine.assert_not_called()
+
     def test_japanese_millisecond_measurements(self):
         engine = Mock(side_effect=AssertionError('日本語の測定結果を再翻訳'))
         for body in ('中央値は13.17 msから16.63 ms、GC後のヒープは約4.74 MBから5.08 MB。',
