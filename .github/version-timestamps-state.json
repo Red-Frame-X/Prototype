@@ -19,7 +19,7 @@
   "UserScript/gigazine-fill-article-grid.user.js": "1a196a964fdc0238a690287edeffaf7c2fd25baf689df05f1c8b014ef7caa1e1",
   "UserScript/x-auto-select-community-latest-sort.user.js": "d10891913385a6ec082f05d7e9a49ae414bc57fd58995988c79a3f6dc444957e",
   "UserScript/x-auto-select-following-latest-sort.user.js": "1bdb639676985382edabd7a1b02169c358cbf1bc28bbaadeb3902f47cd0476fc",
-  "UserScript/x-profile-signals.user.js": "50d53befd67fd6f45af3964bbae772d825fb990193bb9d238daa127ef9ec0658",
+  "UserScript/x-profile-signals.user.js": "7fa0ff2c1b9edb4711fc6dcd3fff93fc3d6b993f6b7149626b43580b16de0b01",
   "UserScript/youtube-description-auto-expander.user.js": "7e3d1a89a75346a0d76ece40cc1dc7ca797f2e935dc74fea528e5eafb562e504",
   "UserScript/youtube-shelf-force-expand.user.js": "a352462293b49b6fc4ae6dbc9ef2df1684de288f63e23b35242d7e4181d8a49f"
 }
