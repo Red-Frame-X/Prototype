@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612171955
+! Version: 202612180419
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -494,6 +494,7 @@ x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][hre
 
 ! www.youtube.com
 ! デスクトップ版YouTubeの動画情報とタイトルの文字サイズ
+! Source: https://chromewebstore.google.com/detail/enhancer-for-youtube/ponfpcnoihfmfllpaingbgckeeldkhle?hl=ja
 ! デスクトップ版YouTubeの動画カードのメタデータ（再生回数・投稿日時など）の文字を1.2rem、行高を1.8remに変更（Enhancer for YouTube™併用時）
 www.youtube.com###metadata-line.ytd-video-meta-block:style(font-size: 1.2rem !important; line-height: 1.8rem !important;)
 ! ホーム等の動画タイトルを1.4rem・行高2remへ拡大
