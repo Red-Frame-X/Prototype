@@ -1,14 +1,4 @@
 {
   "version": 1,
-  "approvals": [
-    {
-      "rules_sha256": "5f85a863cbc25b1ff56a4099bbf1b0acbf36e5175ed4980ba988a6c2c9d12aec",
-      "rules": [
-        "x.com##[data-testid=\"primaryColumn\"]:has(a[role=\"tab\"][aria-selected=\"true\"][href$=\"/explore/tabs/for_you\"]) section[role=\"region\"] [data-testid=\"cellInnerDiv\"]:has(> div > div > a[href$=\"/i/connect_people\"]) + [data-testid=\"cellInnerDiv\"]:has(> div:only-child:empty) + [data-testid=\"cellInnerDiv\"]:has(> div:only-child > div:only-child:empty)",
-        "x.com##[data-testid=\"primaryColumn\"]:has(a[role=\"tab\"][aria-selected=\"true\"][href$=\"/explore/tabs/for_you\"]) section[role=\"region\"] [data-testid=\"cellInnerDiv\"]:has(> div > div > a[href$=\"/i/connect_people\"]) ~ [data-testid=\"cellInnerDiv\"]:has(> div > div > div > h2[role=\"heading\"]):not([data-testid=\"cellInnerDiv\"]:has(> div > div > a[href$=\"/i/connect_people\"]) ~ [data-testid=\"cellInnerDiv\"]:has(> div > div > div > h2[role=\"heading\"]) ~ *):has(+ [data-testid=\"cellInnerDiv\"] > div > div > article[data-testid=\"tweet\"])"
-      ],
-      "reason": "ユーザー指定により、Xのおすすめユーザー直後の区切り線と余白、および「いま」を見つけようの見出しを非表示にする2件を削除するため。",
-      "reference": "Codexでのユーザーによる削除依頼（c3d8ff9 の AdGuard Custom Rules - Red Frame X.txt 494〜497行）"
-    }
-  ]
+  "approvals": []
 }

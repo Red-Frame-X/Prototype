@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612171751
+! Version: 202612171953
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -491,10 +491,6 @@ x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][hre
 x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > a[href$="/i/connect_people"])
 ! 「さらに表示」直後の空セルを非表示
 x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > a[href$="/i/connect_people"]) + [data-testid="cellInnerDiv"]:has(> div:only-child:empty)
-! おすすめユーザー直後の区切り線と余白を非表示
-x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > a[href$="/i/connect_people"]) + [data-testid="cellInnerDiv"]:has(> div:only-child:empty) + [data-testid="cellInnerDiv"]:has(> div:only-child > div:only-child:empty)
-! 「いま」を見つけようの見出しのみ非表示（ピックアップされたポストと通常のポストは表示）
-x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > a[href$="/i/connect_people"]) ~ [data-testid="cellInnerDiv"]:has(> div > div > div > h2[role="heading"]):not([data-testid="cellInnerDiv"]:has(> div > div > a[href$="/i/connect_people"]) ~ [data-testid="cellInnerDiv"]:has(> div > div > div > h2[role="heading"]) ~ *):has(+ [data-testid="cellInnerDiv"] > div > div > article[data-testid="tweet"])
 
 ! www.youtube.com
 ! デスクトップ版YouTubeの動画情報とタイトルの文字サイズ
