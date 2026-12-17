@@ -2,7 +2,7 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612170227
+// @version      202612171703
 // @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで1日平均のポスト数と画面で確認できた本人の投稿件数や攻撃表現・勧誘の傾向を示します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
@@ -347,15 +347,26 @@
       [0, '#075eae', '#fff', label('検出傾向が低い', 'Few signals')],
     ],
   };
+  // 第4要素は追加表現。カテゴリ内では従来の一致を優先し、重複加点しない。
   const conduct = [
-    [1, label('脅迫', 'Threat'), /殺してやる|(?:お前|てめえ|貴様)を殴ってやる|(?:お前|てめえ|貴様)(?:を|は)?殺す|殺すぞ|ぶっ殺す|こ[ろ〇○*]すぞ|\bi(?:['’]ll| will| am going to) kill you\b/iu],
-    [1, label('自傷の強要', 'Self-harm coercion'), /自殺しろ|死ね(?:よ|$|[！!])|し[ね〇○*]よ|\b(?:kill yourself|kys)\b/iu],
-    [1, label('暴力の扇動', 'Incitement'), /皆で殴れ|みんなで殺せ|\bbeat (?:him|her|them) up\b/iu],
-    [.9, label('暴露の脅し', 'Doxing threat'), /住所(?:を)?晒すぞ|住所を晒してやる|本名を晒すぞ|本名(?:を)?晒してやる|\bi(?:'ll| will) dox you\b/iu],
-    [.8, label('集団攻撃', 'Harassment'), /みんなで荒らせ|全員で荒らせ|みんなで凸れ|全員で凸れ|粘着してやる|\beveryone harass\b/iu],
-    [.6, label('侮蔑・威圧', 'Degradation'), /人間のクズ|人間のくず|生きる価値(?:が)?ない|黙れよ|覚悟しろ|\byou are vermin\b/iu],
-    [.3, label('侮辱', 'Insult'), /バ[カ〇○*](?!ンス|ラ|リ|ロレア|ボン)|ばか(?!り|し|げた|すか)|アホ(?!ウドリ)|クズ(?!リ)|無能(?!力)|\b(?:idiot|moron|loser|stfu)\b/iu],
+    [1, label('脅迫', 'Threat'), /殺してやる|(?:お前|てめえ|貴様)を殴ってやる|(?:お前|てめえ|貴様)(?:を|は)?殺す|殺すぞ|ぶっ殺す|こ[ろ〇○*]すぞ|\bi(?:['’]ll| will| am going to) kill you\b/iu,
+      /(?:頃|56|[〇○]|コ[ロ〇○*])すぞ|コ[ロ〇○*]スゾ|ぶっころす|ブッコロス|ころしてやる|(?:お前|てめえ|貴様)ら?(?:を|は)?(?:頃す|56す|[○〇]す|殺しに行く|皆殺しにする)|(?:ぶん)?殴るぞ|\bi(?:['’]ll| will) beat you up\b/iu],
+    [1, label('自傷の強要', 'Self-harm coercion'), /自殺しろ|死ね(?:よ|$|[！!])|し[ね〇○*]よ|\b(?:kill yourself|kys)\b/iu,
+      /死んでしまえ|死ねー{1,4}(?=$|[!。?])|(?:^|[\s!。、]|さっさと|お前(?:は|が)?)(?:しね|シ[〇○*ネ]ヨ|シネ|氏ねよ?)(?=$|[!。?])|\bk[._ -]y[._ -]s\b/iu],
+    [1, label('暴力の扇動', 'Incitement'), /皆で殴れ|みんなで殺せ|\bbeat (?:him|her|them) up\b/iu,
+      /(?:全員|みんな)で殴れ|(?:全員|皆)で殺せ|(?:皆|みんな|全員)で(?:ぶん殴れ|ぶっ殺せ)|\bbeat (?:him|her|them) to death\b/iu],
+    [.9, label('暴露の脅し', 'Doxing threat'), /住所(?:を)?晒すぞ|住所を晒してやる|本名を晒すぞ|本名(?:を)?晒してやる|\bi(?:'ll| will) dox you\b/iu,
+      /(?:電話番号|個人情報|勤務先)を?(?:晒すぞ|晒してやる|さらすぞ|さらしてやる)|(?:住所|本名)を?(?:さらすぞ|さらしてやる)|本名晒すぞ|住所晒してやる|\bi(?:['’]ll| will) doxx you\b/iu],
+    [.8, label('集団攻撃', 'Harassment'), /みんなで荒らせ|全員で荒らせ|みんなで凸れ|全員で凸れ|粘着してやる|\beveryone harass\b/iu,
+      /皆で(?:荒らせ|凸れ)|(?:みんな|全員|皆)で(?:荒らしに行こう|嫌がらせしろ|粘着しろ|晒し上げろ)|\beveryone (?:bully|doxx?) (?:him|her|them)\b/iu],
+    [.6, label('侮蔑・威圧', 'Degradation'), /人間のクズ|人間のくず|生きる価値(?:が)?ない|黙れよ|覚悟しろ|\byou are vermin\b/iu,
+      /人間の(?:屑|ゴミ|ごみ)|(?:(?:この|お前(?:は|らは)?)(?:ガイジ|キチガイ|きちがい|基地外)|お前(?:は|らは)ゴキブリ)(?=$|[!。?、だめ])|(?:日本から(?:出て[い行]け|叩き出せ)|国に帰れ)(?=$|[!。?、])|くたばれ(?![ばるな])|消え失せろ|黙れブス|\byou(?: are|['’]re)? (?:scum of the earth|piece of shit)\b/iu],
+    [.3, label('侮辱', 'Insult'), /バ[カ〇○*](?!ンス|ラ|リ|ロレア|ボン)|ばか(?!り|し|げた|すか)|アホ(?!ウドリ)|クズ(?!リ)|無能(?!力)|\b(?:idiot|moron|loser|stfu)\b/iu,
+      /馬鹿(?:野郎|だな|かよ|め|なのか)|阿呆(?:かよ|だな|め)|(?:クソ|糞)(?:ガキ|アマ|ゴミ|野郎|くらえ|食らえ)|豚野郎|(?:この|お前(?:は|らは)?)(?:おたんこなす|オタンコナス|たわけ|下手糞|へたくそ|ドジ|チビ|間抜け|マヌケ|まぬけ|役立たず|能無し|負け犬|雑魚|ザコ|ブス|デブ|ハゲ|ジジイ|ババア|ネトウヨ|パヨク|非国民|カス|ボケ|阿呆|馬鹿)(?=$|[!。?、め])|ざまあみろ|\byou (?:stupid fool|asshole|dumbass|jerk|slut|whore)(?=$|[!?.])/iu],
   ];
+  // 一致しない投稿はまとめて判定する。各パターンは iu、後方参照なし。
+  const conductSignal = new RegExp(conduct.flatMap(([, , base, extra]) => [base.source, extra.source]).join('|'), 'iu');
+  const extraContext = /引用|という|っていう|例文|用例|誹謗中傷|差別(?:語|用語|表現)|と(?:言う|書く|送る|発言|投稿|呼ぶ|呼ばれ|書いた|言わ|言っ|書か|送ら)|って(?:言|書|送)|なのは(?:私|僕|俺)|(?:俺|僕)は|自称|言ってはいけない|【|〈|‘|\b(?:quote|example|called|says?|wrote)\b/iu;
   // 同じ文で誘いと要求が近接した場合だけ採用。単独の求人や連絡先は加点しない。
   const offers = [
     [.7, label('求人と連絡誘導', 'Recruitment and contact'),
@@ -378,9 +389,12 @@
     if (body.includes('@')) body = body.replace(/@\w+/gu, ' ');
     if (/[ \t・._-]/u.test(body)) body = body.replace(/([ぁ-ヿ一-龯])[ \t・._-]+(?=[ぁ-ヿ一-龯])/gu, '$1');
     const matches = [];
-    for (const [weight, category, pattern] of conduct) {
-      const term = body.match(pattern)?.[0];
-      if (term) matches.push({ weight, category, term });
+    if (conductSignal.test(body)) {
+      const skipExtra = extraContext.test(body);
+      for (const [weight, category, pattern, extra] of conduct) {
+        const term = body.match(pattern)?.[0] ?? (!skipExtra && body.match(extra)?.[0]);
+        if (term) matches.push({ weight, category, term });
+      }
     }
     const attackCount = matches.length;
     // すべての勧誘条件に必要な連絡・送金表現がない投稿では近接検索を省く。
