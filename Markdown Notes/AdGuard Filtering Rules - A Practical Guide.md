@@ -16,7 +16,7 @@ AdGuardで広告や不要な要素をブロックするルールの書き方と�
 
 ### 対象製品と読み方
 
-主な対象はChromiumのAdGuard Browser Extension MV3とAdGuard for Androidです。公式Releasesで確認したVersionは拡張機能5.5.4とAndroid 4.16.1です。更新される構文資料にはこれらより新しいVersionの説明も含まれるため、版条件がある箇所は製品名とともに示します。実機のインストール版との照合は行っていません。各章の通信例は架空の教材で、表の期待結果は個々のルールを評価する条件を示します。
+主な対象はChromiumのAdGuard Browser Extension MV3（Manifest V3という拡張機能の仕様に対応する版）とAdGuard for Androidです。公式Releasesで確認したVersionは拡張機能5.5.4とAndroid 4.16.1です。更新される構文資料にはこれらより新しいVersionの説明も含まれるため、版条件がある箇所は製品名とともに示します。実機のインストール版との照合は行っていません。各章の通信例は架空の教材で、表の期待結果は個々のルールを評価する条件を示します。
 
 構文を引くときは [付録A](#app-a) 、製品やVersionによる違いを調べるときは [付録B](#app-b) を参照してください。旧リファレンスから移した設計・検証の手順は、該当する章の実例と合わせて読めます。従来の記述と例は [AdGuard Custom Rulesの構文リファレンス](AdGuard%20Custom%20Rules%20Reference.md) で確認できます。
 
@@ -64,7 +64,7 @@ AdGuardで広告や不要な要素をブロックするルールの書き方と�
 
 ニュース記事を開くと、本文の途中に「広告」と書かれた枠があり、その中に画像が表示されたとします。画像が消えたあとに枠だけが残ったら、ルールは失敗でしょうか。答えは、何を止めようとしたかで変わります。この章では、一枚の画像を例に、通信の記録と画面の変化を別々に読めるようにします。
 
-ブラウザが記事を取得すると、記事のHTMLには別のファイルを読み込む指示が含まれていることがあります。次の例では、段落と広告枠は記事の一部で、画像だけが外部のサーバーにあります。
+ブラウザが記事を取得すると、記事の構造を記述したHTML（HyperText Markup Language）には別のファイルを読み込む指示が含まれていることがあります。次の例では、段落と広告枠は記事の一部で、画像だけが外部のサーバーにあります。
 
 ```html
 <article>
@@ -75,9 +75,11 @@ AdGuardで広告や不要な要素をブロックするルールの書き方と�
 </article>
 ```
 
+Webでデータをやり取りするための取り決めがHTTP（Hypertext Transfer Protocol）です。この記事で使うHTTPSでは、TLS（Transport Layer Security）でブラウザとサーバーの間の通信を暗号化します。
+
 ブラウザがサーバーに「このリソースが欲しい」と伝えるメッセージをHTTP Request（HTTP要求）と呼びます。サーバーは、処理結果を表すステータスやデータをHTTP Response（HTTP応答）で返します。この例では、記事のHTMLと協賛画像は別々の要求で取得します。
 
-記事のURLを `https://news.example.org/local/today?edition=morning` とします。`https` はURLのスキーム、`news.example.org` は接続先を示すホスト名です。ここでは `example.org` がその上位のドメインに当たります。`/local/today` はリソースの位置を示すPathで、`?` に続く `edition=morning` は朝刊を指定するQueryです。画像のホストは記事とは異なります。URLのどの部分に着目するかで、画像一枚を対象とするルールにも、画像サーバー全体を対象とするルールにもなります。
+記事の場所を表すURL（Uniform Resource Locator）を `https://news.example.org/local/today?edition=morning` とします。`https` はURLのスキーム、`news.example.org` は接続先を示すホスト名です。ここでは `example.org` がその上位のドメインに当たります。`/local/today` はリソースの位置を示すPathで、`?` に続く `edition=morning` は朝刊を指定するQueryです。画像のホストは記事とは異なります。URLのどの部分に着目するかで、画像一枚を対象とするルールにも、画像サーバー全体を対象とするルールにもなります。
 
 | 段階 | ブラウザの処理 | この例で観察するもの |
 |---|---|---|
@@ -86,7 +88,7 @@ AdGuardで広告や不要な要素をブロックするルールの書き方と�
 | HTTP Response | サーバーが要求に応答する | ステータスと画像データ |
 | 描画 | 文書の構造とスタイルに従って表示する | 記事、広告ラベル、協賛画像 |
 
-DNS（Domain Name System）は、ホスト名から接続に使うIPアドレスなどを調べる仕組みです。この処理を名前解決と呼びます。表は新規に通信する場合の概略です。キャッシュがある場合は、ページを表示するたびに全段階の通信が生じるとは限りません。
+DNS（Domain Name System）は、ホスト名から接続に使うIPアドレス（ネットワーク上で通信相手を指定するための番号）などを調べる仕組みです。この処理を名前解決と呼びます。表は新規に通信する場合の概略です。キャッシュがある場合は、ページを表示するたびに全段階の通信が生じるとは限りません。
 
 ### 通信と表示を別々に調べる
 
@@ -100,7 +102,7 @@ DNS（Domain Name System）は、ホスト名から接続に使うIPアドレス
 news.example.org##aside.sponsor
 ```
 
-こちらは記事内の広告枠を選び、ラベルと画像をまとめて非表示にするCosmetic Ruleです。画像のダウンロードを防げたかは、画面から判断できません。AdGuardのFiltering log（フィルタリングログ）で画像のURLを探し、処理結果と適用ルールを照合します。Filtering logは、AdGuardが要求にどう対応したかを調べるための記録です。二つのルールを同時に追加すると、どちらの効果を見ているか判別しにくいため、演習では一行ずつ試します。
+こちらは記事内の広告枠を選び、ラベルと画像をまとめて非表示にするCosmetic Rule（要素非表示ルール）です。この例の `aside.sponsor` は、`sponsor` というクラスを持つ `aside` 要素を選びます。画像のダウンロードを防げたかは、画面から判断できません。AdGuardのFiltering log（フィルタリングログ）で画像のURLを探し、処理結果と適用ルールを照合します。Filtering logは、AdGuardが要求にどう対応したかを調べるための記録です。二つのルールを同時に追加すると、どちらの効果を見ているか判別しにくいため、演習では一行ずつ試します。
 
 ChromiumのAdGuard Browser Extension MV3のストア配布版では、Filtering logに表示される適用ルールはエンジンによる推定です。画像の取得結果はChrome DevTools（Chromeの開発者ツール）のNetworkで確認します。Networkには、ブラウザで発生した要求が並びます。DNR（declarativeNetRequest）は、拡張機能が登録した通信ルールをChromiumが評価するAPIです。どのDNRルールが実際に適用されたかを特定する場合は、公式手順に従い、展開したフォルダから読み込むunpacked版の拡張機能で確認します。 [AdGuard公式のFiltering logの説明](https://adguard.com/kb/adguard-browser-extension/mv3-version/#main-changes-in-features-and-settings)
 
@@ -116,7 +118,7 @@ Filtering logでは広告画像の通信がブロックされていますが、�
 
 **解答**　まず広告画像の親要素を調べます。上のHTMLでは `aside` 要素が広告ラベルと画像をまとめているため、`aside.sponsor` が非表示の候補になります。記事全体を囲む `article` を選ぶと記事本文まで消えてしまいます。`aside.sponsor` に一致する要素が複数ある場合は、すべてが非表示にしてよい広告枠であることを確認してからルールを適用します。
 
-参考資料　[AdGuardのフィルタ構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/) / [AdGuard DNSの構文](https://adguard-dns.io/kb/general/dns-filtering-syntax/)
+参考資料 [AdGuardのフィルタ構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/) / [AdGuard DNSの構文](https://adguard-dns.io/kb/general/dns-filtering-syntax/)
 
 
 ### 図で追う　最初の記事と、その中の画像
@@ -150,7 +152,7 @@ flowchart TD
 
 ここで扱うHTTPS URLのOriginはスキーム・ホスト・ポートの組で、ブラウザが、ある文書から別の文書にアクセスできるかなどを判断するときに使います。Siteは別の単位で、スキームを含めて判定する場合はスキームと登録可能ドメインを比較します。たとえば公開サフィックスが `co.jp` なら、その直前のラベルまで含めた `example.co.jp` が登録可能ドメインです。
 
-`https://news.example.org` と `https://img.example.org` はホストが違うため別Originですが、同じスキームと登録可能ドメインを持ちます。`https://news.example.org:8443` はポートが違うため元の記事と別Originです。登録可能ドメインを末尾からドットで区切られた二つの部分を機械的に取り出すと、co.jp のような公開サフィックスを誤って一つのサイトと見なしてしまいます。ブラウザのCookie判断、Web標準の同一Origin判定、AdGuardのThird-party判定のどれを調べているかを明記してください。
+`https://news.example.org` と `https://img.example.org` はホストが違うため別Originですが、同じスキームと登録可能ドメインを持ちます。`https://news.example.org:8443` はポートが違うため元の記事と別Originです。ホスト名をドットで区切り、末尾の二つを機械的に登録可能ドメインと見なすと、`co.jp` のような公開サフィックスを誤って一つのサイトと見なしてしまいます。ブラウザのCookie判断、Web標準の同一Origin判定、AdGuardのThird-party判定のどれを調べているかを明記してください。
 
 ### はじめて一行を追加するとき
 
@@ -182,6 +184,8 @@ Chrome系拡張ではAdGuardの設定からUser rulesを開き、Androidフル�
 | `\|\|example.com^$third-party` | `example.org` の記事が `example.com` の画像を要求 | `example.com` の記事が同じホストの画像を要求 |
 | `@@\|\|example.com^` | `example.com` の画像への通常の遮断に対する例外 | `example.net` の画像への遮断 |
 
+表の下から2行目にある `||example.com^$third-party` を読んでみましょう。まず `$` の左側で宛先を調べます。次に右側の `third-party` で、要求元と宛先が別サイトとして扱われるかを調べます。宛先のURLだけでは、この条件を判定できません。最後の行の `@@` は、条件に合う通信を遮断の対象から外す例外ルール（Exception Rule）の印です。
+
 先頭の縦線二本は、ホスト名の先頭やサブドメインを区切るドットの直後から照合する指定です。末尾の山形記号は区切り文字またはURL末尾を表します。ASCIIの英数字、アンダースコア、ハイフン、ピリオド、パーセント記号は、この区切り文字に含まれません。一方、縦線一本はパターンの先頭ならURLの先頭、末尾ならURLの末尾を固定します。URL全体を固定すると意図を読みやすい反面、配信側がQueryを追加しただけでも一致しなくなります。
 
 ### 一行を読める単位に分ける
@@ -197,7 +201,7 @@ Chrome系拡張ではAdGuardの設定からUser rulesを開き、Androidフル�
 
 **解答**　URLパターンの条件には一致します。上のルールでは `hero.png` でURLの終端を固定していないため、後ろに `.backup` が続いても一致するからです。ただし、実際にブロックされるには、要求が画像に分類され、要求元のドメイン条件も満たす必要があります。ファイルの拡張子だけではリソースの分類は決まらないため、URLパターンへの一致とModifierへの一致を分けて確認します。
 
-参考資料　[AdGuardのBasic rules](https://adguard.com/kb/general/ad-filtering/create-own-filters/#basic-rules)
+参考資料 [AdGuardのBasic rules](https://adguard.com/kb/general/ad-filtering/create-own-filters/#basic-rules)
 
 
 同じURLでも、記事に埋め込んだ画像とScriptからの取得では、ルールに渡される種別が異なることがあります。 [種別だけを変える実習](#request-type-exercise) で照合し、正常な要求が巻き込まれた場合は [画像一枚に限定する例外](#ログイン用の画像だけを戻す) を検討します。
@@ -221,7 +225,9 @@ Chrome系拡張ではAdGuardの設定からUser rulesを開き、Androidフル�
 ||media.example.net/campaign/$image,domain=news.example.org
 ```
 
-まずURLパターンで送信先とPathを絞ります。次の `image` はブラウザまたは製品が認識したリソース種別、`domain` は適用元の条件です。拡張子が .png でも JavaScript が fetch で取得する場合には同じ種別とは限りません。
+まずURLパターンで送信先とPathを絞ります。次の `image` はブラウザまたは製品が認識したリソース種別、`domain` は適用元の条件です。
+
+ページの動作を記述するJavaScriptからは、`fetch()` でデータを取得できます。同じ `.png` のURLでも、画像を表示する `img` 要素からの要求と、`fetch()` からの要求では種別が異なる場合があります。
 
 | 変更する条件 | 例 | この一行の期待結果 |
 |---|---|---|
@@ -302,13 +308,15 @@ assert.equal(isBlocked('https://media.example.net/weather/a', page, RequestType.
 
 ### ページ例外が効く範囲
 
+ここからは、ページ内で複数のルールが働いている場合を考えます。たとえば、画像は届いているのに枠ごと見えないときは、どのルールが枠を隠したかを先に調べます。画像の通信を許可しても、その枠の非表示は解除されません。
+
 `$generichide` は適用先を特定ドメインに限定していないCosmetic Rulesを解除します。除外ドメインだけを指定した `~example.org##.banner` も汎用ルールです。`$specifichide` は適用先を特定ドメインに限定した要素非表示とCSS Injectionを解除します。すべてのCosmetic Rulesを解除する `$elemhide` まで広げる前に、問題の要素を隠しているルール自身に対応する `#@#` で足りるかを確認しましょう。`$genericblock`・`$urlblock` は通信側の例外、`$jsinject` はScript注入関連、`$content` はHTMLなどの応答処理関連です。ChromiumのAdGuard Browser Extension MV3では `$genericblock` と `$urlblock` は非対応です。AdGuard for iOSとAdGuard Mini for Macでは、どちらも `$document` 相当の広い例外として動作します。ページの症状が見た目に現れていても、必要な例外が表示側とは限りません。 [汎用ルールの定義](https://adguard.com/kb/general/ad-filtering/create-own-filters/#exception-modifiers-generic-rules) / [`$genericblock` の制約](https://adguard.com/kb/general/ad-filtering/create-own-filters/#genericblock-modifier) / [`$urlblock` の制約](https://adguard.com/kb/general/ad-filtering/create-own-filters/#urlblock-modifier)
 
 **応用問題**　画像と動画の要求を対象にする `$image,media` を、Script以外の要求を対象にする `$~script` に置き換えた場合、適用範囲は同じになるでしょうか。
 
 **解答**　適用範囲は同じになりません。`$image,media` は画像とメディアの要求を対象にしますが、`$~script` はScript以外の要求を対象にするため、画像や動画以外の要求も含まれます。例えば、ほかの条件を満たすフォント要求を比較に加えると、前者では対象外、後者では対象になるという違いを確認できます。
 
-参考資料　[条件・種別・処理の仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#basic-rule-modifiers) / [TSUrlFilterの使い方](https://github.com/AdguardTeam/tsurlfilter)
+参考資料 [条件・種別・処理の仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#basic-rule-modifiers) / [TSUrlFilterの使い方](https://github.com/AdguardTeam/tsurlfilter)
 
 ### 埋め込み枠と記事ページを見分ける
 
@@ -347,6 +355,8 @@ assert.equal(isBlocked('https://media.example.net/weather/a', page, RequestType.
 | 4 | 配信元自身側のドメイン | 記事サイトからの埋め込みを救済する例外にはならない |
 | 5 | 対象ドキュメントへの例外 | ページ単位の広い除外。画像一枚の障害には過大 |
 | 6 | URL、画像種別、要求元 | URLの両端を固定しているため、Queryが追加されると一致しなくなる |
+
+6行目の `@@` に続く縦線と、`$` の直前の縦線は、それぞれURLの先頭と末尾を固定します。ただし、通常は英字の大文字と小文字を区別しません。同じ記事から画像として要求すると、`/login/Check.png` もこの例外に一致し、`/login/check.png?v=1` は一致しません。サーバーが大小文字の違うPathに別の画像を返す場合は、 [`$match-case` の仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#match-case-modifier) を確認してください。
 
 この節のように、同じ要求への通常の基本遮断と基本例外が競合すれば例外が優先されます。応答を書き換えるModifierには個別の例外条件があり、たとえば `$replace` の解除には `$replace`、`$content`、`$document` を使う対応する例外を確認します。`$important` を付けた遮断は通常の例外より優先され、両方に `$important` が付く場合は例外が優先されます。まず適用されたルールを確認します。 [`$important` の仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#important-modifier) / [本文置換の例外](https://adguard.com/kb/general/ad-filtering/create-own-filters/#replace-modifier)
 
@@ -395,13 +405,13 @@ news.example.org#@#.sponsor
 
 この一行を第2のサイトの分だけ無効にする例だと読むと、例外を広げ過ぎます。判断結果を記録するときは「画面が直った」と「どの遮断が残った」を別列にしてください。
 
-参考資料　[例外と優先順位](https://adguard.com/kb/general/ad-filtering/create-own-filters/#rule-priorities)
+参考資料 [例外と優先順位](https://adguard.com/kb/general/ad-filtering/create-own-filters/#rule-priorities)
 
 <a id="ch-05"></a>
 
 ## 第5章 HTML・DOM・CSSセレクタ
 
-第1章ではHTMLからDOMが作られる流れを確認しました。ここでは、DOMのどの要素を対象にするかをCSSセレクタで表します。記事の一覧に協賛記事が一件だけ混じる場合を考えましょう。
+第1章ではHTMLからDOMが作られる流れを確認しました。CSS（Cascading Style Sheets）は、文字の色や要素の配置などを指定する言語です。そのうち、どの要素にスタイルを適用するかを示す部分をセレクタと呼びます。AdGuardでもこの書き方を使って、隠したい要素を選べます。記事の一覧に協賛記事が一件だけ混じる場合を考えましょう。
 
 ```html
 <main id="feed">
@@ -417,6 +427,8 @@ news.example.org#@#.sponsor
 | main#feed | 3個のarticle | 一覧全体 |
 | 2番目のarticle | h2 と span.credit | 協賛カード全体 |
 | span.credit | 「広告」の文字を持つテキストノード | ラベルだけ |
+
+角括弧で属性の有無や値を調べるのが属性セレクタです。たとえば `[data-kind="sponsor"]` は、開始タグの中にある `data-kind` の値を調べます。一方、`:` で始まる擬似クラスは、要素の状態や他の要素との関係などを条件にします。次の `:has()` では、括弧の中の条件を満たす要素が見つかったとき、括弧の外で指定した記事を選びます。
 
 `.card` は3件、`[data-kind="sponsor"]` は1件、`article > .credit` はラベル1個を選びます。`article:has(> .credit)` はラベルを直接持つ記事に戻って1件を選びます。タグ名にピリオドが続く `article.card` は両条件を満たす一つの要素、空白のある `article .card` は記事の中にある別の要素です。
 
@@ -445,7 +457,7 @@ flowchart TD
 
 広告ラベルLに一致するセレクタを作った時点では、記事B全体を選べていません。Elementsのハイライトに見出しが含まれるか確かめると、一段上へ進む必要があるか分かります。CSSのGridやFlexboxで視覚的な順番が入れ替わっても、隣接兄弟の基準はDOM上の順序です。画面幅を変えたときに突然違うカードが隠れる場合、モバイル用とデスクトップ用に別のDOMが存在しないかも確認します。
 
-参考資料　[Selectors Level 4](https://www.w3.org/TR/selectors-4/)
+参考資料 [Selectors Level 4](https://www.w3.org/TR/selectors-4/)
 
 <a id="ch-06"></a>
 
@@ -469,6 +481,8 @@ news.example.org##article[data-kind="sponsor"]
 | DOMから削除 | 対象ノードが外れる | 既に始まった要求やサイトが保持する状態は残り得る |
 | HTML filtering | 対応環境で文書内容を処理 | ブラウザで後から生成されるノードは別途確認 |
 
+たとえば第5章のHTMLで `main#feed` を隠すと、協賛記事と一緒に「明日の天気」も消えます。非表示にする前に、選んだ要素の中に残したい見出しが含まれていないかを確認してください。
+
 固定フッターを消してもスクロールできない場合は、Elementsでbodyやルート要素のcomputed style（ブラウザが計算したスタイル）を確認します。モーダル表示中にサイトがスクロールを固定しているかもしれません。常時bodyのoverflowを上書きすると、ログインダイアログの背後まで動く副作用が出ます。影響する状態を限定できるまでは恒久ルールにしません。
 
 **練習**　上の要素非表示ルールで協賛記事を非表示にしました。このルールによる非表示だけを解除し、通常記事の表示にも影響を与えないようにするには、どのような例外ルールを書けばよいでしょうか。
@@ -479,7 +493,7 @@ news.example.org##article[data-kind="sponsor"]
 news.example.org#@#article[data-kind="sponsor"]
 ```
 
-参考資料　[AdGuardのCosmetic Rules](https://adguard.com/kb/general/ad-filtering/create-own-filters/#cosmetic-rules)
+参考資料 [AdGuardのCosmetic Rules](https://adguard.com/kb/general/ad-filtering/create-own-filters/#cosmetic-rules)
 
 通常記事まで非表示になったら、 [セレクタの一致範囲](#画面では隣に見えてもdomでは兄弟とは限らない) と [非表示を取り消す例外](#表示だけを戻す) を確認します。
 
@@ -502,6 +516,8 @@ HTML filteringでは、ブラウザに渡す前の文書から要素を取り除
 ```adblock
 news.example.org#?#article.card:has(> .label:contains(/^協賛$/))
 ```
+
+この例では第5章のHTMLと違い、ラベルのクラスは `label`、文字は「協賛」です。まず `<span class="label">協賛</span>` がカードの直下にあるかを調べます。同じラベルでも、間に `div` が一つ入ると `>` の条件から外れます。
 
 `#?#` はExtended CSSでの要素選択を明示します。標準CSSだけのセレクタでもこの区切りを使うとExtendedCssで処理されます。標準の `:has()` を通常の `##` で使う場合は、対象製品とブラウザでの対応を確認します。最初に候補をarticle.cardに限定し、直下のラベルを評価します。`/^協賛$/` の `^` と `$` は文字列の先頭と末尾を表します。両端を固定したので「協賛について」には一致しません。ラベルに余白や改行が含まれる実装なら取り逃し得ます。ルールを広げる前にElementsで実際の文字列を確認します。
 
@@ -552,11 +568,11 @@ news.example.org#?#.article-card:matches-css(before, content: *広告*)
 
 ## 第8章 正規表現の活用
 
-[基本構文のワイルドカード](#一行を読める単位に分ける) でPathを表せるなら、まずその一致範囲を確かめます。文字種や桁数を条件にする場合は、 [正規表現早見表](#app-d) を参照しながら、桁数に制限を設ける場合は、上限や下限ちょうどの入力と、制限を外れる入力を試します。MV3での確認は [変換と登録の経路](#ルールが適用されるまでの経路) に続きます。
+[基本構文のワイルドカード](#一行を読める単位に分ける) でPathを表せるなら、まずその一致範囲を確かめます。文字の種類や桁数を指定する書き方は [正規表現早見表](#app-d) で確認できます。桁数を制限したら、下限と上限のほか、下限より一桁少ない例と上限より一桁多い例も試します。MV3での確認は [変換と登録の経路](#ルールが適用されるまでの経路) に続きます。
 
 ### 号数だけが変わる画像を選ぶ
 
-正規表現は、文字の種類や並び方を指定して文字列を選ぶ記法です。たとえば「数字が一つ以上続く」と指定すれば、号数が増えるたびにルールを書き直さずに済みます。
+正規表現（Regular Expression）は、文字の種類や並び方を指定して文字列を選ぶ記法です。たとえば「数字が一つ以上続く」と指定すれば、号数が増えるたびにルールを書き直さずに済みます。
 
 `/promo/issue-12.png` と `/promo/issue-408.png` は対象、`/promo/issue-final.png` は対象外です。単純なワイルドカードは final も許してしまいます。数字の位置だけを文字クラスで指定します。
 
@@ -582,7 +598,7 @@ ChromeのDNRでは、正規表現にRE2の構文上の制約があります。Ja
 
 **解答**　数字の桁数を指定する部分を `[0-9]{2}` に変更します。`[0-9]` は数字一文字、`{2}` は直前の条件をちょうど二回繰り返す指定です。`issue-12.png` は対象になりますが、`issue-0.png` と `issue-408.png` は対象から外れます。元の正規表現と一致する範囲が変わるため、これは単なる書き換えではなく適用範囲の変更です。
 
-参考資料　[AdGuardの正規表現](https://adguard.com/kb/general/ad-filtering/create-own-filters/#regexp-support) / [DNRのregexFilter](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest)
+参考資料 [AdGuardの正規表現](https://adguard.com/kb/general/ad-filtering/create-own-filters/#regexp-support) / [DNRのregexFilter](https://developer.chrome.com/docs/extensions/reference/api/declarativeNetRequest)
 
 <a id="ch-09"></a>
 
@@ -619,7 +635,7 @@ news.example.org#@%#//scriptlet('set-constant', 'demoSponsorEnabled', 'false')
 
 `$redirect` は遮断と代替を一つのルールで指定します。`$redirect-rule` は別のルールで遮断されることを前提に置換条件を加えます。後者はChromium MV3版で非対応です。JSONを期待する呼び出しに空のScriptを返した場合、通信上のエラーが消えてもJSONの解析に失敗します。呼び出し元のコードがどの形式と内容の応答を想定しているかを確認してください。
 
-任意のJavaScriptを記述するルールやUserScriptには別の権限・配布条件があります。公式資料では、ScriptletとJavaScript RulesはいずれもTrusted filtersで使用します。ユーザールールや、信頼済みとして追加したカスタムフィルタが含まれます。利用できる構文は製品の対応状況とVersionにも依存します。AdGuard Browser Extension MV3 5.2以降では、ユーザールールやカスタムフィルタのJavaScript RulesにUser Scripts APIが使われます。Chrome 138以降では拡張機能の詳細で「Allow user scripts」を有効にし、138未満では拡張機能のDeveloper modeを有効にします。 [User Scripts APIの製品説明](https://adguard.com/kb/adguard-browser-extension/user-scripts-api/) / [Trusted filtersの定義](https://adguard.com/kb/general/ad-filtering/create-own-filters/#trusted-filters)
+任意のJavaScriptを記述するルールやUserScriptには別の権限・配布条件があります。公式資料では、ScriptletとJavaScript RulesはいずれもTrusted filtersで使用します。ユーザールールや、信頼済みとして追加したカスタムフィルタが含まれます。利用できる構文は製品の対応状況とVersionにも依存します。AdGuard Browser Extension MV3 5.2以降では、ユーザールールやカスタムフィルタのJavaScript RulesにUser Scripts APIが使われます。このAPIを通じて、拡張機能は指定したJavaScriptをWebページで実行できます。Chrome 138以降では拡張機能の詳細で「Allow user scripts」を有効にし、138未満では拡張機能のDeveloper modeを有効にします。 [User Scripts APIの製品説明](https://adguard.com/kb/adguard-browser-extension/user-scripts-api/) / [Trusted filtersの定義](https://adguard.com/kb/general/ad-filtering/create-own-filters/#trusted-filters)
 
 Scriptletの例外で引数まで指定する場合は、製品が例外の完全構文に対応しているか確認します。 [JavaScript Rulesの制約](https://adguard.com/kb/general/ad-filtering/create-own-filters/#javascript-rules) / [Scriptletの仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/#scriptlets)
 
@@ -627,7 +643,7 @@ Scriptletの例外で引数まで指定する場合は、製品が例外の完�
 
 **解答**　画像が見えなくなっただけでは、通信も遮断できたとは判断できません。Chrome DevToolsのNetworkパネルで対象の画像URLへの要求を観察し、表示フラグの変更前後で通信結果を比較します。ページが画像を先読みしている場合は、描画処理を止めても画像の要求が残るため、画面上の表示と通信の結果を別々に確認します。
 
-参考資料　[Scriptletの名称と引数](https://github.com/AdguardTeam/Scriptlets/blob/420ffa66c6e713ffa95c80e4bfa356b1a796c3a3/wiki/about-scriptlets.md) / [置換リソース](https://github.com/AdguardTeam/Scriptlets/blob/420ffa66c6e713ffa95c80e4bfa356b1a796c3a3/wiki/about-redirects.md)
+参考資料 [Scriptletの名称と引数](https://github.com/AdguardTeam/Scriptlets/blob/420ffa66c6e713ffa95c80e4bfa356b1a796c3a3/wiki/about-scriptlets.md) / [置換リソース](https://github.com/AdguardTeam/Scriptlets/blob/420ffa66c6e713ffa95c80e4bfa356b1a796c3a3/wiki/about-redirects.md)
 
 同じ協賛カードを対象にしても、表示フラグの変更は文書側の処理を変え、RedirectはScriptの要求に対する応答を変えます。前者は [文書のフレームとDOM](#結果が揃わない場合) 、後者は [URL・種別・要求元の組み合わせ](#画像を配信しているのは誰か) から調べます。使う名前と引数は [付録Eの通常Scriptlet](#通常のscriptlet81件) と [Redirect Resources](#redirect-resources44件) で確認できます。
 
@@ -651,7 +667,7 @@ Scriptletの例外で引数まで指定する場合は、製品が例外の完�
 | 選択を覚えたか | ApplicationのCookieとWeb Storage | 操作前・拒否後・再読み込み後 |
 | 外部通信が変わったか | NetworkとFiltering log | 同じページ操作・同じ観察時間 |
 
-Cookieは条件に応じてHTTP要求と共に送られます。Local Storageの値は同じ仕組みで自動送信されませんが、ページのScriptが読み取って通信に含めることはできます。Session Storageの寿命や共有範囲はLocal Storageと違います。Cookieが増えないことだけで追跡全体の有無を判断できません。Fingerprintingではブラウザの特徴が利用される場合があります。
+Cookieは、ブラウザが保存する名前と値の組です。保存したCookieは条件に応じてHTTP要求と共に送られます。Local Storageの値は同じ仕組みで自動送信されませんが、ページのScriptが読み取って通信に含めることはできます。Session Storageの寿命や共有範囲はLocal Storageと違います。Cookieが増えないことだけで複数の訪問や操作を関連付けるトラッキング（追跡）の有無を判断できません。Fingerprintingではブラウザの特徴が利用される場合があります。
 
 バナーを非表示にする場合は [Cosmetic Ruleが変える範囲](#どこを隠せば空白まで消えるか) を確認します。操作後の画面まで変わったときは、同意を選んだ直後と再読み込み後を比較し、 [ページ側の処理に作用するScriptlet](#何が実行されるかと何が返るか) を併用していないかも調べます。
 
@@ -675,7 +691,7 @@ Cookieは条件に応じてHTTP要求と共に送られます。Local Storageの
 
 **解答**　バナーが消えてスクロールできることだけでは、同意処理が適切に行われたとは判断できません。この二つは表示上の確認結果として記録します。拒否を選択した場合はその選択が保存されているか、外部への要求がどのように変化したかを別々に調べ、それぞれに合格条件を設けます。
 
-参考資料　[Cookie処理](https://adguard.com/kb/general/ad-filtering/create-own-filters/#cookie-modifier) / [Queryの処理](https://adguard.com/kb/general/ad-filtering/create-own-filters/#removeparam-modifier)
+参考資料 [Cookie処理](https://adguard.com/kb/general/ad-filtering/create-own-filters/#cookie-modifier) / [Queryの処理](https://adguard.com/kb/general/ad-filtering/create-own-filters/#removeparam-modifier)
 
 ### 通信を止めずに変更したいとき
 
@@ -702,6 +718,8 @@ Array.from(document.querySelectorAll('article[data-kind="sponsor"]'),
   card => card.querySelector('h2')?.textContent?.trim())
 ```
 
+第5章のHTMLで試すと、結果は `["協賛特集"]` です。空の配列 `[]` なら、まず選択中のフレームとカードが追加された時点を確認します。配列に通常記事の見出しも入っていたら、非表示にする前に属性や親要素の条件を見直してください。
+
 6. AdGuardのFiltering logを開き、同じ操作を繰り返します。Networkの要求とログをURL・時刻・発生元で照合します。Chromium MV3のストア配布版では、ログに示されたルールを候補として扱います。競合する候補から実際に適用されたルールを特定するときはunpacked版を使います。ルールを一行追加し、協賛カード、通常記事、次ページへの移動を再確認します。
 
 協賛カードの例では、NetworkでURLとType、Filtering logで処理結果、Elementsで残った枠、という順に観察を記録できます。画像の要求が遮断されても枠が残るなら、 [DOM上の親子関係](#画面では隣に見えてもdomでは兄弟とは限らない) から、通常記事を含まない非表示範囲を選びます。通常記事や次ページへの移動に影響した場合は [誤ブロックの切り分け](#ch-13) に進みます。
@@ -716,7 +734,7 @@ Android版Chromeのページは、対応した端末でUSBデバッグを有効�
 
 **解答**　まず広告が別のフレーム内にないかを調べ、次にShadow DOMの内部、遅延読み込みによって追加される要素、擬似要素による表示の順に確認します。広告が描画されている場所を特定してから、適切な範囲でセレクタを検査し直します。一致件数が0件だったことだけを理由に、ルールの適用先を全サイトへ広げてはいけません。
 
-参考資料　[Networkパネル](https://developer.chrome.com/docs/devtools/network/reference) / [AndroidのRemote Debugging](https://developer.chrome.com/docs/devtools/remote-debugging)
+参考資料 [Networkパネル](https://developer.chrome.com/docs/devtools/network/reference) / [AndroidのRemote Debugging](https://developer.chrome.com/docs/devtools/remote-debugging)
 
 <a id="ch-12"></a>
 
@@ -733,6 +751,8 @@ Manifestは、ブラウザ拡張機能が使う権限や機能を宣言するフ
 | Firefox拡張 | Firefoxが公開するAPIと拡張の実装 | Chromiumで得た制約を誤って移していないか |
 | AdGuard for Android | 対象アプリの通信をローカルVPNなどで受け、アプリ側で処理 | 対象アプリが保護対象か、HTTPSの内容を扱えるか |
 | DNS | リゾルバが名前解決を処理 | 対象端末が実際にそのリゾルバを使っているか |
+
+第3章の画像ルールを例にすると、Chromium MV3ではまず、宛先、画像種別、要求元の三つの条件をブラウザに登録できたかを調べます。AdGuard for Androidでは、画像を読み込んだアプリの通信がAdGuardを通ったか、さらにHTTPSのURLのうち `/campaign/` まで照合できる状態かを調べます。
 
 DNR（declarativeNetRequest）には拡張に同梱するStatic Rules、更新できてブラウザ再起動後も残るDynamic Rules、セッションをまたいで保持しないSession Rulesがあります。Chromiumのエンジンが登録ルールの条件・優先度・アクションを評価します。AdGuardのテキスト一行とDNR一件の対応は保証されません。DOMを隠すルールまで同じネットワーク枠で数えると見積もりを誤ります。
 
@@ -817,6 +837,8 @@ flowchart TD
 | 本来表示される画像の一部が表示されない | 画像のURL、リクエストの種類、要求元、DOM上の画像要素とその親要素 | 通信の遮断か要素非表示かを確認し、第4章の例に沿って原因となる通信やルールに例外を絞る |
 | 別のURLを経由するリンクをクリックしても、目的のページが開かない | 最初に開くURLと、リダイレクトで移動する先のURLを順に記録し、どの文書の読み込みで止まるかを確認する | リンクに記載されたホストと最終ページのホストを区別し、遮断されている文書要求を特定してから例外の範囲を決める |
 
+たとえば検索結果が空なら、同じ語で検索し、応答に記事の見出しが含まれるかを確認します。見出しが届いていれば、次はElementsでその文字を探します。DOMにある場合は親要素まで表示状態を調べ、DOMにない場合は検索結果を組み立てる処理でエラーが出ていないかを確認します。
+
 経由するリンクを調べるときは、クリックする前にChrome DevToolsのNetworkでPreserve logを有効にします。最初の文書要求が止まったのか、その応答が示した移動先で止まったのかを順に確認し、Filtering logで該当するURLの処理結果を調べます。 [第4章のケーススタディ](#source-destination-example) / [第11章のNetworkの手順](#記事に追加される二枚目のカードを調べる)
 
 **練習**　誤ブロックを回避するために独自の例外ルールを追加していましたが、公式フィルタの更新後はその例外が不要になったように見えます。例外を無効にしても元の問題が再発しないことを確認するには、どのような検証を行えばよいでしょうか。
@@ -848,6 +870,8 @@ flowchart TD
 | 性能 | 同じ端末、同じ操作を複数回 | 処理時間の分布、計測回数 |
 | 保守 | 配布元のフィルタと例外ルールのVersion・構成をそろえる | どの配布元のルールと重複するか、どの条件で変更を元に戻すか |
 
+たとえば第5章の `article[data-kind="sponsor"]` と `article:has(> .credit)` は、掲載したHTMLでは同じ一枚を選びます。通常記事に撮影者名を示す `<span class="credit">撮影者名</span>` が直接追加された場合、後者はその記事も選びます。件数に加え、選んだ記事の見出しを比較すると違いが分かります。
+
 フィルタのコメントには「どこで、何を残すために限定したか」を書くと、後日サイトが変わったときの判断材料になります。MetadataのTitle、Version、Homepageは読者が購読対象を識別する手掛かりです。生成物を配布するRepositoryでは生成元を編集し、再生成結果のdiffを確認します。無効化した行をArchiveに保存する場合は、購読用ファイルと参照用ファイルを明示します。
 
 **練習**　既存ルールと新しいルールの処理性能を30回比較したところ、新しいルールが速かったのは1回だけでした。この結果から性能が改善したと判断してよいでしょうか。判断する前に何を確認する必要があるでしょうか。
@@ -858,7 +882,7 @@ AdGuard公式フィルタの共通基準では、不要な許可を避けるた�
 
 一致範囲と例外の比較結果を残したら、 [AGLintを通す手順](#手元で再現できる構成を作る) をPull Requestでも再現できるようにします。
 
-参考資料　[フィルタ保守用の構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/#information-for-filter-maintainers)
+参考資料 [フィルタ保守用の構文](https://adguard.com/kb/general/ad-filtering/create-own-filters/#information-for-filter-maintainers)
 
 <a id="ch-15"></a>
 
@@ -896,6 +920,8 @@ syntax:
 | エンジン単体Test | テスト用のURL・要求元・種別を与えたときにルールが一致するか | 協賛画像は一致、天気図と別サイトは不一致 |
 | DNRへの変換・登録 | 対象Versionで変換したルールを登録できるか | 対象ブラウザと拡張機能のVersion、変換・登録結果 |
 | 利用環境での確認 | 実際の操作で表示と機能が期待どおりか | 要求の処理結果、通常記事と天気図の表示、次ページへの移動 |
+
+たとえば `$image` の指定を忘れても、URLパターンだけで構文が成立する場合があります。画像以外の要求まで止めてしまう誤りを見つけるには、 [第3章の実習](#request-type-exercise) のように、同じURLへ異なる種別で要求するTestを加えます。
 
 利用環境の確認には [DevToolsの調査手順](#記事に追加される二枚目のカードを調べる) を使います。DNRの確認は [Chromium MV3の処理経路](#ルールが適用されるまでの経路) に沿って行い、実施できなかった工程も記録します。
 
@@ -967,7 +993,7 @@ Lintと機能Testは別の工程です。たとえば .card は正しいセレ�
 3. [第10章のパラメータ名指定](#urlから計測用パラメータを一つ取り除く) を使います。Networkで `demo_campaign` が外れ、`id=42` が残ることを確かめます。商品番号・商品詳細・戻る操作も比較します。
 4. iframeの文書が `embed.example.net` なら、この教材の候補は `embed.example.net##.signup` です。同じドメインの他の埋め込みや直接訪問にも効き得る点を報告します。
 5. 第7章のラベル限定ルールを試し、通常記事が消えていないこと、SPAの追加読み込み後も対象に合うことを確認します。安定した協賛属性が見つかった場合は標準CSSとの一致範囲を比較します。
-6. [第4章の例外](#ログイン用の画像だけを戻す) を使い、パターンの両端を指定してURLを完全一致させ、画像種別と要求元も限定します。画像が表示されたら、同じホストの協賛画像が引き続き遮断されることを確認します。Queryが毎回変わる場合は完全一致の設計を再考し、同じホストの協賛画像まで許可しない条件を比較します。
+6. [第4章の例外](#ログイン用の画像だけを戻す) を使い、URLの先頭と末尾を固定し、画像種別と要求元も限定します。Pathの大小文字だけが違うURLも比較してください。画像が表示されたら、同じホストの協賛画像が引き続き遮断されることを確認します。Queryが毎回変わる場合は末尾を固定する設計を再考し、同じホストの協賛画像まで許可しない条件を比較します。
 7. 第12章の表と付録BでModifierの対応を調べます。Androidアプリ名を条件にしたルールをChrome拡張で再現することはできません。Chrome側で利用できる条件が同じ意味を表すかを検討します。
 8. 第5章のHTMLをTest用データにし、残す見出しの文字列と協賛カードの件数を検査します。通過後も実際の製品で同じフィルタが読み込まれたか確認します。
 
@@ -979,12 +1005,12 @@ Lintと機能Testは別の工程です。たとえば .card は正しいセレ�
 
 ### 発展課題　実装と保守を一緒に検討する
 
-教材ページに、①表示フラグを読む処理、②広告SDKを読み込む処理、③同じSDKを期待する動画プレイヤーがあるとします。第9章のScriptletとRedirectを個別に試す想定で、表示内容、SDKの通信結果、JavaScriptエラーの有無の三列に予想される結果を書いてください。
+教材ページに、①表示フラグを読む処理、②広告SDK（Software Development Kit、広告の表示などに使う開発用ツール一式）を読み込む処理、③同じSDKを期待する動画プレイヤーがあるとします。第9章のScriptletとRedirectを個別に試す想定で、表示内容、SDKの通信結果、JavaScriptエラーの有無の三列に予想される結果を書いてください。
 
 **解答の考え方**　フラグ変更で広告が消えてもSDKの要求は残り得ます。noopjsへの置換ではSDKが提供していた関数をプレイヤーが呼べず、再生に失敗し得ます。両方の方法で結果が一致したと言うには、動画の開始・シーク・再読み込みまで調べます。最後に最小の候補だけを残し、元の症状、残したい機能を確認する例、対象VersionをコメントとTestに記録します。
 
 
-参考資料　[ルールのデバッグ](https://adguard.com/kb/general/ad-filtering/create-own-filters/#how-to-debug-filtering-rules)
+参考資料 [ルールのデバッグ](https://adguard.com/kb/general/ad-filtering/create-own-filters/#how-to-debug-filtering-rules)
 
 <a id="app-a"></a>
 
@@ -1120,6 +1146,8 @@ $jsonprune はCoreLibs 1.10以降、strict系はCoreLibs 1.16以降が公式資�
 <a id="app-d"></a>
 
 ## 付録D 正規表現早見表
+
+第8章の `[0-9]+` では、`[0-9]` が一文字の範囲を、`+` が繰り返しの回数を指定します。たとえば `12` は数字二文字なので、`+` を外すと、二文字目の位置で次の条件（ドット）に合わなくなります。
 
 | 表現 | 用途 | 小さな確認例 |
 |---|---|---|
@@ -1334,6 +1362,8 @@ Cookie同意UIは、選択済みでも表示される案内と、未選択で操
 
 ## 付録G AdGuardとuBlock Originの構文比較
 
+この表を使うときは、まず移植先で残したい動作を左端の列から選びます。たとえば協賛カードを隠す場合は、両製品で通常記事が残るかも確かめます。Scriptletを使う場合は、 [付録E](#app-e) で処理の名前と引数を調べてから、移植先の対応状況を確認します。
+
 | 意図 | AdGuard | uBlock Origin | 移植判断 |
 |---|---|---|---|
 | ホストの基本遮断 | `\|\|ads.example.net^` | 同じ基本表記 | 競合時にどのルールが優先されるかと、要求元の扱いを確認 |
@@ -1385,6 +1415,9 @@ Adblock Plusの基本構文と共通する記号があっても、拡張機能�
 | 用語 | 本書での意味 |
 |---|---|
 | Origin | 通常のHTTPS URLではスキーム、ホスト、ポートの組で区別するオリジン。Web標準にはopaque originもある |
+| Network Rule | 要求のURLや種別などを条件に、通信の遮断や許可などを指定するルール |
+| Exception Rule | 遮断や非表示などを、指定した範囲で解除するルール |
+| Filtering log | 要求の処理結果や適用ルールを調べるAdGuardの記録。MV3のストア配布版では表示される適用ルールは推定 |
 | Registrable domain | 公開サフィックスの直前のラベルまでを含む登録可能ドメイン |
 | Site | Webの文脈で用いるサイト境界。schemeful siteではスキームも区別 |
 | Initiator | 要求のきっかけになった文書・Scriptなど |
@@ -1464,6 +1497,8 @@ Adblock Plusの基本構文と共通する記号があっても、拡張機能�
 <a id="revisions"></a>
 
 ## 改訂履歴と検証記録
+
+2026年12月17日　通信と要素選択の用語を補い、ログイン画像の例外でURLの両端を固定した場合と、大小文字を区別する場合の違いを明記しました。
 
 2026年12月3日　第13章の誤ブロック調査を中心に、症状の説明、用語の補足、演習の確認手順を見直しました。
 
