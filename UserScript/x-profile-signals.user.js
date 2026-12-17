@@ -663,12 +663,14 @@
         summary = label('1日平均 約', 'Daily average ≈ ') + (total.count / days).toFixed(2) + label('件/日', ' posts/day');
       }
     }
-    keep.add(about);
+    // 登録日だけを囲む inline-flex の外に、プロフィール欄の左端から表示する。
+    const anchor = about.closest('[data-testid="UserProfileHeader_Items"]') ?? about;
+    keep.add(anchor);
     const data = collect(main, handle.toLowerCase());
-    const previousPanel = active.get(about)?.bar;
+    const previousPanel = active.get(anchor)?.bar;
     const expanded = previousPanel?.querySelector('details')?.open;
     const focused = previousPanel?.contains(document.activeElement) && document.activeElement;
-    display(about, JSON.stringify([handle, total, summary, data.revision, limit, data.error, mainBusy()]), ({ bar }) => {
+    display(anchor, JSON.stringify([handle, total, summary, data.revision, limit, data.error, mainBusy()]), ({ bar }) => {
       panel(bar, data, total);
       if (expanded && bar.querySelector('details')) bar.querySelector('details').open = true;
       if (summary) {
@@ -680,7 +682,7 @@
         bar.append(daily);
       }
     }, { refs: [data] });
-    const nextPanel = active.get(about).bar;
+    const nextPanel = active.get(anchor).bar;
     if (focused && nextPanel !== previousPanel) {
       const selector = focused.matches('a') ? 'a[href="' + focused.pathname + '"]' : focused.localName;
       nextPanel.querySelector(selector)?.focus({ preventScroll: true });
