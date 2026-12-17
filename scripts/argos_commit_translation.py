@@ -332,6 +332,8 @@ def find_trailer_block(text):
 TOKENS = re.compile(PROTECTED.pattern + r'|[ぁ-んァ-ヶ一-龠々ー][ぁ-んァ-ヶ一-龠々ー。、！？「」『』…]*')
 # 動詞としても使う表記は日本語の行だけで保持し、英語の命令文は翻訳する。
 JAPANESE_TOKENS = re.compile(
+    # 日本語の測定値に続く単位だけを保持する。
+    r'(?<=[0-9] )ms(?=[。、]|$)|'
     r'(?<![A-Za-z0-9_./-])(?:Squash merge|Squash|Merge|merge|push)(?![A-Za-z0-9_./-])|'
     # 日本語に隣接する製品名とHTTPの応答分類をASCII境界で保持する。
     r'(?<![A-Za-z0-9_./-])(?:Pre-release|[1-5]xx)(?![A-Za-z0-9_./-])|'

@@ -15,6 +15,19 @@ import argos_commit_translation as argos
 
 
 class ArgosTranslationTests(unittest.TestCase):
+    def test_japanese_millisecond_measurements(self):
+        engine = Mock(side_effect=AssertionError('日本語の測定結果を再翻訳'))
+        for body in ('中央値は13.17 msから16.63 ms、GC後のヒープは約4.74 MBから5.08 MB。',
+                     '所要時間は 10 ms。', '所要時間は 10 ms', '所要時間は16.63ミリ秒。'):
+            self.assertEqual(argos.translate_text(body, engine), body)
+        engine.assert_not_called()
+
+    def test_milliseconds_do_not_hide_english_prose(self):
+        engine = Mock(return_value='')
+        with self.assertRaises(argos.TranslationError):
+            argos.translate_text('測定結果。 Reduce latency 10 ms。', engine)
+        engine.assert_called_once()
+
     def test_pr558_validation_commands(self):
         text = ("python -m unittest discover -s tests は468件成功。npm run lint:markdown、"
                 "npm run lint:adguard、bash scripts/check_workflow_syntax.sh、"
