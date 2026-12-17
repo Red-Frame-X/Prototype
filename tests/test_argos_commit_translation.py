@@ -22,6 +22,12 @@ class ArgosTranslationTests(unittest.TestCase):
             self.assertEqual(argos.translate_text(title, engine), title)
         engine.assert_not_called()
 
+    def test_pr700_preserves_enhancer_product_name(self):
+        engine = Mock(side_effect=AssertionError('日本語のPR titleを再翻訳'))
+        title = 'Enhancer for YouTube™ の日本語化時の保護表記を修正'
+        self.assertEqual(argos.translate_text(title, engine), title)
+        engine.assert_not_called()
+
     def test_japanese_millisecond_measurements(self):
         engine = Mock(side_effect=AssertionError('日本語の測定結果を再翻訳'))
         for body in ('中央値は13.17 msから16.63 ms、GC後のヒープは約4.74 MBから5.08 MB。',
