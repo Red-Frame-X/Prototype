@@ -35,6 +35,7 @@ TERMS = (
     'Linux', 'Windows', 'macOS', 'Docker', 'React', 'OpenAI',
     'Yahoo!', 'ExtendedCss', 'Q&A', 'Trusted filters',
     'Speedtest by Ookla',
+    'Enhancer for YouTube™', 'Enhancer for YouTube',
     'concurrency group', 'Commit Hook', 'Metadata', 'Committer', 'Bot',
     'pull-requests: read',
     'AGENTS.md', 'CONTRIBUTING.md', 'Actions', 'actionlint', 'Review', 'fixture',
