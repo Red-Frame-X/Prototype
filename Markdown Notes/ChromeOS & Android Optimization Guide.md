@@ -8,7 +8,7 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612181633 |
+| **Version** | 202612181643 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -2214,25 +2214,33 @@ Android の「プライベート DNS」でプロバイダのホスト名を指�
 
 #### 各サービスの詳細
 
+DNSサーバーをIPアドレスで指定する場合は、接続環境に合わせてIPv4またはIPv6の欄を参照してください。Androidの「プライベート DNS」には、FQDN（完全修飾ドメイン名）の欄にあるDoT用のホスト名を入力します。
+
 **DNSBunker**
 * **用途**：プライバシー重視 + 広告・トラッカー・脅威ブロック
 * **特徴**：広告・トラッカー・脅威をDNSレベルでブロック。アカウント不要で、公式にはDNSクエリを永続保存しないと説明されています。
 * **カスタマイズ性**：低い
-* **AndroidのプライベートDNS**：`dnsbunker.org`
+* **IPv4**：`185.250.250.61`（暗号化DNS用。通常のポート53での名前解決には使えません）
+* **IPv6**：`2a0a:51c1:a:ea::`（暗号化DNS用）
+* **FQDN（AndroidのプライベートDNS）**：`dnsbunker.org`
 * **注意点**：公開リゾルバーのため、利用者ごとのフィルタ設定を行う用途には向きません。
 
 **dnsforge**
 * **用途**：プライバシー重視 + 広告・トラッカー・マルウェアブロック
 * **特徴**：Normal / Clean / Hard / Blank を選択可能。Normalは広告・トラッカー・マルウェアをブロックし、公式にはクエリログを保存しないと説明されています。DNSSEC検証にも対応します。
 * **カスタマイズ性**：低い
-* **AndroidのプライベートDNS**：`dnsforge.de`（Normal）
+* **IPv4**：`49.12.67.122` / `91.99.154.175` / `176.9.93.198` / `176.9.1.117`（Normal）
+* **IPv6**：`2a01:4f8:c013:29d::122` / `2a01:4f8:c010:8c35::175` / `2a01:4f8:151:34aa::198` / `2a01:4f8:141:316d::117`（Normal）
+* **FQDN（AndroidのプライベートDNS）**：`dnsforge.de`（Normal）
 * **注意点**：Hardは厳格なブロックリストを使用し、サイト機能に影響する可能性があります。
 
 **Quad9**
 * **用途**：プライバシー・セキュリティ重視
 * **特徴**：malware、phishing、exploit kitなどの悪性ドメインをブロック。DNSSEC、DoT、DoH、DNSCryptに対応し、エンドユーザーのIPアドレスを保存しない方針です。
 * **カスタマイズ性**：低い
-* **AndroidのプライベートDNS**：`dns.quad9.net`
+* **IPv4**：`9.9.9.9` / `149.112.112.112`
+* **IPv6**：`2620:fe::fe` / `2620:fe::9`
+* **FQDN（AndroidのプライベートDNS）**：`dns.quad9.net`
   * 設定手順と接続確認は [Quad9のAndroid向け公式ガイド](https://docs.quad9.net/Setup_Guides/Android/Android_9%2B_(Encrypted)/) を参照してください。
 * **注意点**：一般的な広告・トラッカーブロック用のコンテンツフィルターではありません。
 
@@ -2240,42 +2248,54 @@ Android の「プライベート DNS」でプロバイダのホスト名を指�
 * **用途**：フィッシング対策 / 成人向けサイトのブロック
 * **特徴**：OpenDNS Public Serviceは基本的なDNS保護を提供し、FamilyShieldは成人向けサイトをブロックする設定があらかじめ有効です。どちらもアカウント登録なしで利用できます。 [OpenDNSのサービス一覧](https://www.opendns.com/home-internet-security/)
 * **カスタマイズ性**：低い（Public Service / FamilyShield）。フィルタを個別に調整する場合は、アカウント登録が必要なOpenDNS Homeを使用します。
-* **AndroidのプライベートDNS**：`dns.opendns.com`（Public Service） / `familyshield.opendns.com`（FamilyShield）。 [DoT設定の案内（Cisco Community）](https://community.cisco.com/t5/opendns/dns-not-working/td-p/5561961)
+* **IPv4**：`208.67.222.222` / `208.67.220.220`（Public Service）、`208.67.222.123` / `208.67.220.123`（FamilyShield）
+* **IPv6**：`2620:119:35::35` / `2620:119:53::53`（Public Service）。FamilyShieldを使う場合は下記の専用ホスト名を指定します。
+* **FQDN（AndroidのプライベートDNS）**：`dns.opendns.com`（Public Service） / `familyshield.opendns.com`（FamilyShield）。 [DoT設定の案内（Cisco Community）](https://community.cisco.com/t5/opendns/dns-not-working/td-p/5561961)
 * **注意点**：Android 9以降では、ホスト名を保存したあとにブラウザで接続を確認できます。 [OpenDNSの接続確認ページ](https://welcome.opendns.com/)
 
 **NextDNS**
 * **用途**：広告・トラッカー対策 + カスタマイズ重視
 * **特徴**：ブロックリスト、Allowlist / Denylist、セキュリティ・プライバシー設定、ログ保持期間や保存地域などを設定できます。
 * **カスタマイズ性**：高い
-* **AndroidのプライベートDNS**：`<設定ID>.dns.nextdns.io`
+* **IPv4**： [NextDNSの設定画面](https://my.nextdns.io/) の「Linked IP」に表示されるアドレスを指定し、接続元のグローバルIPv4アドレスを設定に紐づけます。
+* **IPv6**：同じ設定画面の「Endpoints」に表示される設定ごとのIPv6アドレスを指定します。
+* **FQDN（AndroidのプライベートDNS）**：`<設定ID>.dns.nextdns.io`
 * **注意点**：無料利用は月間300,000クエリまでで、超過すると通常のブロックしないDNSとして応答します（[公式料金・上限条件](https://nextdns.io/pricing)）。DoTホスト名は各設定ごとに異なります。
 
 **Control D**
 * **用途**：広告・トラッカー対策 + カスタマイズ重視
 * **特徴**：フィルター、サービス単位の制御、Custom Rules、端末ごとのポリシーなどを設定できます。DNSログのAnalyticsは任意で有効化します。
 * **カスタマイズ性**：高い
-* **AndroidのプライベートDNS**：Control D Dashboardに表示される端末固有のDoTホスト名
+* **IPv4**：端末の [Do53](https://docs.controld.com/docs/legacy-resolver) を有効にすると表示される2つのIPv4アドレス
+* **IPv6**：同じDo53の設定欄に表示される2つのIPv6アドレス
+* **FQDN（AndroidのプライベートDNS）**：Control D Dashboardに表示される端末固有のDoTホスト名
 * **注意点**：Android 9以降では公式手順で端末固有のDNS-over-TLSホスト名をPrivate DNSに設定します。
 
 **プライベートAdGuard DNS**
 * **用途**：広告・トラッカー対策 + カスタマイズ重視
 * **特徴**：ブロックリスト、カスタムブロックリスト、User rules、セキュリティ設定、Query log等を利用できます。
 * **カスタマイズ性**：高い
-* **AndroidのプライベートDNS**：`{Your_Device_ID}.d.adguard-dns.com`
+* **IPv4**：「Plain DNS server addresses」で [接続元のIPv4アドレスを紐づける](https://adguard-dns.io/kb/private-dns/connect-devices/other-options/linked-ip/) ときに表示されるDNSサーバーのアドレス
+* **IPv6**：「Plain DNS server addresses」に表示される [専用IPv6アドレス](https://adguard-dns.io/kb/private-dns/connect-devices/other-options/dedicated-ip/)
+* **FQDN（AndroidのプライベートDNS）**：`{Your_Device_ID}.d.adguard-dns.com`
 * **注意点**：プランごとにクエリ数やフィルタルール数などの制限があります。Query logは無効化できます。
 
 **パブリックAdGuard DNS**
 * **用途**：広告・トラッカーブロック / シンプル
 * **特徴**：無料の公開DNS。Defaultサーバーは広告・トラッカーをブロックします。
 * **カスタマイズ性**：低い
-* **AndroidのプライベートDNS**：`dns.adguard-dns.com`
+* **IPv4**：`94.140.14.14` / `94.140.15.15`（Default）
+* **IPv6**：`2a10:50c0::ad1:ff` / `2a10:50c0::ad2:ff`（Default）
+* **FQDN（AndroidのプライベートDNS）**：`dns.adguard-dns.com`
 * **注意点**：個別のブロックリストやUser rulesなどを設定する場合はPrivate AdGuard DNSを使用します。
 
 **RethinkDNS**
 * **用途**：多数のブロックリストから選択したい
 * **特徴**：190以上のブロックリストを選択でき、広告、トラッカー、マルウェア等のDNSレベルブロックに対応します。無料利用ではDNSログを保存しないと説明されています。
 * **カスタマイズ性**：高い
-* **AndroidのプライベートDNS**：[RethinkDNS Max](https://github.com/serverless-dns/serverless-dns#the-rethinkdns-resolver) はDoTに対応し、フィルタ付きの例として [HaGeZi Light + TIF](https://github.com/hagezi/dns-blocklists#-rethinkdns-free) の `1-aaeqacaeaa.max.rethinkdns.com` が公開されています。
+* **IPv4**：下記のフィルタを選ぶには、IPv4アドレスの代わりにフィルタ設定を含むFQDNを指定します。
+* **IPv6**：IPv6接続でも同じFQDNを指定します。
+* **FQDN（AndroidのプライベートDNS）**：[RethinkDNS Max](https://github.com/serverless-dns/serverless-dns#the-rethinkdns-resolver) はDoTに対応し、フィルタ付きの例として [HaGeZi Light + TIF](https://github.com/hagezi/dns-blocklists#-rethinkdns-free) の `1-aaeqacaeaa.max.rethinkdns.com` が公開されています。
 * **注意点**：`max.rethinkdns.com` 単体は [フィルタなし](https://adguard-dns.io/kb/general/dns-providers/#rethinkdns) で、Androidの「プライベート DNS プロバイダのホスト名」には `tls://` を付けずにホスト名だけを入力します。
 
 #### 補足
