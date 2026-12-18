@@ -2461,6 +2461,7 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 * **X-Shim**：PikoのREADMEでは、𝕏 `12.5.0-release.0` 以降では、ログインやXChatにX-Shimの併用が不要と案内しています。 [X-Shimの説明](https://github.com/crimera/piko#x-shim)
 * **旧版**：旧𝕏 `11.88～12.4` 向けには、inotia00氏のX-Shimを併用する手順がありました。 [X-Shim（旧Version向け）](https://gitlab.com/inotia00/x-shim)
 * **日本語表示**：自身の環境では `v3.12.0-dev.6` でNewXの`Piko設定`画面が日本語で表示されたことを報告しました。安定版v3.12.0の日本語リソースでも、`piko_newx_settings_title` が `Piko設定` になっていることを確認できます。翻訳範囲と初回対応Versionは未確認です。 [v3.12.0の日本語リソース](https://github.com/crimera/piko/blob/v3.12.0/patches/src/main/resources/addresources/values-ja-rJP/newx/strings.xml) / [自身の𝕏ポスト](https://x.com/Red_Frame_X/status/2124824786341908556)
+* **[piko-ja-units（tgw314/piko-ja-units）](https://github.com/tgw314/piko-ja-units)**：NewXの件数表示で、英語の略記（K・M・B）を日本語の単位（万・億・兆）に変換するPatch `NewX: Japanese number units` を提供しています。[対応Version](https://github.com/tgw314/piko-ja-units/blob/main/PATCHES.md)を確認し、[Add to Morphe](https://morphe.software/add-source?github=tgw314/piko-ja-units) からMorphe ManagerにPatch sourceを追加できます。
 * **告知・翻訳**：告知・翻訳への参加先は [Telegram](https://t.me/pikopatches) / [Crowdin](https://crowdin.com/project/piko) です。
 
 <a id="urv複数のpatch系統を扱うmanager"></a>
