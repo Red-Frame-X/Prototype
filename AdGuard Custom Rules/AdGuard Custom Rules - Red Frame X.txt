@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612180422
+! Version: 202612181828
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -491,6 +491,10 @@ x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][hre
 x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > a[href$="/i/connect_people"])
 ! 「さらに表示」直後の空セルを非表示
 x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > a[href$="/i/connect_people"]) + [data-testid="cellInnerDiv"]:has(> div:only-child:empty)
+! トレンド詳細の中央列で「関連性の高いユーザー」の見出しを非表示
+x.com#?#[data-testid="primaryColumn"] section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > div > h2[role="heading"]:contains(/^関連性の高いユーザー$/))
+! 同じ見出しの直後に連続するユーザー行だけを非表示
+x.com#?#[data-testid="primaryColumn"] section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > button[data-testid="UserCell"]):xpath(self::*[preceding-sibling::*[not(div/div/button[@data-testid="UserCell"])][1]/div/div/div/h2[@role="heading" and normalize-space(.)="関連性の高いユーザー"]])
 
 ! www.youtube.com
 ! デスクトップ版YouTubeの動画情報とタイトルの文字サイズ
