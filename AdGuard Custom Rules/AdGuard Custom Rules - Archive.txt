@@ -222,7 +222,7 @@
 ! x.com#?#div[data-testid="cellInnerDiv"]:has(h2[role="heading"]:contains(コミュニティを探す))
 
 ! 新UIのルール（資料）
-! Web版𝕏の新UIではHTML構造が頻繁に変化し、安定した動作を維持できないため無効化して保存。
+! Web版𝕏の新UIではHTML構造が頻繁に変化し、安定した動作を維持できないため無効化して保存
 
 ! 広告ポスト
 ! Source: https://github.com/AdguardTeam/AdguardFilters/issues/246874#issuecomment-7732625015
