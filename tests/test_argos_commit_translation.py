@@ -53,6 +53,20 @@ class ArgosTranslationTests(unittest.TestCase):
             argos.translate_text('測定結果。 Reduce latency 10 ms。', engine)
         engine.assert_called_once()
 
+    def test_pr710_and_pr712_validation_commands(self):
+        engine = Mock(side_effect=AssertionError("検査コマンドを翻訳しようとしました。"))
+        for line in (
+            "- git diff --cached --check、node --check、npm run lint:markdown、"
+            "python -m unittest discover -s tests -p '*userscript*.py'（6件）に合格しました。",
+            "- git diff --cached --check、markdownlint-cli2（28ファイル）、"
+            "python -m unittest discover -s tests -p '*userscript*.py'（6件）に合格しました。"
+            "Raw URL 3件の取得内容も照合しました。",
+            'python -m unittest discover -s tests -p "test_*commit*.py" を実行しました。',
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(argos.translate_text(line, engine), line)
+        engine.assert_not_called()
+
     def test_pr558_validation_commands(self):
         text = ("python -m unittest discover -s tests は468件成功。npm run lint:markdown、"
                 "npm run lint:adguard、bash scripts/check_workflow_syntax.sh、"
