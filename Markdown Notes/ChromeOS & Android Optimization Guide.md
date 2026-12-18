@@ -2249,7 +2249,7 @@ DNSサーバーをIPアドレスで指定する場合は、接続環境に合わ
 * **特徴**：OpenDNS Public Serviceは基本的なDNS保護を提供し、FamilyShieldは成人向けサイトをブロックする設定があらかじめ有効です。どちらもアカウント登録なしで利用できます。 [OpenDNSのサービス一覧](https://www.opendns.com/home-internet-security/)
 * **カスタマイズ性**：低い（Public Service / FamilyShield）。フィルタを個別に調整する場合は、アカウント登録が必要なOpenDNS Homeを使用します。
 * **IPv4**：`208.67.222.222` / `208.67.220.220`（Public Service）、`208.67.222.123` / `208.67.220.123`（FamilyShield）
-* **IPv6**：`2620:119:35::35` / `2620:119:53::53`（Public Service）。FamilyShieldを使う場合は下記の専用ホスト名を指定します。
+* **IPv6**：`2620:119:35::35` / `2620:119:53::53`（Public Service）、`2620:119:35::123` / `2620:119:53::123`（FamilyShield）。 [Cisco公式のリゾルバー一覧](https://umbrella.cisco.com/blog/enhancing-support-dns-encryption-with-dns-over-https)
 * **FQDN（AndroidのプライベートDNS）**：`dns.opendns.com`（Public Service） / `familyshield.opendns.com`（FamilyShield）。 [DoT設定の案内（Cisco Community）](https://community.cisco.com/t5/opendns/dns-not-working/td-p/5561961)
 * **注意点**：Android 9以降では、ホスト名を保存したあとにブラウザで接続を確認できます。 [OpenDNSの接続確認ページ](https://welcome.opendns.com/)
 
