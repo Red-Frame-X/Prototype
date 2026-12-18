@@ -121,7 +121,7 @@ CIが参照するのは比較元に収録された承認です。削除用PRで�
 - [RepositoryのルートREADME](../README.md)
 - [AdGuardの変更履歴](ChangeLog/README.md)
 - [AdGuard for Androidのインストール & 初期設定ガイド（GIGAZINE）](https://gigazine.net/news/20261102-adguard-adblocking/#android-install)
-- [adblock2](https://github.com/Yuki2718/adblock2) （Yuki2718氏による AdGuard・uBlock Origin 向けの個人用フィルタ・ルール集）
+- [Yuki2718/adblock](https://github.com/Yuki2718/adblock2) （Yuki2718氏による AdGuard・uBlock Origin 向けの個人用フィルタ・ルール集）
 
 ## 公式資料
 
