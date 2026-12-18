@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612181933
+! Version: 202612181937
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -480,7 +480,7 @@ news.web.nhk##div[role="region"]:has(img[src*="/appbanner/artworkImages/news_app
 ! x.com
 ! Web版𝕏（x.com）のコンテンツの表示・非表示やUIのカスタマイズは、ブラウザ拡張機能Control Panel for Twitterで管理する
 ! Source: https://github.com/insin/control-panel-for-twitter
-! Web版𝕏（x.com）のHTML構造が変更されたときに「話題を検索」の表示を確認するためのテストルール
+! Web版𝕏（x.com）のHTML構造が変更された時に表示を確認するためのテストルール
 ! 「スポーツ」タブを格納枠ごと非表示
 x.com##[data-testid="primaryColumn"] [role="tablist"] > div[role="presentation"]:has(> a[role="tab"][href$="/explore/tabs/sports"])
 ! 「話題を検索」タブのおすすめユーザーの見出しを非表示
