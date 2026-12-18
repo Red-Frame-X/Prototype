@@ -3,7 +3,7 @@
 // @name:ja      Xのエンゲージメントを最新順に自動選択
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202612181851
+// @version      202612181855
 // @description  Xのエンゲージメントのタブを開くたびに初回のみ「最新」を自動選択し、その後は手動で変更できます。
 // @author       Red-Frame-X
 // @match        https://x.com/*
