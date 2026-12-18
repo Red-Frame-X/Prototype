@@ -1,5 +1,7 @@
 # Markdown Notes
 
+## 概要
+
 ChromeOS、Android、コンテンツブロック、GitHub運用に関する調査メモと手順書です。個人の学習記録・検証ログ・設定バックアップとして後から再利用できるよう、一般的な解説、手順、比較情報もできるだけ削らずに残しています。仕様やUIが変わりやすい分野を含むため、各文書の更新日と参照先の公式情報を併せて確認します。
 
 ## ドキュメント案内
@@ -25,10 +27,10 @@ ChromeOS、Android、コンテンツブロック、GitHub運用に関する調�
 
 ### コンテンツブロック資料の使い分け
 
-- [コンテンツブロックのよくある質問（2026年版）](Content%20Blocking%20FAQ%202026.md)：**製品選択・MV3・フィルタ併用の考え方を確認する**
-- [AdGuard フィルタリングルール実践ガイド](AdGuard%20Filtering%20Rules%20-%20A%20Practical%20Guide.md) を章順に読み、教材のHTMLと通信例でルールを検証する。構文は [付録A](AdGuard%20Filtering%20Rules%20-%20A%20Practical%20Guide.md#app-a) 、製品の違いは [付録B](AdGuard%20Filtering%20Rules%20-%20A%20Practical%20Guide.md#app-b) 、デバッグや誤ブロックは [第11章](AdGuard%20Filtering%20Rules%20-%20A%20Practical%20Guide.md#ch-11) と [第13章](AdGuard%20Filtering%20Rules%20-%20A%20Practical%20Guide.md#ch-13) から確認する。
-- [DNSブロックリストのガイド](DNS%20Blocklist%20Guide.md)：**DNSレイヤーのブロックリストとブラウザブロッカーの違いを確認する**
-- [厳格ブロックの例外テスト](Strict%20Blocking%20Exceptions%20Test.md)：**Strict blockingと例外ルールの実機挙動を確認する**
+- **製品選び**： [コンテンツブロックのよくある質問（2026年版）](Content%20Blocking%20FAQ%202026.md) で製品選択・MV3・フィルタ併用の考え方を確認します。
+- **ルールの作成と検証**： [AdGuard フィルタリングルール実践ガイド](AdGuard%20Filtering%20Rules%20-%20A%20Practical%20Guide.md) を章順に読み、教材のHTMLと通信例でルールを検証します。構文は [付録A](AdGuard%20Filtering%20Rules%20-%20A%20Practical%20Guide.md#app-a) 、製品の違いは [付録B](AdGuard%20Filtering%20Rules%20-%20A%20Practical%20Guide.md#app-b) 、デバッグや誤ブロックは [第11章](AdGuard%20Filtering%20Rules%20-%20A%20Practical%20Guide.md#ch-11) と [第13章](AdGuard%20Filtering%20Rules%20-%20A%20Practical%20Guide.md#ch-13) から確認します。
+- **DNSブロック**： [DNSブロックリストのガイド](DNS%20Blocklist%20Guide.md) でDNSレイヤーのブロックリストとブラウザブロッカーの違いを確認します。
+- **例外ルール**： [厳格ブロックの例外テスト](Strict%20Blocking%20Exceptions%20Test.md) でStrict blockingと例外ルールの実機挙動を確認します。
 
 ブラウザ用コンテンツブロッカーを複数重ねることと、ブラウザブロッカーにDNSブロックを組み合わせることは区別します。uBlock Origin公式は他のブラウザ用コンテンツブロッカーとの併用を非推奨としていますが、DNSブロックは別レイヤーです。DNS併用時は、誤ブロック発生時に各レイヤーを切り離して検証できる構成にします。
 
@@ -59,5 +61,5 @@ Chromium系ではManifest V3の影響を受けるため、フル版uBlock Origin
 
 ## 関連情報
 
-- [RepositoryのルートREADME](../README.md)
-- [Markdown Notesディレクトリ](./)
+- **Repositoryの概要**： [RepositoryのルートREADME](../README.md)
+- **収録文書**： [Markdown Notesディレクトリ](./)

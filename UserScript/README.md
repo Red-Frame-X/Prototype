@@ -1,12 +1,14 @@
 # UserScript
 
+## 概要
+
 𝕏・YouTube・GIGAZINEの表示や操作を調整する個人用UserScriptと、検証・再設定のためのメモです。
 
 > [!IMPORTANT]
-> - このディレクトリは個人の学習・検証を目的としており、一般向けのUserScriptの配布や導入方法の案内を目的としていません。
-> - 𝕏関連のUserScriptを使用する際は、 [Control Panel for Twitter](https://github.com/insin/control-panel-for-twitter) との併用が必要です。
-> - 説明が古い場合や、対象サイトのDOM・仕様、使用環境によって動作が異なる場合があります。使用前にScriptと実際のページを確認します。
-> - READMEの文章やUserScriptのコメントの下書きは、ChatGPTで推敲・整理しています。
+> - **目的**：このディレクトリは個人の学習・検証を目的としており、一般向けのUserScriptの配布や導入方法の案内を目的としていません。
+> - **併用条件**：𝕏関連のUserScriptを使用する際は、 [Control Panel for Twitter](https://github.com/insin/control-panel-for-twitter) との併用が必要です。
+> - **使用前の確認**：説明が古い場合や、対象サイトのDOM・仕様、使用環境によって動作が異なる場合があるため、使用前にScriptと実際のページを確認します。
+> - **文章の作成**：READMEの文章やUserScriptのコメントの下書きは、ChatGPTで推敲・整理しています。
 
 ## UserScript一覧
 
@@ -78,21 +80,36 @@
 - **確認済み**：添付された保存HTMLの構造に基づいてViolentmonkey向けに作成しました。
 - **未確認**：実サイトでの記事取得・表示とViolentmonkey上での動作。
 
+### X Auto Select Community Latest Sort の利用メモ
+
+- **並べ替え**：コミュニティの投稿一覧で「新しい順」「直近」「Latest」のいずれかを見つけ、未選択なら自動で選びます。
+- **ホームタブ**：`/<ユーザー名>/communities` では、選択中の「ホーム」または「Home」に並べ替え用のアイコンがある場合、タブを開いてラジオボタンを確認します。
+- **手動変更**：初回の選択後は手動で並べ替えられ、ページのパスやコミュニティホームの選択タブが変わると再び自動選択の対象になります。
+- **適用範囲**：通常のホーム（`/home`）は対象外ですが、ほかのページでも `#layers` 内に同じ選択肢があるメニューには反応する場合があります。
+
 ### X Auto Select Engagement Latest Sort の利用メモ
 
 - **対象**：ポストの引用、リポスト、いいねの各タブで「エンゲージメントを並べ替え」が使える場合に動作します。
 - **自動選択**：タブを開いたときに並べ替えメニューを開き、「最新」が未選択なら選択します。選択済みの場合は、自動で開いたメニューを閉じます。
 - **手動変更**：同じタブで並べ替えを変更しても「最新」に戻しません。別のタブに移動して戻ると、再び自動選択します。
 
+### X Auto Select Following Latest Sort の利用メモ
+
+- **ホームの初期表示**：`/home` で「フォロー中」または「Following」が未選択なら一度だけ選び、その後は手動で別のタブに切り替えられます。
+- **並べ替え**：選択中のタブを1件に特定できるとき、表示されたメニューで「直近」「最新」「Latest」のいずれかが未選択なら選びます。
+- **手動変更**：同じタブでは手動で変更した並び順を維持し、別のタブに切り替えると初回の並べ替えを再び行います。
+
 ### X Profile Signals の利用メモ
 
-- **ライセンス**：Red-Frame-Xの独立したUserScriptで、[CC0-1.0](../LICENSE) です。
+- **ライセンス**：Red-Frame-Xの独立したUserScriptで、 [CC0-1.0](../LICENSE) です。
 - **参考プロジェクト**：Shapoco氏の [X Spam Highlighter](https://github.com/shapoco/x-spam-highlighter) を機能面で参考にしていますが、コード・判定ルール・保存領域は異なり、公式版・公認版ではありません。
 
 #### 利用方法
 
-1. 一覧のRaw URLを開き、Violentmonkeyで内容と権限を確認してインストールします。更新先はこのRepositoryの `main` です。表示が重複しないよう、同様のScriptは停止します。
-2. フォロワー、フォロー中、認証済みフォロワー、自分がフォローしているフォロワー（`followers_you_follow`）のいずれかの一覧を開きます。
+1. **インストール**：一覧のRaw URLを開き、Violentmonkeyで内容と権限を確認してインストールします。
+   - **更新先**：このRepositoryの `main` です。
+   - **重複の防止**：表示が重複しないよう、同様のScriptは停止します。
+2. **対象一覧の表示**：フォロワー、フォロー中、認証済みフォロワー、自分がフォローしているフォロワー（`followers_you_follow`）のいずれかの一覧を開きます。
 
 #### フォロー・フォロワー一覧の表示
 
@@ -192,17 +209,29 @@
 
 #### 判定基準の参考資料
 
-- 求人の参考資料は警察庁の [犯罪実行者募集情報の特徴](https://www.npa.go.jp/bureau/safetylife/yamibaito/tokutyou.pdf) （2024年10月25日）です。
-- 攻撃の分類には X の [暴力的な言論](https://help.x.com/ja/rules-and-policies/violent-speech) と [攻撃的な行為](https://help.x.com/ja/rules-and-policies/abusive-behavior) を参照しました。
+- **求人の判定**：求人の参考資料は警察庁の [犯罪実行者募集情報の特徴](https://www.npa.go.jp/bureau/safetylife/yamibaito/tokutyou.pdf) （2024年10月25日）です。
+- **攻撃表現の分類**：攻撃の分類には X の [暴力的な言論](https://help.x.com/ja/rules-and-policies/violent-speech) と [攻撃的な行為](https://help.x.com/ja/rules-and-policies/abusive-behavior) を参照しました。
 
 - **確認日・適用範囲**：2026年12月12日（UTC）確認。重みと距離はこのUserScript独自の目安です。
 
+### YouTube Description Auto Expander の利用メモ
+
+- **概要欄の展開**：ページ内で最初の `ytd-text-inline-expander` が未展開で、展開ボタン（`#expand`）が表示されている場合にクリックします。
+- **再確認**：要素の追加・削除や `hidden`・`is-expanded` 属性の変化を監視し、ページ内遷移の完了イベント（`yt-navigate-finish`）から500ミリ秒後にも展開を試みます。
+- **手動で閉じた場合**：折りたたむ操作で監視対象の属性が変わると、概要欄が再び開く場合があります。
+
+### YouTube Shelf Force Expand の利用メモ
+
+- **展開対象**：シェルフ（`ytd-rich-shelf-renderer`）内にある項目（`ytd-rich-item-renderer`）から `hidden` 属性を外して表示します。
+- **ボタンの非表示**：シェルフに `is-show-more-hidden` 属性を設定し、CSSで「もっと見る」のボタン領域を隠します。
+- **再適用**：ページ内の要素が追加・削除されたときや `hidden` 属性が変わったときに、対象のシェルフを再確認します。
+
 ## 関連情報
 
-- [RepositoryのルートREADME](../README.md)
-- [UserScriptディレクトリ](./)
+- **Repositoryの概要**： [RepositoryのルートREADME](../README.md)
+- **収録ファイル**： [UserScriptディレクトリ](./)
 
 ## 参考資料
 
-- [Tampermonkeyのドキュメント](https://www.tampermonkey.net/documentation.php)
-- [Violentmonkeyのドキュメント](https://violentmonkey.github.io/)
+- **Tampermonkey**： [Tampermonkeyのドキュメント](https://www.tampermonkey.net/documentation.php)
+- **Violentmonkey**： [Violentmonkeyのドキュメント](https://violentmonkey.github.io/)

@@ -1,14 +1,16 @@
 # uB-filter-by-kdroidwin (AdGuard Optimized)
 
+## 概要
+
 [uB-filter-by-kdroidwin](https://github.com/Kdroidwin/uB-filter-by-kdroidwin) は、詐欺サイト・偽サイト・悪質なアフィリエイトサイトへのアクセス防止を主な目的とし、上流でも uBlock Origin と AdGuard 向けに `uBlockorigin.txt` を配布しています。
 
 この非公式版は、上流の目的を保ちながら個人のAdGuard環境で検証するための自動生成フィルタです。構文変換・コメントアウト・正規表現の分割は、このRepository独自の処理です。
 
 > [!IMPORTANT]
-> - 個人の学習・検証を目的としており、一般向けの推奨構成や動作保証を提供するものではありません。
-> - 主にAdGuard Browser Extension MV3を対象としており、AdGuard for Androidでの完全な互換性は保証していません。
-> - 誤ブロックやサイトの表示・動作不良が発生する可能性があるため、利用環境での確認が必要です。
-> - 上流プロジェクトおよびAdGuardの公式配布物ではなく、内容の正確性・完全性・最新性も保証していません。
+> - **目的**：個人の学習・検証を目的としており、一般向けの推奨構成や動作保証を提供するものではありません。
+> - **対象環境**：主にAdGuard Browser Extension MV3を対象としており、AdGuard for Androidでの完全な互換性は保証していません。
+> - **動作確認**：誤ブロックやサイトの表示・動作不良が発生する可能性があるため、利用環境での確認が必要です。
+> - **配布元と保証範囲**：上流プロジェクトおよびAdGuardの公式配布物ではなく、内容の正確性・完全性・最新性も保証していません。
 
 ## ファイル
 
@@ -55,7 +57,7 @@ https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/dist/uB-filter-by-k
 
 ## ページ全体に影響する例外ルール
 
-- **例外の保持**：[Issue #584](https://github.com/Red-Frame-X/Prototype/issues/584) で確認した次の4件は、ページの誤ブロックを避けるため、上流の指定をそのまま保持しています。
+- **例外の保持**： [Issue #584](https://github.com/Red-Frame-X/Prototype/issues/584) で確認した次の4件は、ページの誤ブロックを避けるため、上流の指定をそのまま保持しています。
 
 ```text
 @@://pyrofork.*.top^$doc
@@ -64,7 +66,7 @@ https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/dist/uB-filter-by-k
 @@||www.mcafee.com/blogs^$document
 ```
 
-- **製品間の違い**：[uBlock Origin](https://github.com/gorhill/uBlock/wiki/Static-filter-syntax#not-supported) では、これらの例外はページへの移動を妨げる strict blocking を解除します。 [AdGuard](https://adguard.com/kb/general/ad-filtering/create-own-filters/#document-modifier) では、一致するページ全体のフィルタリングが解除され、第三者のScriptなども許可される場合があります。
+- **製品間の違い**： [uBlock Origin](https://github.com/gorhill/uBlock/wiki/Static-filter-syntax#not-supported) では、これらの例外はページへの移動を妨げる strict blocking を解除します。 [AdGuard](https://adguard.com/kb/general/ad-filtering/create-own-filters/#document-modifier) では、一致するページ全体のフィルタリングが解除され、第三者のScriptなども許可される場合があります。
 
 - **確認方法**：上の4件はIssueで確認した例です。対象は上流の更新で変わるため、生成フィルタで `@@` から始まり `$doc` または `$document` を含む行を確認してください。例外を見直す際は、ページを開けるかどうかと、ページ内の第三者リクエストがブロックされるかどうかを分けて確認します。
 
@@ -88,10 +90,10 @@ https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/dist/uB-filter-by-k
 
 ## 関連情報
 
-- [RepositoryのルートREADME](../README.md)
+- **Repositoryの概要**： [RepositoryのルートREADME](../README.md)
 
 ## 参照している公式資料
 
-- [AdGuard Browser Extension MV3](https://adguard.com/kb/ja/adguard-browser-extension/mv3-version/)
-- [AdGuardフィルタリングルール構文](https://adguard.com/kb/ja/general/ad-filtering/create-own-filters/)
-- [AdGuardブラウザ拡張機能のリリース](https://github.com/AdguardTeam/AdguardBrowserExtension/releases)
+- **MV3の仕様**： [AdGuard Browser Extension MV3](https://adguard.com/kb/ja/adguard-browser-extension/mv3-version/)
+- **ルールの記法**： [AdGuardフィルタリングルール構文](https://adguard.com/kb/ja/general/ad-filtering/create-own-filters/)
+- **更新内容**： [AdGuardブラウザ拡張機能のリリース](https://github.com/AdguardTeam/AdguardBrowserExtension/releases)
