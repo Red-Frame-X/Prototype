@@ -3,6 +3,24 @@
 > 取得元: https://api.github.com/repos/AdguardTeam/AdguardForAndroid/releases?per_page=100
 > 公式GitHub Releasesから生成しています。新しいリリースから順に掲載します。
 
+## 4.16.3
+
+- 公開日時: 2026-12-18T12:03:42Z
+- リリース: https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v4.16.3
+
+Every little fix matters. We took care of a few bugs here and there — nothing dramatic, but the app is better for it.
+
+## AdGuard for Android direct download links:
+
+- [Release channel](https://agrd.io/apk)
+- [Beta channel](https://agrd.io/apkb)
+- [Nightly channel](https://agrd.io/android_nightly)
+
+## AdGuard for Android TV direct download links:
+
+- [Release channel](https://agrd.io/tvapk)
+- [Beta channel ](https://agrd.io/ag_android_tv_beta)
+
 ## 4.16.2
 
 - 公開日時: 2026-12-08T16:02:40Z
@@ -4697,32 +4715,3 @@ Now AdGuard for Android will be much easier in use if you decide to install it o
 ## DnsLibs updated to v1.2.26
 
 - [Other] 'Unblock' button is not visible in Filtering Log details #3429
-
-## 3.6 beta 1
-
-- 公開日時: 2020-11-20T18:04:23Z
-- リリース: https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v3.6-beta-1
-
-> **Disclaimer** AdGuard for Android is not an open-source project. We use Github as an open bug tracker for users to see what developers are working on.
-
-Today we are launching a small but still very important beta. Namely, the compatibility with the new Chrome 87 was improved and the CoreLibs was updated.
-
-**[Other] ERR_HTTP2_PROTOCOL_ERROR on some websites [#1374](https://github.com/AdguardTeam/AdguardForAndroid/issues/1374)**
-
-This week Chrome 87 was released, which has a compatibility problem with AdGuard when using the HTTP/2 filtering protocol - some sites may experience regular hangs and download errors. In this update we have improved HTTP/2 filtering compatibility with Chrome 87, it is recommended to upgrade to the new stable version as soon as possible. :)
-
-## Changelog
-
-* [Enhancement] Add com.huawei.browser to the list of browsers  [#3495](https://github.com/AdguardTeam/AdguardForAndroid/issues/3495) 
-* [Enhancement] Enable forcibly HTTPs filtering for the Firefox Fenix browser  [#3617](https://github.com/AdguardTeam/AdguardForAndroid/issues/3617)
-* [Enhancement] Option to watch Youtube videos ad-free by sharing them to AdGuard [#2994](https://github.com/AdguardTeam/AdguardForAndroid/issues/2994)
-* [Fixed] Does not filter plain HTTP when it uses a non-standard port  [#1366](https://github.com/AdguardTeam/CoreLibs/issues/1366)
-* [Fixed] Compatibility issues
-
-### Upgraded CoreLibs to v1.7.150
-
-* [Enhancement] Improve socket connect with hostname provided (for Proxy mode) [#123](https://github.com/AdguardTeam/CoreLibs/issues/123) 
-* [Enhancement] Indicate libraries versions  [#1150](https://github.com/AdguardTeam/CoreLibs/issues/1150) 
-* [Fixed] &#96;$badfilter&#96; rules are sensitive to domain lists  [#1331](https://github.com/AdguardTeam/CoreLibs/issues/1331) 
-* [Other] $generichide rule causes that assistant is showing that AdGuard is disabled  [#7](https://github.com/AdguardTeam/BrowserAssistant/issues/7) 
-* [Other] Connection error after waking computer from sleep mode  [#3412](https://github.com/AdguardTeam/AdguardForWindows/issues/3412)
