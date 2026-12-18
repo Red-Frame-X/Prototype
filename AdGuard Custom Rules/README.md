@@ -1,13 +1,15 @@
 # AdGuard Custom Rules
 
+## 概要
+
 AdGuard向けの個人用フィルタと保守メモです。コンテンツブロック用フィルタとDNSフィルタは処理する層・構文・適用場所が異なります。
 
 > [!IMPORTANT]
-> - このディレクトリは、個人のAdGuard設定のバックアップと検証結果の記録を目的としています。
-> - 一般向けのフィルタ配布や導入手順の提供を目的としていません。
-> - 記述の下書きはChatGPTで推敲・整理しています。
-> - 記述には誤りや古い情報、使用環境によって異なる挙動についての説明が含まれる可能性があります。
-> - 重要な仕様はAdGuardの公式資料と公開ソースを参照し、実際の使用環境でも再確認します。
+> - **目的**：このディレクトリは、個人のAdGuard設定のバックアップと検証結果の記録を目的としています。
+> - **配布範囲**：一般向けのフィルタ配布や導入手順の提供を目的としていません。
+> - **文章の作成**：記述の下書きはChatGPTで推敲・整理しています。
+> - **正確性**：記述には誤りや古い情報、使用環境によって異なる挙動についての説明が含まれる可能性があります。
+> - **仕様の確認**：重要な仕様はAdGuardの公式資料と公開ソースを参照し、実際の使用環境でも再確認します。
 
 ## ファイル
 
@@ -37,12 +39,12 @@ AdGuard ブラウザ拡張機能ではカスタムフィルタとして扱いま
 
 Chrome安定版でAdGuard Browser Extension MV3のカスタムフィルタを登録する手順です。AdGuard Browser Extension 5.2以降ではUser Scripts APIを利用するため、最初にChrome側で権限を有効にします。
 
-1. Chromeのアドレスバーに `chrome://extensions/` を入力して開きます。
-2. 「AdGuard 広告ブロッカー」の「詳細」を開き、「ユーザースクリプトを許可する」を有効にします。
-3. AdGuard Browser Extension MV3の「設定」→「フィルタ」→「カスタム」を開きます。
-4. 「カスタム」の右上のスイッチを有効にし、「カスタムフィルタを追加する」を選択します。
-5. 上記のコンテンツブロックフィルタのURLを入力して「次へ」を選択し、画面の案内に沿って追加します。
-6. 「カスタム」の一覧に追加したフィルタが表示され、有効になっていることを確認します。
+1. **拡張機能の管理**：Chromeのアドレスバーに `chrome://extensions/` を入力して開きます。
+2. **権限の設定**：「AdGuard 広告ブロッカー」の「詳細」を開き、「ユーザースクリプトを許可する」を有効にします。
+3. **フィルタ設定**：AdGuard Browser Extension MV3の「設定」→「フィルタ」→「カスタム」を開きます。
+4. **追加操作**：「カスタム」の右上のスイッチを有効にし、「カスタムフィルタを追加する」を選択します。
+5. **URLの登録**：上記のコンテンツブロックフィルタのURLを入力して「次へ」を選択し、画面の案内に沿って追加します。
+6. **有効化の確認**：「カスタム」の一覧に追加したフィルタが表示され、有効になっていることを確認します。
 
 「ユーザースクリプトを許可する」よう求める通知が出た場合は、手順2の設定を確認します。信頼できる配布元のフィルタのみを登録してください。権限設定の詳細は [User Scripts API](https://adguard.com/kb/ja/adguard-browser-extension/user-scripts-api/) と [AdGuard Browser Extensionの公式バージョン履歴（5.2.77）](https://adguard.com/ja/versions/browser-extension/release.html) を参照してください。
 
@@ -97,8 +99,8 @@ python -m unittest discover -s tests -v
 
 有効ルールの削除は、ローカル検査だけでなくPRとmainへのpushでも比較元と照合します。比較元を取得できない場合は失敗します。ルールを削除する前に、次の2段階で承認を記録します。
 
-1. mainの最新状態で `python scripts/check_adguard_user_rule_edit.py --print-rules-sha256` を実行します。`config/adguard-rule-removal-approvals.json` の `approvals` に、表示された値を `rules_sha256`、削除する有効ルールの完全な文字列を `rules` 配列、削除理由を `reason`、依頼・承認の参照先を `reference` とするオブジェクトを追加します。このPRではルールを削除せず、内容をReviewしてからmainへマージします。
-2. 承認が収録されたmainから削除用PRを作成します。指定したルールだけを削除し、使用する承認オブジェクトも削除します。フィルターのVersionも更新し、Codex ReviewとCIが完了してからマージします。
+1. **承認の登録**：mainの最新状態で `python scripts/check_adguard_user_rule_edit.py --print-rules-sha256` を実行します。`config/adguard-rule-removal-approvals.json` の `approvals` に、表示された値を `rules_sha256`、削除する有効ルールの完全な文字列を `rules` 配列、削除理由を `reason`、依頼・承認の参照先を `reference` とするオブジェクトを追加します。このPRではルールを削除せず、内容をReviewしてからmainへマージします。
+2. **ルールの削除**：承認が収録されたmainから削除用PRを作成します。指定したルールだけを削除し、使用する承認オブジェクトも削除します。フィルターのVersionも更新し、Codex ReviewとCIが完了してからマージします。
 
 CIが参照するのは比較元に収録された承認です。削除用PRで新しく書いた承認は使えません。承認対象のルール群はMetadataや行順を除いてSHA-256で識別するため、Versionの自動更新では失効しませんが、別の有効ルールが追加・変更された場合は承認を取り直します。削除の不足・追加、承認の再利用、従来の大量削除制限を超える変更は許可しません。
 
@@ -110,7 +112,7 @@ CIが参照するのは比較元に収録された承認です。削除用PRで�
 
 ## 変更履歴追跡とコンバータ更新
 
-- **取得・生成**：[`update_adguard_changelogs.py`](../scripts/update_adguard_changelogs.py) は、AdGuard Browser Extensionの公式変更履歴とAdGuard for Androidの公式GitHub Releasesを毎日取得し、[`ChangeLog/`](ChangeLog/) へ英語原文のミラーを生成します。Metadataと互換性レビュー候補は`upstream/adguard/`へ生成します。
+- **取得・生成**： [`update_adguard_changelogs.py`](../scripts/update_adguard_changelogs.py) は、AdGuard Browser Extensionの公式変更履歴とAdGuard for Androidの公式GitHub Releasesを毎日取得し、 [`ChangeLog/`](ChangeLog/) へ英語原文のミラーを生成します。Metadataと互換性レビュー候補は`upstream/adguard/`へ生成します。
 
 - **認証情報の保護**：取得処理では、`GITHUB_TOKEN`が設定されている場合も、認証情報を付与するのは`https://api.github.com`への直接のリクエストだけです。Raw URLや外部サイトには付与せず、同一ホストを含むリダイレクト先にも転送しません。認証が必要な取得先を指定する場合は、リダイレクトを経由しないGitHub API URLを使用します。
 
@@ -118,18 +120,18 @@ CIが参照するのは比較元に収録された承認です。削除用PRで�
 
 ## 関連情報
 
-- [RepositoryのルートREADME](../README.md)
-- [AdGuardの変更履歴](ChangeLog/README.md)
-- [AdGuard for Androidのインストール & 初期設定ガイド（GIGAZINE）](https://gigazine.net/news/20261102-adguard-adblocking/#android-install)
-- [Yuki2718/adblock2](https://github.com/Yuki2718/adblock2) （Yuki2718氏による AdGuard・uBlock Origin 向けの個人用フィルタ・ルール集）
+- **Repositoryの概要**： [RepositoryのルートREADME](../README.md)
+- **更新内容**： [AdGuardの変更履歴](ChangeLog/README.md)
+- **初期設定**： [AdGuard for Androidのインストール & 初期設定ガイド（GIGAZINE）](https://gigazine.net/news/20261102-adguard-adblocking/#android-install)
+- **参考フィルタ**： [Yuki2718/adblock2](https://github.com/Yuki2718/adblock2) （Yuki2718氏による AdGuard・uBlock Origin 向けの個人用フィルタ・ルール集）
 
 ## 公式資料
 
-- [AdGuardフィルタリングルール構文](https://adguard.com/kb/ja/general/ad-filtering/create-own-filters/)
-- [AdGuard for Android：設定](https://adguard.com/kb/ja/adguard-for-android/features/settings/)
-- [AdGuard for Android：DNS通信を保護](https://adguard.com/kb/ja/adguard-for-android/features/protection/dns-protection/)
-- [AdGuard ブラウザ拡張機能](https://adguard.com/kb/ja/adguard-browser-extension/)
-- [AdGuard Browser Extension MV3](https://adguard.com/kb/ja/adguard-browser-extension/mv3-version/)
-- [AdGuard ブラウザ拡張機能のリリース](https://adguard.com/ja/versions/browser-extension/release.html)
-- [AdGuardブラウザー拡張機能の変更履歴](https://github.com/AdguardTeam/AdguardBrowserExtension/blob/master/CHANGELOG.md)
-- [AdGuard for Androidのリリース](https://github.com/AdguardTeam/AdguardForAndroid/releases)
+- **ルールの記法**： [AdGuardフィルタリングルール構文](https://adguard.com/kb/ja/general/ad-filtering/create-own-filters/)
+- **Androidの設定**： [AdGuard for Android：設定](https://adguard.com/kb/ja/adguard-for-android/features/settings/)
+- **DNS保護**： [AdGuard for Android：DNS通信を保護](https://adguard.com/kb/ja/adguard-for-android/features/protection/dns-protection/)
+- **拡張機能の概要**： [AdGuard ブラウザ拡張機能](https://adguard.com/kb/ja/adguard-browser-extension/)
+- **MV3の仕様**： [AdGuard Browser Extension MV3](https://adguard.com/kb/ja/adguard-browser-extension/mv3-version/)
+- **拡張機能のリリース情報**： [AdGuard ブラウザ拡張機能のリリース](https://adguard.com/ja/versions/browser-extension/release.html)
+- **拡張機能の変更履歴**： [AdGuardブラウザー拡張機能の変更履歴](https://github.com/AdguardTeam/AdguardBrowserExtension/blob/master/CHANGELOG.md)
+- **Androidのリリース情報**： [AdGuard for Androidのリリース](https://github.com/AdguardTeam/AdguardForAndroid/releases)
