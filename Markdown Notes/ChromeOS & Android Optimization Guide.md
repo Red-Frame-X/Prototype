@@ -8,7 +8,7 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612181643 |
+| **Version** | 202612181647 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -2266,7 +2266,7 @@ DNSサーバーをIPアドレスで指定する場合は、接続環境に合わ
 * **用途**：広告・トラッカー対策 + カスタマイズ重視
 * **特徴**：フィルター、サービス単位の制御、Custom Rules、端末ごとのポリシーなどを設定できます。DNSログのAnalyticsは任意で有効化します。
 * **カスタマイズ性**：高い
-* **IPv4**：端末の [Do53](https://docs.controld.com/docs/legacy-resolver) を有効にすると表示される2つのIPv4アドレス
+* **IPv4**：端末の [Do53](https://docs.controld.com/docs/legacy-resolver) を有効にすると表示される2つのIPv4アドレスを指定します。選択したProfileを適用するには [接続元のグローバルIPv4アドレスの承認](https://docs.controld.com/docs/ip-not-authorized) が必要です。アドレスが変わったら再承認するか、あらかじめ自動更新を設定してください。
 * **IPv6**：同じDo53の設定欄に表示される2つのIPv6アドレス
 * **FQDN（AndroidのプライベートDNS）**：Control D Dashboardに表示される端末固有のDoTホスト名
 * **注意点**：Android 9以降では公式手順で端末固有のDNS-over-TLSホスト名をPrivate DNSに設定します。
