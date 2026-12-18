@@ -28,6 +28,18 @@ class ArgosTranslationTests(unittest.TestCase):
         self.assertEqual(argos.translate_text(title, engine), title)
         engine.assert_not_called()
 
+    def test_pr706_preserves_parenthesized_option(self):
+        engine = Mock()
+        body = 'check_markdown_notes_version.py（--base-ref origin/main）は合格。'
+        self.assertEqual(argos.translate_text(body, engine), body)
+        engine.assert_not_called()
+
+    def test_parenthesized_option_keeps_english_prose_translatable(self):
+        engine = Mock(return_value='')
+        with self.assertRaises(argos.TranslationError):
+            argos.translate_text('検査（--base-ref origin/main）を実行。Fix the parser', engine)
+        self.assertIn('Fix the parser', engine.call_args.args[0])
+
     def test_japanese_millisecond_measurements(self):
         engine = Mock(side_effect=AssertionError('日本語の測定結果を再翻訳'))
         for body in ('中央値は13.17 msから16.63 ms、GC後のヒープは約4.74 MBから5.08 MB。',
