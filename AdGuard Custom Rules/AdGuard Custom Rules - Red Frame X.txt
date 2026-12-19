@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612181941
+! Version: 202612191357
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -12,6 +12,18 @@
 ##.grecaptcha-badge
 ! 全サイトでsrv.clickfuse.comへのリンクを要素非表示の対象から除外（この例外自体は通信を許可しない）
 #@#a[href^="https://srv.clickfuse.com/"]
+
+! Smartpopの転送先への通信をブロック
+||go.*.com/smartpop/
+.com/smartpop/$third-party
+! JW PlayerのVAST動画広告プラグインの読み込みをブロック
+/player/jw8/vast.js|$script,~third-party
+/player/jw8/vast.js?
+! 広告配信URLのパターンに一致するサードパーティのScriptとXHRをブロック
+/^https?:\/\/[-a-z]{6,}\.(?:com?|info|pro|xyz)\/[a-d][-.\/A-Z_a-z][DHWXm][-.\/A-Z_a-z][59FVZ][-.\/A-Z_a-z][6swyz][-.\/A-Z_a-z][-\/0-9A-Z_a-z][-.\/A-Z_a-z][-\/0-9A-Z_a-z]+(?:$|\?)/$third-party,match-case,script,xmlhttprequest,to=co|com|info|pro|xyz
+/^https?:\/\/[-a-z]{6,}\.(?:com?|info|pro|xyz)\/[a-d][-.\/A-Z_a-z][DHWXm][-.\/A-Z_a-z][59FVZ][-.\/A-Z_a-z][6swyz][-.\/A-Z_a-z][-\/0-9A-Z_a-z][-.\/A-Z_a-z][-\/0-9A-Z_a-z]{22,162}(?:$|\?)/$third-party,match-case,script,xmlhttprequest,to=co|com|info|pro|xyz
+! 条件に一致するサードパーティのtag.min.jsへのリクエストを空のScriptに置換
+/^https?:\/\/[a-z0-9]{5,15}\.(?:com|net)\/tag\.min\.js$/$third-party,match-case,script,xmlhttprequest,redirect=noopjs,to=com|net
 
 ! ads-twitter.com
 ! かっぱ寿司アプリ（jp.kappasushi.app）限定でstatic.ads-twitter.comへの通信を許可
@@ -68,6 +80,14 @@ blog.hatena.ne.jp##.js-admin-subscribe-recommended-wrapper
 blog.hatena.ne.jp##.recommendList-wrapper
 ! サイドバーのスタッフおすすめ枠を非表示
 blog.hatena.ne.jp##aside.antenna-staffPicks
+
+! bysesayeveum.com
+! 埋め込み動画のプレーヤー本体（#root）を除き、クリックを受け取るオーバーレイを非表示
+bysesayeveum.com##body.video-embed-mode > div[class][style]:not(#root)
+! 広告用のイベント登録とタイマーを抑制し、window.openによる新規ウィンドウをブロック
+bysesayeveum.com#%#//scriptlet('abort-current-inline-script', 'EventTarget.prototype.addEventListener', 'delete window')
+bysesayeveum.com#%#//scriptlet('prevent-setTimeout', 'readyWait')
+bysesayeveum.com#%#//scriptlet('prevent-window-open')
 
 ! chartbeat.com
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
@@ -203,6 +223,10 @@ klz9.com#?#div:has(> h2:contains(最近のコメント))
 ! linksynergy.com内からlinksynergy.comとそのサブドメインへの通信を許可し、他サイトからの通信は許可対象に含めない
 @@||linksynergy.com^$domain=linksynergy.com
 
+! llvpn.com
+! 広告配信ドメインへの通信をブロック
+||llvpn.com^
+
 ! m.youtube.com
 ! モバイル版YouTubeの投稿・動画棚・チャット関連要素
 ! モバイル版YouTubeで、チャンネル投稿に使われるコンパクト型フィード項目（.YtmCompactChannelRendererFeedItem）を非表示
@@ -233,6 +257,10 @@ m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-shorts)
 m.youtube.com##ytm-rich-section-renderer
 ! 単独で大きく表示されるShortsカードを非表示
 m.youtube.com##ytm-video-with-context-renderer:has(.big-shorts-singleton)
+
+! mayzaent.com
+! ポップアンダーの転送先ドメインへの通信をブロック
+||mayzaent.com^
 
 ! misolalink.com
 ! 記事フッター内の共有欄を見出しとX・Facebook・LINEのボタンごと非表示
