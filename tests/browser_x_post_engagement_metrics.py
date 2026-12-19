@@ -92,6 +92,14 @@ def run():
         check("表示 約40")
         page.evaluate("() => document.querySelector('time').parentNode.href = '/demo/status/2'")
         check("表示 —")
+        page.route("**/i/api/graphql/**", lambda route: route.fulfill(
+            json={"data": {"tweet": {"__typename": "Tweet", "rest_id": "2",
+                                     "views": {"count": "1000"}}}}))
+        page.evaluate("() => fetch('/i/api/graphql/demo/Timeline').then(r => r.json())")
+        page.wait_for_function("document.querySelector('[data-rfx-metrics]').textContent.includes('表示 1,000')")
+        check("表示 1,000", "公開反応率 42.50%")
+        page.evaluate("() => document.querySelector('time').parentNode.href = '/demo/status/3'")
+        check("表示 —")
         assert not errors, errors
         browser.close()
 
