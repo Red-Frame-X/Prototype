@@ -112,9 +112,9 @@
         detailViews.set(id, { views, time: Date.now() });
         if (detailViews.size > cacheLimit) detailViews.delete(detailViews.keys().next().value);
       }
-    } else if (!views && id && analytics.length === 0) {
+    } else if (!views && id && own(actions.views).length === 0) {
       const cached = detailViews.get(id);
-      if (cached && Date.now() - cached.time < cacheTTL) views = cached.views;
+      if (cached && Date.now() - cached.time < cacheTTL) views = { ...cached.views, approx: true };
       else detailViews.delete(id);
     }
     const saved = get('save');
