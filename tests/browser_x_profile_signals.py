@@ -113,6 +113,23 @@ def run():
         average = bar.locator("strong")
         average.wait_for(timeout=3000)
         assert average.text_content() == "1日平均 約120.00件/日"
+        assert "シャドウバン：判定不能" in bar.inner_text()
+        page.evaluate("""() => {
+          const node = document.querySelector('#joined');
+          node.__reactFiber$fixture = {memoizedProps: {user: {
+            screen_name: 'other', possibly_sensitive: true,
+            profile_interstitial_type: '', has_graduated_access: false,
+            withheld_in_countries: ['JP']
+          }}};
+          node.setAttribute('aria-label', 'updated');
+        }""")
+        page.get_by_text("シャドウバン：可能性あり（センシティブ判定）／リーチ制限の可能性／地域制限あり", exact=True).wait_for(timeout=3000)
+        page.evaluate("""() => {
+          const node = document.querySelector('#joined');
+          node.__reactFiber$fixture.memoizedProps.user.screen_name = 'different';
+          node.setAttribute('aria-label', 'changed');
+        }""")
+        page.get_by_text("シャドウバン：判定不能", exact=True).wait_for(timeout=3000)
         for width in (360, 1280):
             page.set_viewport_size({"width": width, "height": 720})
             joined_box = page.locator("#joined").bounding_box()
