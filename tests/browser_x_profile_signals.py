@@ -123,7 +123,16 @@ def run():
           }}};
           node.setAttribute('aria-label', 'updated');
         }""")
-        page.get_by_text("シャドウバン：可能性あり（センシティブ判定）／リーチ制限の可能性／地域制限あり", exact=True).wait_for(timeout=3000)
+        page.get_by_text("シャドウバン：100%（参考スコア）／リーチ制限の可能性／地域制限あり", exact=True).wait_for(timeout=3000)
+        for sensitive, access, score in [(True, True, 80), (False, False, 20), (False, True, 0)]:
+            page.evaluate("""([sensitive, access]) => {
+              const node = document.querySelector('#joined');
+              Object.assign(node.__reactFiber$fixture.memoizedProps.user, {
+                possibly_sensitive: sensitive, has_graduated_access: access
+              });
+              node.setAttribute('aria-label', String(sensitive) + String(access));
+            }""", [sensitive, access])
+            page.get_by_text(f"シャドウバン：{score}%（参考スコア）", exact=False).wait_for(timeout=3000)
         page.evaluate("""() => {
           const node = document.querySelector('#joined');
           node.__reactFiber$fixture.memoizedProps.user.screen_name = 'different';
