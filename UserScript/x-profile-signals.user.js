@@ -136,6 +136,10 @@
     :has(> [data-rfx-signals="profile"]) { flex-wrap:wrap !important; }
     [data-rfx-signals="profile"] { flex:none; width:100%; min-width:0; box-sizing:border-box;
       display:grid; grid-template-columns:minmax(0, 1fr); grid-column:1 / -1; justify-items:start; }
+    [data-rfx-signals="profile"] .rfx-shadowban-meter { width:100%; max-width:24rem; height:.55rem;
+      box-sizing:border-box; border:1px solid GrayText; border-radius:1rem; overflow:hidden;
+      background:color-mix(in srgb, CanvasText 15%, Canvas); }
+    [data-rfx-signals="profile"] .rfx-shadowban-meter > div { height:100%; border-radius:inherit; }
     [data-rfx-signals="alert"] { border-inline-start:4px solid #d97706; }
     [data-rfx-signals] mark { background:#ffe197; color:#382400; padding:0 .22em; }
     [data-rfx-signals] button { font:inherit; color:inherit; background:transparent;
@@ -388,7 +392,7 @@
     // 登録日だけを囲む inline-flex の外に、プロフィール欄の左端から表示する。
     const anchor = about.closest('[data-testid="UserProfileHeader_Items"]') ?? about;
     keep.add(anchor);
-    const shadowban = shadowbanText(accountFlags(handle));
+    const shadowban = shadowbanResult(accountFlags(handle));
     display(anchor, JSON.stringify([handle, total, summary, shadowban]), ({ bar }) => {
       bar.setAttribute(owner, 'profile');
       const count = document.createElement('span');
@@ -405,9 +409,23 @@
         bar.append(daily);
       }
       const status = document.createElement('span');
-      status.textContent = shadowban;
+      status.textContent = shadowban.text;
       status.title = label('Xの内部フラグによる参考スコアであり、統計的な確率ではありません。検索結果やおすすめへの表示を直接検証していません。', 'Indicator score from X internal flags, not a statistical probability; search and recommendation visibility not tested.');
       bar.append(status);
+      if (shadowban.score !== null) {
+        const meter = document.createElement('div');
+        meter.className = 'rfx-shadowban-meter';
+        meter.setAttribute('role', 'meter');
+        meter.setAttribute('aria-label', label('シャドウバン参考スコア', 'Shadowban indicator score'));
+        meter.setAttribute('aria-valuemin', '0');
+        meter.setAttribute('aria-valuemax', '100');
+        meter.setAttribute('aria-valuenow', String(shadowban.score));
+        const fill = document.createElement('div');
+        fill.style.width = shadowban.score + '%';
+        fill.style.backgroundColor = shadowban.score >= 80 ? '#dc4545' : shadowban.score > 0 ? '#d97706' : '#16803c';
+        meter.append(fill);
+        bar.append(meter);
+      }
     });
   }
 
@@ -536,16 +554,17 @@
     }
   }
 
-  function shadowbanText([sensitive, interstitial, access, countries]) {
+  function shadowbanResult([sensitive, interstitial, access, countries]) {
     const flagged = sensitive === true || ['sensitive_media', 'offensive_profile_content'].includes(interstitial);
     const clean = sensitive === false && interstitial === '';
     // 統計的な確率ではなく、センシティブ判定とリーチ制限の参考スコア。
     const score = flagged ? (access === false ? 100 : 80) : clean ? (access === false ? 20 : access === true ? 0 : null) : null;
     const status = score !== null ? score + label('%（参考スコア）', '% (indicator score)') :
         label('判定不能', 'Unknown');
-    return label('シャドウバン：', 'Shadowban: ') + status +
+    const text = label('シャドウバン：', 'Shadowban: ') + status +
       (access === false ? label('／リーチ制限の可能性', ' / possible reach restriction') : '') +
       (countries > 0 ? label('／地域制限あり', ' / regional restriction') : '');
+    return { score, text };
   }
 
   // 勧誘点数とは独立した、閲覧範囲内の参考指標。
