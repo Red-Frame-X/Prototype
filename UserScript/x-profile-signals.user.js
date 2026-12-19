@@ -2,7 +2,7 @@
 // @name         X Profile Signals
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
-// @version      202612200833
+// @version      202612200853
 // @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで総ポスト数と1日平均のポスト数を表示します。シャドウバンの可能性も推定します。
 // @author       Red-Frame-X
 // @license      CC0-1.0
