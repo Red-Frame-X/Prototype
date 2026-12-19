@@ -2206,7 +2206,7 @@ Android の「プライベート DNS」でプロバイダのホスト名を指�
 
 | <div align="center">用途</div> | <div align="center">候補</div> | <div align="center">向いている人</div> |
 | :--- | :--- | :--- |
-| シンプルに広告・トラッカーをブロックしたい | [DNSBunker](https://dnsbunker.org/) / [dnsforge](https://dnsforge.de/) / [パブリックAdGuard DNS](https://adguard-dns.io/en/public-dns.html) | アカウント作成や細かな設定をせず、Private DNSへホスト名を入れて使いたい |
+| シンプルに広告・トラッカーをブロックしたい | [DNSBunker](https://dnsbunker.org/) / [dnsforge](https://dnsforge.de/) / [Public AdGuard DNS](https://adguard-dns.io/en/public-dns.html) | アカウント作成や細かな設定をせず、Private DNSへホスト名を入れて使いたい |
 | マルウェア・フィッシング対策を重視したい | [Quad9](https://quad9.net/) | 広告ブロックよりも悪性ドメイン対策を優先したい |
 | フィッシング対策や成人向けサイトのブロックを手軽に使いたい | [OpenDNS](https://www.opendns.com/) | アカウント登録なしで、用途に合うフィルタを選びたい |
 | ブロックリストやAllowlist / Denylistを細かく調整したい | [NextDNS](https://nextdns.io/) / [Control D](https://controld.com/) / [Private AdGuard DNS](https://adguard-dns.io/) | 端末ごとの設定、ログ、カスタムルールなどを管理したい |
@@ -2280,7 +2280,7 @@ DNSサーバーをIPアドレスで指定する場合は、接続環境に合わ
 * **FQDN（AndroidのプライベートDNS）**：`{Your_Device_ID}.d.adguard-dns.com`
 * **注意点**：プランごとにクエリ数やフィルタルール数などの制限があります。Query logは無効化できます。
 
-**パブリックAdGuard DNS**
+**Public AdGuard DNS**
 * **用途**：広告・トラッカーブロック / シンプル
 * **特徴**：無料の公開DNS。Defaultサーバーは広告・トラッカーをブロックします。
 * **カスタマイズ性**：低い
@@ -2328,7 +2328,7 @@ DNSブロックは、DNS問い合わせに対してドメイン名単位で応�
 * [NextDNS](https://nextdns.io/) / [プライバシーポリシー](https://nextdns.io/privacy)
 * [Control DのAndroid設定](https://docs.controld.com/docs/android-platform) / [プライバシーポリシー](https://controld.com/privacy)
 * [プライベートAdGuard DNSのAndroid設定](https://adguard-dns.io/kb/private-dns/connect-devices/mobile-and-desktop/android/) / [フィルタリング](https://adguard-dns.io/kb/private-dns/setting-up-filtering/)
-* [パブリックAdGuard DNS](https://adguard-dns.io/en/public-dns.html)
+* [Public AdGuard DNS](https://adguard-dns.io/en/public-dns.html)
 * [RethinkDNS](https://rethinkdns.com/) / [DNSのドキュメント](https://docs.rethinkdns.com/dns/) / [プライバシーポリシー](https://rethinkdns.com/privacy)
 
 ---
