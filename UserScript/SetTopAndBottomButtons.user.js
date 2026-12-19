@@ -3,7 +3,7 @@
 // @name:ja 最上部/最下部 移動ボタン追加
 // @description Set buttons to jump to top and bottom on the Web page. The primary use is userscript extension for AdGuard.
 // @description:ja 最上部/最下部へ移動するボタンをブラウザ上に追加します
-// @version 2.1.0
+// @version 202612200551
 // @author PermanentWave
 // @homepageURL https://github.com/PermanentWave/SetTopAndBottomButtons
 // @updateURL https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/SetTopAndBottomButtons.user.js
