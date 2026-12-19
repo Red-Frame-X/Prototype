@@ -1,0 +1,84 @@
+"""PlaywrightとChromiumで実行する、通信不要のDOM回帰テスト。"""
+
+from pathlib import Path
+from shutil import which
+
+from playwright.sync_api import sync_playwright
+
+SCRIPT = Path(__file__).resolve().parents[1] / "UserScript/x-post-engagement-metrics.user.js"
+POST = """
+<article data-testid="tweet"><a href="/demo/status/1"><time></time></a>
+<div role="group">
+<button data-testid="reply" aria-label="25 件の返信。返信する"></button>
+<button data-testid="retweet" aria-label="50 件のリポスト件。リポスト"></button>
+<button data-testid="like" aria-label="350 件のいいね。いいねする"></button>
+<a href="/demo/status/1/analytics" aria-label="12,500 views">1.2万</a>
+<button data-testid="bookmark" aria-label="12 bookmarks"></button>
+</div></article>
+"""
+PANEL = "[data-rfx-metrics]"
+
+
+def run():
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=which("chromium"))
+        page = browser.new_page(viewport={"width": 320, "height": 640})
+        errors = []
+        page.on("pageerror", lambda error: errors.append(error))
+        page.route("**/*", lambda route: route.fulfill(
+            body='<meta charset="utf-8"><main id="react-root"></main>', content_type="text/html"))
+        page.goto("https://x.com/home")
+        page.add_script_tag(path=str(SCRIPT))
+        main = page.locator("main")
+        box = page.locator(PANEL)
+
+        def check(*parts):
+            page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+            assert box.count() == 1
+            actual = box.inner_text()
+            assert all(part in actual for part in parts), actual
+
+        for content in ("", "<img>", "<video></video>", '<div role="link">' + POST + "</div>",
+                        "リポスト", "返信先", "固定", "広告"):
+            main.evaluate("(m, html) => m.innerHTML = html", POST.replace("<a ", content + "<a ", 1))
+            check("表示 12,500", "公開反応 425", "3.40%", "保存 12")
+        for bg, fg in [("white", "black"), ("#15202b", "white"), ("black", "white")]:
+            page.evaluate("css => document.body.style.cssText = css", f"background:{bg};color:{fg}")
+            assert box.evaluate("""e => e.scrollWidth <= e.clientWidth &&
+                getComputedStyle(e).color === getComputedStyle(document.body).color""")
+        page.evaluate("""() => {
+          history.pushState({}, '', '/search?q=test');
+          const like = document.querySelector('[data-testid=like]');
+          like.dataset.testid = 'unlike';
+          like.ariaLabel = '351 Likes. Liked';
+          const rp = document.querySelector('[data-testid=retweet]');
+          rp.dataset.testid = 'unretweet';
+          rp.ariaLabel = '51 Reposts. Reposted';
+        }""")
+        check("公開反応 427", "3.42%")
+        link = page.locator("a[href$=analytics]")
+        for value, expected in [("0", "0"), ("1234", "1,234"), ("1.2K", "約1,200"),
+                                ("1.2M", "約1,200,000"), ("1.2万", "約12,000"),
+                                ("1.2億", "約120,000,000"), ("999999999999", "999,999,999,999")]:
+            link.evaluate("(a, n) => {a.removeAttribute('aria-label'); a.textContent = n}", value)
+            check("表示 " + expected, "公開反応率 —" if value == "0" else "%")
+        page.evaluate("""() => {
+          document.querySelector('time').parentNode.href = '/demo/status/2';
+          document.querySelector('[data-testid=reply]').remove();
+        }""")
+        check("表示 —", "公開反応 —", "公開反応率 —")
+        page.locator('[role=group]').evaluate("e => e.remove()")
+        box.wait_for(state="detached")
+        main.evaluate("""(m, html) => {
+          for (let i=0; i<100; i++) {
+            m.insertAdjacentHTML('beforeend', html);
+            if (m.children.length > 10) m.firstElementChild.remove();
+          }
+        }""", POST)
+        page.wait_for_function("document.querySelectorAll('[data-rfx-metrics]').length === 10")
+        assert not errors, errors
+        browser.close()
+
+
+if __name__ == "__main__":
+    run()
