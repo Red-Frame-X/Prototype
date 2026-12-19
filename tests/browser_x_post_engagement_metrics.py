@@ -77,6 +77,21 @@ def run():
           }
         }""", POST)
         page.wait_for_function("document.querySelectorAll('[data-rfx-metrics]').length === 10")
+        main.evaluate("(m, html) => m.innerHTML = html", POST)
+        page.evaluate("""() => {
+          history.pushState({}, '', '/demo/status/1');
+          const link = document.querySelector('a[href$=analytics]');
+          link.removeAttribute('aria-label');
+          link.textContent = '40 件の表示';
+        }""")
+        check("表示 40")
+        page.evaluate("""() => {
+          history.pushState({}, '', '/home');
+          document.querySelector('a[href$=analytics]').remove();
+        }""")
+        check("表示 約40")
+        page.evaluate("() => document.querySelector('time').parentNode.href = '/demo/status/2'")
+        check("表示 —")
         assert not errors, errors
         browser.close()
 

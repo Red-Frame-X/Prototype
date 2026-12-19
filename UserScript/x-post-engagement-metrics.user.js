@@ -3,7 +3,7 @@
 // @name:ja      𝕏 ポストエンゲージメント表示
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202612192358
+// @version      202612200002
 // @description  𝕏のポスト下に表示回数、公開反応数と独自の公開反応率を表示します。
 // @author       Red-Frame-X
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=x.com
@@ -45,6 +45,9 @@
   const plain = new RegExp('^' + digits + '$', 'i');
   const factors = { K: 1e3, M: 1e6, 万: 1e4, 億: 1e8 };
   const format = new Intl.NumberFormat('ja-JP');
+  const detailViews = new Map();
+  const cacheLimit = 256;
+  const cacheTTL = 5 * 60 * 1000;
 
   function parse(raw) {
     if (!raw || !plain.test(raw)) return null;
@@ -94,7 +97,26 @@
     const [id] = ids;
     const get = key => read(bar, key, id);
     const counts = ['like', 'repost', 'reply'].map(get);
-    const views = get('views');
+    let views = get('views');
+    const detailId = location.pathname.match(/\/status\/(\d+)\/?$/)?.[1];
+    const analytics = id && own(actions.views).filter(node =>
+      node.pathname.endsWith('/status/' + id + '/analytics'));
+    if (id && detailId === id && analytics.length === 1) {
+      const link = analytics[0];
+      const detail = parse(link.getAttribute('aria-label')?.match(labels.views)?.[1])
+        || parse(link.textContent.trim().match(labels.views)?.[1])
+        || parse(link.textContent.trim());
+      views = views && !views.approx ? views : detail || views;
+      if (views) {
+        detailViews.delete(id);
+        detailViews.set(id, { views, time: Date.now() });
+        if (detailViews.size > cacheLimit) detailViews.delete(detailViews.keys().next().value);
+      }
+    } else if (!views && id && own(actions.views).length === 0) {
+      const cached = detailViews.get(id);
+      if (cached && Date.now() - cached.time < cacheTTL) views = { ...cached.views, approx: true };
+      else detailViews.delete(id);
+    }
     const saved = get('save');
     if (![...counts, views, saved].some(Boolean)) {
       old.forEach(node => node.remove());
