@@ -3,7 +3,7 @@
 // @name:ja      𝕏 ポストエンゲージメント表示
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202612192339
+// @version      202612192345
 // @description  𝕏のポスト下に表示回数、公開反応数と独自の公開反応率を表示します。
 // @author       Red-Frame-X
 // @match        https://x.com/*
