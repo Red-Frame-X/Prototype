@@ -18,6 +18,7 @@
 | [`x-auto-select-community-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-community-latest-sort.user.js) | 𝕏 | コミュニティの投稿一覧で、並べ替えメニューの「新しい順」（旧表記「直近」）を初回のみ自動選択 |
 | [`x-auto-select-engagement-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-engagement-latest-sort.user.js) | 𝕏 | 引用・リポスト・いいねの各タブで、「エンゲージメントを並べ替え」の「最新」を初回のみ自動選択 |
 | [`x-auto-select-following-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-following-latest-sort.user.js) | 𝕏 | ホームで「フォロー中」を自動選択し、各タブで並べ替えメニューの「最新」（または「直近」）を初回のみ自動選択 |
+| [`x-post-engagement-metrics.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-post-engagement-metrics.user.js) | 𝕏 | ポスト下に表示回数、公開反応数・公開反応率と反応の内訳を表示する |
 | [`x-profile-signals.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js) | 𝕏 | 勧誘に関連する語句と点数、1日平均のポスト数、本人の投稿件数と攻撃表現・勧誘の傾向を表示する |
 | [`youtube-description-auto-expander.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-description-auto-expander.user.js) | YouTube | 動画概要欄を自動展開 |
 | [`youtube-shelf-force-expand.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-shelf-force-expand.user.js) | YouTube | 対象シェルフを展開し、「もっと見る」操作を省略 |
@@ -98,6 +99,15 @@
 - **ホームの初期表示**：`/home` で「フォロー中」または「Following」が未選択なら一度だけ選び、その後は手動で別のタブに切り替えられます。
 - **並べ替え**：選択中のタブを1件に特定できるとき、表示されたメニューで「直近」「最新」「Latest」のいずれかが未選択なら選びます。
 - **手動変更**：同じタブでは手動で変更した並び順を維持し、別のタブに切り替えると初回の並べ替えを再び行います。
+
+### X Post Engagement Metrics の利用メモ
+
+- **表示例**　ポストの操作ボタンの下に `表示 12,500 ｜ 公開反応 425 ｜ 公開反応率 3.40%` と表示します。その下に `いいね 350 ｜ RP 50 ｜ 返信 25 ｜ 保存 12` と内訳を示します。RPはリポスト、保存はブックマークです。
+- **計算方法**　公開反応数はいいね・リポスト・返信の合計です。公開反応率は合計を表示回数で割り、100を掛けた値です。保存は件数が分かるときだけ別に表示します。
+- **公式指標との違い**　 [𝕏のMetrics資料](https://docs.x.com/x-api/fundamentals/metrics) では、エンゲージメント数やリンクのクリック数などは非公開指標です。このScriptの公開反応数・公開反応率は上記の式で算出する独自の目安です。クリックなどは含みません。
+- **読み方**　省略値（例として `1.2万` ）を使った数値には「約」が付きます。取得できない値は「—」です。3種類の反応がそろわないと合計と率を、表示回数が0または不明だと率を計算しません。
+- **取得範囲**　画面のDOMにある操作ボタンやグループのラベル・数値だけを読みます。追加通信や保存は行いません。Control Panel for Twitterなどが要素を取り除くと、取得できる項目が減ります。操作バーを特定できない場合は表示しません。
+- **検証範囲**　日本語の保存HTMLでは6件の反応を確認しました。表示回数と保存数は含まれず、これらの取得は合成DOMで検証しました。PlaywrightとChromiumがある環境ではRepository直下で `python tests/browser_x_post_engagement_metrics.py` を実行できます。
 
 ### X Profile Signals の利用メモ
 
