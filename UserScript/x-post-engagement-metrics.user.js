@@ -3,7 +3,7 @@
 // @name:ja      𝕏 ポストエンゲージメント表示
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202612200005
+// @version      202612200010
 // @description  𝕏のポスト下に表示回数、公開反応数と独自の公開反応率を表示します。
 // @author       Red-Frame-X
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=x.com
@@ -12,7 +12,7 @@
 // @downloadURL  https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-post-engagement-metrics.user.js
 // @grant        none
 // @noframes
-// @run-at       document-idle
+// @run-at       document-start
 // ==/UserScript==
 
 (() => {
@@ -48,6 +48,71 @@
   const detailViews = new Map();
   const cacheLimit = 256;
   const cacheTTL = 5 * 60 * 1000;
+
+  const graphqlViews = new Map();
+  function isGraphQL(raw) {
+    try {
+      const url = new URL(raw, location.href);
+      return url.origin === location.origin && url.pathname.startsWith('/i/api/graphql/');
+    } catch {
+      return false;
+    }
+  }
+
+  function collectViews(data) {
+    const stack = [data];
+    let changed = false;
+    let remaining = 50000;
+    while (stack.length && remaining-- > 0) {
+      const item = stack.pop();
+      if (!item || typeof item !== 'object') continue;
+      if (item.__typename === 'Tweet' && typeof item.rest_id === 'string'
+          && /^\d+$/.test(item.rest_id) && typeof item.views?.count === 'string'
+          && /^\d+$/.test(item.views.count)) {
+        const value = Number(item.views.count);
+        if (Number.isSafeInteger(value)) {
+          graphqlViews.delete(item.rest_id);
+          graphqlViews.set(item.rest_id, { views: { value, approx: false }, time: Date.now() });
+          if (graphqlViews.size > cacheLimit) graphqlViews.delete(graphqlViews.keys().next().value);
+          changed = true;
+        }
+      }
+      for (const value of Object.values(item)) {
+        if (value && typeof value === 'object') stack.push(value);
+      }
+    }
+    if (changed) document.querySelectorAll(post).forEach(queue);
+  }
+
+  // 既存の通信を変更せず、対象レスポンスのコピーだけを解析する。
+  const originalFetch = window.fetch;
+  if (typeof originalFetch === 'function') {
+    window.fetch = function (...args) {
+      const result = Reflect.apply(originalFetch, this, args);
+      result.then(response => {
+        if (response.ok && isGraphQL(response.url)) {
+          return response.clone().json().then(collectViews);
+        }
+      }).catch(() => {});
+      return result;
+    };
+  }
+  const originalSend = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.send = function (...args) {
+    this.addEventListener('load', () => {
+      try {
+        if (this.status >= 200 && this.status < 300 && isGraphQL(this.responseURL)) {
+          if (this.responseType === 'json') collectViews(this.response);
+          else if (!this.responseType || this.responseType === 'text') {
+            collectViews(JSON.parse(this.responseText));
+          }
+        }
+      } catch {
+        // 解析失敗は元の通信に影響させない。
+      }
+    }, { once: true });
+    return Reflect.apply(originalSend, this, args);
+  };
 
   function parse(raw) {
     if (!raw || !plain.test(raw)) return null;
@@ -117,6 +182,12 @@
       if (cached && Date.now() - cached.time < cacheTTL) views = { ...cached.views, approx: true };
       else detailViews.delete(id);
     }
+    if (id && (!views || views.approx) && own(actions.views).every(node =>
+      node.pathname.endsWith('/status/' + id + '/analytics'))) {
+      const cached = graphqlViews.get(id);
+      if (cached && Date.now() - cached.time < cacheTTL) views = cached.views;
+      else graphqlViews.delete(id);
+    }
     const saved = get('save');
     if (![...counts, views, saved].some(Boolean)) {
       old.forEach(node => node.remove());
@@ -156,22 +227,26 @@
     });
   }
 
-  const root = document.getElementById('react-root') || document.body;
-  new MutationObserver(records => {
-    for (const record of records) {
-      const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
-      if (!target || target.closest(panel)) continue;
-      const article = target.closest('article');
-      if (article) queue(article);
-      for (const node of record.addedNodes) {
-        if (node.nodeType !== 1 || node.matches(panel)) continue;
-        if (node.matches(post)) queue(node);
-        node.querySelectorAll(post).forEach(queue);
+  function start() {
+    const root = document.getElementById('react-root') || document.body;
+    new MutationObserver(records => {
+      for (const record of records) {
+        const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
+        if (!target || target.closest(panel)) continue;
+        const article = target.closest('article');
+        if (article) queue(article);
+        for (const node of record.addedNodes) {
+          if (node.nodeType !== 1 || node.matches(panel)) continue;
+          if (node.matches(post)) queue(node);
+          node.querySelectorAll(post).forEach(queue);
+        }
       }
-    }
-  }).observe(root, {
-    subtree: true, childList: true, characterData: true,
-    attributeFilter: ['aria-label', 'data-testid', 'href', 'role'],
-  });
-  root.querySelectorAll(post).forEach(queue);
+    }).observe(root, {
+      subtree: true, childList: true, characterData: true,
+      attributeFilter: ['aria-label', 'data-testid', 'href', 'role'],
+    });
+    root.querySelectorAll(post).forEach(queue);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else start();
 })();
