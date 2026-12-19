@@ -406,7 +406,7 @@
       }
       const status = document.createElement('span');
       status.textContent = shadowban;
-      status.title = label('Xの内部フラグによる推定。検索結果やおすすめへの表示を直接検証していません。', 'Estimate from X internal flags; search and recommendation visibility not tested.');
+      status.title = label('Xの内部フラグによる参考スコアであり、統計的な確率ではありません。検索結果やおすすめへの表示を直接検証していません。', 'Indicator score from X internal flags, not a statistical probability; search and recommendation visibility not tested.');
       bar.append(status);
     });
   }
@@ -539,8 +539,9 @@
   function shadowbanText([sensitive, interstitial, access, countries]) {
     const flagged = sensitive === true || ['sensitive_media', 'offensive_profile_content'].includes(interstitial);
     const clean = sensitive === false && interstitial === '';
-    const status = flagged ? label('可能性あり（センシティブ判定）', 'Possible (sensitive account)') :
-      clean ? label('センシティブ判定なし（制限の有無は未確定）', 'No sensitive flag (reach unverified)') :
+    // 統計的な確率ではなく、センシティブ判定とリーチ制限の参考スコア。
+    const score = flagged ? (access === false ? 100 : 80) : clean ? (access === false ? 20 : access === true ? 0 : null) : null;
+    const status = score !== null ? score + label('%（参考スコア）', '% (indicator score)') :
         label('判定不能', 'Unknown');
     return label('シャドウバン：', 'Shadowban: ') + status +
       (access === false ? label('／リーチ制限の可能性', ' / possible reach restriction') : '') +
