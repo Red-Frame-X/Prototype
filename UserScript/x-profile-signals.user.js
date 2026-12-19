@@ -410,11 +410,11 @@
     const rawScore = flagged ? (access === false ? 100 : 80) : clean ? (access === false ? 20 : access === true ? 0 : null) : null;
     const score = rawScore === null ? null : Math.round(Math.max(0, Math.min(100, rawScore)));
     const status = score !== null ? score + label('%（参考スコア）', '% (indicator score)') :
-        label('判定不能', 'Unknown');
+        label('0%（判定不能）', '0% (unknown)');
     const text = label('シャドウバン：', 'Shadowban: ') + status +
       (access === false ? label('／リーチ制限の可能性', ' / possible reach restriction') : '') +
       (countries > 0 ? label('／地域制限あり', ' / regional restriction') : '');
-    return { score, text };
+    return { score: score ?? 0, text, unknown: score === null };
   }
 
   // 勧誘点数とは独立した、閲覧範囲内の参考指標。
@@ -484,6 +484,7 @@
         meter.setAttribute('aria-valuemin', '0');
         meter.setAttribute('aria-valuemax', '100');
         meter.setAttribute('aria-valuenow', String(shadowban.score));
+        if (shadowban.unknown) meter.setAttribute('aria-valuetext', label('0%（判定不能）', '0% (unknown)'));
         const fill = document.createElement('div');
         fill.style.width = shadowban.score + '%';
         fill.style.backgroundColor = shadowban.score >= 80 ? '#dc4545' : shadowban.score > 0 ? '#d97706' : '#16803c';
