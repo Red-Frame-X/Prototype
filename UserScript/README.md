@@ -63,6 +63,7 @@
 - **Upstream**：PermanentWave氏の [SetTopAndBottomButtons](https://github.com/PermanentWave/SetTopAndBottomButtons) v2.1.0を基にした派生版です。
 - **ライセンス**： [MIT License](./SetTopAndBottomButtons.LICENSE) 。原作者の著作権表示とライセンス原文を保持します。本RepositoryのCC0-1.0とは区別します。
 - **機能**：スクロール可能なWebページの最上部・最下部へ移動するボタンを追加します。初期状態では右側に表示し、スクロール後2秒で自動非表示にします。
+- **使用環境**：AdGuard for Android（要HTTPSフィルタリング）で使用します。
 - **設定**：`LAYER_INDEX`（1001）、`Y_POSITION_OFFSET`（0）、`IDLE_TIMEOUT`（2000ミリ秒）、`AUTO_HIDE_MODE`（true）、`LEFTY_MODE`（false）をScript内で変更できます。
 - **更新先**：本Repositoryの `main` Branchです。Upstream版との重複登録は避けます。
 - **検証状況**：現在のAdGuardやUserScriptマネージャーでの実動作は未確認です。
