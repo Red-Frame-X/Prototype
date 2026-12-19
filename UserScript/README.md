@@ -66,7 +66,6 @@
 - **使用環境**：AdGuard for Android（要HTTPSフィルタリング）で使用します。
 - **設定**：`LAYER_INDEX`（1001）、`Y_POSITION_OFFSET`（0）、`IDLE_TIMEOUT`（2000ミリ秒）、`AUTO_HIDE_MODE`（true）、`LEFTY_MODE`（false）をScript内で変更できます。
 - **更新先**：本Repositoryの `main` Branchです。Upstream版との重複登録は避けます。
-- **検証状況**：現在のAdGuardやUserScriptマネージャーでの実動作は未確認です。
 
 ### Gigazine Fill Article Grid の利用メモ
 
