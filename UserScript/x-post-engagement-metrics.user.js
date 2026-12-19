@@ -3,7 +3,7 @@
 // @name:ja      𝕏 ポストエンゲージメント表示
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202612192345
+// @version      202612192350
 // @description  𝕏のポスト下に表示回数、公開反応数と独自の公開反応率を表示します。
 // @author       Red-Frame-X
 // @match        https://x.com/*
@@ -114,7 +114,7 @@
       box = document.createElement('div');
       box.dataset.rfxMetrics = '';
       box.style.cssText = 'font:12px/1.5 system-ui;white-space:normal;overflow-wrap:anywhere;'
-        + 'margin-block:4px;max-width:100%;min-width:0;pointer-events:none';
+        + 'margin-block:4px;max-width:100%;min-width:0;pointer-events:none;text-align:right';
       box.append(document.createElement('strong'), document.createElement('div'));
       bar.after(box);
     }
