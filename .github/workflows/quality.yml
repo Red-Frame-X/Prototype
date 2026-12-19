@@ -155,6 +155,17 @@ jobs:
             # このUserScriptファイルの削除は明示的に依頼された。
             guard_args+=(--allow-deletion-in "$removed_userscript")
           fi
+          # PR #754: ユーザーが明示的に承認した機能廃止。変更前後のblobが一致する場合だけ許可。
+          comparison_ref="$base_ref"
+          if [[ "$GITHUB_EVENT_NAME" != "push" && -z "${AUTOMATION_MAIN_BEFORE:-}" ]]; then
+            comparison_ref="$(git merge-base "$base_ref" HEAD)"
+          fi
+          if [[ "$(git rev-parse "$comparison_ref:UserScript/x-profile-signals.user.js" 2>/dev/null || true)" == "12987b06c7e374cdf6d9d38238cd8e23ddfc0a53" && "$(git rev-parse "HEAD:UserScript/x-profile-signals.user.js" 2>/dev/null || true)" == "019fbee5d62675d287f6da28df70e129270251d8" ]]; then
+            guard_args+=(--allow-deletion-in "UserScript/x-profile-signals.user.js")
+          fi
+          if [[ "$(git rev-parse "$comparison_ref:UserScript/README.md" 2>/dev/null || true)" == "abb15d18437622822ed6a894b391d426f385207a" && "$(git rev-parse "HEAD:UserScript/README.md" 2>/dev/null || true)" == "4224cc0f1ed2abbc6527246af78090e88a7c1cea" ]]; then
+            guard_args+=(--allow-deletion-in "UserScript/README.md")
+          fi
           python scripts/check_large_content_loss.py "${guard_args[@]}"
 
       # Version Metadataはmainへのpush後にVersion日時の更新（日本標準時）が同期する。
