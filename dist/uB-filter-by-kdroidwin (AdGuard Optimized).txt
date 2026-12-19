@@ -1,6 +1,6 @@
 ! Title: uB-filter-by-kdroidwin (AdGuard Optimized)
 ! Description: 詐欺サイト・偽サイト・悪質なアフィリエイトサイト向けブロックリスト。
-! Version: 202612190931
+! Version: 202612191816
 ! Syntax: AdGuard
 ! Expires: 12 hours
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -7979,6 +7979,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||niravselection.com^$document
 ||nisablog.xsrv.jp^$document
 ||nisanakadar.online^$document
+||nisemono-ai.pages.dev^$document
 ||nishichibayk-dc.com^$document
 ||nishinono.com^$document
 ||nishizawasatoshi.com^$document
