@@ -45,6 +45,7 @@ def run():
         for bg, fg in [("white", "black"), ("#15202b", "white"), ("black", "white")]:
             page.evaluate("css => document.body.style.cssText = css", f"background:{bg};color:{fg}")
             assert box.evaluate("""e => e.scrollWidth <= e.clientWidth &&
+                getComputedStyle(e).textAlign === 'right' &&
                 getComputedStyle(e).color === getComputedStyle(document.body).color""")
         page.evaluate("""() => {
           history.pushState({}, '', '/search?q=test');
