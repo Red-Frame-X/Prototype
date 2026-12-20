@@ -134,7 +134,7 @@
       color:CanvasText; background:Canvas; color-scheme:light dark; }
     :has(> [data-rfx-signals="profile"]) { flex-wrap:wrap !important; }
     [data-rfx-signals="profile"] { flex:none; width:100%; min-width:0; box-sizing:border-box;
-      display:grid; grid-template-columns:minmax(0, 1fr); grid-column:1 / -1; justify-items:start; }
+      display:grid; grid-template-columns:minmax(0, 1fr); grid-column:1 / -1; justify-items:end; text-align:right; }
     [data-rfx-signals="alert"] { border-inline-start:4px solid #d97706; }
     [data-rfx-signals] mark { background:#ffe197; color:#382400; padding:0 .22em; }
     [data-rfx-signals] button { font:inherit; color:inherit; background:transparent;
