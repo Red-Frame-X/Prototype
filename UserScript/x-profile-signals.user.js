@@ -371,13 +371,16 @@ SOFTWARE.
       const page = typeof unsafeWindow === 'undefined' ? window : unsafeWindow;
       const main = page.document.querySelector('main');
       if (!main) return unknown;
-      const landmarks = main.querySelectorAll('[data-testid="UserName"],[data-testid="UserJoinDate"],h1,a[href*="/about" i]');
+      const landmarks = main.querySelectorAll('[data-testid="UserName"],[data-testid="UserJoinDate"],[data-testid="UserProfileHeader_Items"],h1,a[href*="/about" i]');
       const candidates = [];
       const props = [];
       const seen = new Set();
       for (const node of [...landmarks].slice(0, 24)) {
         if (node.closest('article,aside,li,[role=article],[role=link]')) continue;
-        const key = Object.getOwnPropertyNames(node).find(name => name.startsWith('__reactFiber$'));
+        const keys = Object.getOwnPropertyNames(node);
+        const direct = keys.find(name => name.startsWith('__reactProps$'));
+        if (direct && node[direct]) props.push(node[direct]);
+        const key = keys.find(name => name.startsWith('__reactFiber$'));
         let fiber = key && node[key];
         for (let depth = 0; fiber && depth < 80 && !seen.has(fiber); depth++, fiber = fiber.return) {
           seen.add(fiber);
@@ -397,6 +400,14 @@ SOFTWARE.
       for (const value of props) {
         accept(value.user);
         accept(value.children?.[0]?.props?.children?.[1]?.props?.user);
+        const result = value.user?.result ?? value.user_results?.result;
+        if (result?.__typename === 'User') accept({
+          screen_name: result.core?.screen_name ?? result.legacy?.screen_name,
+          possibly_sensitive: result.possibly_sensitive ?? result.legacy?.possibly_sensitive,
+          profile_interstitial_type: result.profile_metadata?.profile_interstitial_type ?? result.legacy?.profile_interstitial_type,
+          has_graduated_access: result.has_graduated_access,
+          withheld_in_countries: result.legacy?.withheld_in_countries,
+        });
       }
       // 新UI: プロフィールのRelay fragmentと同じUser recordを照合する。
       for (const value of props) {
@@ -405,7 +416,7 @@ SOFTWARE.
         const linked = link => typeof link?.__ref === 'string' ? source.get(link.__ref) : undefined;
         for (const candidate of props) {
           const fragment = candidate.user;
-          if (typeof fragment?.__id !== 'string' || !Object.hasOwn(fragment.__fragments ?? {}, 'profileInterstitialGate_user')) continue;
+          if (typeof fragment?.__id !== 'string') continue;
           const record = source.get(fragment.__id);
           if (record?.__typename !== 'User') continue;
           accept({
@@ -416,7 +427,6 @@ SOFTWARE.
             withheld_in_countries: linked(record.legacy)?.withheld_in_countries,
           });
         }
-        break;
       }
       return unknown.map((_, i) => {
         const values = new Set(candidates.map(candidate => candidate[i]).filter(v => v !== null));
@@ -430,15 +440,16 @@ SOFTWARE.
   function shadowbanResult([sensitive, interstitial, access, countries]) {
     const flagged = sensitive === true || ['sensitive_media', 'offensive_profile_content'].includes(interstitial);
     const clean = sensitive === false && interstitial === '';
+    const evidence = [sensitive, interstitial, access].filter(v => v !== null).length;
     // 統計的な確率ではなく、センシティブ判定とリーチ制限の参考スコア。
-    const rawScore = flagged ? (access === false ? 100 : 80) : clean ? (access === false ? 20 : access === true ? 0 : null) : null;
+    const rawScore = flagged ? (access === false ? 100 : 80) : access === false ? 20 : clean && access === true ? 0 : null;
     const score = rawScore === null ? null : Math.round(Math.max(0, Math.min(100, rawScore)));
     const status = score !== null ? score + label('%（参考スコア）', '% (indicator score)') :
-        label('0%（判定不能）', '0% (unknown)');
+        label('データ未取得（数値なし）', 'Evidence unavailable (no score)');
     const text = label('シャドウバン：', 'Shadowban: ') + status +
       (access === false ? label('／リーチ制限の可能性', ' / possible reach restriction') : '') +
       (countries > 0 ? label('／地域制限あり', ' / regional restriction') : '');
-    return { score: score ?? 0, text, unknown: score === null };
+    return { score, text: text + label('／判定材料 ', ' / evidence ') + evidence + '/3', unknown: score === null };
   }
 
   // 勧誘点数とは独立した、閲覧範囲内の参考指標。
@@ -508,7 +519,6 @@ SOFTWARE.
         meter.setAttribute('aria-valuemin', '0');
         meter.setAttribute('aria-valuemax', '100');
         meter.setAttribute('aria-valuenow', String(shadowban.score));
-        if (shadowban.unknown) meter.setAttribute('aria-valuetext', label('0%（判定不能）', '0% (unknown)'));
         const fill = document.createElement('div');
         fill.style.width = shadowban.score + '%';
         fill.style.backgroundColor = shadowban.score >= 80 ? '#dc4545' : shadowban.score > 0 ? '#d97706' : '#16803c';
