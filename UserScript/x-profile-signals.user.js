@@ -376,7 +376,7 @@
     display(anchor, JSON.stringify([handle, total, summary]), ({ bar }) => {
       bar.setAttribute(owner, 'profile');
       const count = document.createElement('span');
-      count.textContent = total ? label('総ポスト数（X表示）：', 'Total posts (X): ') +
+      count.textContent = total ? label('総ポスト数：', 'Total posts: ') +
         (total.approximate ? label('約', '≈ ') : '') + total.count.toLocaleString(ja ? 'ja-JP' : 'en-US') + label('件', '') :
         label('総ポスト数：取得できません', 'Total posts: unavailable');
       bar.append(count);
@@ -385,7 +385,7 @@
         average.textContent = summary;
         average.title = label('総ポスト数 ÷ 登録月初からの経過日数（概算）', 'Total posts divided by days since the start of the join month');
         const daily = document.createElement('span');
-        daily.append(average, label('（プロフィール総数基準）', ' (profile total)'));
+        daily.append(average);
         bar.append(daily);
       }
     });
