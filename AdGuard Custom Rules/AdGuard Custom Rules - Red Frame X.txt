@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612201907
+! Version: 202612210205
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -36,6 +36,10 @@
 ! chagnougroalry.net
 ! 広告配信・トラッキング関連の通信をブロック
 ||chagnougroalry.net^$all
+
+! go.myavlive.com
+! missav.aiで広告計測に使われるクエリ付きの画像リクエストをブロック
+||go.myavlive.com/abc.gif?$image,domain=missav.ai
 
 ! llvpn.com
 ! 広告配信ドメインへの通信をブロック
