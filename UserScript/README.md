@@ -20,7 +20,7 @@
 | [`x-auto-select-engagement-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-engagement-latest-sort.user.js) | 𝕏 | 引用・リポスト・いいねの各タブで、「エンゲージメントを並べ替え」の「最新」を初回のみ自動選択 |
 | [`x-auto-select-following-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-following-latest-sort.user.js) | 𝕏 | ホームで「フォロー中」を自動選択し、各タブで並べ替えメニューの「最新」（または「直近」）を初回のみ自動選択 |
 | [`x-post-engagement-metrics.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-post-engagement-metrics.user.js) | 𝕏 | ポスト下に表示回数、公開反応数・公開反応率と反応の内訳を表示する |
-| [`x-profile-signals.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js) | 𝕏 | 勧誘に関連する語句と点数、総ポスト数、1日平均のポスト数、シャドウバンの参考スコア（%・横棒グラフ）を表示する |
+| [`x-profile-signals.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js) | 𝕏 | 勧誘に関連する語句と点数、総ポスト数、1日平均のポスト数を表示する |
 | [`youtube-description-auto-expander.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-description-auto-expander.user.js) | YouTube | 動画概要欄を自動展開 |
 | [`youtube-shelf-force-expand.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/youtube-shelf-force-expand.user.js) | YouTube | 対象シェルフを展開し、「もっと見る」操作を省略 |
 
@@ -121,8 +121,7 @@
 
 ### X Profile Signals の利用メモ
 
-- **ライセンス**：Red-Frame-Xの独自実装は [CC0-1.0](../LICENSE) です。シャドウバン推定の参考元に由来する部分は [MIT License](./x-profile-signals.shadowban-scanner.LICENSE) の条件を維持します。詳細は [LICENSES.md](../LICENSES.md) を参照してください。
-- **参考元の著作権表示**：Copyright (c) 2023 ろぼいん（Shadowban Scanner）。
+- **ライセンス**： [CC0-1.0](../LICENSE) です。詳細は [LICENSES.md](../LICENSES.md) を参照してください。
 - **参考プロジェクト**：Shapoco氏の [X Spam Highlighter](https://github.com/shapoco/x-spam-highlighter) を機能面で参考にしていますが、コード・判定ルール・保存領域は異なり、公式版・公認版ではありません。
 
 #### 利用方法
@@ -150,15 +149,7 @@
 
 #### プロフィールの表示
 
-- **表示内容**：自分や他の人のプロフィールで、登録年月の下に総ポスト数・1日平均ポスト数・シャドウバンの参考スコア（%・横棒グラフ）を表示します。
-
-##### シャドウバンの可能性
-
-- **判定方法**： [Shadowban Scanner](https://github.com/Robot-Inventor/shadowban-scanner/blob/main/doc/ja/technical-information.md) （MIT License）の判定項目を参考に、表示中のプロフィールのReact Props・Fiber・Relayデータを読み取ります。アカウント名が一致する情報のみ採用し、項目ごとの不一致は未取得として扱います。追加通信は行いません。
-- **表示内容**：センシティブ判定とリーチ制限の可能性から参考スコアを算出し、リーチ制限の可能性と地域制限は該当時に併記します。情報不足や不一致の場合は判定不能とし、検索・おすすめへの表示制限を確定するものではありません。
-- **表示形式**：参考スコアの数値（%）と横棒グラフを表示します。数値と棒の長さは0～100%の整数（1%単位）の表示に対応しますが、実際の算出値は下記の4段階です。20%は橙色、80%以上は赤色です。0%は空の棒とし、必要な情報が不足する場合は「データ未取得（数値なし）」と表示し、横棒グラフは表示しません。判定材料の取得数（3項目中）も表示します。
-- **参考スコア（%）**：センシティブ判定ありは80%、リーチ制限の可能性もある場合は100%。センシティブ判定が確認できずリーチ制限の可能性がある場合は20%、両方のフラグが正常なら0%。必要な情報が不足する場合は数値を表示しません。0%はセンシティブフラグがfalse、プロフィール警告が空文字、リーチフラグがtrueの場合に限ります。地域制限は別表示とし、加点しません。現状の判定材料では0・20・80・100%の4段階となり、中間値を裏付けるデータがないため補間しません。この配点は独自の参考指標であり、統計的な発生確率ではありません。0%・100%も制限の不存在・存在を保証しません。
-- **対応環境**：Xの内部構造やUserScriptマネージャーの実行環境によっては情報を取得できません。ログイン中の実環境での動作は未確認です。
+- **表示内容**：自分や他の人のプロフィールで、登録年月の下に総ポスト数・1日平均ポスト数を表示します。
 
 ##### 総ポスト数
 
