@@ -161,7 +161,8 @@ def inspect_run(run):
                 status = "取得済み" if log else "空"
             except (RuntimeError, subprocess.TimeoutExpired) as error:
                 status = str(error) if isinstance(error, RuntimeError) else "時間切れ"
-            if not log and status in {"空", "GitHub API失敗 応答不明"}:
+            # Jobログが取得不能でも、同じattemptのアーカイブは独立して確認する。
+            if not log and status in {"空", "GitHub API失敗 応答不明", "GitHub API失敗 410"}:
                 try:
                     log = attempt_log(rid, attempt, job["name"], archive_cache)
                     status += " / " + ("実行ログで補完" if log else "補完対象なし")
