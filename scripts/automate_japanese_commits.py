@@ -10,6 +10,7 @@ import time
 import socket
 from email.utils import parsedate_to_datetime
 from functools import cache
+from http.client import RemoteDisconnected
 from pathlib import Path
 import re
 import subprocess
@@ -98,7 +99,7 @@ def request_json(url: str, token: str, method: str = 'GET', data=None):
                 continue
             raise APIError(f'APIがHTTP {error.code}を返しました: {method} '
                            f'{urllib.parse.urlsplit(url).path} (分類{category})', category) from None
-        except (urllib.error.URLError, TimeoutError, socket.timeout) as error:
+        except (urllib.error.URLError, TimeoutError, socket.timeout, RemoteDisconnected) as error:
             if method == 'GET' and attempt < 3:
                 delay = retry_delay({}, attempt)
                 print(f'RETRY_WAIT: 通信失敗, retry={attempt + 1}/3, wait={delay:.1f}s')
