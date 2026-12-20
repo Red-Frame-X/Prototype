@@ -113,8 +113,8 @@ def run():
         average = bar.locator("strong")
         average.wait_for(timeout=3000)
         assert average.text_content() == "1日平均 約120.00件/日"
-        assert "シャドウバン：0%（判定不能）" in bar.inner_text()
-        assert bar.locator('[role="meter"]').get_attribute('aria-valuetext') == '0%（判定不能）'
+        assert "シャドウバン：データ未取得（数値なし）" in bar.inner_text()
+        assert bar.locator('[role="meter"]').count() == 0
         page.evaluate("""() => {
           const node = document.querySelector('#joined');
           node.__reactFiber$fixture = {memoizedProps: {user: {
@@ -124,7 +124,7 @@ def run():
           }}};
           node.setAttribute('aria-label', 'updated');
         }""")
-        page.get_by_text("シャドウバン：100%（参考スコア）／リーチ制限の可能性／地域制限あり", exact=True).wait_for(timeout=3000)
+        page.get_by_text("シャドウバン：100%（参考スコア）／リーチ制限の可能性／地域制限あり／判定材料 3/3", exact=True).wait_for(timeout=3000)
         meter = bar.locator('[role="meter"]')
         assert meter.get_attribute("aria-valuenow") == "100"
         assert meter.locator("div").evaluate("(el) => el.style.width") == "100%"
@@ -144,10 +144,8 @@ def run():
           node.__reactFiber$fixture.memoizedProps.user.screen_name = 'different';
           node.setAttribute('aria-label', 'changed');
         }""")
-        page.get_by_text("シャドウバン：0%（判定不能）", exact=True).wait_for(timeout=3000)
-        assert meter.get_attribute('aria-valuenow') == '0'
-        assert meter.get_attribute('aria-valuetext') == '0%（判定不能）'
-        assert meter.locator('div').evaluate('(el) => el.style.width') == '0%'
+        page.get_by_text("シャドウバン：データ未取得（数値なし）", exact=False).wait_for(timeout=3000)
+        assert meter.count() == 0
         for width in (360, 1280):
             page.set_viewport_size({"width": width, "height": 720})
             joined_box = page.locator("#joined").bounding_box()
