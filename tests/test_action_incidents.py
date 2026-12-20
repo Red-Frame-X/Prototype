@@ -110,6 +110,18 @@ class Incidents(unittest.TestCase):
         direct = self.report("2026-12-10T14:09:56Z FAIL: test_example")
         self.assertEqual(report["key"], direct["key"])
 
+    def test_gone_job_log_fallback(self):
+        for archive, expected in [(self.archive("0_test.txt"), "Lint・Test"),
+                                  (RuntimeError("GitHub API失敗 410"), "調査中")]:
+            with patch.object(monitor, "pages", return_value=[JOB]), patch.object(
+                    monitor, "api", side_effect=[RuntimeError("GitHub API失敗 410"), archive]) as api:
+                report = next(monitor.inspect_run(RUN))
+                self.assertEqual(report["category"], expected)
+                self.assertIn("410", report["log"])
+                self.assertEqual(api.call_args.args[0], "actions/runs/12/attempts/1/logs")
+                self.assertIn("実行ログで補完" if expected == "Lint・Test" else "実行ログ取得失敗",
+                              report["log"])
+
     def test_archive_reused_only_within_attempt(self):
         jobs = [JOB, dict(JOB, id=57, name="build")]
         archive = self.archive("0_test.txt", "1_build.txt")
