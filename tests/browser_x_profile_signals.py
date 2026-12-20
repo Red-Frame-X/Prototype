@@ -113,6 +113,7 @@ def run():
         average = bar.locator("strong")
         average.wait_for(timeout=3000)
         assert average.text_content() == "1日平均 約120.00件/日"
+        assert average.locator("..").inner_text() == "1日平均 約120.00件/日"
         for width in (360, 1280):
             page.set_viewport_size({"width": width, "height": 720})
             joined_box = page.locator("#joined").bounding_box()
@@ -129,7 +130,7 @@ def run():
             }""", tab)
             page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))")
             assert bar.count() == 1, tab
-            assert "総ポスト数（X表示）：約12,000件" in bar.inner_text()
+            assert "総ポスト数：約12,000件" in bar.inner_text()
             assert bar.locator('a').count() == 0
             assert average.text_content() == "1日平均 約120.00件/日"
         page.evaluate("history.pushState({}, '', '/visitor/media')")
@@ -152,7 +153,7 @@ def run():
         average.wait_for(timeout=3000)
         assert average.text_content() == "1日平均 約12.50件/日"
         page.evaluate("document.querySelector('#total').textContent = '6,082件のポスト'")
-        page.get_by_text("総ポスト数（X表示）：6,082件", exact=True).wait_for(timeout=3000)
+        page.get_by_text("総ポスト数：6,082件", exact=True).wait_for(timeout=3000)
         for count, expected in [('12K posts', '120.00'), ('0 posts', '0.00'), ('1 post', '0.01')]:
             page.evaluate("s => document.querySelector('#total').textContent = s", count)
             page.wait_for_function("n => document.querySelector('[data-rfx-signals] strong')?.textContent.includes(n)",
