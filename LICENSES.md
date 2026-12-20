@@ -32,14 +32,6 @@
 
 著作権表示とライセンス原文はUserScript内にも保持しています。変更内容は、 [UserScriptのREADME](UserScript/README.md) を参照してください。
 
-### X Profile Signals の参考元
-
-- **対象**： [`UserScript/x-profile-signals.user.js`](UserScript/x-profile-signals.user.js)
-- **参考元**： [Shadowban Scanner](https://github.com/Robot-Inventor/shadowban-scanner)
-- **著作権表示**：Copyright (c) 2023 ろぼいん
-- **ライセンス原文**： [MIT License](UserScript/x-profile-signals.shadowban-scanner.LICENSE) ／ [Upstream LICENSE](https://github.com/Robot-Inventor/shadowban-scanner/blob/main/LICENSE)
-- **適用範囲**：シャドウバン推定の参考元に由来する部分はMIT Licenseの条件を維持し、独自実装のCC0-1.0とは区別します。
-
 ## 無保証
 
 各コンテンツは、適用されるライセンスと法令で認められる範囲において、現状有姿（AS IS）で提供されます。動作、正確性、特定目的への適合性は保証されません。
