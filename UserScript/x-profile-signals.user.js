@@ -3,15 +3,14 @@
 // @name:ja      Xのプロフィール確認支援
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @version      202612200914
-// @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで総ポスト数と1日平均のポスト数を表示します。シャドウバンの可能性も推定します。
+// @description  Xのフォロワー一覧などで勧誘に関連する語句と点数を表示します。プロフィールで総ポスト数と1日平均のポスト数を表示します。
 // @author       Red-Frame-X
-// @license      CC0-1.0; MIT (Shadowban Scanner)
+// @license      CC0-1.0
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=x.com
 // @match        https://x.com/*
 // @noframes
 // @run-at       document-end
 // @inject-into  content
-// @grant        unsafeWindow
 // @grant        GM_getValue
 // @grant        GM_setValue
 // @grant        GM_addValueChangeListener
@@ -20,30 +19,6 @@
 // @downloadURL  https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-profile-signals.user.js
 // @homepageURL  https://github.com/Red-Frame-X/Prototype/tree/main/UserScript
 // ==/UserScript==
-
-/* Shadowban Scanner — MIT License (参考元に由来する部分)
-MIT License
-
-Copyright (c) 2023 ろぼいん
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-*/
 
 (() => {
   'use strict';
@@ -160,10 +135,6 @@ SOFTWARE.
     :has(> [data-rfx-signals="profile"]) { flex-wrap:wrap !important; }
     [data-rfx-signals="profile"] { flex:none; width:100%; min-width:0; box-sizing:border-box;
       display:grid; grid-template-columns:minmax(0, 1fr); grid-column:1 / -1; justify-items:start; }
-    [data-rfx-signals="profile"] .rfx-shadowban-meter { width:100%; max-width:24rem; height:.55rem;
-      box-sizing:border-box; border:1px solid GrayText; border-radius:1rem; overflow:hidden;
-      background:color-mix(in srgb, CanvasText 15%, Canvas); }
-    [data-rfx-signals="profile"] .rfx-shadowban-meter > div { height:100%; border-radius:inherit; }
     [data-rfx-signals="alert"] { border-inline-start:4px solid #d97706; }
     [data-rfx-signals] mark { background:#ffe197; color:#382400; padding:0 .22em; }
     [data-rfx-signals] button { font:inherit; color:inherit; background:transparent;
@@ -363,95 +334,6 @@ SOFTWARE.
     return { count, approximate: !!unit };
   }
 
-  // 判定項目の参考: https://github.com/Robot-Inventor/shadowban-scanner/blob/main/doc/ja/technical-information.md
-  // React / Relay の読み取りはプロフィールの祖先に限定し、通信や投稿本文の取得は行わない。
-  function accountFlags(handle) {
-    const unknown = [null, null, null, null];
-    try {
-      const page = typeof unsafeWindow === 'undefined' ? window : unsafeWindow;
-      const main = page.document.querySelector('main');
-      if (!main) return unknown;
-      const landmarks = main.querySelectorAll('[data-testid="UserName"],[data-testid="UserJoinDate"],[data-testid="UserProfileHeader_Items"],h1,a[href*="/about" i]');
-      const candidates = [];
-      const props = [];
-      const seen = new Set();
-      for (const node of [...landmarks].slice(0, 24)) {
-        if (node.closest('article,aside,li,[role=article],[role=link]')) continue;
-        const keys = Object.getOwnPropertyNames(node);
-        const direct = keys.find(name => name.startsWith('__reactProps$'));
-        if (direct && node[direct]) props.push(node[direct]);
-        const key = keys.find(name => name.startsWith('__reactFiber$'));
-        let fiber = key && node[key];
-        for (let depth = 0; fiber && depth < 80 && !seen.has(fiber); depth++, fiber = fiber.return) {
-          seen.add(fiber);
-          const value = fiber.memoizedProps;
-          if (value && typeof value === 'object') props.push(value);
-        }
-      }
-      const accept = user => {
-        if (typeof user?.screen_name !== 'string' || user.screen_name.toLowerCase() !== handle.toLowerCase()) return;
-        const sensitive = typeof user.possibly_sensitive === 'boolean' ? user.possibly_sensitive : null;
-        const interstitial = typeof user.profile_interstitial_type === 'string' ? user.profile_interstitial_type : null;
-        const access = typeof user.has_graduated_access === 'boolean' ? user.has_graduated_access : null;
-        const countries = Array.isArray(user.withheld_in_countries) && user.withheld_in_countries.every(c => typeof c === 'string') ?
-          user.withheld_in_countries.length : null;
-        if ([sensitive, interstitial, access, countries].some(v => v !== null)) candidates.push([sensitive, interstitial, access, countries]);
-      };
-      for (const value of props) {
-        accept(value.user);
-        accept(value.children?.[0]?.props?.children?.[1]?.props?.user);
-        const result = value.user?.result ?? value.user_results?.result;
-        if (result?.__typename === 'User') accept({
-          screen_name: result.core?.screen_name ?? result.legacy?.screen_name,
-          possibly_sensitive: result.possibly_sensitive ?? result.legacy?.possibly_sensitive,
-          profile_interstitial_type: result.profile_metadata?.profile_interstitial_type ?? result.legacy?.profile_interstitial_type,
-          has_graduated_access: result.has_graduated_access,
-          withheld_in_countries: result.legacy?.withheld_in_countries,
-        });
-      }
-      // 新UI: プロフィールのRelay fragmentと同じUser recordを照合する。
-      for (const value of props) {
-        const source = value.value?.environment?.getStore?.()?.getSource?.();
-        if (typeof source?.get !== 'function') continue;
-        const linked = link => typeof link?.__ref === 'string' ? source.get(link.__ref) : undefined;
-        for (const candidate of props) {
-          const fragment = candidate.user;
-          if (typeof fragment?.__id !== 'string') continue;
-          const record = source.get(fragment.__id);
-          if (record?.__typename !== 'User') continue;
-          accept({
-            screen_name: linked(record.core)?.screen_name,
-            possibly_sensitive: record.possibly_sensitive,
-            profile_interstitial_type: linked(record.profile_metadata)?.profile_interstitial_type,
-            has_graduated_access: record.has_graduated_access,
-            withheld_in_countries: linked(record.legacy)?.withheld_in_countries,
-          });
-        }
-      }
-      return unknown.map((_, i) => {
-        const values = new Set(candidates.map(candidate => candidate[i]).filter(v => v !== null));
-        return values.size === 1 ? [...values][0] : null;
-      });
-    } catch {
-      return unknown;
-    }
-  }
-
-  function shadowbanResult([sensitive, interstitial, access, countries]) {
-    const flagged = sensitive === true || ['sensitive_media', 'offensive_profile_content'].includes(interstitial);
-    const clean = sensitive === false && interstitial === '';
-    const evidence = [sensitive, interstitial, access].filter(v => v !== null).length;
-    // 統計的な確率ではなく、センシティブ判定とリーチ制限の参考スコア。
-    const rawScore = flagged ? (access === false ? 100 : 80) : access === false ? 20 : clean && access === true ? 0 : null;
-    const score = rawScore === null ? null : Math.round(Math.max(0, Math.min(100, rawScore)));
-    const status = score !== null ? score + label('%（参考スコア）', '% (indicator score)') :
-        label('データ未取得（数値なし）', 'Evidence unavailable (no score)');
-    const text = label('シャドウバン：', 'Shadowban: ') + status +
-      (access === false ? label('／リーチ制限の可能性', ' / possible reach restriction') : '') +
-      (countries > 0 ? label('／地域制限あり', ' / regional restriction') : '');
-    return { score, text: text + label('／判定材料 ', ' / evidence ') + evidence + '/3', unknown: score === null };
-  }
-
   // 勧誘点数とは独立した、閲覧範囲内の参考指標。
   let lastTotal;
   function profile(main, handle, tab, keep) {
@@ -491,8 +373,7 @@ SOFTWARE.
     // 登録日だけを囲む inline-flex の外に、プロフィール欄の左端から表示する。
     const anchor = about.closest('[data-testid="UserProfileHeader_Items"]') ?? about;
     keep.add(anchor);
-    const shadowban = shadowbanResult(accountFlags(handle));
-    display(anchor, JSON.stringify([handle, total, summary, shadowban]), ({ bar }) => {
+    display(anchor, JSON.stringify([handle, total, summary]), ({ bar }) => {
       bar.setAttribute(owner, 'profile');
       const count = document.createElement('span');
       count.textContent = total ? label('総ポスト数（X表示）：', 'Total posts (X): ') +
@@ -506,24 +387,6 @@ SOFTWARE.
         const daily = document.createElement('span');
         daily.append(average, label('（プロフィール総数基準）', ' (profile total)'));
         bar.append(daily);
-      }
-      const status = document.createElement('span');
-      status.textContent = shadowban.text;
-      status.title = label('Xの内部フラグによる参考スコアであり、統計的な確率ではありません。検索結果やおすすめへの表示を直接検証していません。', 'Indicator score from X internal flags, not a statistical probability; search and recommendation visibility not tested.');
-      bar.append(status);
-      if (shadowban.score !== null) {
-        const meter = document.createElement('div');
-        meter.className = 'rfx-shadowban-meter';
-        meter.setAttribute('role', 'meter');
-        meter.setAttribute('aria-label', label('シャドウバン参考スコア', 'Shadowban indicator score'));
-        meter.setAttribute('aria-valuemin', '0');
-        meter.setAttribute('aria-valuemax', '100');
-        meter.setAttribute('aria-valuenow', String(shadowban.score));
-        const fill = document.createElement('div');
-        fill.style.width = shadowban.score + '%';
-        fill.style.backgroundColor = shadowban.score >= 80 ? '#dc4545' : shadowban.score > 0 ? '#d97706' : '#16803c';
-        meter.append(fill);
-        bar.append(meter);
       }
     });
   }
