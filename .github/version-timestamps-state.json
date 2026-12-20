@@ -22,7 +22,7 @@
   "UserScript/x-auto-select-engagement-latest-sort.user.js": "b441a9d4499f8c474bb2ba9171ea2ee29523a048386cfb88ea4cea238900fb48",
   "UserScript/x-auto-select-following-latest-sort.user.js": "1bdb639676985382edabd7a1b02169c358cbf1bc28bbaadeb3902f47cd0476fc",
   "UserScript/x-post-engagement-metrics.user.js": "d56e24c258932618a0c533ab2fe68bae4feff70131896dae27f8645f30fd9d0d",
-  "UserScript/x-profile-signals.user.js": "8e78edcba7ad45e2a402225914bc732136077275570a243475851bd951708a3b",
+  "UserScript/x-profile-signals.user.js": "2d293fea87aab2ee34e116c4c8ff7c3272b00a2b60392173fd6b978cc9ea3231",
   "UserScript/youtube-description-auto-expander.user.js": "7e3d1a89a75346a0d76ece40cc1dc7ca797f2e935dc74fea528e5eafb562e504",
   "UserScript/youtube-shelf-force-expand.user.js": "a352462293b49b6fc4ae6dbc9ef2df1684de288f63e23b35242d7e4181d8a49f"
 }
