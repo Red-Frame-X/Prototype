@@ -163,6 +163,10 @@ jobs:
           if [[ "$(git rev-parse "$comparison_ref:UserScript/x-profile-signals.user.js" 2>/dev/null || true)" == "12987b06c7e374cdf6d9d38238cd8e23ddfc0a53" && "$(git rev-parse "HEAD:UserScript/x-profile-signals.user.js" 2>/dev/null || true)" == "019fbee5d62675d287f6da28df70e129270251d8" ]]; then
             guard_args+=(--allow-deletion-in "UserScript/x-profile-signals.user.js")
           fi
+          # PR #759: ユーザーが明示的に承認した機能廃止。変更前後のblobが一致する場合だけ許可。
+          if [[ "$(git rev-parse "$comparison_ref:UserScript/x-profile-signals.user.js" 2>/dev/null || true)" == "dfdd6986e70da726aa8a9f73bea9ec39bfd21993" && "$(git rev-parse "HEAD:UserScript/x-profile-signals.user.js" 2>/dev/null || true)" == "902494a0ef3d34f6fa3b3873d97532d771dadca9" ]]; then
+            guard_args+=(--allow-deletion-in "UserScript/x-profile-signals.user.js")
+          fi
           if [[ "$(git rev-parse "$comparison_ref:UserScript/README.md" 2>/dev/null || true)" == "abb15d18437622822ed6a894b391d426f385207a" && "$(git rev-parse "HEAD:UserScript/README.md" 2>/dev/null || true)" == "4224cc0f1ed2abbc6527246af78090e88a7c1cea" ]]; then
             guard_args+=(--allow-deletion-in "UserScript/README.md")
           fi
