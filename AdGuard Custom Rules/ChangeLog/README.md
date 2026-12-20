@@ -17,7 +17,7 @@
 
 変更履歴は [`scripts/update_adguard_changelogs.py`](../../scripts/update_adguard_changelogs.py) で取得・生成し、GitHub Actionsの [`AdGuard変更履歴の更新`](../../.github/workflows/update-adguard-changelogs.yml) で更新しています。
 
-現在のWorkflowでは、主に次のタイミングで更新処理が実行されます。
+現在のWorkflowでは、主に次の場合に更新処理を実行します。
 
 - **定期実行**：毎日 04:07 JST（GitHub Actionsのcronでは `7 19 * * *`）
 - **変更時の実行**：関連する更新Script、テスト、依存関係、Workflow自体が `main` にpushされた場合
