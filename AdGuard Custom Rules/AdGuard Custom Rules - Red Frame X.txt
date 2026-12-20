@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612210209
+! Version: 202612210222
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -54,6 +54,10 @@
 ||sootoarathus.net^$all
 
 ! サイト別ルール
+! 3nmt.com
+! リンクカードのクリックを集計するScriptの読み込みをブロック
+||3nmt.com/wp-content/plugins/pz-linkcard/js/click-counter.js?$script,domain=3nmt.com
+
 ! ads-twitter.com
 ! かっぱ寿司アプリ（jp.kappasushi.app）限定でstatic.ads-twitter.comへの通信を許可
 @@||static.ads-twitter.com^$app=jp.kappasushi.app
@@ -287,6 +291,12 @@ m.youtube.com##ytm-video-with-context-renderer:has(.big-shorts-singleton)
 ! 記事フッター内の共有欄を見出しとX・Facebook・LINEのボタンごと非表示
 misolalink.com##footer.footer > nav.misola-share
 
+! missav.ai
+! 外部ドメインの到達確認・結果送信に関連する通信をブロック
+||go.myavlive.com/app/domain-checker/get-check|$xmlhttprequest,domain=missav.ai
+||go.myavlive.com/app/domain-checker/check-result|$xmlhttprequest,domain=missav.ai
+||strip-chat.club/checkUrl|$xmlhttprequest,domain=missav.ai
+
 ! mixpanel.com
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
 ! Mixpanel（mixpanel.comとそのサブドメイン）上から同じドメインへの通信だけを許可する例外
@@ -478,6 +488,11 @@ taxtax.hatenablog.jp#?##top-editarea > p:has(> script:contains(TG-Affiliate Bann
 ! teraokatape.co.jp
 ! Cookie同意バナーを非表示（同意状態は変更しない）
 teraokatape.co.jp##.g-cookie-alert[data-js="alert"]
+
+! www.testingcatalog.com
+! 広告コンバージョン計測・流入元記録用Scriptをブロック
+! 会員登録後のURL処理にも影響する可能性あり
+||www.testingcatalog.com/assets/scripts/tc-tracking.js?$script,domain=www.testingcatalog.com
 
 ! tiktok.com
 ! かっぱ寿司アプリで必要な通信を許可し、起動・通信エラーを回避
