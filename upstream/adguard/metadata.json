@@ -4,8 +4,8 @@
       "product": "AdGuard Browser Extension",
       "source": "https://api.github.com/repos/AdguardTeam/AdguardBrowserExtension/releases/latest",
       "latest_version": "5.6.3",
-      "sha256": "82a4a663c1a47acd3ae84274e5d09f848178d152b299313574b9599449df9ef1",
-      "checked_at": "2026-12-19T22:00:30+00:00",
+      "sha256": "2a62abb7e58342f1c340f5c5d10a60fc1646ae16cbf949a28ac06690086133e3",
+      "checked_at": "2026-12-20T22:16:51+00:00",
       "converter_relevant_entries": [
         "### DNR Converter (Converts adblock filtering rules into Declarative Net Request rules)",
         "* Updated [@adguard/dnr-converter](https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/dnr-converter) to v3.0.1",
