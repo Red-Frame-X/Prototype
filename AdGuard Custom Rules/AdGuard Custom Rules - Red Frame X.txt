@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612210236
+! Version: 202612210533
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -25,10 +25,9 @@
 ! 条件に一致するサードパーティのtag.min.jsへのリクエストを空のScriptに置換
 /^https?:\/\/[a-z0-9]{5,15}\.(?:com|net)\/tag\.min\.js$/$third-party,match-case,script,xmlhttprequest,redirect=noopjs,to=com|net
 
-! 悪性ドメイン
+! ドメインルール（広告配信・トラッキング・ポップアンダー・悪性ドメインなど）
 ! マルウェア配布やフィッシングなどの悪性挙動を確認したドメイン（現在は該当なし）
 
-! 広告配信・トラッキング・ポップアンダー対策
 ! aqle3.com
 ! 広告配信・トラッキング関連の通信をブロック
 ||aqle3.com^$all
