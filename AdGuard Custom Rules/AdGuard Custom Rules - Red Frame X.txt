@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612201229
+! Version: 202612201237
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -519,6 +519,12 @@ x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][hre
 x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > a[href$="/i/connect_people"])
 ! 「さらに表示」直後の空セルを非表示
 x.com##[data-testid="primaryColumn"]:has(a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > a[href$="/i/connect_people"]) + [data-testid="cellInnerDiv"]:has(> div:only-child:empty)
+! 「話題を検索」のタブが上部ナビゲーションにある場合におすすめユーザーの見出しを非表示
+x.com##body:has([data-testid="TopNavBar"] a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) [data-testid="primaryColumn"] section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > div > h2[role="heading"]):has(+ [data-testid="cellInnerDiv"] > div > div > button[data-testid="UserCell"])
+! 「話題を検索」のタブが上部ナビゲーションにある場合におすすめユーザーの一覧を非表示
+x.com##body:has([data-testid="TopNavBar"] a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) [data-testid="primaryColumn"] section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > button[data-testid="UserCell"]):has(~ [data-testid="cellInnerDiv"] > div > div > a[href$="/i/connect_people"])
+! 「話題を検索」のタブが上部ナビゲーションにある場合におすすめユーザーの「さらに表示」リンクを非表示
+x.com##body:has([data-testid="TopNavBar"] a[role="tab"][aria-selected="true"][href$="/explore/tabs/for_you"]) [data-testid="primaryColumn"] section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > a[href$="/i/connect_people"])
 ! トレンド詳細の中央列で「関連性の高いユーザー」の見出しを非表示
 x.com#?#[data-testid="primaryColumn"] section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > div > h2[role="heading"]:contains(/^関連性の高いユーザー$/))
 ! 同じ見出しの直後に連続するユーザー行だけを非表示
