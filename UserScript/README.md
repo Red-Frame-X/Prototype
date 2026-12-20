@@ -121,7 +121,8 @@
 
 ### X Profile Signals の利用メモ
 
-- **ライセンス**：Red-Frame-Xの独立したUserScriptで、 [CC0-1.0](../LICENSE) です。
+- **ライセンス**：Red-Frame-Xの独自実装は [CC0-1.0](../LICENSE) です。シャドウバン推定の参考元に由来する部分は [MIT License](./x-profile-signals.shadowban-scanner.LICENSE) の条件を維持します。詳細は [LICENSES.md](../LICENSES.md) を参照してください。
+- **参考元の著作権表示**：Copyright (c) 2023 ろぼいん（Shadowban Scanner）。
 - **参考プロジェクト**：Shapoco氏の [X Spam Highlighter](https://github.com/shapoco/x-spam-highlighter) を機能面で参考にしていますが、コード・判定ルール・保存領域は異なり、公式版・公認版ではありません。
 
 #### 利用方法
