@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612191401
+! Version: 202612201225
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -525,6 +525,20 @@ x.com#?#[data-testid="primaryColumn"] section[role="region"] [data-testid="cellI
 x.com#?#[data-testid="primaryColumn"] section[role="region"] [data-testid="cellInnerDiv"]:has(> div > div > button[data-testid="UserCell"]):xpath(self::*[preceding-sibling::*[not(div/div/button[@data-testid="UserCell"])][1]/div/div/div/h2[@role="heading" and normalize-space(.)="関連性の高いユーザー"]])
 ! 右サイドバーの「関連性の高いユーザー」を枠ごと非表示
 x.com##[data-testid="sidebarColumn"] div:has(> section[role="region"]:only-child > div[aria-label$=": Relevant people"])
+! 「通話」のメニュー項目を非表示
+x.com##div:has(> a[role="link"][href="/i/calls"])
+! 「プレミアム」のメニュー項目を非表示
+x.com##div:has(> a[role="link"][href="/i/premium"])
+! 「記事」のメニュー項目を非表示
+x.com##div:has(> a[role="link"][href="/compose/articles"])
+! 「クリエイタースタジオ」のメニュー項目を非表示
+x.com##div:has(> a[role="link"][href="/i/jf/creators/studio"])
+! 「ビジネス」のメニュー項目を非表示
+x.com##div:has(> a[role="link"][href="/i/verified-orgs-signup"])
+! 「広告」のメニュー項目を非表示
+x.com##div:has(> a[role="link"][href^="https://ads.x.com/"])
+! 「Grok」のナビゲーションリンクを非表示
+x.com##a[role="link"][href="/i/grok"][aria-label="Grok"]
 
 ! www.youtube.com
 ! デスクトップ版YouTubeの動画情報とタイトルの文字サイズ
