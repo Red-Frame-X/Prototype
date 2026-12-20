@@ -1,4 +1,5 @@
 """通信の復旧上限と、書き込みを再送しない安全境界を検証する。"""
+from http.client import RemoteDisconnected
 import io
 import json
 from pathlib import Path
@@ -24,6 +25,7 @@ class APIRecoveryTests(unittest.TestCase):
     @patch.object(automation.time, 'sleep')
     def test_transient_get_recovers(self, sleep):
         for error in (TimeoutError(), urllib.error.URLError('timeout'),
+                      RemoteDisconnected(),
                       self.error(429, {'Retry-After': '2'}), self.error(500),
                       self.error(502), self.error(503), self.error(504)):
             with self.subTest(error=error), patch.object(
