@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612211946
+! Version: 202612220532
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -12,18 +12,6 @@
 ##.grecaptcha-badge
 ! 全サイトでsrv.clickfuse.comへのリンクを要素非表示の対象から除外（この例外自体は通信を許可しない）
 #@#a[href^="https://srv.clickfuse.com/"]
-
-! Smartpopの転送先への通信をブロック
-||go.*.com/smartpop/
-.com/smartpop/$third-party
-! JW PlayerのVAST動画広告プラグインの読み込みをブロック
-/player/jw8/vast.js|$script,~third-party
-/player/jw8/vast.js?
-! 広告配信URLのパターンに一致するサードパーティのScriptとXHRをブロック
-/^https?:\/\/[-a-z]{6,}\.(?:com?|info|pro|xyz)\/[a-d][-.\/A-Z_a-z][DHWXm][-.\/A-Z_a-z][59FVZ][-.\/A-Z_a-z][6swyz][-.\/A-Z_a-z][-\/0-9A-Z_a-z][-.\/A-Z_a-z][-\/0-9A-Z_a-z]+(?:$|\?)/$third-party,match-case,script,xmlhttprequest,to=co|com|info|pro|xyz
-/^https?:\/\/[-a-z]{6,}\.(?:com?|info|pro|xyz)\/[a-d][-.\/A-Z_a-z][DHWXm][-.\/A-Z_a-z][59FVZ][-.\/A-Z_a-z][6swyz][-.\/A-Z_a-z][-\/0-9A-Z_a-z][-.\/A-Z_a-z][-\/0-9A-Z_a-z]{22,162}(?:$|\?)/$third-party,match-case,script,xmlhttprequest,to=co|com|info|pro|xyz
-! 条件に一致するサードパーティのtag.min.jsへのリクエストを空のScriptに置換
-/^https?:\/\/[a-z0-9]{5,15}\.(?:com|net)\/tag\.min\.js$/$third-party,match-case,script,xmlhttprequest,redirect=noopjs,to=com|net
 
 ! ドメインルール（広告配信・トラッキング・ポップアンダー・悪性ドメインなど）
 ! マルウェア配布やフィッシングなどの悪性挙動を確認したドメイン（現在は該当なし）
@@ -39,14 +27,6 @@
 ! go.myavlive.com
 ! missav.aiで広告計測に使われるクエリ付きの画像リクエストをブロック
 ||go.myavlive.com/abc.gif?$image,domain=missav.ai
-
-! llvpn.com
-! 広告配信ドメインへの通信をブロック
-||llvpn.com^
-
-! mayzaent.com
-! ポップアンダーの転送先ドメインへの通信をブロック
-||mayzaent.com^
 
 ! sootoarathus.net
 ! 広告配信・トラッキング関連の通信をブロック
@@ -112,14 +92,6 @@ blog.hatena.ne.jp##.js-admin-subscribe-recommended-wrapper
 blog.hatena.ne.jp##.recommendList-wrapper
 ! サイドバーのスタッフおすすめ枠を非表示
 blog.hatena.ne.jp##aside.antenna-staffPicks
-
-! bysesayeveum.com
-! 埋め込み動画のプレーヤー本体（#root）を除き、クリックを受け取るオーバーレイを非表示
-bysesayeveum.com##body.video-embed-mode > div[class][style]:not(#root)
-! 広告用のイベント登録とタイマーを抑制し、window.openによる新規ウィンドウをブロック
-bysesayeveum.com#%#//scriptlet('abort-current-inline-script', 'EventTarget.prototype.addEventListener', 'delete window')
-bysesayeveum.com#%#//scriptlet('prevent-setTimeout', 'readyWait')
-bysesayeveum.com#%#//scriptlet('prevent-window-open')
 
 ! chartbeat.com
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
