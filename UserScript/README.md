@@ -15,7 +15,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 | UserScript | 対象 | 主な内容 |
 | --- | --- | --- |
 | [`SetTopAndBottomButtons.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/SetTopAndBottomButtons.user.js) | Webページ | 最上部・最下部へ移動するボタンを追加 |
-| [`amazon-sakura-checker-enhancer.v7.7.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.v7.7.js) | Amazon.co.jp | 商品ページにサクラチェッカーの分析結果を表示（v7.7のバックアップ） |
+| [`amazon-sakura-checker-enhancer.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.user.js) | Amazon.co.jp | 商品ページにサクラチェッカーの分析結果を表示（Red-Frame-X 独自保守版） |
 | [`gigazine-fill-article-grid.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/gigazine-fill-article-grid.user.js) | GIGAZINE | [AdGuard Custom Rules - Red Frame X](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/AdGuard%20Custom%20Rules/AdGuard%20Custom%20Rules%20-%20Red%20Frame%20X.txt) で記事を非表示にした後、一覧の最終行の空きを次ページの記事で埋める |
 | [`x-auto-select-community-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-community-latest-sort.user.js) | 𝕏 | コミュニティの投稿一覧で、並べ替えメニューの「新しい順」（旧表記「直近」）を初回のみ自動選択 |
 | [`x-auto-select-engagement-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-engagement-latest-sort.user.js) | 𝕏 | 引用・リポスト・いいねの各タブで、「エンゲージメントを並べ替え」の「最新」を初回のみ自動選択 |
@@ -70,11 +70,13 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 
 ### サクラチェッカーをAmazon内に直接表示 🔍️ の利用メモ
 
-- **Upstream**：koyasi777氏の [Greasy Fork 配布版](https://greasyfork.org/ja/scripts/533121) v7.7のバックアップです。Repositoryの自動更新で `@version` が変わらないよう、保存名は `.v7.7.js` で終わります。元のMetadataと処理を保持し、末尾にライセンスコメントを追加しています。
+- **原作品**：koyasi777氏の [Greasy Fork 配布版](https://greasyfork.org/ja/scripts/533121) v7.7の [バックアップ](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.v7.7.js) です。Repositoryの自動更新で `@version` が変わらないよう、保存名は `.v7.7.js` で終わります。元のMetadataと処理を保持し、末尾にライセンスコメントを追加しています。
 - **ライセンス**： [MIT License](./amazon-sakura-checker-enhancer.LICENSE) が適用されます。本RepositoryのCC0-1.0とは区別し、コピー時も著作権表示と許諾文を残します。
 - **機能**：商品ページに全体のサクラ度、カテゴリ別のスコアと判定、詳細ページへのリンクを表示します。分析日を取得できた場合は日付も表示します。
 - **外部通信**：`@match` は `https://www.amazon.co.jp/*` です。商品識別子（ASIN）と表示先が見つかると、`GM_xmlhttpRequest` でASINを含むURLにアクセスするため、閲覧した商品の情報が `sakura-checker.jp` に伝わります。
-- **更新先**：`@updateURL` と `@downloadURL` はGreasy Forkを参照します。UserScriptマネージャーで自動更新を有効にすると、手元のVersionがバックアップと異なる場合があります。
+- **保守と更新**：Red-Frame-X が v7.7 を基に独自に保守します。保守版の `@updateURL` と `@downloadURL` は本Repositoryの `main` Branchを参照します。
+- **Violentmonkeyでの移行**： [保守版をインストール](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.user.js) するか、`amazon-sakura-checker-enhancer.user.js` の「Raw」を開きます。旧版と同じ `@name` と `@namespace` を使うため、更新確認画面で対象を確認してください。
+- **旧版の更新先**：バックアップの `@updateURL` と `@downloadURL` はGreasy Forkを参照します。自動更新で手元のVersionがバックアップと異なる場合があります。旧版から保守版には自動で切り替わりません。
 
 ### Gigazine Fill Article Grid の利用メモ
 
