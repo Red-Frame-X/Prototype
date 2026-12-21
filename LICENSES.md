@@ -35,10 +35,10 @@ AdGuard Custom RulesとそのArchive、NG Word Regex for ChMate、CC0-1.0と表�
 
 次のUserScriptは、MIT Licenseで公開されている第三者の作品を基にした派生版です。CC0の対象ではなく、MIT Licenseに従います。
 
-- [`UserScript/SetTopAndBottomButtons.user.js`](UserScript/SetTopAndBottomButtons.user.js) ／ [Raw](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/SetTopAndBottomButtons.user.js)
+- [`UserScript/SetTopAndBottomButtons.user.js`](UserScript/SetTopAndBottomButtons.user.js) / [Raw](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/SetTopAndBottomButtons.user.js)
 - **原作品**： [SetTopAndBottomButtons](https://github.com/PermanentWave/SetTopAndBottomButtons) v2.1.0
 - **著作権表示**：Copyright (c) 2020 PermanentWave
-- **ライセンス原文**： [MIT License](UserScript/SetTopAndBottomButtons.LICENSE) ／ [Upstream LICENSE](https://github.com/PermanentWave/SetTopAndBottomButtons/blob/master/LICENSE)
+- **ライセンス原文**： [MIT License](UserScript/SetTopAndBottomButtons.LICENSE) / [Upstream LICENSE](https://github.com/PermanentWave/SetTopAndBottomButtons/blob/master/LICENSE)
 - **ライセンス条件**：複製物またはソフトウェアの実質的な部分に、原作品の著作権表示と許諾表示を含める必要があります。
 
 著作権表示とライセンス原文はUserScript内にも保持しています。変更内容は、 [UserScriptのREADME](UserScript/README.md) を参照してください。
