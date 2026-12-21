@@ -25,7 +25,7 @@ Googlebookの仕様、対応アプリ、ハードウェア、Chrome、Linux、�
 | **OS基盤** | Android technology stackを基盤に、ChromeOSのdesktop foundationsを組み合わせる |
 | **Chrome** | 拡張機能に対応したデスクトップ相当のChromeブラウザー |
 | **Androidアプリ** | Google PlayおよびAndroidアプリ・ゲームに対応 |
-| **Linux** | pKVMで隔離されたフルLinuxターミナル環境を搭載 |
+| **Linux** | pKVMで隔離されたDebian VMを使うTerminalと、独立したウィンドウでLinuxアプリを動かすApps Lab（早期プレビュー）を提供 |
 | **AI** | Gemini Intelligenceを中核に、Magic Pointer、Rambler、Create My Widgetなどを提供 |
 | **初期メーカー** | Acer / ASUS / Dell / HP / Lenovo |
 | **初期仕様** | Intel Core Ultra Series 3またはSnapdragon X Elite、16GB以上RAM、45 TOPS超NPU |
@@ -215,27 +215,39 @@ USB対応モデルではDeveloper optionsのUSB debuggingを有効化して対�
 
 ### Linux環境
 
-2026年9月21日の正式発表で、Linux環境の存在と仮想化方式の主要部分が確認されました。
+Googlebookには、開発向けの **Linux Terminal** と、デスクトップ用Linuxアプリを通常のウィンドウで使える **Apps Lab** があります。Apps Labは別の早期プレビュー機能で、Terminalを置き換えるものではありません。
+
+#### Linux Terminal
 
 | 項目 | 確認済みの内容 |
 | :--- | :--- |
-| ターミナル | フルLinuxターミナル環境を搭載 |
+| ターミナル | Debianが動作するLinux仮想マシン（VM）を搭載 |
 | 開発ツール | Claude Code、Antigravity CLI、Git、一般的なLinux開発ツールを利用可能 |
 | 隔離方式 | **pKVM** によりGooglebook OS本体から隔離 |
 | pKVMの説明 | Googleは **Level 5 security-certified pKVM hypervisor** と説明 |
+| パッケージ管理 | `apt` でGitやPythonなどを導入可能 |
+| GUIアプリ | Terminal内の別のグラフィック画面に表示 |
 
-一方、次の詳細は未確認です。
+[Googlebookヘルプ：Terminalの使い方](https://support.google.com/googlebook/answer/18119222?hl=en-GB) ではDebian VM、`apt`、GUIアプリの起動手順を確認できます。VMのUSB passthroughやランチャーと統合されたGUIアプリはGoogleが開発計画に挙げており、現行機能とは区別します。次の詳細は未確認です。
 
 | 未確認項目 | 状態 |
 | :--- | :--- |
-| Debianなど具体的なディストリビューション | 未確認 |
-| `apt` の正式サポート範囲 | 未確認 |
+| TerminalのDebianのバージョンと全パッケージの動作 | 未確認 |
 | USB passthrough | 未確認 |
 | Linux GUIアプリの完全な対応範囲 | 未確認 |
 | GPUアクセラレーション方式 | 未確認 |
 | VirtIO、Waylandなどの詳細構成 | 未確認 |
 
-従来のChromeOS Crostiniはcrosvm、Termina VM、LXCコンテナなどを利用しますが、Googlebookは公開情報上pKVMを中心とする隔離Linux環境です。したがって、少なくとも仮想化基盤は従来Crostiniと同一とは扱いません。
+従来のChromeOS Crostiniはcrosvm、Termina VM、LXCコンテナなどを利用しますが、GooglebookのTerminalはpKVMにより隔離されたVMを使うため、仮想化基盤を同一とは扱いません。
+
+#### Apps Lab（早期プレビュー）
+
+- **実行環境**：Debian 13をセットアップして、WaylandやX11のLinuxアプリを個別のウィンドウで開きます。
+- **CPU互換性**：CPUの命令セットを変換しないため、Intel機は `x86_64`、SnapdragonなどのArm機は `ARM64` 向けのアプリが対象です。
+- **利用条件**：設定から有効にする試験機能で、管理対象アカウントや保護者の監督対象アカウントがある端末では利用できません。また、Apps LabではDockerやKVMは使えません。
+- **無効化時の注意**：Apps Labをオフにすると、導入したLinuxアプリとローカルファイルが削除されるため、必要なデータを先にバックアップします。
+
+[Googlebookチーム：Apps Labの発表](https://www.reddit.com/r/Googlebook/comments/1ynacag/introducing_apps_lab_run_linux_apps_alongside/) 。個別アプリの動作や既存Chromebookでの利用可否は、この発表からは判断できません。
 
 ### Chrome・Web・拡張機能
 
@@ -244,10 +256,10 @@ GoogleはGooglebookのChromeを **拡張機能に対応したデスクトップ�
 | 区分 | 項目 | 状態 |
 | :--- | :--- | :--- |
 | 確認済み | デスクトップクラスのChrome | 確認済み |
-| 確認済み | Chrome拡張機能対応 | 確認済み |
+| 確認済み | WebExtensions対応 | 公式資料に記載あり。ChromeOS専用APIは未対応 |
 | 未確認 | Chrome Web Store上の全拡張機能との完全互換性 | 未確認 |
 | 未確認 | Manifest V3 / Declarative Net RequestのGooglebook固有制約 | 未確認 |
-| 未確認 | Native Messagingの対応範囲 | 未確認 |
+| 未対応 | Native Messaging | 拡張機能はインストールできても、ローカルのアプリとの接続は失敗します。 [Chrome拡張機能の公式資料](https://developer.chrome.com/docs/extensions/how-to/googlebook#native-messaging) |
 | 未確認 | Enterprise Policyの全対応範囲 | 未確認 |
 | 未確認 | Lacrosとの関係 | 未確認 |
 
@@ -418,7 +430,7 @@ USB-Cという形状やSnapdragon X EliteというSoC名だけでUSB4 / Thunderb
 
 **Androidアプリ互換性だけを理由にIntel搭載Googlebookを一律に除外することは推奨しません。** 必須アプリのABI・配信・主要機能を確認して選択します。ARM64専用コードへの依存が強く変換実行の不確実性を減らしたい場合はSnapdragonを優先できますが、全互換性は保証されません。USB-A・HDMIの直接接続とTB4を重視する場合はASUS・Lenovo等のIntel機に利点があります。AcerもIntel機ですがUSB-A・HDMIを掲載しておらず、I/OはCPUで一括評価しません。
 
-Webアプリ中心ならAndroid ABIだけでIntelを除外する理由は乏しく、Chrome拡張機能もCPU名だけで優劣を断定できません。Native Messaging等は個別確認が必要です。Linux開発では使用するバイナリ・SDKのアーキテクチャが重要ですが、ゲストの構成・変換対応は未確認です。CPU / GPU性能はコア数・クロック・NPU TOPSだけで順位付けせず、同じOS・アプリ・条件での測定を待ちます。公称値ではSnapdragon機の電池時間が長いものの、実使用の優劣は未確認です。
+Webアプリ中心ならAndroid ABIだけでIntelを除外する理由は乏しく、Chrome拡張機能もCPU名だけで優劣を断定できません。Native Messagingは現時点でCPUにかかわらず未対応です。Apps Labでは端末と同じアーキテクチャ向けのLinuxアプリが必要で、Terminal上の個別バイナリやSDKの動作は別途確認します。CPU / GPU性能はコア数・クロック・NPU TOPSだけで順位付けせず、同じOS・アプリ・条件での測定を待ちます。公称値ではSnapdragon機の電池時間が長いものの、実使用の優劣は未確認です。
 
 | 購入前に確認する対象 | 主な確認項目 | Snapdragon / Intelの確認結果 |
 | :--- | :--- | :--- |
@@ -434,7 +446,7 @@ Webアプリ中心ならAndroid ABIだけでIntelを除外する理由は乏し�
 | :--- | :--- |
 | **OS基盤** | Googlebook OSが使用するAndroidの具体的なバージョン番号、Androidアプリ実行層の詳細な内部構造 |
 | **Androidアプリ** | ADBによる導入・接続方法とDeveloper optionsの使用は確認済み。一般利用者向けAPK導入、Advanced flow、developer verificationとADBの関係、Developer Mode、Play Integrity、Intelの変換実装名・制限・性能測定、CPU別の個別互換性は未確認 |
-| **Linux** | ディストリビューション、`apt`、USB passthrough、GPUアクセラレーションなどの詳細 |
+| **Linux** | TerminalのDebianのバージョン、USB passthrough、GPUアクセラレーションの詳細、TerminalとApps Labでの個別アプリの動作 |
 | **Chrome** | Chrome Web Store上の全拡張機能との互換性、Manifest V3 / Declarative Net RequestのGooglebook固有仕様、Lacrosとの関係、Enterprise Policyの完全な対応範囲 |
 | **移行** | Googlebook OSへ移行できる具体的なChromebookモデル一覧、移行手順・時期、移行後の新ライセンス体系の詳細、ChromeOS製品全体の終了時期 |
 | **Gemini** | 機能ごとの端末内処理、クラウド処理、データ保持条件 |
@@ -445,8 +457,8 @@ Webアプリ中心ならAndroid ABIだけでIntelを除外する理由は乏し�
 | 観点 | 期待できる点 | リスク・未解決点 |
 | :--- | :--- | :--- |
 | アプリ | Google PlayとネイティブAndroidアプリ対応が公式確認された | 大画面、キーボード、マウスへの最適化や個別アプリの互換性は確認が必要 |
-| Chrome | desktop-class Chromeと拡張機能対応が公式確認された | Manifest V3/DNR、Native Messaging、Enterprise PolicyなどのGooglebook固有差異は未確認 |
-| Linux | pKVMで隔離されたフルLinuxターミナル環境が公式確認された | ディストリビューション、apt、USB、GPU、GUIアプリの詳細は未確認 |
+| Chrome | デスクトップ相当のChromeがWebExtensionsに対応 | Native MessagingとChromeOS専用APIは未対応。Manifest V3 / DNRやEnterprise Policyの個別制約、AdGuardとDevToolsを併用した実動作は未確認 |
+| Linux | TerminalはDebian VMと`apt`に対応し、Apps Labでは個別のウィンドウでLinuxアプリを開ける | Apps Labは早期プレビューで、端末と同じCPUアーキテクチャが必要。個別アプリの互換性やTerminalのUSB・GPU機能の詳細は未確認 |
 | AI | OS全体で文脈に応じた支援を利用でき、45 TOPS超NPU搭載モデルが用意される | 処理場所、送信データ、保持期間を機能ごとに確認する必要がある |
 | 端末連携 | Continue On、Cast My Apps、Quick Accessが公式確認された | 対応端末、権限、企業管理の詳細は未発表部分がある |
 | 移行 | 2034年を超えて10年サポートが続く対象機種への移行支援と、多くの新しい商用Chromebookのアップグレード方針が公式確認された | 個別の対象モデル、移行手順・時期、移行後ライセンスの詳細は未発表 |
@@ -466,8 +478,8 @@ AdGuardのフィルタ構文については、製品予測から切り離し、[
 
 - 日本発売日、日本価格、日本語キーボード、日本向け型番、技適。
 - 一般利用者向けAPK導入、Advanced flow、developer verificationとADBの関係、Developer Mode、Play Integrity。ADB接続方法とDeveloper optionsの使用は確認済み。
-- Linux環境のディストリビューション、apt、USB、GPU、GUIアプリ。
-- Chrome Web Store、Manifest V3、DNR、Native Messaging、Enterprise Policy、Lacros。Chrome複数プロファイルの正式ヘルプ・将来対応とOSユーザー間のデータ分離仕様。
+- TerminalのDebianのバージョン、USB passthrough、GPUアクセラレーション、TerminalとApps Labでの個別Linuxアプリの動作。
+- Chrome Web Store、Manifest V3、DNR、Enterprise Policy、Lacros。現在未対応のNative Messagingの提供時期、Chrome複数プロファイルの正式ヘルプ・将来対応とOSユーザー間のデータ分離仕様。
 - AndroidアプリのCPU別配信・主要機能、Intelの変換実装と性能、Linuxツールのアーキテクチャ、周辺機器・ドック・外部画面の個別互換性。
 - VPN、DNS、証明書、拡張機能に関する制約。
 - Gemini機能ごとのオンデバイス処理、クラウド処理、プライバシー説明、管理者向け設定。
