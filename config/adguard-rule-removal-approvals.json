@@ -1,4 +1,25 @@
 {
   "version": 1,
-  "approvals": []
+  "approvals": [
+    {
+      "rules_sha256": "d6099e8b774736fcff09516918cce0b66377e44c95e9bcc19740caefa1579b21",
+      "rules": [
+        "||go.*.com/smartpop/",
+        ".com/smartpop/$third-party",
+        "/player/jw8/vast.js|$script,~third-party",
+        "/player/jw8/vast.js?",
+        "/^https?:\\/\\/[-a-z]{6,}\\.(?:com?|info|pro|xyz)\\/[a-d][-.\\/A-Z_a-z][DHWXm][-.\\/A-Z_a-z][59FVZ][-.\\/A-Z_a-z][6swyz][-.\\/A-Z_a-z][-\\/0-9A-Z_a-z][-.\\/A-Z_a-z][-\\/0-9A-Z_a-z]+(?:$|\\?)/$third-party,match-case,script,xmlhttprequest,to=co|com|info|pro|xyz",
+        "/^https?:\\/\\/[-a-z]{6,}\\.(?:com?|info|pro|xyz)\\/[a-d][-.\\/A-Z_a-z][DHWXm][-.\\/A-Z_a-z][59FVZ][-.\\/A-Z_a-z][6swyz][-.\\/A-Z_a-z][-\\/0-9A-Z_a-z][-.\\/A-Z_a-z][-\\/0-9A-Z_a-z]{22,162}(?:$|\\?)/$third-party,match-case,script,xmlhttprequest,to=co|com|info|pro|xyz",
+        "/^https?:\\/\\/[a-z0-9]{5,15}\\.(?:com|net)\\/tag\\.min\\.js$/$third-party,match-case,script,xmlhttprequest,redirect=noopjs,to=com|net",
+        "||llvpn.com^",
+        "||mayzaent.com^",
+        "bysesayeveum.com##body.video-embed-mode > div[class][style]:not(#root)",
+        "bysesayeveum.com#%#//scriptlet('abort-current-inline-script', 'EventTarget.prototype.addEventListener', 'delete window')",
+        "bysesayeveum.com#%#//scriptlet('prevent-setTimeout', 'readyWait')",
+        "bysesayeveum.com#%#//scriptlet('prevent-window-open')"
+      ],
+      "reason": "指定の13件を説明コメントとともにArchiveへ移動し、無効な参照資料として保存するため。",
+      "reference": "ユーザー依頼「上記のルールをセクションごとArchiveへ移動」（Smartpop、JW Player、広告配信URL、tag.min.js、llvpn.com、mayzaent.com、bysesayeveum.com）"
+    }
+  ]
 }
