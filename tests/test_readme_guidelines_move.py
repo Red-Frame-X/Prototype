@@ -42,6 +42,9 @@ class VerifiedMoveTest(unittest.TestCase):
         }
 
         def show(*args):
+            if args[:2] == ("--literal-pathspecs", "ls-tree"):
+                _, _, _, ref, _, path = args
+                return f"100644 blob {'0' * 40}\t{path}\0" if f"{ref}:{path}" in contents else ""
             return contents[args[1]]
 
         with patch.object(guard, "run_git", side_effect=show), patch.object(
