@@ -30,6 +30,7 @@ A	git init
 A	git log
 A	git ls-files
 A	git ls-remote
+A	git ls-tree
 A	git merge
 A	git merge-base
 A	git merge-tree
