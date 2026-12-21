@@ -80,13 +80,13 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 
 ### サクラチェッカーをAmazon内に直接表示 🔍️ の利用メモ
 
-- **原作品**：koyasi777氏の [Greasy Fork 配布版](https://greasyfork.org/ja/scripts/533121) v7.7の [バックアップ](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.v7.7.js) です。Repositoryの自動更新で `@version` が変わらないよう、保存名は `.v7.7.js` で終わります。元のMetadataと処理を保持し、末尾にライセンスコメントを追加しています。
+- **原作品**：koyasi777氏の [Greasy Fork 配布版](https://greasyfork.org/ja/scripts/533121) v7.7 を基にしています。本Repositoryでは Red-Frame-X の独自保守版のみを配布します。
 - **ライセンス**： [MIT License](./amazon-sakura-checker-enhancer.LICENSE) が適用されます。本RepositoryのCC0-1.0とは区別し、コピー時も著作権表示と許諾文を残します。
 - **機能**：商品ページに全体のサクラ度、カテゴリ別のスコアと判定、詳細ページへのリンクを表示します。分析日を取得できた場合は日付も表示します。
 - **外部通信**：`@match` は `https://www.amazon.co.jp/*` です。商品識別子（ASIN）と表示先が見つかると、`GM_xmlhttpRequest` でASINを含むURLにアクセスするため、閲覧した商品の情報が `sakura-checker.jp` に伝わります。
-- **保守と更新**：Red-Frame-X が v7.7 を基に独自に保守します。保守版の `@updateURL` と `@downloadURL` は本Repositoryの `main` Branchを参照します。
+- **保守と更新**：独自保守版の `@updateURL` と `@downloadURL` は本Repositoryの `main` Branchを参照します。
 - **Violentmonkeyでの移行**： [保守版をインストール](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.user.js) するか、`amazon-sakura-checker-enhancer.user.js` の「Raw」を開きます。旧版と同じ `@name` と `@namespace` を使うため、更新確認画面で対象を確認してください。
-- **旧版の更新先**：バックアップの `@updateURL` と `@downloadURL` はGreasy Forkを参照します。自動更新で手元のVersionがバックアップと異なる場合があります。旧版から保守版には自動で切り替わりません。
+- **旧版の更新先**：Greasy Fork 配布版（v7.7）の `@updateURL` と `@downloadURL` はGreasy Forkを参照します。自動更新で手元のVersionが v7.7 と異なる場合があります。旧版から保守版には自動で切り替わりません。
 
 ### Gigazine Fill Article Grid の利用メモ
 
