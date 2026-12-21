@@ -2,7 +2,7 @@
 
 ## 概要
 
-𝕏・YouTube・GIGAZINEの表示や操作を調整する個人用UserScriptと、検証・再設定のためのメモです。
+Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人用UserScriptと、検証・再設定のためのメモです。
 
 > [!IMPORTANT]
 > - **目的**：このディレクトリは個人の学習・検証のためのものであり、一般向けのUserScriptの配布や導入方法の案内を目的としていません。
@@ -15,6 +15,7 @@
 | UserScript | 対象 | 主な内容 |
 | --- | --- | --- |
 | [`SetTopAndBottomButtons.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/SetTopAndBottomButtons.user.js) | Webページ | 最上部・最下部へ移動するボタンを追加 |
+| [`amazon-sakura-checker-enhancer.v7.7.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.v7.7.js) | Amazon.co.jp | 商品ページにサクラチェッカーの分析結果を表示（v7.7のバックアップ） |
 | [`gigazine-fill-article-grid.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/gigazine-fill-article-grid.user.js) | GIGAZINE | [AdGuard Custom Rules - Red Frame X](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/AdGuard%20Custom%20Rules/AdGuard%20Custom%20Rules%20-%20Red%20Frame%20X.txt) で記事を非表示にした後、一覧の最終行の空きを次ページの記事で埋める |
 | [`x-auto-select-community-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-community-latest-sort.user.js) | 𝕏 | コミュニティの投稿一覧で、並べ替えメニューの「新しい順」（旧表記「直近」）を初回のみ自動選択 |
 | [`x-auto-select-engagement-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-engagement-latest-sort.user.js) | 𝕏 | 引用・リポスト・いいねの各タブで、「エンゲージメントを並べ替え」の「最新」を初回のみ自動選択 |
@@ -66,6 +67,14 @@
 - **使用環境**：AdGuard for Android（要HTTPSフィルタリング）で使用します。
 - **設定**：`LAYER_INDEX`（1001）、`Y_POSITION_OFFSET`（0）、`IDLE_TIMEOUT`（2000ミリ秒）、`AUTO_HIDE_MODE`（true）、`LEFTY_MODE`（false）をScript内で変更できます。
 - **更新先**：本Repositoryの `main` Branchです。Upstream版との重複登録は避けます。
+
+### サクラチェッカーをAmazon内に直接表示 🔍️ の利用メモ
+
+- **Upstream**：koyasi777氏の [Greasy Fork 配布版](https://greasyfork.org/ja/scripts/533121) v7.7のバックアップです。Repositoryの自動更新で `@version` が変わらないよう、保存名は `.v7.7.js` で終わります。元のMetadataと処理を保持し、末尾にライセンスコメントを追加しています。
+- **ライセンス**： [MIT License](./amazon-sakura-checker-enhancer.LICENSE) が適用されます。本RepositoryのCC0-1.0とは区別し、コピー時も著作権表示と許諾文を残します。
+- **機能**：商品ページに全体のサクラ度、カテゴリ別のスコアと判定、詳細ページへのリンクを表示します。分析日を取得できた場合は日付も表示します。
+- **外部通信**：`@match` は `https://www.amazon.co.jp/*` です。商品識別子（ASIN）と表示先が見つかると、`GM_xmlhttpRequest` でASINを含むURLにアクセスするため、閲覧した商品の情報が `sakura-checker.jp` に伝わります。
+- **更新先**：`@updateURL` と `@downloadURL` はGreasy Forkを参照します。UserScriptマネージャーで自動更新を有効にすると、手元のVersionがバックアップと異なる場合があります。
 
 ### Gigazine Fill Article Grid の利用メモ
 
