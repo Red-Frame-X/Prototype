@@ -2,7 +2,7 @@
 // @name         サクラチェッカーをAmazon内に直接表示 🔍️
 // @name:ja      サクラチェッカーをAmazon内に直接表示 🔍️
 // @namespace    https://github.com/koyasi777/amazon-sakura-checker-enhancer
-// @version      202612211811
+// @version      202612211820
 // @description  Amazon.co.jpの商品ページにサクラチェッカーのスコアと判定を高速表示！
 // @author       koyasi777
 // @contributor  Red-Frame-X (maintenance)
