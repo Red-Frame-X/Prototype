@@ -43,6 +43,13 @@ AdGuard Custom RulesとそのArchive、NG Word Regex for ChMate、CC0-1.0と表�
 
 著作権表示とライセンス原文はUserScript内にも保持しています。変更内容は、 [UserScriptのREADME](UserScript/README.md) を参照してください。
 
+## Amazonレビュー信頼度判定 & 無限スクロール（MIT License）
+
+- **原作品**：koyasi777氏の [Amazonレビュー信頼度判定 & 無限スクロール (サクラ識別/品質チェック)](https://greasyfork.org/ja/scripts/561755) v1.7.2
+- **独自保守版**：Red-Frame-X が [`UserScript/amazon-review-trust-badge.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-review-trust-badge.user.js) を保守します。導入時に処理本体と権限を維持し、Version、保守者情報、案内先、問い合わせ先、更新先を変更しました。
+- **著作権表示**：`Copyright (c) 2026 koyasi777`
+- **ライセンス**： [Upstream LICENSE](https://github.com/koyasi777/amazon-review-trust-badge/blob/main/LICENSE) の原文を [MIT License全文](UserScript/amazon-review-trust-badge.LICENSE) とUserScript末尾に収録しています。CC0の対象外です。複製物またはソフトウェアの実質的な部分には、著作権表示と許諾表示を含めてください。
+
 ## サクラチェッカーの独自保守版とバックアップ（MIT License）
 
 - **独自保守版**：Red-Frame-X が [`UserScript/amazon-sakura-checker-enhancer.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.user.js) を保守します。v7.7の処理を引き継ぎ、ファイル名、Version、表示名の日本語指定、保守者情報、案内先、問い合わせ先、更新先を変更しています。

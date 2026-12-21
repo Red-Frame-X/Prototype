@@ -15,6 +15,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 | UserScript | 対象 | 主な内容 |
 | --- | --- | --- |
 | [`SetTopAndBottomButtons.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/SetTopAndBottomButtons.user.js) | Webページ | 最上部・最下部へ移動するボタンを追加 |
+| [`amazon-review-trust-badge.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-review-trust-badge.user.js) | Amazon.co.jp | レビュアーの信頼度判定・絞り込みとレビュー一覧の無限スクロール（Red-Frame-X 独自保守版） |
 | [`amazon-sakura-checker-enhancer.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.user.js) | Amazon.co.jp | 商品ページにサクラチェッカーの分析結果を表示（Red-Frame-X 独自保守版） |
 | [`gigazine-fill-article-grid.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/gigazine-fill-article-grid.user.js) | GIGAZINE | [AdGuard Custom Rules - Red Frame X](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/AdGuard%20Custom%20Rules/AdGuard%20Custom%20Rules%20-%20Red%20Frame%20X.txt) で記事を非表示にした後、一覧の最終行の空きを次ページの記事で埋める |
 | [`x-auto-select-community-latest-sort.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-auto-select-community-latest-sort.user.js) | 𝕏 | コミュニティの投稿一覧で、並べ替えメニューの「新しい順」（旧表記「直近」）を初回のみ自動選択 |
@@ -67,6 +68,15 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 - **使用環境**：AdGuard for Android（要HTTPSフィルタリング）で使用します。
 - **設定**：`LAYER_INDEX`（1001）、`Y_POSITION_OFFSET`（0）、`IDLE_TIMEOUT`（2000ミリ秒）、`AUTO_HIDE_MODE`（true）、`LEFTY_MODE`（false）をScript内で変更できます。
 - **更新先**：本Repositoryの `main` Branchです。Upstream版との重複登録は避けます。
+
+### Amazonレビュー信頼度判定 & 無限スクロール (サクラ識別/品質チェック) の利用メモ
+
+- **原作品と保守**：koyasi777氏の [Greasy Fork 配布版](https://greasyfork.org/ja/scripts/561755) v1.7.2 を基に、Red-Frame-X が独自に保守します。
+- **導入と更新**： [保守版をインストール](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-review-trust-badge.user.js) するか、`amazon-review-trust-badge.user.js` の「Raw」を開きます。`@updateURL` と `@downloadURL` は本Repositoryの `main` Branchを参照します。
+- **移行**：上流版からは自動で切り替わりません。`@name` と `@namespace` が共通のため、Violentmonkeyの確認画面で更新対象を確認してください。
+- **機能**：レビュアーの投稿履歴から信頼度をS〜Dで推定し、評価に応じてレビューを絞り込みます。判定は目安です。レビュー一覧の無限スクロールは初期設定で有効です。
+- **通信と保存**：`GM.xmlHttpRequest` でAmazon.co.jpからレビュアーのプロフィールやレビュー履歴を取得します。判定用のキャッシュと設定はUserScriptマネージャーに保存します。
+- **ライセンス**： [MIT License](./amazon-review-trust-badge.LICENSE) が適用されます。本RepositoryのCC0-1.0の対象外です。
 
 ### サクラチェッカーをAmazon内に直接表示 🔍️ の利用メモ
 
