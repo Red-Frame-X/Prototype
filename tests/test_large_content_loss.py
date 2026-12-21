@@ -192,9 +192,11 @@ class LargeContentLossGuardTests(unittest.TestCase):
         result = self.run_guard(1200, None)
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("保護対象ファイルの削除は明示的に承認されていません", result.stderr)
+        self.assertNotIn("fatal:", result.stderr)
 
     def test_allows_explicitly_authorized_file_deletion(self):
         result = self.run_guard(1200, None, allow_deletion=True)
+        self.assertNotIn("fatal:", result.stderr)
         self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_rejects_extreme_content_loss_even_when_authorized(self):

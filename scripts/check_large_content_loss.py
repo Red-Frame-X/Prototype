@@ -56,11 +56,15 @@ def parse_numstat(text: str):
         yield int(added), int(deleted), path, before_path
 
 
+def path_exists(ref: str, path: str) -> bool:
+    # 追加・削除されたファイルは片方のツリーに存在しない。Git の読み取り失敗とは区別する。
+    return bool(run_git("--literal-pathspecs", "ls-tree", "-z", ref, "--", path))
+
+
 def line_count(ref: str, path: str) -> int | None:
-    try:
-        content = run_git("show", f"{ref}:{path}")
-    except subprocess.CalledProcessError:
+    if not path_exists(ref, path):
         return None
+    content = run_git("show", f"{ref}:{path}")
     return len(content.splitlines())
 
 
@@ -87,6 +91,9 @@ def verified_readme_guidelines_move(base_ref: str) -> bool:
     """READMEの指定末尾が欠落なく独立文書へ移行した場合のみ承認する。"""
     source = "README.md"
     destination = ".github/REPOSITORY_GUIDELINES.md"
+    if not (path_exists(base_ref, source) and path_exists("HEAD", source)
+            and path_exists("HEAD", destination)):
+        return False
     try:
         old = run_git("show", f"{base_ref}:{source}")
         new = run_git("show", f"HEAD:{source}")
