@@ -170,6 +170,11 @@ jobs:
           if [[ "$(git rev-parse "$comparison_ref:UserScript/README.md" 2>/dev/null || true)" == "abb15d18437622822ed6a894b391d426f385207a" && "$(git rev-parse "HEAD:UserScript/README.md" 2>/dev/null || true)" == "4224cc0f1ed2abbc6527246af78090e88a7c1cea" ]]; then
             guard_args+=(--allow-deletion-in "UserScript/README.md")
           fi
+          # PR #795 で承認されたサクラチェッカー v7.7 のバックアップ削除に限る。
+          sakura_backup='UserScript/amazon-sakura-checker-enhancer.v7.7.js'
+          if [[ "$(git ls-tree --format='%(objectname)' "$comparison_ref" -- "$sakura_backup")" == "194584f7a05bd8151d27d0959843ea89fb3dcfc0" ]] && ! git cat-file -e "HEAD:$sakura_backup" 2>/dev/null; then
+            guard_args+=(--allow-deletion-in "$sakura_backup")
+          fi
           python scripts/check_large_content_loss.py "${guard_args[@]}"
 
       # Version Metadataはmainへのpush後にVersion日時の更新（日本標準時）が同期する。

@@ -50,15 +50,14 @@ AdGuard Custom RulesとそのArchive、NG Word Regex for ChMate、CC0-1.0と表�
 - **著作権表示**：`Copyright (c) 2026 koyasi777`
 - **ライセンス**： [Upstream LICENSE](https://github.com/koyasi777/amazon-review-trust-badge/blob/main/LICENSE) の原文を [MIT License全文](UserScript/amazon-review-trust-badge.LICENSE) とUserScript末尾に収録しています。CC0の対象外です。複製物またはソフトウェアの実質的な部分には、著作権表示と許諾表示を含めてください。
 
-## サクラチェッカーの独自保守版とバックアップ（MIT License）
+## サクラチェッカーの独自保守版（MIT License）
 
 - **独自保守版**：Red-Frame-X が [`UserScript/amazon-sakura-checker-enhancer.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.user.js) を保守します。v7.7の処理を引き継ぎ、ファイル名、Version、表示名の日本語指定、保守者情報、案内先、問い合わせ先、更新先を変更しています。
-- **元の配布版のバックアップ**： [`UserScript/amazon-sakura-checker-enhancer.v7.7.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.v7.7.js)
 - **原作品**：koyasi777氏の [サクラチェッカーをAmazon内に直接表示 🔍️](https://greasyfork.org/ja/scripts/533121) v7.7
 - **著作権表示**：`Copyright (c) 2025 koyasi777` は、Greasy Forkの公開年と作者名を基に本Repositoryで補記したものです。
-- **ライセンス**：配布版の `@license MIT` に従い、 [MIT License全文](UserScript/amazon-sakura-checker-enhancer.LICENSE) を別ファイルとUserScript末尾に収録しています。バックアップは元のMetadataと処理を保持しています。
+- **ライセンス**：配布版の `@license MIT` に従い、 [MIT License全文](UserScript/amazon-sakura-checker-enhancer.LICENSE) を別ファイルとUserScript末尾に収録しています。
 
-独自保守版とバックアップはいずれもCC0の対象外です。複製物またはソフトウェアの実質的な部分には、著作権表示と許諾表示を含めてください。
+独自保守版はCC0の対象外です。複製物またはソフトウェアの実質的な部分には、著作権表示と許諾表示を含めてください。
 
 ## AdGuardの変更履歴とリリースノート
 
