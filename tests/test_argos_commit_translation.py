@@ -53,6 +53,14 @@ class ArgosTranslationTests(unittest.TestCase):
             argos.translate_text('測定結果。 Reduce latency 10 ms。', engine)
         engine.assert_called_once()
 
+    def test_pr796_git_commands(self):
+        engine = Mock(side_effect=AssertionError("Git コマンドを翻訳しようとしました。"))
+        for line in ("README 移行検査の Test で git ls-tree の応答を再現",
+                     "git show の前に対象パスの存在を確認します。"):
+            with self.subTest(line=line):
+                self.assertEqual(argos.translate_text(line, engine), line)
+        engine.assert_not_called()
+
     def test_pr710_and_pr712_validation_commands(self):
         engine = Mock(side_effect=AssertionError("検査コマンドを翻訳しようとしました。"))
         for line in (
