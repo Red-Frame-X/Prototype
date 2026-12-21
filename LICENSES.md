@@ -9,6 +9,10 @@
 
 ファイルまたはディレクトリに個別のライセンス表示がある場合は、その表示が上表より優先されます。引用、第三者による文章・画像、製品名、公式説明およびリンク先のコンテンツは、CC0の対象ではありません。
 
+## CC0-1.0の適用範囲
+
+AdGuard Custom RulesとそのArchive、NG Word Regex for ChMate、CC0-1.0と表示されたUserScriptやMarkdown Notesでは、Red Frame Xの独自作成部分にCC0-1.0を適用します。ファイル内に第三者のルールやコード例を転載している場合は、その部分の出典と利用条件も確認してください。
+
 ## GPL-3.0の派生物
 
 次のファイルには、GPL-3.0で公開されている第三者の作品を基にした内容が含まれます。原作品の著作権表示とライセンス条件を維持し、GNU General Public License v3.0に従います。
@@ -18,19 +22,43 @@
 - [`scripts/convert.py`](scripts/convert.py)
 - [`Markdown Notes/Content Blocking FAQ 2026.md`](Markdown%20Notes/Content%20Blocking%20FAQ%202026.md)
 
+### 原典と再配布時の注意事項
+
+- **AdGuard DNS Custom RulesとFAQの参照元**： [Yuki2718/adblock2 のライセンス](https://github.com/Yuki2718/adblock2/blob/main/LICENSE.md) 。DNSルールは `dns-unbreak` を、FAQは同プロジェクトのWikiを参照しています。
+- **変換元と生成物**： [Kdroidwin/uB-filter-by-kdroidwin](https://github.com/Kdroidwin/uB-filter-by-kdroidwin/blob/main/LICENSE) を基に、`scripts/convert.py` で `dist/` のフィルタを生成します。生成物を単独で再配布する場合もGPL-3.0が適用されます。
+
+再配布時は [GPL-3.0全文](GPL-3.0.LICENSE) を添付してください。同梱した文面は [GNU公式の原文](https://www.gnu.org/licenses/gpl-3.0.txt) と同一です。ソースを変更して配布する場合は、変更したこととその日付を明示するなど、第4条・第5条の条件を確認してください。
+
 原典や変更内容は、各ファイルのヘッダーおよび同じディレクトリのREADMEを参照してください。
 
 ## MIT Licenseの派生物
 
 次のUserScriptは、MIT Licenseで公開されている第三者の作品を基にした派生版です。CC0の対象ではなく、MIT Licenseに従います。
 
-- [`UserScript/SetTopAndBottomButtons.user.js`](UserScript/SetTopAndBottomButtons.user.js)
+- [`UserScript/SetTopAndBottomButtons.user.js`](UserScript/SetTopAndBottomButtons.user.js) ／ [Raw](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/SetTopAndBottomButtons.user.js)
 - **原作品**： [SetTopAndBottomButtons](https://github.com/PermanentWave/SetTopAndBottomButtons) v2.1.0
 - **著作権表示**：Copyright (c) 2020 PermanentWave
 - **ライセンス原文**： [MIT License](UserScript/SetTopAndBottomButtons.LICENSE) ／ [Upstream LICENSE](https://github.com/PermanentWave/SetTopAndBottomButtons/blob/master/LICENSE)
 - **ライセンス条件**：複製物またはソフトウェアの実質的な部分に、原作品の著作権表示と許諾表示を含める必要があります。
 
 著作権表示とライセンス原文はUserScript内にも保持しています。変更内容は、 [UserScriptのREADME](UserScript/README.md) を参照してください。
+
+## MIT Licenseで公開されたUserScriptのバックアップ
+
+- **収録ファイル**： [`UserScript/amazon-sakura-checker-enhancer.v7.7.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.v7.7.js)
+- **原作品**：koyasi777氏の [サクラチェッカーをAmazon内に直接表示 🔍️](https://greasyfork.org/ja/scripts/533121) v7.7
+- **著作権表示**：`Copyright (c) 2025 koyasi777` は、Greasy Forkの公開年と作者名を基に本Repositoryで補記したものです。
+- **ライセンス**：配布版の `@license MIT` に従い、 [MIT License全文](UserScript/amazon-sakura-checker-enhancer.LICENSE) を別ファイルとUserScript末尾に収録しています。元のMetadataと処理は保持しています。
+
+このバックアップもCC0の対象外です。複製物またはソフトウェアの実質的な部分には、著作権表示と許諾表示を含めてください。
+
+## AdGuardの変更履歴とリリースノート
+
+[変更履歴ミラー](AdGuard%20Custom%20Rules/ChangeLog/README.md) と [変換処理の確認資料](upstream/adguard/converter-review.md) には、次の第三者コンテンツが含まれます。自動取得・整形した原文や抜粋も本RepositoryのCC0の対象外です。
+
+- **AdGuard Browser Extension**：`adguard-browser-extension-CHANGELOG.source.md` は公式の `CHANGELOG.md` のミラーです。 [公式RepositoryのLICENSE](https://github.com/AdguardTeam/AdguardBrowserExtension/blob/master/LICENSE) はGPL-3.0です。
+- **AdGuard for Android**：`adguard-for-android-CHANGELOG.source.md` は公式GitHub Releasesから生成しています。再利用時は各リリースの利用条件を確認してください。
+- **リリースノートの抜粋**：両製品の [取得元と対象Version](upstream/adguard/metadata.json) を参照してください。製品ごとに原文の利用条件を確認してください。
 
 ## 無保証
 
