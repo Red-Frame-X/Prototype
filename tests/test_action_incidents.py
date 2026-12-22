@@ -152,6 +152,27 @@ class Incidents(unittest.TestCase):
             self.assertEqual(list(monitor.daily_failures()), [(13, 1), (14, 1)])
             api.assert_not_called()
 
+    def test_quality_errors_before_cleanup(self):
+        for detail, category in [
+            ("ERROR: test_complete_move (test_readme_guidelines_move.VerifiedMoveTest)", "Lint・Test"),
+            ("意図しない内容消失の可能性を検出しました:", "内容消失防止検査"),
+            (".github/workflows/example.yml:29:2: could not parse as YAML: invalid", "構文"),
+        ]:
+            with self.subTest(detail=detail):
+                log = f"2026-12-21T22:49:23Z {detail}\n##[error]Process completed with exit code 1.\n"
+                report = self.report(log + "cleanup\n" * 200)
+                self.assertEqual(report["category"], category)
+                self.assertNotIn(detail, json.dumps(report, ensure_ascii=False))
+
+    def test_missing_syntax_log_does_not_assume_syntax_error(self):
+        job = dict(JOB, steps=[dict(name="Validate GitHub Actions workflow syntax",
+                                    number=8, conclusion="failure")])
+        with patch.object(monitor, "pages", return_value=[job]), patch.object(
+                monitor, "api", side_effect=RuntimeError("GitHub API失敗 410")):
+            report = next(monitor.inspect_run(RUN))
+        self.assertEqual(report["category"], "調査中")
+        self.assertIn("check_workflow_syntax.sh", monitor.proposal(report))
+
     def test_proposals(self):
         report = self.report()
         proposals = {monitor.proposal(dict(report, category=c)) for c in monitor.PATTERNS}
