@@ -128,9 +128,9 @@ class AdGuardOptimizer:
                     body = res.read().decode('utf-8-sig')
                     # 先頭のHTMLコメントを読み飛ばして文書の開始タグを確認する。
                     start = 0
-                    while comment := re.compile(r'\s*<!--.*?-->', re.S).match(body, start):
+                    while comment := re.compile(r'\s*<!--.*?-->', re.DOTALL).match(body, start):
                         start = comment.end()
-                    if '\x00' in body or re.compile(r'\s*<(?:!doctype\s+html|html)\b', re.I).match(body, start):
+                    if '\x00' in body or re.compile(r'\s*<(?:!doctype\s+html|html)\b', re.IGNORECASE).match(body, start):
                         raise ValueError("変換元にHTMLまたはNULを検出しました")
                     lines = body.splitlines()
                     if not self.get_rule_signature(lines):

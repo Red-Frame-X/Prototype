@@ -215,9 +215,11 @@ class ConverterSourceSafetyTests(unittest.TestCase):
 
     def test_commented_html_cannot_replace_filter_even_above_loss_threshold(self):
         page = b"<!-- proxy -->\r\n<HTML>\n" + b"<p>error</p>\n" * 200 + b"</HTML>"
-        with patch("scripts.convert.urllib.request.urlopen", return_value=response(page)):
-            with self.assertRaises(SystemExit) as error:
-                self.optimizer.run()
+        with (
+            patch("scripts.convert.urllib.request.urlopen", return_value=response(page)),
+            self.assertRaises(SystemExit) as error,
+        ):
+            self.optimizer.run()
         self.assertEqual(error.exception.code, 1)
         self.assertEqual(self.output.read_bytes(), self.original)
 
