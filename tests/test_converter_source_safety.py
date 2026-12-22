@@ -212,3 +212,23 @@ class ConverterSourceSafetyTests(unittest.TestCase):
                 self.optimizer.run()
         self.assertEqual(self.output.read_bytes(), self.original)
         self.assertEqual(list(self.output.parent.iterdir()), [self.output])
+
+    def test_commented_html_cannot_replace_filter_even_above_loss_threshold(self):
+        page = b"<!-- proxy -->\r\n<HTML>\n" + b"<p>error</p>\n" * 200 + b"</HTML>"
+        with (
+            patch("scripts.convert.urllib.request.urlopen", return_value=response(page)),
+            self.assertRaises(SystemExit) as error,
+        ):
+            self.optimizer.run()
+        self.assertEqual(error.exception.code, 1)
+        self.assertEqual(self.output.read_bytes(), self.original)
+
+    def test_incomplete_response_uses_next_source(self):
+        from http.client import IncompleteRead
+
+        interrupted = response(b"")
+        interrupted.__enter__.return_value.read.side_effect = IncompleteRead(b"||partial")
+        with patch("scripts.convert.urllib.request.urlopen", side_effect=[
+            interrupted, response(b"||valid.example^\r\n"),
+        ]):
+            self.assertEqual(self.optimizer.fetch_source(), ["||valid.example^"])
