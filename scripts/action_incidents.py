@@ -22,8 +22,9 @@ PATTERNS = {
     "認証・権限": r"resource not accessible|bad credentials|permission denied",
     "通信・外部応答": r"ECONNRESET|HTTP (502|503|504)|connection timed out",
     "依存関係": r"no matching distribution|ERESOLVE|ModuleNotFoundError",
-    "構文": r"SyntaxError|Invalid workflow file",
-    "Lint・Test": r"FAIL: test_|AssertionError|FAILED \(failures|markdownlint|AGLint",
+    "構文": r"SyntaxError|Invalid workflow file|could not parse as YAML",
+    "内容消失防止検査": r"意図しない内容消失の可能性を検出しました",
+    "Lint・Test": r"(?:FAIL|ERROR): test_|AssertionError|FAILED \(failures|markdownlint|AGLint",
     "Git競合": r"non-fast-forward|CONFLICT \(",
 }
 
@@ -32,7 +33,10 @@ def proposal(r):
     # 公開する提案は固定文から選び、ログ原文やPR由来の文字列を埋め込まない。
     if r["result"] == "timed_out":
         return "処理時間をStep別に比較し、外部応答待ちなら該当通信にTimeoutを設定して再検証してください。"
+    if r.get("syntax_log_missing"):
+        return "対象Commitの scripts/check_workflow_syntax.sh とWorkflowを確認し、隔離環境で同じVersionのactionlintを実行して、取得失敗と構文エラーを切り分けてください。"
     return {
+        "内容消失防止検査": "比較元と対象Commitの差分を確認し、意図しない削除は復元してください。承認済みの削除は対象パスと承認範囲を照合してください。",
         "利用制限": "制限の解除時刻を確認し、重複したAPI照会をまとめてから未完了の操作を再開してください。",
         "認証・権限": "失敗したAPIとTokenの権限を照合し、認証先の誤りや期限切れを修正してください。PRに書き込み権限を追加しないでください。",
         "通信・外部応答": "接続先と障害情報を確認し、復旧後に失敗した読み取りを再試行してください。書き込みは反映済みか先に確認してください。",
@@ -47,6 +51,7 @@ def prevention(r):
     if r["result"] == "timed_out":
         return "最も時間がかかった処理を計測し、外部通信の待ち時間と再試行回数に上限を設けます。"
     return {
+        "内容消失防止検査": "未承認の削除を拒否し、承認済みの変更だけが通ることを回帰テストで確認します。",
         "利用制限": "重複するAPI呼び出しをまとめ、利用上限の回復時刻まで再送を控えます。",
         "認証・権限": "失敗した操作の必要権限と実行イベントを照合し、開始時に権限不足を検出します。",
         "通信・外部応答": "外部サービスの稼働状況を確認し、一時障害時の読み取りだけを回数限定で再試行します。",
@@ -120,7 +125,11 @@ def classify(log):
               if "##[error]" in line and "Process completed with exit code" not in line]
     if not errors:
         errors = [line for line in log.splitlines()
-                  if re.search(r"^\S+Z (?:FAIL: test_|AssertionError: )", line)]
+                  if re.search(r"^\S+Z (?:ModuleNotFoundError: |FAIL: test_|AssertionError: |"
+                               r"意図しない内容消失の可能性を検出しました|"
+                               r".*?could not parse as YAML)", line)]
+    if not errors:
+        errors = [line for line in log.splitlines() if re.search(r"^\S+Z ERROR: test_", line)]
     message = errors[0] if errors else log[-1000:]
     message = re.sub(r"^\S+Z |/tmp/\S+|/actions/runs/\d+|\b[0-9a-f]{12,}\b",
                      "*", message, flags=re.M)
@@ -176,6 +185,9 @@ def inspect_run(run):
         yield dict(key=key, workflow=run["workflow_id"], run=rid, attempt=attempt,
                    job=job.get("id", 0), step=step.get("number", 0), result=result,
                    sha=run["head_sha"], date=run["updated_at"], category=category,
+                   syntax_log_missing=not log and run["path"] == ".github/workflows/quality.yml"
+                   and step.get("name") in {"Validate GitHub Actions workflow syntax",
+                                            "GitHub Actions Workflowの構文検査"},
                    log=status, translation=translation, name=workflow_name(run["path"]))
 
 
