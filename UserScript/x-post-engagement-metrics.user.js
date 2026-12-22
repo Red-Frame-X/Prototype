@@ -3,7 +3,7 @@
 // @name:ja      𝕏 ポストエンゲージメント表示
 // @namespace    https://github.com/Red-Frame-X/Prototype
 // @license      CC0-1.0
-// @version      202612200013
+// @version      202612221706
 // @description  𝕏のポスト下に表示回数、公開反応数と独自の公開反応率を表示します。
 // @author       Red-Frame-X
 // @icon         https://www.google.com/s2/favicons?sz=64&domain=x.com
@@ -11,6 +11,7 @@
 // @updateURL    https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-post-engagement-metrics.user.js
 // @downloadURL  https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/x-post-engagement-metrics.user.js
 // @grant        none
+// @inject-into  page
 // @noframes
 // @run-at       document-start
 // ==/UserScript==
@@ -140,6 +141,21 @@
     return candidates.find(n => n && !n.approx) || candidates.find(Boolean);
   }
 
+  // 通信を捕捉できなかった場合は、描画済みの同じポストのデータだけを参照する。
+  function readRenderedViews(article, id) {
+    const key = Object.keys(article).find(name => name.startsWith('__reactFiber$'));
+    if (!key) return null;
+    let fiber = article[key];
+    for (let depth = 0; fiber && depth < 32; depth++, fiber = fiber.return) {
+      const tweet = fiber.memoizedProps?.tweet;
+      if ((tweet?.rest_id ?? tweet?.id_str) !== id) continue;
+      const count = tweet.views?.count;
+      if (typeof count === 'string' && /^\d+$/.test(count)) return parse(count);
+      if (Number.isSafeInteger(count) && count >= 0) return { value: count, approx: false };
+    }
+    return null;
+  }
+
   function show(n) {
     return n ? (n.approx ? '約' : '') + format.format(n.value) : '—';
   }
@@ -186,7 +202,10 @@
       node.pathname.endsWith('/status/' + id + '/analytics'))) {
       const cached = graphqlViews.get(id);
       if (cached && Date.now() - cached.time < cacheTTL) views = cached.views;
-      else graphqlViews.delete(id);
+      else {
+        graphqlViews.delete(id);
+        views = readRenderedViews(article, id) || views;
+      }
     }
     const saved = get('save');
     if (![...counts, views, saved].some(Boolean)) {

@@ -100,6 +100,22 @@ def run():
         check("表示 1,000", "公開反応率 42.50%")
         page.evaluate("() => document.querySelector('time').parentNode.href = '/demo/status/3'")
         check("表示 —")
+        # 通信を捕捉できず、返信の操作バーにも表示回数がない場合。
+        page.evaluate("""() => {
+          const article = document.querySelector('article');
+          article.__reactFiber$demo = {return: {memoizedProps: {
+            tweet: {id_str: '3', views: {count: '2500'}}
+          }}};
+          article.querySelector('time').parentNode.href = '/reply/status/3';
+        }""")
+        check("表示 2,500", "公開反応率 17.00%")
+        page.locator('[role=group]').evaluate("e => e.ariaLabel = '5,000 views'")
+        check("表示 5,000", "公開反応率 8.50%")
+        page.evaluate("""() => {
+          document.querySelector('[role=group]').removeAttribute('aria-label');
+          document.querySelector('time').parentNode.href = '/reply/status/4';
+        }""")
+        check("表示 —", "公開反応率 —")
         assert not errors, errors
         browser.close()
 
