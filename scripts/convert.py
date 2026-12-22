@@ -17,6 +17,7 @@ import sys
 import tempfile
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from http.client import IncompleteRead
 from typing import Dict, List, Optional, Pattern, Tuple
 from urllib.error import HTTPError, URLError
 
@@ -125,13 +126,17 @@ class AdGuardOptimizer:
                 req = urllib.request.Request(url, headers=req_headers)
                 with urllib.request.urlopen(req, timeout=15) as res:
                     body = res.read().decode('utf-8-sig')
-                    if '\x00' in body or re.match(r'\s*<(?:!doctype\s+html|html)\b', body, re.I):
+                    # 先頭のHTMLコメントを読み飛ばして文書の開始タグを確認する。
+                    start = 0
+                    while comment := re.compile(r'\s*<!--.*?-->', re.S).match(body, start):
+                        start = comment.end()
+                    if '\x00' in body or re.compile(r'\s*<(?:!doctype\s+html|html)\b', re.I).match(body, start):
                         raise ValueError("変換元にHTMLまたはNULを検出しました")
                     lines = body.splitlines()
                     if not self.get_rule_signature(lines):
                         raise ValueError("変換元に有効ルールがありません")
                     return lines
-            except (HTTPError, URLError, TimeoutError, UnicodeDecodeError) as e:
+            except (HTTPError, URLError, TimeoutError, IncompleteRead, UnicodeDecodeError) as e:
                 print(f"  -> 失敗: {e}")
             except ValueError as e:
                 print(f"  -> 変換元が不正です: {e}")
