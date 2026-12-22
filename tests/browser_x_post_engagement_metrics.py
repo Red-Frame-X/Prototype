@@ -116,6 +116,82 @@ def run():
           document.querySelector('time').parentNode.href = '/reply/status/4';
         }""")
         check("表示 —", "公開反応率 —")
+        # 通信中断後に同じXHRを再利用しても、成功応答を一度だけ読む。
+        reads = page.evaluate("""async () => {
+          const xhr = new XMLHttpRequest();
+          const url = '/i/api/graphql/demo/Timeline';
+          let reads = 0;
+          Object.defineProperty(xhr, 'response', {get() {
+            reads++;
+            return {tweet: {__typename: 'Tweet', rest_id: '4', views: {count: '850'}}};
+          }});
+          xhr.open('GET', url);
+          xhr.send();
+          xhr.abort();
+          xhr.open('GET', url);
+          xhr.responseType = 'json';
+          await new Promise((resolve, reject) => {
+            xhr.onloadend = resolve;
+            xhr.onerror = reject;
+            xhr.send();
+          });
+          return reads;
+        }""")
+        assert reads == 1, reads
+        check("表示 850", "公開反応率 50.00%")
+        page.evaluate("""() => {
+          const now = Date.now();
+          Date.now = () => now + 300000;
+          document.querySelector('time').parentNode.href = '/demo/status/4';
+        }""")
+        check("表示 —")
+        page.evaluate("() => document.querySelector('time').parentNode.href = '/demo/status/1'")
+        check("表示 —")
+        main.evaluate("(m, html) => m.innerHTML = html", POST)
+        for raw, expected in [("1", "1"), ("999", "999"), ("1,000", "1,000"),
+                              ("12,345", "12,345"), ("1K", "約1,000"), ("1.5M", "約1,500,000"),
+                              ("1万", "約10,000"), ("1億", "約100,000,000"),
+                              ("1.5億", "約150,000,000"), ("", "—"), ("-1", "—"),
+                              ("1,23", "—"), ("9007199254740992", "—")]:
+            link.evaluate("(a, n) => {a.removeAttribute('aria-label'); a.textContent = n}", raw)
+            check("表示 " + expected + " ｜")
+        page.evaluate("""() => {
+          history.pushState({}, '', '/demo/status/1');
+          const a = document.querySelector('a[href$=analytics]');
+          a.ariaLabel = '1.2K views';
+          a.textContent = '1,234 views';
+        }""")
+        check("表示 1,234", "公開反応率 34.44%")
+        page.evaluate("""() => {
+          document.querySelector('a[href$=analytics]').remove();
+          const article = document.querySelector('article');
+          Object.defineProperty(article, '__reactFiber$broken', {get() { throw Error(); }});
+          article.querySelector('time').parentNode.href = '/demo/status/5';
+        }""")
+        check("表示 —", "公開反応 425")
+        # document-startで読み込み、257件のうち最古の1件だけが失効することを確認。
+        page.add_init_script(path=str(SCRIPT))
+        page.evaluate("() => history.replaceState({}, '', '/home')")
+        page.reload()
+        main.evaluate("(m, html) => m.innerHTML = html", POST)
+        link.evaluate("a => a.remove()")
+        check("表示 —")
+        page.route("**/i/api/graphql/demo/Batch", lambda route: route.fulfill(json=[
+            {"__typename": "Tweet", "rest_id": str(i), "views": {"count": str(i * 10)}}
+            for i in range(257, 0, -1)
+        ]))
+        assert page.evaluate("""async () => {
+          const response = await fetch('/i/api/graphql/demo/Batch');
+          return (await response.json()).length;
+        }""") == 257
+        page.evaluate("() => document.querySelector('time').parentNode.href = '/demo/status/257'")
+        page.wait_for_function("document.querySelector('[data-rfx-metrics]').textContent.includes('表示 2,570')")
+        for post_id, expected in [(2, "20"), (1, "—")]:
+            page.evaluate("id => document.querySelector('time').parentNode.href = '/demo/status/' + id", post_id)
+            check("表示 " + expected + " ｜")
+        page.route("**/i/api/graphql/demo/Invalid", lambda route: route.fulfill(body="invalid"))
+        assert page.evaluate("() => fetch('/i/api/graphql/demo/Invalid').then(r => r.text())") == "invalid"
+        check("表示 —")
         assert not errors, errors
         browser.close()
 

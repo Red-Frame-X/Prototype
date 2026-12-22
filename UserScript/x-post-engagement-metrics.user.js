@@ -99,19 +99,21 @@
     };
   }
   const originalSend = XMLHttpRequest.prototype.send;
-  XMLHttpRequest.prototype.send = function (...args) {
-    this.addEventListener('load', () => {
-      try {
-        if (this.status >= 200 && this.status < 300 && isGraphQL(this.responseURL)) {
-          if (this.responseType === 'json') collectViews(this.response);
-          else if (!this.responseType || this.responseType === 'text') {
-            collectViews(JSON.parse(this.responseText));
-          }
+  function collectXHRViews() {
+    try {
+      if (this.status >= 200 && this.status < 300 && isGraphQL(this.responseURL)) {
+        if (this.responseType === 'json') collectViews(this.response);
+        else if (!this.responseType || this.responseType === 'text') {
+          collectViews(JSON.parse(this.responseText));
         }
-      } catch {
-        // 解析失敗は元の通信に影響させない。
       }
-    }, { once: true });
+    } catch {
+      // 解析失敗は元の通信に影響させない。
+    }
+  }
+  XMLHttpRequest.prototype.send = function (...args) {
+    // 中断時はloadが発火しないため、再送時も同じ関数を登録して重複を防ぐ。
+    this.addEventListener('load', collectXHRViews, { once: true });
     return Reflect.apply(originalSend, this, args);
   };
 
@@ -137,7 +139,12 @@
       node?.getAttribute('aria-label')?.match(labels[key])?.[1],
       bar.getAttribute('aria-label')?.match(labels[key])?.[1],
       node?.textContent.trim(),
-    ].map(parse);
+    ];
+    return preferExact(candidates);
+  }
+
+  function preferExact(values) {
+    const candidates = values.map(parse);
     return candidates.find(n => n && !n.approx) || candidates.find(Boolean);
   }
 
@@ -180,31 +187,39 @@
     const counts = ['like', 'repost', 'reply'].map(get);
     let views = get('views');
     const detailId = location.pathname.match(/\/status\/(\d+)\/?$/)?.[1];
-    const analytics = id && own(actions.views).filter(node =>
+    const links = id && own(actions.views);
+    const analytics = id && links.filter(node =>
       node.pathname.endsWith('/status/' + id + '/analytics'));
     if (id && detailId === id && analytics.length === 1) {
       const link = analytics[0];
-      const detail = parse(link.getAttribute('aria-label')?.match(labels.views)?.[1])
-        || parse(link.textContent.trim().match(labels.views)?.[1])
-        || parse(link.textContent.trim());
+      const text = link.textContent.trim();
+      const detail = preferExact([
+        link.getAttribute('aria-label')?.match(labels.views)?.[1],
+        text.match(labels.views)?.[1],
+        text,
+      ]);
       views = views && !views.approx ? views : detail || views;
       if (views) {
         detailViews.delete(id);
         detailViews.set(id, { views, time: Date.now() });
         if (detailViews.size > cacheLimit) detailViews.delete(detailViews.keys().next().value);
       }
-    } else if (!views && id && own(actions.views).length === 0) {
+    } else if (!views && id && links.length === 0) {
       const cached = detailViews.get(id);
       if (cached && Date.now() - cached.time < cacheTTL) views = { ...cached.views, approx: true };
       else detailViews.delete(id);
     }
-    if (id && (!views || views.approx) && own(actions.views).every(node =>
+    if (id && (!views || views.approx) && links.every(node =>
       node.pathname.endsWith('/status/' + id + '/analytics'))) {
       const cached = graphqlViews.get(id);
       if (cached && Date.now() - cached.time < cacheTTL) views = cached.views;
       else {
         graphqlViews.delete(id);
-        views = readRenderedViews(article, id) || views;
+        try {
+          views = readRenderedViews(article, id) || views;
+        } catch {
+          // React内部の参照に失敗しても、DOMの値と後続ポストの描画を維持する。
+        }
       }
     }
     const saved = get('save');
@@ -252,6 +267,8 @@
       for (const record of records) {
         const target = record.target.nodeType === 1 ? record.target : record.target.parentElement;
         if (!target || target.closest(panel)) continue;
+        if (record.addedNodes.length === 1 && !record.removedNodes.length
+            && record.addedNodes[0].matches?.(panel)) continue;
         const article = target.closest('article');
         if (article) queue(article);
         for (const node of record.addedNodes) {
