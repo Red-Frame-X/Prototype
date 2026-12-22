@@ -1946,9 +1946,9 @@ AdGuard for AndroidでHTTPS通信のネットワーク内容を検査・変更�
 * **[Titanium](https://github.com/jqssun/android-titanium-browser)**
   * **ブロック方法**：Chrome Web StoreからuBlock Originなどの拡張機能を導入できます。
   * **特徴・注意点**：Vanadium由来のChromium系Androidブラウザ。WebRTCのIP保護設定などを備えますが、Vanadiumと同等のOSレベルのセキュリティ強化を提供するものではありません。
-* **[Aerium](https://github.com/aerium-browser/aerium-browser-android)**
-  * **ブロック方法**：uBlock Originをプリインストール。Chrome Web Store・Opera Add-ons・Microsoft Edge Add-onsの拡張機能に対応します。
-  * **特徴**：VanadiumをベースにTitaniumの拡張機能対応を採用。HTTPS優先、クロスオリジンReferer制御、サイト単位のJavaScript JIT設定を備えます。
+* **[Aerium](https://github.com/aerium-browser/aerium-browser-core)**
+  * **ブロック方法**：初回設定でuBlock Origin Liteを選択でき、Chrome Web Storeから拡張機能を追加できます。 [公式README](https://github.com/aerium-browser/aerium-browser-core#first-start)
+  * **特徴**：Chromiumを直接ベースとするAndroidブラウザで、HTTPS優先などのプライバシー保護機能を備えます。 [Google Play](https://play.google.com/store/apps/details?id=com.aeriumbrowser.android) 。旧版の情報にあるOpera Add-ons、Microsoft Edge Add-ons、クロスオリジンReferer制御、サイト単位のJavaScript JIT設定については、現行版の対応状況を未確認です。
   * **ログイン関連の注意点**：パスキーの不具合報告と対応状況は下記を参照してください。
 * **[Firefox](https://github.com/mozilla-firefox/firefox)**
   * **ブロック方法**：Android版の公式アドオン機能からuBlock Originなどを導入できます。
@@ -1957,7 +1957,8 @@ AdGuard for AndroidでHTTPS通信のネットワーク内容を検査・変更�
 **Bare・Titanium・Aeriumのログイン確認状況**
 
 * **過去の問題**：3ブラウザとも、Webサイトでパスキーを使えない問題がありました。
-* **現在の確認結果**：自身の環境では、Web版Amazonでパスキーの入力を求めるオーバーレイは表示されず、パスワード入力後にGoogle認証システムの確認コードを使ってログインできました。
+* **過去の確認結果**：自身の環境では、Web版Amazonでパスキーの入力を求めるオーバーレイは表示されず、パスワード入力後にGoogle Authenticatorの確認コードを使ってログインできました。
+* **Aeriumの検証記録（2026年11月1日・日本時間）**： [自身のIssue #92への報告](https://github.com/aerium-browser/aerium-browser-core/issues/92#issuecomment-6549518153) では、Pixel 10a / Android 17（CP3A.261005.005） / Aerium 155.0.8059.39でAmazon.co.jpにパスワードとGoogle Authenticatorの確認コードでログインできました。
 * **パスキーの問題も修正済み？**：通常のログインはできていますが、今回確認したのはパスワードと確認コードによる認証です。パスキー自体の認証が修正されたかは未確認です。
 * **パスキーが必要な場合**：利用できない場合はChromeで試してください。
 * **確認範囲**：端末・Android・ブラウザのVersion・Credential Providerによって結果は異なります。今回の結果は、3ブラウザすべて・全環境でのパスキー対応を確認したものではありません。
@@ -1972,12 +1973,15 @@ AdGuard for AndroidでHTTPS通信のネットワーク内容を検査・変更�
 
 これらはブラウザ・認証情報Provider・Versionごとの報告です。パスワードと確認コードでのログイン成功と、パスキー認証自体の成功は区別してください。
 
-**Aeriumのパスキーに関する過去の不具合報告・対応状況（2026年10月30日・日本時間の確認）**
+**Aeriumのパスキーに関する過去の不具合報告・対応状況（2026年12月22日・日本時間の確認）**
 
-* **パスキー認証失敗： [Issue #50](https://github.com/aerium-browser/aerium-browser-core/issues/50) （Open・bug）**
-  * Android 16でGoogle Password Managerは失敗し、KeePassDXは動作したとの報告があります。 [開発者はBitwardenでの動作と、Google Password Managerの信頼済みブラウザ一覧への未登録を説明](https://github.com/aerium-browser/aerium-browser-core/issues/50#issuecomment-6291327524) しています（[Android公式：必要な承認](https://developer.android.com/identity/sign-in/privileged-apps)）。
-  * Google Playでの公開後にGoogleへ申請する予定ですが、申請完了・改善は未確認です。
-  * [開発ソースにはAndroid Credential Manager対応パッチ](https://github.com/aerium-browser/aerium-browser-core/blob/f44f81b97cb57e9829d0e7f68f06d1e4777ba357/patches/0006-Use-Android-Credential-Manager-for-passkeys.patch) があり、パスキー全般が未実装という意味ではありません。報告Versionは「Latest」のみで、最新公開版での再現・パスキー作成・1Passwordなど他のProviderの動作は未確認です。
+* **パスキー認証失敗： [Issue #50](https://github.com/aerium-browser/aerium-browser-core/issues/50) （Closed）**
+  * 2026年11月29日にClosedとなり、開発者は [Issue #128](https://github.com/aerium-browser/aerium-browser-core/issues/128) での継続調査を案内しています（Open）。
+  * 過去にAndroid 16でGoogle Password Managerは失敗し、KeePassDXは動作したとの報告があります。 [開発者はBitwardenでの動作と、Google Password Managerの信頼済みブラウザ一覧への未登録を説明](https://github.com/aerium-browser/aerium-browser-core/issues/50#issuecomment-6291327524) しています（[Android公式：必要な承認](https://developer.android.com/identity/sign-in/privileged-apps)）。
+  * [開発者はGoogleに必要な情報を提出したと報告](https://github.com/aerium-browser/aerium-browser-core/issues/128#issuecomment-7216151912) していますが、承認とGoogle Password Managerでの認証成功は未確認です。
+  * [開発ソースにはAndroid Credential Manager対応パッチ](https://github.com/aerium-browser/aerium-browser-core/blob/f44f81b97cb57e9829d0e7f68f06d1e4777ba357/patches/0006-Use-Android-Credential-Manager-for-passkeys.patch) があり、パスキー全般が未実装という意味ではありません。Issue #50の当初の報告Versionは「Latest」のみで、最新公開版での再現・パスキー作成・1Passwordなど他のProviderの動作は未確認です。
+  * **Bitwarden**： [Issue #128の利用者報告（2026年12月9日）](https://github.com/aerium-browser/aerium-browser-core/issues/128#issuecomment-7555718752) ではGalaxy S21（Android 15）でブラウザの登録に成功する一方、Galaxy S25では署名不一致のエラーが継続しています。登録成功はパスキーログイン成功を意味せず、 [Bitwarden PR #7633](https://github.com/bitwarden/android/pull/7633) はOpenです。
+  * **最新の報告**： [2026年12月20日付のIssue #50へのコメント](https://github.com/aerium-browser/aerium-browser-core/issues/50#issuecomment-7887843029) でも動作しないとの報告がありますが、端末・Version・認証方法などの詳細は不明です。
 
 **参考サイト**
 
