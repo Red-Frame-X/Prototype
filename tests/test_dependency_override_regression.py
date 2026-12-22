@@ -9,6 +9,21 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class DependencyOverrideRegressionTests(unittest.TestCase):
+    def test_zod_and_katex_overrides_cover_all_locked_copies(self):
+        package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
+        lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8"))
+        for parent, name, version in (
+            ("@adguard/agtree", "zod", "4.6.6"),
+            ("micromark-extension-math", "katex", "0.18.2"),
+        ):
+            with self.subTest(name=name):
+                versions = {
+                    entry["version"] for path, entry in lock["packages"].items()
+                    if path.endswith(f"node_modules/{name}")
+                }
+                self.assertEqual(versions, {version})
+                self.assertEqual(package["overrides"][parent][name], version)
+
     def test_markdownlint_overrides_match_installed_lockfile(self):
         package = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))
         lock = json.loads((ROOT / "package-lock.json").read_text(encoding="utf-8"))
