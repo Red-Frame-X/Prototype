@@ -2,15 +2,8 @@
 
 このファイルは自動生成されます。以下は最新安定版のリリースノートから抽出した確認候補の原文であり、ルール構文の対応を証明するものではありません。
 
-## AdGuard Browser Extension 5.6.3
+## AdGuard Browser Extension 5.6.4
 
-- ### DNR Converter (Converts adblock filtering rules into Declarative Net Request rules)
-- * Updated [@adguard/dnr-converter](https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/dnr-converter) to v3.0.1
-- ### DNR Rulesets (Utility to create AdGuard DNR rulesets for MV3 extensions)
-- * Updated [@adguard/dnr-rulesets](https://github.com/AdguardTeam/tsurlfilter/tree/master/packages/dnr-rulesets) to v7.0.0
-- ### Scriptlets (JavaScript enhancement for filtering rules)
-- * Updated [@adguard/scriptlets](https://github.com/AdguardTeam/Scriptlets) to v3.0.1
-- ### TSUrlFilter (AdGuard Browser Extension filtering engine)
 - ### How to install MV3 stable:
 - ### How to install MV3 beta:
 - * [Chrome](https://chromewebstore.google.com/detail/adguard-adblocker-mv3-bet/apjcbfpjihpedihablmalmbbhjpklbdf)
