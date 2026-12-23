@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612220534
+! Version: 202612231705
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -413,6 +413,8 @@ printeezondemand.com##.printeez-consent__panel--banner
 ! qiita.com
 ! Qiita Advent CalendarのX（Twitter）共有ボタンを非表示
 qiita.com##div:has(> button[aria-label="ポスト"][title="ポスト"] + p[role="tooltip"])
+! Qiitaの記事ページに表示されるPR枠全体を非表示
+qiita.com##div:has(> div > a[href*="help.qiita.com/ja/articles/qiita-org-pr-link"])
 
 ! quantcast.com
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
