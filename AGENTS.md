@@ -34,6 +34,14 @@
 - AdGuard公式ドキュメントと公式フィルタの実例を優先し、対象ページのHTMLと既存ルールを確認する。対象要素を必要な範囲に絞り、他の要素や機能への影響を確認する。
 - `$path` によるURLパス指定は原則として使わない。
 
+### 新規ルール収録時の例外
+
+- ユーザーがAdGuard Custom Rulesへの新規ルール収録を依頼した場合は、ルール作成、Branch作成、Commit、PR作成、Squash merge、mainへの反映確認までを許可された作業範囲とし、工程ごとの再承認は不要とする。
+- 対象サイトを限定した新規ルールの追加と関連コメント、同一CommitでのJSTのVersion更新に限り、既存ルールの削除・置換を伴わないことを全文比較で確認する。
+- GitHub連携で専用ScriptやローカルLint・Testを実行できない場合は、上記の条件を満たす新規収録に限り、Contents APIでの書き込みとPR作成を許可する。実行可能な検査は実施し、省略した検査と理由をPRに記録する。
+- GitHubの必須Check・必須Review・承認・Branch保護は維持し、通常のMerge APIを使用する。必須ではない検査の省略は、ユーザーが明示的に許可した範囲に限る。検査失敗を成功として扱わず、既知の不具合は修正する。
+- マージ後はmainの全文と差分、Merge Commit、取得可能なCI結果を確認し、未実施・未確認の検証を報告する。この例外は既存ルールの削除・置換、DNSルール、Workflowや保護設定の変更には適用しない。
+
 ## AdGuardルール削除前の確認
 
 - 標準AdGuard Custom Rulesの削除は、ユーザーが依頼済みでも、先に
@@ -57,7 +65,7 @@
 ## GitHub APIでのAdGuard編集前検査
 
 - Git Data APIでCommitを作成する場合は、親Commitと候補Treeを固定し、Commit作成・Branch更新前に `python scripts/check_adguard_version_timestamp.py --base PARENT --tree TREE` と `python scripts/check_adguard_user_rule_edit.py --base-ref PARENT --tree TREE` を実行する。
-- 両方の検査に成功した同一TreeだけをCommitに使用する。候補Treeの検査を実行できない連携では、対象フィルターの書き込みを保留し、検査可能な環境で再開する。Contents APIの直接書き込みで検査を省略しない。
+- 両方の検査に成功した同一TreeだけをCommitに使用する。候補Treeの検査を実行できない連携では、対象フィルターの書き込みを保留し、検査可能な環境で再開する。Contents APIの直接書き込みで検査を省略しない。 ただし、上記の「新規ルール収録時の例外」の条件を満たす場合は、その手順に従う。
 
 ## NG Word Regex for ChMateのVersion更新
 
