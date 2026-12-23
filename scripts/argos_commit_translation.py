@@ -361,6 +361,25 @@ PROSE_IDENTIFIERS = {word.casefold() for word in PROSE_WORDS.split('|')}
 PROSE_IDENTIFIERS.update(('and', 'or', 'not', 'is', 'are', 'was', 'were', 'be', 'has', 'have'))
 
 
+def is_embedded_identifier(line, start, end):
+    """日本語に直接挟まれた単独の英字表記を判定する。"""
+    if start == 0 or end == len(line):
+        return False
+    word = line[start:end]
+    if not re.fullmatch(r'[A-Z][A-Za-z0-9_-]*', word):
+        return False
+    if word.casefold() in {
+        'a', 'an', 'the', 'and', 'or', 'not',
+        'is', 'are', 'was', 'were', 'be',
+        'has', 'have', 'it',
+    }:
+        return False
+    return (
+        JAPANESE.fullmatch(line[start - 1]) is not None
+        and JAPANESE.fullmatch(line[end]) is not None
+    )
+
+
 def mask_line(line, protect):
     """日本語文中の単独識別子を保持し、英語の単語列・更新動詞は翻訳へ残す。"""
     japanese = bool(JAPANESE.search(line))
@@ -377,6 +396,8 @@ def mask_line(line, protect):
         word = match[0]
         # check:local、.dist-info等の構造を持つ識別子は英語文中でも保持する。
         if ':' in word or '_' in word or word.startswith('.'):
+            return protect(match)
+        if japanese and is_embedded_identifier(line, match.start(), match.end()):
             return protect(match)
         if not japanese or word.casefold() in PROSE_IDENTIFIERS:
             return word
@@ -546,9 +567,14 @@ def translate_text(text, engine):
         if (isinstance(target, str) and source.startswith('Fix ') and target.startswith('Fix ')
                 and target[4:].strip()):
             target = target[4:].rstrip('。') + 'を修正'
-        if (not isinstance(target, str) or not target.strip() or '\x00' in target
-                or '\n' in target or '\r' in target or not JAPANESE.search(target)):
-            raise TranslationError('翻訳結果が空・不正・未翻訳のため停止しました。')
+        if not isinstance(target, str):
+            raise TranslationError('翻訳結果の型が不正です。')
+        if not target.strip():
+            raise TranslationError('翻訳結果が空です。')
+        if any(char in target for char in ('\x00', '\n', '\r')):
+            raise TranslationError('翻訳結果に許可されていない制御文字があります。')
+        if not JAPANESE.search(target):
+            raise TranslationError('翻訳対象に対する日本語の訳文がありません。')
         before_markers = MARKER.findall(source)
         after_markers = MARKER.findall(target)
         if sorted(before_markers) != sorted(after_markers):
