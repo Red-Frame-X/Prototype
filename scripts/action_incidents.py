@@ -206,6 +206,13 @@ def recent():
     for run in pages("actions/runs", "workflow_runs"):
         if (run["path"] in READ_ONLY and run["status"] == "completed"
                 and (since is None or datetime.fromisoformat(run["updated_at"]) >= since)):
+            # Run全体の更新日時は実行回の終了後にも変わる場合がある。
+            # 古い開始日時のRunは実行回自身の更新日時で再確認する。
+            if since is not None and datetime.fromisoformat(run.get("run_started_at") or run.get("created_at") or run["updated_at"]) < since:
+                latest = api(f"actions/runs/{run['id']}/attempts/{run['run_attempt']}")
+                if datetime.fromisoformat(latest["updated_at"]) < since:
+                    continue
+                run = latest
             yield run
 
 
