@@ -149,7 +149,7 @@ class Incidents(unittest.TestCase):
         old = dict(RUN, created_at="2026-09-09T05:24:38Z",
                    run_started_at="2026-09-09T05:24:38Z")
         rerun = dict(old, id=13, run_attempt=2)
-        with patch.object(monitor, "pages", side_effect=[[previous], [old, rerun]]), patch.object(
+        with patch.object(monitor, "pages", side_effect=[iter([previous]), [old, rerun]]), patch.object(
                 monitor, "api", side_effect=[dict(old, updated_at="2026-09-09T05:24:51Z"), rerun]) as api:
             self.assertEqual(list(monitor.recent()), [rerun])
             self.assertEqual([c.args[0] for c in api.call_args_list],
