@@ -144,6 +144,17 @@ class Incidents(unittest.TestCase):
             self.assertEqual([r["run"] for r in monitor.scan(None)], [12, 13, 14])
             self.assertIn("event=schedule&status=success", pages.call_args_list[0].args[0])
 
+    def test_daily_ignores_metadata_only_updates(self):
+        previous = {"created_at": "2026-12-12T00:05:00Z"}
+        old = dict(RUN, created_at="2026-09-09T05:24:38Z",
+                   run_started_at="2026-09-09T05:24:38Z")
+        rerun = dict(old, id=13, run_attempt=2)
+        with patch.object(monitor, "pages", side_effect=[[previous], [old, rerun]]), patch.object(
+                monitor, "api", side_effect=[dict(old, updated_at="2026-09-09T05:24:51Z"), rerun]) as api:
+            self.assertEqual(list(monitor.recent()), [rerun])
+            self.assertEqual([c.args[0] for c in api.call_args_list],
+                             ["actions/runs/12/attempts/1", "actions/runs/13/attempts/2"])
+
     def test_daily_detection_without_logs(self):
         ok = dict(RUN, conclusion="success")
         with patch.object(monitor, "recent", return_value=[ok, dict(ok, id=13), dict(RUN, id=14)]), patch.object(
