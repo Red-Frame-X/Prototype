@@ -15,6 +15,22 @@ import argos_commit_translation as argos
 
 
 class ArgosTranslationTests(unittest.TestCase):
+    def test_pr825_preserves_digit_leading_identifier(self):
+        engine = Mock(side_effect=AssertionError('日本語の識別子を翻訳しています。'))
+        for source in ('AdGuard Custom Rules に7mmtvの要素非表示ルールを追加',
+                       '対象の3dmodelを確認', '新しい12abc34を保持'):
+            with self.subTest(source=source):
+                self.assertEqual(argos.translate_text(source, engine), source)
+        engine.assert_not_called()
+
+    def test_digit_leading_identifier_does_not_hide_english_prose(self):
+        for source in ('Update 7mmtv settings', '対象の7mmtvを確認。 Fix the parser'):
+            with self.subTest(source=source):
+                engine = Mock(return_value='')
+                with self.assertRaises(argos.TranslationError):
+                    argos.translate_text(source, engine)
+                engine.assert_called_once()
+
     def test_pr697_preserves_enhancer_product_name(self):
         engine = Mock(side_effect=AssertionError('日本語のPR titleを再翻訳'))
         for name in ('Enhancer for YouTube™', 'Enhancer for YouTube'):
