@@ -218,7 +218,9 @@ AdGuard for Android v4.15 is a small update focused on usability improvements an
 
 One of these improvements is the new option to temporarily pause protection. When disabling protection, you can now choose to have it automatically turn back on after 30 seconds, 2 minutes, or 5 minutes.
 
-<img src="https://cdn.adtidy.org/content/release_notes/ad_blocker/android/v4.15/pause-protection-en.png" alt="Pause protection *mobile" width="300">
+<p align="center">
+   <img src="https://cdn.adtidy.org/content/release_notes/ad_blocker/android/v4.15/pause-protection-en.png" alt="Pause protection *mobile" width="300">
+</p>
 
 This feature is particularly useful when you need to check whether a website, app, or network issue is related to filtering. Instead of disabling protection and having to remember to turn it back on later, you can set a timer and allow AdGuard to restore protection automatically. It’s a small quality-of-life improvement, but one that can save time and help ensure you don’t accidentally leave your device unprotected after a quick test or troubleshooting session.
 
@@ -865,11 +867,14 @@ We’ve added a major feature in AdGuard v4.9 for Android: native support for us
 
 Userstyles are similar to userscripts in a way, but they only focus on changing the appearance of websites using CSS, without getting into their code. Now customizing websites — like adding a dark theme — becomes an easy task. You can create your own userstyles in the app itself, or install ready-made styles from trusted [online sources](https://userstyles.world/).
 
-![Wikipedia with a userstyle](https://cdn.adtidy.org/content/release_notes/ad_blocker/android/v4.9/styled_wikipedia.jpg)
+<p align="center">
+  <img src="https://cdn.adtidy.org/content/release_notes/ad_blocker/android/v4.9/styled_wikipedia.jpg" alt="Wikipedia with a userstyle" width="300">
+</p>
 
 To add a userstyle, go to *Settings* → *Filtering* → *Extensions*→ *Add extension* → *Import from file or URL*. To create your own style, tap *Add extension* → *Create userstyle*.
 
-![Install userstyle in app](https://cdn.adtidy.org/content/release_notes/ad_blocker/android/v4.9/Userstyles_en.jpg)
+<p align="center">
+  <img src="https://cdn.adtidy.org/content/release_notes/ad_blocker/android/v4.9/Userstyles_en.jpg" alt="Install userstyle in app" width="300">
 
 Also, some users might have recently faced a bug that was increasing statistics to ridiculously huge values. We fixed the issue, and once you install AdGuard v4.9 for Android, you will see normal numbers in the *Statistics* tab. 
 
