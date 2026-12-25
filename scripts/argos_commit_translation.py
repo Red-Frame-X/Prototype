@@ -334,6 +334,8 @@ def find_trailer_block(text):
 TOKENS = re.compile(PROTECTED.pattern + r'|[ぁ-んァ-ヶ一-龠々ー][ぁ-んァ-ヶ一-龠々ー。、！？「」『』…]*')
 # 動詞としても使う表記は日本語の行だけで保持し、英語の命令文は翻訳する。
 JAPANESE_TOKENS = re.compile(
+    # 日本語に直接挟まれた数字始まりの英数字識別子を一体で保持する。
+    r'(?<=[ぁ-んァ-ヶ一-龠])[0-9]+[A-Za-z][A-Za-z0-9]*(?=[ぁ-んァ-ヶ一-龠])|'
     # 日本語の検証記録では、検索パターンを含むコマンド全体を先に保護する。
     r'(?<![A-Za-z0-9_./-])node --check(?![A-Za-z0-9_-])|'
     r'(?<![A-Za-z0-9_./-])python -m unittest discover -s tests -p '
