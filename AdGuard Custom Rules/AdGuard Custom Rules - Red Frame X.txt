@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612251858
+! Version: 202612260308
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -44,6 +44,13 @@
 ! 3nmt.com
 ! リンクカードのクリックを集計するScriptの読み込みをブロック
 ||3nmt.com/wp-content/plugins/pz-linkcard/js/click-counter.js?$script,domain=3nmt.com
+
+! 7mmtv.sx,7tv066.com
+! 指定されたクラスの要素と外部リンクを非表示
+7mmtv.sx,7tv066.com##.a-d-block
+7mmtv.sx,7tv066.com##.set_height_250
+7mmtv.sx,7tv066.com##[href="https://19sex.live/"]
+7mmtv.sx,7tv066.com##[href^="https://lovescape.com/"]
 
 ! ads-twitter.com
 ! かっぱ寿司アプリ（jp.kappasushi.app）限定でstatic.ads-twitter.comへの通信を許可
