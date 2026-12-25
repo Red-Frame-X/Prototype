@@ -155,6 +155,13 @@ class Incidents(unittest.TestCase):
             self.assertEqual([c.args[0] for c in api.call_args_list],
                              ["actions/runs/12/attempts/1", "actions/runs/13/attempts/2"])
 
+    def test_daily_checkpoint_accepts_iterables_and_empty_results(self):
+        previous = {"created_at": "2026-12-12T00:05:00Z"}
+        for checkpoints in ([previous], iter([previous]), [], iter([])):
+            with self.subTest(checkpoints=checkpoints):
+                with patch.object(monitor, "pages", side_effect=[checkpoints, [RUN]]):
+                    self.assertEqual(list(monitor.recent()), [RUN])
+
     def test_daily_detection_without_logs(self):
         ok = dict(RUN, conclusion="success")
         with patch.object(monitor, "recent", return_value=[ok, dict(ok, id=13), dict(RUN, id=14)]), patch.object(

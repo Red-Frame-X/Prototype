@@ -200,7 +200,7 @@ def recent():
     # 日次Jobが失敗した場合は、それ以前の成功時点から再確認する。
     previous = pages("actions/workflows/update-adguard-changelogs.yml/runs?event=schedule&status=success",
                      "workflow_runs")
-    last = next(previous, None)
+    last = next(iter(previous), None)
     since = datetime.fromisoformat(last["created_at"]) - timedelta(minutes=10) if last else None
     # 古いRunの再実行も更新日時で拾う。PR側の出力やArtifactは使用しない。
     for run in pages("actions/runs", "workflow_runs"):
