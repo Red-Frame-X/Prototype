@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612270011
+! Version: 202612270019
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -595,6 +595,14 @@ x.com##div:has(> a[role="link"][href="/i/verified-orgs-signup"])
 x.com##div:has(> a[role="link"][href^="https://ads.x.com/"])
 ! 「Grok」のナビゲーションリンクを非表示
 x.com##a[role="link"][href="/i/grok"][aria-label="Grok"]
+
+! www.y-aoyama.jp
+! STAFF STARTのページ閲覧計測とセッションCookieの作成を防ぐため、計測用ライブラリをブロック
+! Source: https://static.staff-start.com/js/track/v3.0/staffstart.dev.min.js
+||static.staff-start.com/js/track/v3.0/staffstart.dev.min.js^$script,domain=www.y-aoyama.jp
+! ライブラリを参照するサイト側の計測用Scriptもブロックし、staffStartの未定義エラーを防ぐ
+! Source: https://www.y-aoyama.jp/ec/StaffContent/assets/js/staffstart-analytics.js
+||www.y-aoyama.jp/ec/StaffContent/assets/js/staffstart-analytics.js^$script,domain=www.y-aoyama.jp
 
 ! www.youtube.com
 ! デスクトップ版YouTubeの動画情報とタイトルの文字サイズ
