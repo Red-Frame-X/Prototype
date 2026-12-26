@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612261829
+! Version: 202612262332
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -47,6 +47,9 @@
 
 ! サイト別ルール
 ! 3nmt.com
+! ページ閲覧、スクロール、リンクのクリックを記録するH-Analyticsの計測用Scriptをブロック
+! Source: https://3nmt.com/wp-content/plugins/h-analytics/assets/js/scroll-tracker.js
+||3nmt.com/wp-content/plugins/h-analytics/assets/js/scroll-tracker.js^$script,domain=3nmt.com
 ! リンクカードのクリックを集計するScriptの読み込みをブロック
 ||3nmt.com/wp-content/plugins/pz-linkcard/js/click-counter.js?$script,domain=3nmt.com
 
@@ -415,6 +418,11 @@ old.klz9.com##div:has(> .manga-reader-title + .list-comment)
 ! PayPalのdata.service.paypal.comへの通信を許可し、ログイン・決済の不具合を回避
 ! 適用範囲の注意：$domainによるリクエスト元の限定はなく、他サイトからの同ホスト宛て通信も許可対象になる。限定の可否は未検証
 @@||data.service.paypal.com^
+
+! pcefan.com
+! ページ閲覧、スクロール、リンクのクリックを記録するH-Analyticsの計測用Scriptをブロック
+! Source: https://pcefan.com/diary/wp-content/plugins/h-analytics/assets/js/scroll-tracker.js
+||pcefan.com/diary/wp-content/plugins/h-analytics/assets/js/scroll-tracker.js^$script,domain=pcefan.com
 
 ! pex.kantangame.com
 ! ゲーム開始画面の広告ブロッカー無効化を求める案内文を非表示
