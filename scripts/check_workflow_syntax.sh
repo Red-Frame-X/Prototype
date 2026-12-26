@@ -18,20 +18,24 @@ trap 'rm -rf "$tmp_dir"' EXIT
 download() {
   curl --fail --silent --show-error --location \
     --retry 3 --retry-max-time 110 --retry-delay 2 --connect-timeout 10 --max-time 60 \
-    --write-out '%{http_code}' "$@" --output "$tmp_dir/$ARCHIVE"
+    --write-out '%{http_code}:%{http_connect}' "$@" --output "$tmp_dir/$ARCHIVE"
 }
 # 10分のJob内に後続検査の時間を残すため、各経路の再試行開始を110秒以内に制限する。
 code=0
-status="$(download "$URL")" || code=$?
+response="$(download "$URL")" || code=$?
+status=${response%:*}
+proxy=${response##*:}
 if (( code == 0 )); then
   :
-elif [[ "$status" =~ ^5[0-9]{2}$ || ( "$code" == 28 && "$status" == 000 ) ]]; then
+# CONNECT拒否でもcurl 56になるため、プロキシの応答も確認する。
+elif [[ "$proxy" =~ ^(000|200)$ && ( "$status" =~ ^5[0-9]{2}$ ||
+        ( "$code" =~ ^(28|56)$ && "$status" == 000 ) ) ]]; then
   # 公式の別経路で同じ配布物を取得する。認証情報や第三者ミラーは使わない。
   # 403・404・通信許可の拒否はこの経路へ切り替えず、原因を隠さない。
   echo "配布URLがHTTP $status (curl $code) で失敗したため、公式Release Asset APIで再取得します。" >&2
   download --header 'Accept: application/octet-stream' "$ASSET_API_URL" >/dev/null
 else
-  echo "actionlintの取得に失敗しました (HTTP $status, curl $code)。" >&2
+  echo "actionlintの取得に失敗しました (HTTP $status, CONNECT $proxy, curl $code)。" >&2
   exit 1
 fi
 printf '%s  %s\n' "$ACTIONLINT_SHA256" "$tmp_dir/$ARCHIVE" | sha256sum --check --status

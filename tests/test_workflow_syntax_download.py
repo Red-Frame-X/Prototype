@@ -3,6 +3,8 @@ import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
 from pathlib import Path
+import socket
+import struct
 import subprocess
 import tarfile
 import tempfile
@@ -14,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class WorkflowSyntaxDownloadTests(unittest.TestCase):
-    def run_download(self, statuses, correct_hash=True, api_statuses=None):
+    def run_download(self, statuses, correct_hash=True, api_statuses=None, proxy_status=None):
         archive = io.BytesIO()
         with tarfile.open(fileobj=archive, mode='w:gz') as tar:
             content = b'#!/bin/sh\nprintf validated > lint-executed\n'
@@ -38,6 +40,12 @@ class WorkflowSyntaxDownloadTests(unittest.TestCase):
                 else:
                     status = statuses[min(len(requests) - len(api_requests), len(statuses) - 1)]
                 requests.append(status)
+                if status == 'reset':
+                    # HTTP応答前にTCP接続をリセットする。
+                    self.connection.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER,
+                                               struct.pack('ii', 1, 0))
+                    self.connection.close()
+                    return
                 if status is None:
                     # 応答ヘッダーを返さず、curlのタイムアウトを再現する。
                     threading.Event().wait(0.6)
@@ -68,6 +76,8 @@ class WorkflowSyntaxDownloadTests(unittest.TestCase):
                 # curlの0秒指定は既定の指数バックオフになるため、1秒に固定する。
                 # Retry回数・取得失敗時の判定・本番Scriptは変更しない。
                 script = script.replace('--retry-delay 2', '--retry-delay 1')
+                if proxy_status:
+                    script = script.replace('%{http_connect}', proxy_status)
                 if None in statuses:
                     script = script.replace('--max-time 60', '--max-time 0.3')
                 digest = hashlib.sha256(payload).hexdigest() if correct_hash else '0' * 64
@@ -111,6 +121,20 @@ class WorkflowSyntaxDownloadTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(executed)
         self.assertEqual(requests, [504] * 4 + [200])
+
+    def test_connection_reset_switches_to_verified_asset(self):
+        result, executed, requests = self.run_download(['reset'], api_statuses=[200])
+        self.assertIn('curl: (56)', result.stderr)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(executed)
+        self.assertEqual(requests, ['reset', 200])
+
+    def test_proxy_denial_with_receive_error_never_switches_endpoint(self):
+        result, executed, requests = self.run_download(['reset'], api_statuses=[200], proxy_status='403')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('CONNECT 403', result.stderr)
+        self.assertFalse(executed)
+        self.assertEqual(requests, ['reset'])
 
     def test_timeout_switches_to_verified_asset_after_bounded_retries(self):
         result, executed, requests = self.run_download([None], api_statuses=[200])
