@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612262338
+! Version: 202612270007
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -502,6 +502,9 @@ teraokatape.co.jp##.g-cookie-alert[data-js="alert"]
 ! 広告コンバージョン計測・流入元記録用Scriptをブロック
 ! 会員登録後のURL処理にも影響する可能性あり
 ||www.testingcatalog.com/assets/scripts/tc-tracking.js?$script,domain=www.testingcatalog.com
+! Ghost Statsが閲覧URLや参照元を送るページビュー計測用のFetch通信をブロック
+! Source: https://www.testingcatalog.com/public/ghost-stats.min.js
+|https://www.testingcatalog.com/.ghost/analytics/api/v1/page_hit?name=analytics_events|$xmlhttprequest,domain=www.testingcatalog.com
 
 ! tiktok.com
 ! かっぱ寿司アプリで必要な通信を許可し、起動・通信エラーを回避
