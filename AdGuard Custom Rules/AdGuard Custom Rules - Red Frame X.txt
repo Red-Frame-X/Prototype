@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612260320
+! Version: 202612261823
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -15,6 +15,11 @@
 
 ! ドメインルール（広告配信・トラッキング・ポップアンダー・悪性ドメインなど）
 ! マルウェア配布やフィッシングなどの悪性挙動を確認したドメイン（現在は該当なし）
+
+! analytics.webchanger.jp
+! 訪問回数とクライアントIDをCookieに保存する計測用Scriptを第三者通信に限定してブロック
+! Source: https://analytics.webchanger.jp/ax/wcjs/wcax.js
+|https://analytics.webchanger.jp/ax/wcjs/wcax.js|$script,third-party
 
 ! aqle3.com
 ! 広告配信・トラッキング関連の通信をブロック
