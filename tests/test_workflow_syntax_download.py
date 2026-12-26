@@ -38,6 +38,10 @@ class WorkflowSyntaxDownloadTests(unittest.TestCase):
                 else:
                     status = statuses[min(len(requests) - len(api_requests), len(statuses) - 1)]
                 requests.append(status)
+                if status is None:
+                    # 応答ヘッダーを返さず、curlのタイムアウトを再現する。
+                    threading.Event().wait(0.6)
+                    return
                 self.send_response(status)
                 self.end_headers()
                 if status == 200:
@@ -64,6 +68,8 @@ class WorkflowSyntaxDownloadTests(unittest.TestCase):
                 # curlの0秒指定は既定の指数バックオフになるため、1秒に固定する。
                 # Retry回数・取得失敗時の判定・本番Scriptは変更しない。
                 script = script.replace('--retry-delay 2', '--retry-delay 1')
+                if None in statuses:
+                    script = script.replace('--max-time 60', '--max-time 0.3')
                 digest = hashlib.sha256(payload).hexdigest() if correct_hash else '0' * 64
                 script = script.replace(
                     '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8', digest)
@@ -105,6 +111,13 @@ class WorkflowSyntaxDownloadTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertFalse(executed)
         self.assertEqual(requests, [504] * 4 + [200])
+
+    def test_timeout_switches_to_verified_asset_after_bounded_retries(self):
+        result, executed, requests = self.run_download([None], api_statuses=[200])
+        self.assertIn('curl: (28)', result.stderr)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(executed)
+        self.assertEqual(requests, [None] * 4 + [200])
 
     def test_forbidden_response_does_not_switch_endpoint(self):
         result, executed, requests = self.run_download([403], api_statuses=[200])
