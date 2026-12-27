@@ -6,7 +6,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 
 > [!IMPORTANT]
 > - **目的**：このディレクトリは個人の学習・検証のためのものであり、一般向けのUserScriptの配布や導入方法の案内を目的としていません。
-> - **独自保守版**：ここに掲載しているUserScriptのうち、他の開発者が作成したものはすべて、Red-Frame-X が原作者の定めたライセンスに従って独自に保守しています。
+> - **独自保守版**：ここに掲載しているUserScriptのうち、他の開発者の方達が作成したものはすべて、Red-Frame-X が原作者の定めたライセンスに従って独自に保守しています。
 > - **併用条件**：𝕏関連のUserScriptを使用する際は、 [Control Panel for Twitter](https://github.com/insin/control-panel-for-twitter) との併用が必要です。
 > - **使用前の確認**：説明が古い場合や、対象サイトのDOM・仕様、使用環境によって動作が異なる場合があるため、使用前にScriptと実際のページを確認します。
 > - **文章の作成**：READMEの文章やUserScriptのコメントの下書きは、ChatGPTで推敲・整理しています。
