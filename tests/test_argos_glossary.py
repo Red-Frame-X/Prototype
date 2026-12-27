@@ -56,6 +56,20 @@ class GlossaryTests(unittest.TestCase):
         self.assertEqual(argos.translate_text('Update ' + product, engine), product + 'を更新')
         engine.assert_called_once_with('Update ZXQ0000QXZ')
 
+    def test_tsurlfilter_version_in_japanese_test_records(self):
+        for source in (
+            '- tsurlfilter 7.0.1 の正負16件が成功し、静的リソース候補10,660件の照合では両構成とも対象の2件だけが通過から遮断に変わりました。Android向けはアプリ指定ルールを除いた参考値です。\n',
+            '- tsurlfilter 7.0.1 の正負10件が成功しました。静的候補10,660件と計測要求1件の比較で、両構成とも計測要求だけが通過から遮断に変わりました。Android向けはアプリ指定ルールを除いた参考値です。\n',
+        ):
+            with self.subTest(source=source):
+                engine = Mock(side_effect=AssertionError)
+                self.assertEqual(argos.translate_text(source, engine), source)
+                engine.assert_not_called()
+
+        engine = Mock(return_value='ZXQ0000QXZを更新')
+        self.assertEqual(argos.translate_text('Update tsurlfilter', engine), 'tsurlfilterを更新')
+        engine.assert_called_once_with('Update ZXQ0000QXZ')
+
     def test_case_boundaries_and_context(self):
         engine = Mock(return_value='ZXQ0000QXZを確認')
         argos.translate_text('Check doh and dependenciesExtra', engine)
