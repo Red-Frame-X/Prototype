@@ -6,6 +6,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 
 > [!IMPORTANT]
 > - **目的**：このディレクトリは個人の学習・検証のためのものであり、一般向けのUserScriptの配布や導入方法の案内を目的としていません。
+> - **独自保守版**：ここに掲載するUserScriptのうち、他の開発者が作成したものはすべて、原作者が定めたLicenseに従って Red-Frame-X が独自に保守する版です。
 > - **併用条件**：𝕏関連のUserScriptを使用する際は、 [Control Panel for Twitter](https://github.com/insin/control-panel-for-twitter) との併用が必要です。
 > - **使用前の確認**：説明が古い場合や、対象サイトのDOM・仕様、使用環境によって動作が異なる場合があるため、使用前にScriptと実際のページを確認します。
 > - **文章の作成**：READMEの文章やUserScriptのコメントの下書きは、ChatGPTで推敲・整理しています。
@@ -14,7 +15,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 
 | UserScript | 対象 | 主な内容 |
 | --- | --- | --- |
-| [`SetTopAndBottomButtons.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/SetTopAndBottomButtons.user.js) | Webページ | 最上部・最下部へ移動するボタンを追加 |
+| [`SetTopAndBottomButtons.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/SetTopAndBottomButtons.user.js) | Webページ | 最上部・最下部へ移動するボタンを追加（Red-Frame-X 独自保守版） |
 | [`amazon-review-trust-badge.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-review-trust-badge.user.js) | Amazon.co.jp | レビュアーの信頼度判定・絞り込みとレビュー一覧の無限スクロール（Red-Frame-X 独自保守版） |
 | [`amazon-sakura-checker-enhancer.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.user.js) | Amazon.co.jp | 商品ページにサクラチェッカーの分析結果を表示（Red-Frame-X 独自保守版） |
 | [`gigazine-fill-article-grid.user.js`](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/gigazine-fill-article-grid.user.js) | GIGAZINE | [AdGuard Custom Rules - Red Frame X](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/AdGuard%20Custom%20Rules/AdGuard%20Custom%20Rules%20-%20Red%20Frame%20X.txt) で記事を非表示にした後、一覧の最終行の空きを次ページの記事で埋める |
@@ -62,7 +63,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 
 ### SetTopAndBottomButtons の利用メモ
 
-- **Upstream**：PermanentWave氏の [SetTopAndBottomButtons](https://github.com/PermanentWave/SetTopAndBottomButtons) v2.1.0を基にした派生版です。
+- **Upstream**：PermanentWave氏の [SetTopAndBottomButtons](https://github.com/PermanentWave/SetTopAndBottomButtons) v2.1.0を基に、Red-Frame-X が独自に保守している派生版です。
 - **ライセンス**： [MIT License](./SetTopAndBottomButtons.LICENSE) 。原作者の著作権表示とライセンス原文を保持します。本RepositoryのCC0-1.0とは区別します。
 - **機能**：スクロール可能なWebページの最上部・最下部へ移動するボタンを追加します。初期状態では右側に表示し、スクロール後2秒で自動非表示にします。
 - **使用環境**：AdGuard for Android（要HTTPSフィルタリング）で使用します。
