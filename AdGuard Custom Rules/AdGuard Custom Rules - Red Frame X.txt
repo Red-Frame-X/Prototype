@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612270023
+! Version: 202612290318
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -29,14 +29,6 @@
 ! 広告配信・トラッキング関連の通信をブロック
 ||chagnougroalry.net^$all
 
-! gif.7mmtv.sx
-! 指定ドメインへの通信をブロック
-||gif.7mmtv.sx^
-
-! gif.7tv066.com
-! 指定ドメインへの通信をブロック
-||gif.7tv066.com^
-
 ! go.myavlive.com
 ! missav.aiで広告計測に使われるクエリ付きの画像リクエストをブロック
 ||go.myavlive.com/abc.gif?$image,domain=missav.ai
@@ -52,13 +44,6 @@
 ||3nmt.com/wp-content/plugins/h-analytics/assets/js/scroll-tracker.js^$script,domain=3nmt.com
 ! リンクカードのクリックを集計するScriptの読み込みをブロック
 ||3nmt.com/wp-content/plugins/pz-linkcard/js/click-counter.js?$script,domain=3nmt.com
-
-! 7mmtv.sx,7tv066.com
-! 指定されたクラスの要素と外部リンクを非表示
-7mmtv.sx,7tv066.com##.a-d-block
-7mmtv.sx,7tv066.com##.set_height_250
-7mmtv.sx,7tv066.com##[href="https://19sex.live/"]
-7mmtv.sx,7tv066.com##[href^="https://lovescape.com/"]
 
 ! ads-twitter.com
 ! かっぱ寿司アプリ（jp.kappasushi.app）限定でstatic.ads-twitter.comへの通信を許可
