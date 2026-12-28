@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Archive
 ! Description: コメントアウト済みのAdGuardルールを保存する学習・参照用Archiveです。
-! Version: 202612220534
+! Version: 202612290318
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -355,3 +355,18 @@
 ! bysesayeveum.com#%#//scriptlet('abort-current-inline-script', 'EventTarget.prototype.addEventListener', 'delete window')
 ! bysesayeveum.com#%#//scriptlet('prevent-setTimeout', 'readyWait')
 ! bysesayeveum.com#%#//scriptlet('prevent-window-open')
+
+! gif.7mmtv.sx
+! 指定ドメインへの通信をブロック
+! ||gif.7mmtv.sx^
+
+! gif.7tv066.com
+! 指定ドメインへの通信をブロック
+! ||gif.7tv066.com^
+
+! 7mmtv.sx,7tv066.com
+! 指定されたクラスの要素と外部リンクを非表示
+! 7mmtv.sx,7tv066.com##.a-d-block
+! 7mmtv.sx,7tv066.com##.set_height_250
+! 7mmtv.sx,7tv066.com##[href="https://19sex.live/"]
+! 7mmtv.sx,7tv066.com##[href^="https://lovescape.com/"]
