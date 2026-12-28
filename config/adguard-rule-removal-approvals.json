@@ -1,4 +1,18 @@
 {
   "version": 1,
-  "approvals": []
+  "approvals": [
+    {
+      "rules_sha256": "93e845bbb6880377eedbaed79de6fa768457664ff0e6b11f1f122d684e3218bf",
+      "rules": [
+        "||gif.7mmtv.sx^",
+        "||gif.7tv066.com^",
+        "7mmtv.sx,7tv066.com##.a-d-block",
+        "7mmtv.sx,7tv066.com##.set_height_250",
+        "7mmtv.sx,7tv066.com##[href=\"https://19sex.live/\"]",
+        "7mmtv.sx,7tv066.com##[href^=\"https://lovescape.com/\"]"
+      ],
+      "reason": "7mmtv.sx、7tv066.com の関連ルールをコメント付きで Archive に移動するため",
+      "reference": "Codex ユーザー依頼「7mmtv.sx、7tv066.comに関連する全ルールをArchiveに移動」"
+    }
+  ]
 }
