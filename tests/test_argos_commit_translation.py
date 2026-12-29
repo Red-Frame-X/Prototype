@@ -91,6 +91,24 @@ class ArgosTranslationTests(unittest.TestCase):
                 self.assertEqual(argos.translate_text(line, engine), line)
         engine.assert_not_called()
 
+    def test_pr838_and_pr839_validation_command(self):
+        engine = Mock(side_effect=AssertionError("検査コマンドを翻訳しようとしました。"))
+        for line in (
+            "python scripts/check_adguard_user_rule_edit.py --staged、Version検査、"
+            "npm run lint:adguard、Markdownlint、関連Testが成功。",
+            "python scripts/check_adguard_user_rule_edit.py --staged を実行しました。",
+            "python scripts/check_adguard_version_timestamp.py --staged を実行しました。",
+        ):
+            with self.subTest(line=line):
+                self.assertEqual(argos.translate_text(line, engine), line)
+        engine.assert_not_called()
+
+    def test_pr838_command_does_not_hide_english_prose(self):
+        engine = Mock(return_value='')
+        with self.assertRaises(argos.TranslationError):
+            argos.translate_text("python scripts/check_adguard_user_rule_edit.py --staged を実行しました。 Update documentation", engine)
+        engine.assert_called_once()
+
     def test_pr558_validation_commands(self):
         text = ("python -m unittest discover -s tests は468件成功。npm run lint:markdown、"
                 "npm run lint:adguard、bash scripts/check_workflow_syntax.sh、"
