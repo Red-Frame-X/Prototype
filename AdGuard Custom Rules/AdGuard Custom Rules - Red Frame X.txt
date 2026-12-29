@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612300748
+! Version: 202612300809
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -53,6 +53,18 @@
 ! かっぱ寿司アプリ（jp.kappasushi.app）限定でstatic.ads-x.comへの通信を許可
 @@||static.ads-x.com^$app=jp.kappasushi.app
 
+! www.adswizz.com
+! Source: https://www.adswizz.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||adswizz.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
+@@|https://www.adswizz.com/wp-content/cache/autoptimize/css/autoptimize_single_*.css^$stylesheet,domain=www.adswizz.com
+@@|https://www.adswizz.com/wp-content/plugins/siteorigin-panels/css/front-flex.min.css^$stylesheet,domain=www.adswizz.com
+@@|https://www.adswizz.com/wp-content/themes/siteorigin-corp/style.min.css^$stylesheet,domain=www.adswizz.com
+@@|https://www.adswizz.com/wp-content/themes/siteorigin-corp/css/siteorigin-corp-icons.min.css^$stylesheet,domain=www.adswizz.com
+@@|https://www.adswizz.com/wp-content/plugins/ubermenu/pro/assets/css/ubermenu.min.css^$stylesheet,domain=www.adswizz.com
+@@|https://www.adswizz.com/wp-content/plugins/ubermenu/assets/fontawesome/css/all.min.css^$stylesheet,domain=www.adswizz.com
+@@|https://www.adswizz.com/wp-content/plugins/siteorigin-premium/css/animate.min.css^$stylesheet,domain=www.adswizz.com
+
 ! aimanavo.com
 ! 記事のPC用共有バーでX・Facebook・LINEのボタンを非表示
 aimanavo.com##.pc-share-bar > a.pc-share-bar__btn[data-share="twitter"], .pc-share-bar > a.pc-share-bar__btn[data-share="facebook"], .pc-share-bar > a.pc-share-bar__btn[data-share="line"]
@@ -76,6 +88,12 @@ aimanavo.com###reading-sheet.reading-sheet[role="dialog"]
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
 ! Google Analytics管理画面（analytics.google.comとそのサブドメイン）から同じドメインへの通信だけを許可する例外
 @@||analytics.google.com^$domain=analytics.google.com
+
+! www.applovin.com
+! Source: https://www.applovin.com/en
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||applovin.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
+@@|https://www.applovin.com/_next/static/css/*.css|$stylesheet,domain=www.applovin.com
 
 ! aya-aiba.com
 ! 記事末尾のFacebook・X（Twitter）・Pinterest共有ボタンを非表示
@@ -122,6 +140,29 @@ chunichi.co.jp#?#.sub-container > div.widget:has(> div.cscmp-info:contains(【PR
 chunichi.co.jp##.cmp-hdg005:has(> .sub[href^="https://www.chunichi.co.jp/k/pr_ichioshi"])
 chunichi.co.jp##.cmp-hdg005:has(> .sub[href^="https://www.chunichi.co.jp/k/pr_ichioshi"]) + .cmp-lst001
 
+! www.cj.com
+! Source: https://www.cj.com/
+! Source: https://github.com/uBlockOrigin/uAssets/issues/22580
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||cj.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
+@@|https://www.cj.com/hubfs/hub_generated/module_assets/1/*.css|$stylesheet,domain=www.cj.com
+@@|https://www.cj.com/hubfs/hub_generated/template_assets/1/*.css|$stylesheet,domain=www.cj.com
+
+! dashboard.ipstack.com
+! Source: https://dashboard.ipstack.com/login
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||ipstack.com^ による表示崩れを Chromium と tsurlfilter で再現
+! ページのレイアウトを復元するため、指定した CSS のみ許可
+@@|https://dashboard.ipstack.com/css/dashboard.min.css^$stylesheet,domain=dashboard.ipstack.com
+
+! developers.cj.com
+! Source: https://developers.cj.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||cj.com^ による白画面を Chromium と tsurlfilter で再現
+! 開発者向けページの白画面を解消するため、本文を描画する JS と CSS のみ許可
+@@|https://developers.cj.com/static/css/10.2ad2b143.chunk.css|$stylesheet,domain=developers.cj.com
+@@|https://developers.cj.com/static/css/main.d654f28a.chunk.css|$stylesheet,domain=developers.cj.com
+@@|https://developers.cj.com/static/js/10.468c9b9f.chunk.js|$script,domain=developers.cj.com
+@@|https://developers.cj.com/static/js/main.3686e4bd.chunk.js|$script,domain=developers.cj.com
+
 ! diamond.jp
 ! おすすめ会員限定記事の内側コンテナ（#cx-recommend-member-articles）を非表示。既存ルールを維持
 diamond.jp###cx-recommend-member-articles
@@ -130,6 +171,18 @@ diamond.jp###cx-recommend
 diamond.jp###recommend-member-articles
 ! cx-recommendを直下に持つ「あなたにおすすめ」欄を見出し・余白ごと非表示
 diamond.jp##.sub-column:has(> #cx-recommend)
+
+! docs.permutive.com
+! Source: https://docs.permutive.com/introduction
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||permutive.com^ による表示崩れを Chromium と tsurlfilter で再現
+! ページのレイアウトを復元するため、指定した CSS のみ許可
+@@|https://docs.permutive.com/_mintlify/assets/index-B4HG8MQu.css^$stylesheet,domain=docs.permutive.com
+
+! docs.tealium.com
+! Source: https://docs.tealium.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||tealium.com^ による表示崩れを Chromium と tsurlfilter で再現
+! ページのレイアウトを復元するため、指定した CSS のみ許可
+@@|https://docs.tealium.com/dist/css/app.css|$stylesheet,domain=docs.tealium.com
 
 ! doubleclick.net
 ! かっぱ寿司アプリ（jp.kappasushi.app）限定でstats.g.doubleclick.netへの通信を許可
@@ -213,6 +266,25 @@ google.com#?#div[role="listitem"]:has(a:contains(ショート動画))
 ! hinatabokko0155.com
 ! 記事の共有欄を見出しとX・Facebookのボタンごと非表示
 hinatabokko0155.com#?#div:has(> h5:contains(この記事をシェアする)):has(a[href])
+
+! www.inmobi.com
+! Source: https://www.inmobi.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||inmobi.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
+@@|https://www.inmobi.com/_next/static/css/*.css|$stylesheet,domain=www.inmobi.com
+
+! ipstack.com
+! Source: https://ipstack.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||ipstack.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
+@@|https://ipstack.com/wp-content/themes/hello-elementor-child/ipstack.css^$stylesheet,domain=ipstack.com
+@@|https://ipstack.com/wp-content/plugins/elementor/assets/css/*.css^$stylesheet,domain=ipstack.com
+@@|https://ipstack.com/wp-content/plugins/elementor-pro/assets/css/*.css^$stylesheet,domain=ipstack.com
+@@|https://ipstack.com/wp-content/uploads/elementor/css/post-*.css^$stylesheet,domain=ipstack.com
+@@|https://ipstack.com/wp-content/plugins/elementor/assets/lib/swiper/v8/css/swiper.min.css^$stylesheet,domain=ipstack.com
+@@|https://ipstack.com/wp-content/uploads/elementor/google-fonts/css/roboto.css^$stylesheet,domain=ipstack.com
+@@|https://ipstack.com/wp-content/uploads/elementor/google-fonts/css/opensans.css^$stylesheet,domain=ipstack.com
+@@|https://ipstack.com/wp-content/uploads/ipstack-custom-css/custom-5e675af4432a.css|$stylesheet,domain=ipstack.com
 
 ! www.itmedia.co.jp
 ! 訪問者IDを生成してCookie（s_vid）に保存するScriptをブロック
@@ -430,6 +502,14 @@ pex.kantangame.com##.c-n-game-start__info
 ! プライバシー設定の案内バナーを非表示（同意・拒否の設定は変更しない）
 printeezondemand.com##.printeez-consent__panel--banner
 
+! www.pushengage.com
+! Source: https://www.pushengage.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||pushengage.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
+@@|https://www.pushengage.com/wp-content/themes/pushengage-theme/dist/css/main.css^$stylesheet,domain=www.pushengage.com
+@@|https://www.pushengage.com/wp-content/plugins/searchwp-live-ajax-search/assets/styles/style.min.css^$stylesheet,domain=www.pushengage.com
+@@|https://www.pushengage.com/wp-content/plugins/searchwp/assets/css/frontend/search-forms.min.css^$stylesheet,domain=www.pushengage.com
+
 ! qiita.com
 ! Qiita Advent CalendarのX（Twitter）共有ボタンを非表示
 qiita.com##div:has(> button[aria-label="ポスト"][title="ポスト"] + p[role="tooltip"])
@@ -471,12 +551,35 @@ reddit.com##div#left-sidebar-container > faceplate-tracker[source="xpromo"][acti
 ! 画面下部に固定されたPrivacy Policyリンク付きCookieバナーを非表示
 sellmylaptops.com##div[style*="position:"][style*="fixed"][style*="bottom:"]:has(> p > a[href$="/privacy"])
 
+! www.smartlook.com
+! Source: https://www.smartlook.com/
+! Source: https://github.com/uBlockOrigin/uAssets/issues/1825
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||smartlook.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
+@@|https://www.smartlook.com/wp-content/themes/webite-smartlook/assets/css/acf-blocks/hp-header.css|$stylesheet,domain=www.smartlook.com
+@@|https://www.smartlook.com/wp-content/themes/webite-smartlook/assets/css/acf-blocks/zig-zag-text-img-darkblue.css|$stylesheet,domain=www.smartlook.com
+@@|https://www.smartlook.com/wp-content/themes/webite-smartlook/assets/css/style.css^$stylesheet,domain=www.smartlook.com
+
 ! statcounter.com
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
 ! StatCounter・Global Stats（statcounter.com配下）上から同じドメインへの通信だけを許可する例外
 ! StatCounterとGlobal Stats（gs.statcounter.com）内からstatcounter.comとそのサブドメインへの通信を許可
 ! 他サイトに埋め込まれたStatCounterへの通信を全サイト向けに許可するルールではない
 @@||statcounter.com^$domain=statcounter.com
+
+! sumo.com
+! Source: https://sumo.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||sumo.com^ による白画面を Chromium と tsurlfilter で再現
+! 白画面を解消するため、本文を描画する JS と CSS のみ許可
+@@|https://sumo.com/assets/main-Bmn0w8Un.css|$stylesheet,domain=sumo.com
+@@|https://sumo.com/assets/main-GDkEbpDa.js|$script,domain=sumo.com
+
+! support.crazyegg.com
+! Source: https://support.crazyegg.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||crazyegg.com^ による表示崩れを Chromium と tsurlfilter で再現
+! ページのレイアウトを復元するため、指定した CSS のみ許可
+@@|https://support.crazyegg.com/wp-content/themes/cesupport/assets/css/main.css^$stylesheet,domain=support.crazyegg.com
+@@|https://support.crazyegg.com/wp-content/plugins/ht-knowledge-base/css/hkb-style.css^$stylesheet,domain=support.crazyegg.com
 
 ! taxtax.hatenablog.jp
 ! サイドバーで見出しが[AD]の広告枠を見出しごと非表示
@@ -485,6 +588,12 @@ taxtax.hatenablog.jp#?##box2 .hatena-module-html:has(> .hatena-module-title:cont
 taxtax.hatenablog.jp#?##box2 .hatena-module-body p > a[href^="https://www.ark-pc.co.jp/bto/list/?"]:only-child:has(> img):matches-attr(href="/^[^?#]*[?](?:[^#]*&)?search=Powered(?:%20|\x2b)by(?:%20|\x2b)ASUS(?:[&#]|$)/"):upward(1)
 ! 記事上部のランダム表示アフィリエイトバナーを段落ごと非表示
 taxtax.hatenablog.jp#?##top-editarea > p:has(> script:contains(TG-Affiliate Banner Space))
+
+! tealium.com
+! Source: https://tealium.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||tealium.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
+@@|https://tealium.com/wp-content/themes/Jupiter-child/assets/build/*.css|$stylesheet,domain=tealium.com
 
 ! teraokatape.co.jp
 ! Cookie同意バナーを非表示（同意状態は変更しない）
@@ -544,6 +653,19 @@ news.web.nhk###under-header-element
 news.web.nhk$$div[role="region"]:contains(NHKの公式アプリ)
 ! HTMLフィルタリング非対応製品向け：NHK公式アプリアイコンを含むアプリ案内領域をCSSで非表示
 news.web.nhk##div[role="region"]:has(img[src*="/appbanner/artworkImages/news_app_icon.png"])
+
+! wisepops.com
+! Source: https://wisepops.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||wisepops.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
+@@|https://wisepops.com/_astro/url.C19SFVbJ.css|$stylesheet,domain=wisepops.com
+@@|https://wisepops.com/_astro/SliderReact.nSbVOCs7.css|$stylesheet,domain=wisepops.com
+
+! www.woopra.com
+! Source: https://www.woopra.com/
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||woopra.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
+@@|https://www.woopra.com/styles/site.css|$stylesheet,domain=www.woopra.com
 
 ! x.com
 ! Web版𝕏（x.com）のコンテンツの表示・非表示やUIのカスタマイズは、ブラウザ拡張機能Control Panel for Twitterで管理する
@@ -641,3 +763,10 @@ www.youtube.com##ytd-search ytd-secondary-search-container-renderer
 www.youtube.com##ytd-watch-metadata #teaser-carousel
 ! 関連動画欄のShortsカードを非表示
 www.youtube.com##ytd-watch-next-secondary-results-renderer ytd-compact-video-renderer:has(a[href^="/shorts/"])
+
+! www.zaful.com
+! Source: https://www.zaful.com/
+! Source: https://github.com/uBlockOrigin/uAssets/issues/7664
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||logsss.com^ による表示崩れを Chromium と tsurlfilter で再現
+! ページのレイアウトを復元するため、指定した CSS のみ許可
+@@|https://geshopcss.logsss.com/imagecache/geshop/statics/zf-pc/ZF-en/42077058a46aa3587504044a13c5cf77.css^$stylesheet,domain=www.zaful.com
