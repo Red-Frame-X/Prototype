@@ -1,18 +1,17 @@
 ! Title: AdGuard Custom Rules - Archive
 ! Description: コメントアウト済みのAdGuardルールを保存する学習・参照用Archiveです。
-! Version: 202612290320
+! Version: 202612300648
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
 ! License: CC0-1.0
 ! Note: すべてのルールは無効であり、フィルタとして購読・適用しません。
 
+! 上流由来のルールと参考例
+! AdGuardのフィルタやIssueに記録された対処例と、そこから対象を絞ったルールです。
+! 出典は記録当時のものです。現在のフィルタへの収録状況は示しません。
+
 ! www.47news.jp
-! 自作ルール（資料）
-! サイドバーの「[PR]特別企画」を見出しごと非表示
-! www.47news.jp##div.side_pc_row4:has(> section.col > div#slick_pr)
-! サイドバーのバナーカルーセルを外枠ごと非表示
-! www.47news.jp##div.side_pc_row5:has(> div.inner_row2 > ul#slick_feat)
 ! AdGuard公式の対応ルール（資料）
 ! Source: https://github.com/AdguardTeam/AdguardFilters/issues/247572
 ! 47news.jp##.side_inner > div[class^="side"]:has(> div.inner_row2 > ul#slick_feat)
@@ -22,13 +21,7 @@
 ! 参考：AdGuard Japanese filterで同一セレクタの広告枠対処ルールを収録（下記の統合案は無効化中）
 ! Source: https://github.com/AdguardTeam/AdguardFilters/issues/244417
 ! Source: https://github.com/AdguardTeam/AdguardFilters/commit/c313ad7680dcc03bf34eb3027a058dd86802f5d5
-! PC向けの上部ビルボード広告枠を非表示
-! daily-gadget.net##.JP_DGG_pc_top_billboard_cls
-! PC向けの右側第1広告枠を非表示
-! daily-gadget.net##.JP_DGG_pc_all_right_1st_cls
-! PC向けのインストリーム動画広告枠を非表示
-! daily-gadget.net##.JP_DGG_pc_video_instream_cls
-! 上記のルール群を1行で記述する場合
+! 参照Commitで採用された広告枠のセレクタ
 ! daily-gadget.net##div[class^="JP_DGG_"][class$="_cls"]
 
 ! downdetector.jp
@@ -37,7 +30,6 @@
 ! Source: https://github.com/AdguardTeam/AdguardFilters/commit/0f6ff7b96deb07079397d267ae2fe335135d988b
 ! 無効化中：Downdetectorのサービス一覧に挿入される広告カードをdata-service-list-ad属性で識別して非表示
 ! AdGuard SiteReportへの投稿時は、属性セレクタ内の特殊文字が自動的にエスケープされる点に注意
-! downdetector.jp##[data-service-list-ad="true"]
 ! downdetector.jp##div[data-service-list-ad]
 
 ! jbpress.ismedia.jp
@@ -45,17 +37,12 @@
 ! Source: https://github.com/AdguardTeam/AdguardFilters/commit/538cd428756330f4b43bc7b42b845bee732488ac
 ! JBpressのポップアップを非表示（公式ルール）
 ! jbpress.ismedia.jp##.js-popup-info
-! 以下は従来の自己対処ルール。公式ルールの適用範囲に包含されるため、削除せずコメントアウトして保持
-! JBpressのセミナー案内ポップアップを非表示
-! jbpress.ismedia.jp##.m-info.js-popup-info
 
 ! news.mynavi.jp
-! 参考Source（以下の既存scriptletとは別件）：Yuki2718氏が関与した記事一覧の余白修正。AdGuardメンテナーが採用ルールを明示
+! 参考Source（個人用の区分にある既存scriptletとは別件）：Yuki2718氏が関与した記事一覧の余白修正。AdGuardメンテナーが採用ルールを明示
 ! Source: https://github.com/AdguardTeam/AdguardFilters/issues/72416#issuecomment-761821493
 ! 当該Issueで採用されたCSS修正（記録用・無効化中）
 ! news.mynavi.jp#$#.articleList-attention[style^="min-height"] { min-height: auto !important; }
-! 以下は無効：registration_guide_modal用DOMContentLoadedリスナーの登録を阻止し、会員登録モーダルによるスクロール固定を回避
-! news.mynavi.jp#%#//scriptlet('prevent-addEventListener', 'DOMContentLoaded', 'registration_guide_modal')
 
 ! phileweb.com
 ! AdGuardフィルタメンテナによる対処ルール（AdGuard Japanese filter、学習用）
@@ -79,6 +66,47 @@
 ! response.jp##div[class^="aside-box-ifad"]
 ! response.jp##.aside-box-ad
 ! response.jp##.top-banner
+
+! togetter.com
+! 参考Source：Yuki2718氏が.more_tweet_box内のボタン周辺ルールの移動先を提示。個人用の区分にあるtrusted-click-element例外とは別ルール
+! Source: https://github.com/AdguardTeam/AdguardFilters/issues/139377#issuecomment-1377081669
+! Yuki2718氏の提示ルール（記録用・無効化中）
+! togetter.com##.more_tweet_box > button.more_tweets_btn ~ :not(script)
+
+! 個人環境で保持する独自・旧来のルール
+! 自作ルールや以前の対処例、試験用のルールを保存します。
+! 関連するIssueへのリンクがあっても、出典と同じ書式のルールとは限りません。
+
+! www.47news.jp
+! 自作ルール（資料）
+! サイドバーの「[PR]特別企画」を見出しごと非表示
+! www.47news.jp##div.side_pc_row4:has(> section.col > div#slick_pr)
+! サイドバーのバナーカルーセルを外枠ごと非表示
+! www.47news.jp##div.side_pc_row5:has(> div.inner_row2 > ul#slick_feat)
+
+! daily-gadget.net
+! PC向けの上部ビルボード広告枠を非表示
+! daily-gadget.net##.JP_DGG_pc_top_billboard_cls
+! PC向けの右側第1広告枠を非表示
+! daily-gadget.net##.JP_DGG_pc_all_right_1st_cls
+! PC向けのインストリーム動画広告枠を非表示
+! daily-gadget.net##.JP_DGG_pc_video_instream_cls
+! 上記のルール群を1行で記述する場合は、上流由来の daily-gadget.net のルールを参照してください。
+
+! downdetector.jp
+! 広告カードを属性値で絞り込む別案
+! downdetector.jp##[data-service-list-ad="true"]
+
+! jbpress.ismedia.jp
+! 以下は従来の自己対処ルール。公式ルールの適用範囲に包含されるため、削除せずコメントアウトして保持
+! JBpressのセミナー案内ポップアップを非表示
+! jbpress.ismedia.jp##.m-info.js-popup-info
+
+! news.mynavi.jp
+! 以下は無効：registration_guide_modal用DOMContentLoadedリスナーの登録を阻止し、会員登録モーダルによるスクロール固定を回避
+! news.mynavi.jp#%#//scriptlet('prevent-addEventListener', 'DOMContentLoaded', 'registration_guide_modal')
+
+! response.jp
 ! 以下は従来の自己対処ルール。メンテナの対処ルールと同一性を確認できないためコメントアウトして保持
 ! レスポンスの記事ページに表示される広告枠とその余白を非表示
 ! s.response.jp##.sp-ifad
@@ -92,10 +120,6 @@
 ! @@||buy-ap.piano.io/checkout/template/cacheableShow.html?*&offerId=fakeOfferId$domain=sankei.com
 
 ! togetter.com
-! 参考Source：Yuki2718氏が.more_tweet_box内のボタン周辺ルールの移動先を提示。以下のtrusted-click-element例外とは別ルール
-! Source: https://github.com/AdguardTeam/AdguardFilters/issues/139377#issuecomment-1377081669
-! Yuki2718氏の提示ルール（記録用・無効化中）
-! togetter.com##.more_tweet_box > button.more_tweets_btn ~ :not(script)
 ! 臨時Fix：AdGuard Filtersリポジトリで修正されるまで、以下のtrusted-click-elementルールを例外化
 ! AdGuard Filtersで対処済みのため無効化
 ! togetter.com#@%#//scriptlet('trusted-click-element', '.more_tweet_box > button', '', '1000')
@@ -328,6 +352,7 @@
 ! 「新しいコミュニティを見つける」欄を非表示（「さらに表示」が絶対URL）
 ! x.com##div:has(> div > div > h2):has(> a[href="https://x.com/i/communities/suggested"])
 
+! 複数サイトに共通する通信ルール
 ! Smartpopの転送先への通信をブロック
 ! ||go.*.com/smartpop/
 ! .com/smartpop/$third-party
