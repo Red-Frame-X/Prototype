@@ -338,6 +338,7 @@ JAPANESE_TOKENS = re.compile(
     r'(?<=[ぁ-んァ-ヶ一-龠])[0-9]+[A-Za-z][A-Za-z0-9]*(?=[ぁ-んァ-ヶ一-龠])|'
     # 日本語の検証記録では、検索パターンを含むコマンド全体を先に保護する。
     r'(?<![A-Za-z0-9_./-])node --check(?![A-Za-z0-9_-])|'
+    r'(?<![A-Za-z0-9_./-])python[ \t]+scripts/[A-Za-z0-9_-]+\.py(?![A-Za-z0-9_./-])|'
     r'(?<![A-Za-z0-9_./-])python -m unittest discover -s tests -p '
     r"""(?:'[A-Za-z0-9_.*?-]+\.py'|"[A-Za-z0-9_.*?-]+\.py")(?![A-Za-z0-9_./-])|"""
     # 日本語の測定値に続く単位だけを保持する。
