@@ -110,8 +110,9 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 
 #### 検証状況
 
-- **確認済み**：添付された保存HTMLの構造に基づいてViolentmonkey向けに作成しました。
-- **未確認**：実サイトでの記事取得・表示とViolentmonkey上での動作。
+- **動作確認**：自分の環境で動作を確認しました。
+- **作成時の資料**：添付された保存HTMLの構造をもとに、Violentmonkey向けに作成しました。
+- **確認範囲**：別の環境で使用する際は、Violentmonkey上でScriptを実行し、GIGAZINEの実サイトで記事を取得・表示できるか確認してください。
 
 ### X Auto Select Community Latest Sort の利用メモ
 
@@ -199,8 +200,9 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 
 #### 検証環境と検証状況
 
-- **確認済み**：2026年12月12日の日本語・Darkテーマの保存HTML 5種から抽出したDOMと架空データによるChromiumでの検証。
-- **未確認**：ログイン中の𝕏、ChromeOS、Violentmonkey本体、AdGuard Browser Extension MV3との併用。利用中のブラウザがViolentmonkeyに対応しているか確認してください。
+- **動作確認**：自分の環境で動作を確認しました。
+- **Chromiumでの検証**：2026年12月12日の保存HTML 5種（日本語・Darkテーマ）から抽出したDOMと架空データを使って検証しました。
+- **確認範囲**：保存HTMLを使った検証の対象には、ログイン中の𝕏での動作、ChromeOSやViolentmonkey本体での動作、AdGuard Browser Extension MV3との併用は含まれません。利用中のブラウザがViolentmonkeyに対応しているか確認してください。
 
 #### 判定基準の参考資料
 
