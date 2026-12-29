@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612290320
+! Version: 202612300744
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -138,6 +138,13 @@ diamond.jp##.sub-column:has(> #cx-recommend)
 ! eiga.com
 ! ヘッダーの広告枠を外側のコンテナごと非表示にして余白を詰める
 eiga.com##div.adBox-a:has(> #div-gpt-ad-es-contents-1st_320x100)
+
+! engineering.cj.com
+! Source: https://github.com/uBlockOrigin/uAssets/issues/631
+! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||cj.com^ で CJ Engineering の本文が表示されない
+! Chromium と tsurlfilter で再現。本文の描画とレイアウトに使う JS と CSS のみ許可。ファイル名変更時は再確認
+@@|https://engineering.cj.com/static/js/main.52170e95.js|$script,domain=engineering.cj.com
+@@|https://engineering.cj.com/static/css/main.e515defb.css|$stylesheet,domain=engineering.cj.com
 
 ! fullstory.com
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
