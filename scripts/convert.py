@@ -204,8 +204,31 @@ class AdGuardOptimizer:
 
         return None
 
+    @staticmethod
+    def _has_named_reference(pattern: str) -> bool:
+        """文字クラスやRE2の引用範囲を除き、(?P=name) 形式の後方参照を探す。"""
+        if '(?P=' not in pattern:
+            return False
+        # エスケープと引用を先に読み、文字クラスでは先頭の ] と [:alpha:] などを区別する。
+        outside = re.compile(r'\\Q.*?(?:\\E|\Z)|\\.|\[\^?\]?|\(\?P=\w+\)', re.DOTALL)
+        inside = re.compile(r'\\.|\[:\^?[a-z]+:\]|\]', re.DOTALL)
+        tokens = outside
+        pos = 0
+        while match := tokens.search(pattern, pos):
+            token = match[0]
+            if token.startswith('(?P='):
+                return True
+            if token == ']':
+                tokens = outside
+            elif token.startswith('['):
+                tokens = inside
+            pos = match.end()
+        return False
+
     def _contains_unsupported_backreference(self, pattern_str: str) -> bool:
         """RE2非互換の未エスケープ後方参照が含まれるか判定する。"""
+        if self._has_named_reference(pattern_str):
+            return True
         idx = 0
         length = len(pattern_str)
         while idx < length:
