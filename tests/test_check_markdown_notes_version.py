@@ -62,6 +62,39 @@ class MarkdownNotesVersionTests(unittest.TestCase):
             check=False,
         )
 
+    def test_unversioned_index_edit_is_allowed(self) -> None:
+        index = self.repo / "Markdown Notes/README.md"
+        index.write_text("# Markdown Notes\n", encoding="utf-8")
+        self.commit("add index", "2026-09-11T12:00:00+09:00")
+        self.assertEqual(self.run_check().returncode, 0)
+        self.base = self.git("rev-parse", "HEAD").strip()
+        index.write_text("# Markdown Notes\n\n[Guide](Guide.md)\n", encoding="utf-8")
+        self.commit("edit index", "2026-09-12T23:50:00+09:00")
+        result = self.run_check()
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_index_version_is_checked_when_present(self) -> None:
+        index = self.repo / "Markdown Notes/README.md"
+        for stamp in ("invalid", "202609120000", "202609122350"):
+            with self.subTest(stamp=stamp):
+                index.write_text(f"| **Version** | {stamp} |\n", encoding="utf-8")
+                self.commit("edit index", "2026-09-12T23:50:00+09:00")
+                self.assertEqual(self.run_check().returncode == 0, stamp == "202609122350")
+
+    def test_removing_index_version_is_rejected(self) -> None:
+        index = self.repo / "Markdown Notes/README.md"
+        index.write_text("| **Version** | 202609111200 |\n", encoding="utf-8")
+        self.commit("version index", "2026-09-11T12:00:00+09:00")
+        self.base = self.git("rev-parse", "HEAD").strip()
+        index.write_text("# Markdown Notes\n", encoding="utf-8")
+        self.commit("remove version", "2026-09-12T23:50:00+09:00")
+        self.assertNotEqual(self.run_check().returncode, 0)
+
+    def test_unversioned_guide_is_rejected(self) -> None:
+        (self.repo / "Markdown Notes/Guide.md").write_text("# Guide\n", encoding="utf-8")
+        self.commit("remove guide version", "2026-09-12T23:50:00+09:00")
+        self.assertNotEqual(self.run_check().returncode, 0)
+
     def test_uses_document_edit_time_not_later_unrelated_commit_time(self) -> None:
         self.write_guide("202609122350", "Edited")
         self.commit("edit guide", "2026-09-12T23:50:00+09:00")
