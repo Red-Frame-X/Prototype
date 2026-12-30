@@ -8,8 +8,8 @@ mainに記録済みのCommitは書き換えません。PR作成後からマー�
 
 ## 初回設定
 
-1. WorkflowはCPU版`torch==2.9.1+cpu`と`requirements-translation.txt`のArgos TranslateをRunnerへ導入します。外部の有料翻訳APIは不要です。既存のSecret `OPENAI_API_KEY`は削除しません。
-2. Settings → Actions → Generalで、ActionsによるPRへの書き込みを許可します。Workflowは`contents: write`、`pull-requests: write`、`actions: write`、`checks: read`、`statuses: read`を使用します。RepositoryやOrganizationの上位ポリシーで禁止されている場合は、その設定も確認してください。
+1. Workflowの `translate-review-merge` Jobは、翻訳要否の判定用に先に `markdown-it-py` を導入し、翻訳エンジンが必要になった時点でCPU版`torch==2.9.1+cpu`と`requirements-translation.txt`のArgos TranslateをRunnerへ導入します。外部の有料翻訳APIは不要です。既存のSecret `OPENAI_API_KEY`は削除しません。
+2. Settings → Actions → Generalで、ActionsによるPRへの書き込みを許可します。`translate-review-merge` Jobは`contents: write`、`pull-requests: write`、`actions: write`、`checks: read`、`statuses: read`を使用します。Issueを扱う `maintenance-handoff` と `report-incident` の両Jobには、それぞれ `contents: read` と `issues: write` が設定されています。RepositoryやOrganizationの上位ポリシーで禁止されている場合は、その設定も確認してください。
 3. CodexのGitHub連携で、このRepositoryのCode Reviewを有効にします。`@codex review`への応答と利用枠が必要です。このWorkflow自体はCodexの接続・契約・利用枠を設定できません。
 4. GitHubでSquash mergeを許可します。GitHubのAuto-merge機能の有効化は不要です。Workflowが条件を確認して、期待するSHAを指定したMerge APIを呼び出します。Branch保護・Rulesetは変更も回避もしません。
 
@@ -282,7 +282,7 @@ PyTorchとArgos Translateの依存関係は、実際に翻訳が必要な文が�
 
 `observe-schedule` Jobは毎回、最新100件以内の自然な`schedule` Runを取得し、直近24時間の実測をJob Summaryへ記録します。手動起動、再実行、別Workflow、別Branchは対象外です。Run ID・SHA・実行結果・起動間隔・最新Runからの経過時間・履歴の取得範囲を残します。3件未満は`INSUFFICIENT_SAMPLES`、10分超の間隔または最新Runの遅延は`DELAYED`と警告します。`OBSERVED`はこの観測条件を満たす意味であり、厳密な5分間隔や復旧・翻訳・マージの成功を意味しません。API失敗は観測不足へ置き換えずJobを失敗させます。Workflow自体が起動しなければ観測Jobも動かないため、外部監視の代替にはなりません。
 
-自動化Jobが失敗した最初のRun attemptでは、既存の保守診断後に`maintenance-handoff` Jobが修復用Issueを作成します。Issueには元のRunへのリンク、実際に診断する既定BranchのSHA、診断結果、再現手順、安全な修復手順を記録します。診断失敗をコード不具合と断定しません。実装・Workflow・依存定義・モデル定義のhashに対応するBotのIssueをClosedも含めて確認し、同じ実装では再投稿しません。API一覧の取得失敗時は投稿せず、POSTの応答喪失後も自動再送しません。Workflow全体の既存の`concurrency`で並行投稿を防ぎます。Issue権限がない場合はJobの失敗として報告します。
+公開Repositoryで最初のRun attemptの `translate-review-merge` Jobが失敗し、Runがキャンセルされず、既存の保守診断で `source_sha` が得られた場合に、`maintenance-handoff` Jobが修復用Issueの作成処理を実行します。Issueには元のRunへのリンク、実際に診断する既定BranchのSHA、診断結果、再現手順、安全な修復手順を記録します。診断失敗をコード不具合と断定しません。実装・Workflow・依存定義・モデル定義のhashに対応するBotのIssueをClosedも含めて確認し、同じ実装では再投稿しません。API一覧の取得失敗時は投稿せず、POSTの応答喪失後も自動再送しません。Workflow全体の既存の`concurrency`で並行投稿を防ぎます。Issue権限がない場合はJobの失敗として報告します。
 
 診断対象のcheckoutやSHAの記録に失敗した場合は、対象コードを特定できないためIssueを作らず、失敗Runから手動で調査します。引き継ぎJobは診断時に記録したSHAをcheckoutし、途中でmainが更新されても別の実装のhashを使いません。
 

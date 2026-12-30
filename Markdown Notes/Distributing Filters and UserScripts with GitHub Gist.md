@@ -114,6 +114,8 @@ Gistなどから自動更新させる場合は、必要に応じて次の項目�
 | `@updateURL` | 任意 | 更新確認に使うURLを指定する |
 | `@downloadURL` | 任意 | 更新版UserScriptの取得URLを指定する |
 
+[Violentmonkey v2.50.0のURL選択処理](https://github.com/violentmonkey/violentmonkey/blob/f3f4e7f50e92f84e83076046171e042ecce6c4ff/src/common/script.js#L94-L106) では、ダウンロード先の候補を利用者の設定、`@downloadURL`、最後のインストール元URLの順で選びます。 [通常の更新確認](https://github.com/violentmonkey/violentmonkey/blob/f3f4e7f50e92f84e83076046171e042ecce6c4ff/src/background/utils/update.js#L129-L155) では、利用者の更新確認先と `@updateURL` がどちらも未指定の場合、選択したダウンロード先を使います。Gistの特定のrevisionに固定したURLから導入した場合は、更新確認先もその版に固定されていないか確認してください。
+
 実行範囲は必要以上に広げず、`@match https://*/*` や全サイト相当の指定は、その必要性が明確な場合だけ使用します。また、GM APIを使う場合は必要な権限だけを `@grant` に列挙します。
 
 `@version` はTampermonkeyでは更新判定に利用され、Violentmonkeyでも未指定の場合は自動更新されないと明記されています。そのため、継続配布するUserScriptでは版番号を必ず管理するのが適切です。
