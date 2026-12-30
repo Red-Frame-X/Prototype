@@ -28,6 +28,17 @@ def changed_markdown_files(base_ref: str) -> list[Path]:
     return [Path(line) for line in output.split("\0") if line]
 
 
+def unversioned_index(base_ref: str, text: str) -> bool:
+    """目次にVersion行がなく、比較元からも削除されていない場合だけ許容する。"""
+    marker = re.compile(r"^[ \t]*\|[ \t]*(?:\*\*)?Version\b", re.MULTILINE | re.IGNORECASE)
+    if marker.search(text):
+        return False
+    base = run_git("merge-base", base_ref, "HEAD").strip()
+    if not run_git("ls-tree", "--name-only", base, "--", str(INDEX_FILE)):
+        return True
+    return not marker.search(run_git("show", f"{base}:{INDEX_FILE.as_posix()}"))
+
+
 def file_edit_timestamp_yyyymmddhhmm(base_ref: str, path: Path) -> str:
     """確認対象の変更範囲で``path``を最後に編集したCommitの日時を返す。"""
     raw = run_git(
@@ -70,6 +81,8 @@ def main() -> int:
         text = path.read_text(encoding="utf-8")
         match = VERSION_RE.search(text)
         if not match:
+            if path == INDEX_FILE and unversioned_index(args.base_ref, text):
+                continue
             failures.append(f"{path}: Version Metadataがないか、形式が不正です（YYYYMMDDHHMMが必要）。")
             continue
         try:
