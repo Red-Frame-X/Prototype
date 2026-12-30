@@ -31,6 +31,27 @@ class Re2BackreferenceTests(unittest.TestCase):
     def test_k_quoted_named_backreference_is_rejected(self):
         self.assert_unsupported(r"/(?P<id>tracker)\k'id'/")
 
+    def test_python_named_backreference_is_rejected(self):
+        for rule in (
+            r"/(?P<id>tracker)(?P=id)/",
+            r"@@/(?P<id>tracker)[a-z](?P=id)/$document",
+            r"/(?P<id>tracker)\\(?P=id)/",
+        ):
+            with self.subTest(rule=rule):
+                self.assert_unsupported(rule)
+
+    def test_literal_named_reference_text_is_preserved(self):
+        for rule in (
+            r"/\(?P=id\)/",
+            r"/[(?P=id)]/",
+            r"/[^](?P=id)]/",
+            r"/[[:alpha:](?P=id)]/",
+            r"/\Q(?P=id)\E/",
+            r"/(?P<id>tracker)/",
+        ):
+            with self.subTest(rule=rule):
+                self.assertEqual(self.optimizer.optimize_line(rule), rule)
+
     def test_escaped_backslash_before_k_is_not_misclassified(self):
         rule = r"/tracker\\k<id>/"
         self.assertEqual(self.optimizer.optimize_line(rule), rule)
