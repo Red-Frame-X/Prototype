@@ -1,6 +1,6 @@
 ! Title: AdGuard DNS Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard DNS Custom Rules.
-! Version: 202611280541
+! Version: 202612300943
 ! Syntax: AdGuard DNS
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -52,3 +52,10 @@
 @@||statcounter.com^|
 @@||static.ads-twitter.com^|
 @@||uts-front.line-apps.com^|
+
+! AdGuard DNS filter (Optimized) の誤ブロック対策
+! Chip Leader AI: Version 2.1.47.5 の ||chipleader.com^ が製品ページと利用開始ページへのアクセスを妨げるため、両ホストだけを完全一致で許可します。
+! Source: https://github.com/AdguardTeam/AdGuardSDNSFilter/issues/2152
+! Source: https://github.com/easylist/easylist/issues/25752
+@@|clai.chipleader.com|
+@@|app.chipleader.com|
