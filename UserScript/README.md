@@ -66,6 +66,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 - **Upstream**：PermanentWave氏の [SetTopAndBottomButtons](https://github.com/PermanentWave/SetTopAndBottomButtons) v2.1.0を基に、Red-Frame-X が独自に保守している派生版です。
 - **ライセンス**： [MIT License](./SetTopAndBottomButtons.LICENSE) 。原作者の著作権表示とライセンス原文を保持します。本RepositoryのCC0-1.0とは区別します。
 - **機能**：スクロール可能なWebページの最上部・最下部へ移動するボタンを追加します。初期状態では右側に表示し、スクロール後2秒で自動非表示にします。
+- **表示条件**：`@include *` でサイトを限定していませんが、フレーム内では処理を終了します。`document-end` での実行時にページの高さが表示領域を超えていない場合は、後からコンテンツが増えてもボタンを追加しません。
 - **使用環境**：AdGuard for Android（要HTTPSフィルタリング）で使用します。 [設定](https://adguard.com/kb/adguard-for-android/features/settings/) のFiltering → ExtensionsでScriptを追加し、対象サイトがHTTPSフィルタリングから除外されていないか確認します。
 - **設定**：`LAYER_INDEX`（1001）、`Y_POSITION_OFFSET`（0）、`IDLE_TIMEOUT`（2000ミリ秒）、`AUTO_HIDE_MODE`（true）、`LEFTY_MODE`（false）をScript内で変更できます。
 - **更新先**：本Repositoryの `main` Branchです。Upstream版との重複登録は避けます。
@@ -85,6 +86,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 - **ライセンス**： [MIT License](./amazon-sakura-checker-enhancer.LICENSE) が適用されます。本RepositoryのCC0-1.0とは区別し、コピー時も著作権表示と許諾文を残します。
 - **機能**：商品ページに全体のサクラ度、カテゴリ別のスコアと判定、詳細ページへのリンクを表示します。分析日を取得できた場合は日付も表示します。
 - **外部通信**：`@match` は `https://www.amazon.co.jp/*` です。商品識別子（ASIN）と表示先が見つかると、`GM_xmlhttpRequest` でASINを含むURLにアクセスするため、閲覧した商品の情報が `sakura-checker.jp` に伝わります。
+- **送信するASINの取得元**：URLのパスにある `/dp/` 直後の英大文字・数字10文字を優先し、見つからなければ最初の `[data-asin]`、次に `input[name="ASIN"]` の値を確認します。商品ページ以外でも、表示先と条件に合うASINがあれば通信が発生し得ます。
 - **保守と更新**：独自保守版の `@updateURL` と `@downloadURL` は本Repositoryの `main` Branchを参照します。
 - **Violentmonkeyでの移行**： [保守版をインストール](https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/UserScript/amazon-sakura-checker-enhancer.user.js) するか、`amazon-sakura-checker-enhancer.user.js` の「Raw」を開きます。旧版と同じ `@name` と `@namespace` を使うため、更新確認画面で対象を確認してください。
 - **旧版の更新先**：Greasy Fork 配布版（v7.7）の `@updateURL` と `@downloadURL` はGreasy Forkを参照します。自動更新で手元のVersionが v7.7 と異なる場合があります。旧版から保守版には自動で切り替わりません。
@@ -179,7 +181,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 
 #### 設定
 
-- **勧誘のしきい値**：Violentmonkeyの「要確認のしきい値」で1～10点に変更できます。
+- **勧誘のしきい値**：Violentmonkeyの「要確認のしきい値」で1～10点に変更できます。設定した整数は `GM_setValue` で `profileSignals.threshold` に保存し、次回の実行時に `GM_getValue` で読み込みます。未設定の場合や値が範囲外または整数以外の場合は4点を使います。
 
 #### データの取得・処理とプライバシー
 
