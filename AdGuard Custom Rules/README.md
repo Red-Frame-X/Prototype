@@ -72,6 +72,10 @@ AdGuard for Androidでの登録先：
 
 ## 検証時の注意
 
+- **アプリ限定の例外**：`$app=` にAndroidのパッケージ名を指定した許可ルールは、AdGuard for Androidでそのアプリの通信を対象にします。AdGuard Browser Extensionではこの修飾子を利用できません。取り除くと他のアプリやサイトの通信まで許可するおそれがあります。
+- **Cookieの変更**：`web.nhk` 向けの `trusted-set-cookie` は、同意状態などを表すCookieを書き込みます。 [AdGuardの信頼済みフィルタの条件](https://adguard.com/kb/general/ad-filtering/create-own-filters/#trusted-filters) が適用されます。配布元と書き込む値を確認し、意図しない場合は信頼済みとして登録しないでください。
+- **HTMLとCSSの違い**：`news.web.nhk` 向けの `$$` は、AdGuard for AndroidやFirefox版のAdGuard Browser ExtensionなどでHTML応答から要素を取り除きます。Chromium版の拡張機能では使えません。併記したCSSルールは表示を隠すためのもので、応答本文は変更しません。
+
 - **互換性**：`$app`、高度な整形ルール、Scriptlet、許可ルールなどは製品・Platform・フィルタリングエンジンによって対応状況や副作用が異なります。
 - **動作確認**：変更後は誤ブロック、表示崩れ、機能不全がないか使用環境で確認します。
 
