@@ -344,6 +344,7 @@ JAPANESE_TOKENS = re.compile(
     # 日本語の測定値に続く単位だけを保持する。
     r'(?<=[0-9] )ms(?=[。、]|$)|'
     r'(?<![A-Za-z0-9_./-])(?:Squash merge|Squash|Merge|merge|push)(?![A-Za-z0-9_./-])|'
+    r'(?<=DNSの)A(?=応答)|'
     # 日本語に隣接する製品名とHTTPの応答分類をASCII境界で保持する。
     r'(?<![A-Za-z0-9_./-])(?:Pre-release|[1-5]xx)(?![A-Za-z0-9_./-])|'
     r'(?<![A-Za-z0-9_./-])[A-Z]{2,}[A-Z][a-z][A-Za-z0-9]*(?![A-Za-z0-9_./-])|'

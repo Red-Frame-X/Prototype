@@ -56,6 +56,18 @@ class GlossaryTests(unittest.TestCase):
         self.assertEqual(argos.translate_text('Update ' + product, engine), product + 'を更新')
         engine.assert_called_once_with('Update ZXQ0000QXZ')
 
+    def test_dns_filter_optimized_in_japanese_pr_body(self):
+        product = 'AdGuard DNS filter (Optimized)'
+        source = product + ' 2.1.47.5 の148664行目にある `||chipleader.com^` が一致します。'
+        source += '\n\nDNSのA応答、CNAME、製品ページのHTTP 200を確認しました。'
+        engine = Mock(side_effect=AssertionError)
+        self.assertEqual(argos.translate_text(source, engine), source)
+        engine.assert_not_called()
+
+        engine = Mock(return_value='ZXQ0000QXZを更新')
+        self.assertEqual(argos.translate_text('Update ' + product, engine), product + 'を更新')
+        engine.assert_called_once_with('Update ZXQ0000QXZ')
+
     def test_tsurlfilter_version_in_japanese_test_records(self):
         for source in (
             '- tsurlfilter 7.0.1 の正負16件が成功し、静的リソース候補10,660件の照合では両構成とも対象の2件だけが通過から遮断に変わりました。Android向けはアプリ指定ルールを除いた参考値です。\n',
