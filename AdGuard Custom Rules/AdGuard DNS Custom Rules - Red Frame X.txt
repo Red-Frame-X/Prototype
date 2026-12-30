@@ -1,6 +1,6 @@
 ! Title: AdGuard DNS Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard DNS Custom Rules.
-! Version: 202612301046
+! Version: 202612301236
 ! Syntax: AdGuard DNS
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -60,3 +60,10 @@
 ! Source: https://github.com/easylist/easylist/issues/25752
 @@|clai.chipleader.com|
 @@|app.chipleader.com|
+
+! l.ouest-france.fr
+! Ouest-France: Version 2.1.47.6 の ||l.ouest-france.fr^ が SNS で共有された記事への短縮リンクを遮断するため、転送元ホストだけを完全一致で許可
+! Source: https://github.com/AdguardTeam/AdGuardSDNSFilter/issues/2154
+! Source: https://github.com/AdguardTeam/AdguardFilters/issues/250363
+! Source: https://adguardteam.github.io/cname-trackers/data/ads/nonli_com.txt
+@@|l.ouest-france.fr|
