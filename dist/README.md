@@ -53,6 +53,7 @@ https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/dist/uB-filter-by-k
 - **誤ブロック**：誤ブロックを疑う場合は、この生成フィルタを一時的に無効化して自分の環境で原因を切り分けます。
 - **要素非表示**：要素非表示ルールでは最初の区切りで通常ルールと例外を判別します。セレクターの属性値に含まれる `##` や `##+js(` は文字列として保持します。拡張CSSの例外には [AdGuardの仕様](https://adguard.com/kb/general/ad-filtering/create-own-filters/) に従い `#@?#` を使います。
 - **URL・正規表現**：`/ads/banner.js$3p` のようなURLパターンではパスを保ち、修飾子だけを変換します。正規表現の末尾に修飾子が続く場合、終端の `/$` より前にあるパス区切りの `/` は `\/` に変換します。パスの途中に余分な `$` が入るのを防ぎます。`$removeparam=/^id$/` の末尾アンカーは修飾子の区切りとして扱いません。
+- **8進エスケープと後方参照**：文字クラス外の `\123` は、 [uBlock Originが使うJavaScriptの正規表現](https://github.com/gorhill/uBlock/blob/f123c705ad5d4434d61d70aaa77785b89063ddcc/src/js/static-net-filtering.js#L1235-L1243) では、キャプチャがなければ文字 `S`、123個あれば123番目の後方参照になります。 [RE2](https://github.com/google/re2/blob/f8d59480c652c6ced3de7de5a54f43769c6feb1a/doc/syntax.txt#L110) ではどちらも文字 `S` です。変換Scriptはキャプチャ数を区別せず、`/a\123/` のように両者で意味が一致するルールもコメントアウトします。
 - **構文検査**：正規表現の構文検査対策として`$document`を自動追加しません。AGLint 3.0.2が正規表現内の終端アンカーを修飾子と誤認する場合だけ、該当行の`invalid-modifiers`診断をコメントで抑制します。その他の検査は維持します。
 
 ## ページ全体に影響する例外ルール
