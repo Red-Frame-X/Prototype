@@ -71,7 +71,7 @@ uBOLでは、サイト権限とフィルタリングモードを確認して使�
 **参照**
 
 - [uBlockOrigin / uBOL-home](https://github.com/uBlockOrigin/uBOL-home)
-- [uBO Liteのフィルタリングモード](https://github.com/uBlockOrigin/uBOL-home/wiki/Filtering-mode)
+- [uBO Liteのフィルタリングモードの切り替え](https://github.com/uBlockOrigin/uBOL-home/wiki/Quick-guide) / [モードによる機能の違い（公式FAQ）](https://github.com/uBlockOrigin/uBOL-home/wiki/Frequently-asked-questions-(FAQ))
 
 ---
 
