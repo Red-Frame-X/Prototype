@@ -2914,7 +2914,7 @@ Patch・オプション・Package name：
 
 ### 参考サイト
 
-* [ChMate用Morpheパッチ「Haiagaru」](https://jbbs.shitaraba.net/computer/45040/)
+* [ChMate用Morpheパッチ「Haiagaru」](https://jbbs.shitaraba.net/computer/45040/) — [開発元のサポート案内](https://github.com/areteruhiro/Haiagaru-Morphe#サポート) ではGitHub Issuesも利用できます。
 
 ---
 
@@ -2932,7 +2932,7 @@ Linux Mintの導入、設定、ソフトウェア管理、Timeshift、Kernel Pan
 
 **コンテンツブロックに関するアナウンス**
 * [Yuki2718氏の𝕏アカウント](https://x.com/Yuki27183) / [Yuki2718’s gists](https://gist.github.com/Yuki2718)
-* [雪フィルタ簡易報告掲示板](https://jbbs.shitaraba.net/internet/25463/)
+* [雪フィルタ簡易報告掲示板](https://jbbs.shitaraba.net/internet/25463/) — [配布元の案内](https://github.com/Yuki2718/adblock2) によると、雪フィルタの正式サポート対象はAdGuard Browser ExtensionとuBlock Originで、AdGuard for Androidは対象外です。
 * [コンテンツブロックについてよくある質問と回答](https://github.com/Yuki2718/adblock2/wiki/%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%B3%AA%E5%95%8F)
 
 **Web技術・参考資料**

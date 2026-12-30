@@ -269,7 +269,7 @@ GoogleはGooglebookのChromeを **拡張機能に対応したデスクトップ�
 
 **一次情報で確認できた事実：** Chromiumにはdesktop Android向けDevToolsの実装履歴があります。2025年3月26日のCommit`925db0cd6998fa029e5b92c03205ef01e9373457`は、DevToolsウィンドウ表示処理、`devtools://`、UI・リソースの組み込みを追加しています。2026年4月30日の`bdf8b9b6d67b77a6b6e1dc98550cf2e417c14ec2`は、Android desktopのDevToolsポリシー処理とテストを補っています。したがって「Android系の実装だからローカルDevToolsは存在しない」という推論は成立しません。ただし、これらのCommitと市販GooglebookのChromeビルド・有効化状態との対応は未確認です。
 
-- [2025年3月の実装差分（固定Commit）](https://chromium.googlesource.com/chromium/src/+/925db0cd6998fa029e5b92c03205ef01e9373457%5E%21/)
+- [2025年3月の実装差分（固定Commit）](https://chromium.googlesource.com/chromium/src/+/925db0cd6998fa029e5b92c03205ef01e9373457%5E%21/) / [同じCommitのGitHubミラー](https://github.com/chromium/chromium/commit/925db0cd6998fa029e5b92c03205ef01e9373457)
 - [2026年4月のポリシー処理修正（固定Commit）](https://chromium.googlesource.com/chromium/src/+/bdf8b9b6d67b77a6b6e1dc98550cf2e417c14ec2)
 
 **他のChromeとの比較：** 以下の一般資料をGooglebook固有の対応保証へ読み替えないようにします。

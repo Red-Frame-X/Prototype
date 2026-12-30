@@ -33,7 +33,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 
 ### 使用するUserScriptマネージャー
 
-- **マネージャー**：ViolentmonkeyやTampermonkeyなど、Metadataに対応するものを使用します。
+- **マネージャー**：ViolentmonkeyやTampermonkeyなど、Metadataに対応するものを使用します。Chromeで [userScripts API](https://developer.chrome.com/docs/extensions/reference/api/userScripts) を使用する場合、Chrome 138以降は拡張機能ごとの「Allow User Scripts」、それ以前の対応版では「Developer mode」を有効にする必要があります。
 - **権限**：対象ページ上でJavaScriptが実行されるため、保存済みのScriptも内容と権限を確認し、必要なものだけを有効にします。
 
 ### Metadataと処理を照合する
@@ -66,7 +66,7 @@ Amazon.co.jp・𝕏・YouTube・GIGAZINEの表示や操作を調整する個人�
 - **Upstream**：PermanentWave氏の [SetTopAndBottomButtons](https://github.com/PermanentWave/SetTopAndBottomButtons) v2.1.0を基に、Red-Frame-X が独自に保守している派生版です。
 - **ライセンス**： [MIT License](./SetTopAndBottomButtons.LICENSE) 。原作者の著作権表示とライセンス原文を保持します。本RepositoryのCC0-1.0とは区別します。
 - **機能**：スクロール可能なWebページの最上部・最下部へ移動するボタンを追加します。初期状態では右側に表示し、スクロール後2秒で自動非表示にします。
-- **使用環境**：AdGuard for Android（要HTTPSフィルタリング）で使用します。
+- **使用環境**：AdGuard for Android（要HTTPSフィルタリング）で使用します。 [設定](https://adguard.com/kb/adguard-for-android/features/settings/) のFiltering → ExtensionsでScriptを追加し、対象サイトがHTTPSフィルタリングから除外されていないか確認します。
 - **設定**：`LAYER_INDEX`（1001）、`Y_POSITION_OFFSET`（0）、`IDLE_TIMEOUT`（2000ミリ秒）、`AUTO_HIDE_MODE`（true）、`LEFTY_MODE`（false）をScript内で変更できます。
 - **更新先**：本Repositoryの `main` Branchです。Upstream版との重複登録は避けます。
 
