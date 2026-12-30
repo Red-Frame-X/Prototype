@@ -25,6 +25,8 @@
 
 更新処理では、公式情報を取得したあとにテストを実行し、対象ファイルに実際の変更がある場合だけCommit・pushします。
 
+[更新Script](../../scripts/update_adguard_changelogs.py) は、各製品の変更履歴のバイト列、区切りのNUL 1バイト、GitHub Releases APIの `/releases/latest` のレスポンス本文をこの順に連結し、 [Metadata](../../upstream/adguard/metadata.json) の `sha256` を計算します。配布ファイルのダウンロード数だけが変わっても値が変わるため、変更履歴の更新有無は本文の差分で確認してください。
+
 取得・生成対象は次のとおりです。
 
 - **AdGuard Browser Extension**：公式Repositoryの`CHANGELOG.md`
