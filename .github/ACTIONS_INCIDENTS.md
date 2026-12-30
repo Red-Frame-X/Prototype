@@ -5,7 +5,8 @@ Run（Workflowの実行）ごとに失敗したJobとStepを調べ、対応を�
 
 ## 動作と確認方法
 
-既存9件のWorkflowで、先行Jobが失敗したときに同じRun内の `inspect-incident` が解析します。
+`main` の `.github/workflows/` にある9件のWorkflowで、先行Jobが失敗したときに同じRun内の `inspect-incident` が解析します。
+9件とも、解析は `Red-Frame-X/Prototype` が公開Repositoryの場合に限ります。下記の読み取り専用3件以外は、さらに `github.ref` が `refs/heads/main` の場合に限ります。
 他のWorkflowの完了を契機に独立した監視Runを起動する処理はありません。
 
 - PRを受ける [品質検査](workflows/quality.yml) 、 [AdGuardのVersion日時検査](workflows/check-adguard-version.yml) 、

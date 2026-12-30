@@ -35,7 +35,7 @@ CI失敗の原因を「コードの不具合」と「Workflowの構成不備」�
 - 対象CommitSHAまたはPR番号
 - 失敗したWorkflow / Job / Step名
 - Workflow Runへのリンク
-- エラーログの該当部分
+- エラーログの該当部分（貼り付ける前にトークンや認証情報などの機密情報が含まれていないか確認し、該当箇所を伏せます。 [GitHub Actionsの自動マスキング](https://docs.github.com/en/actions/reference/security/secure-use) ではすべての機密情報を隠せるとは限りません）
 - 再現条件または再実行結果
 - 原因を推測する場合は、確認済みの事実と分けて記載
 
