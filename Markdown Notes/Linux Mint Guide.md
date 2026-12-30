@@ -35,10 +35,10 @@ Linux Mintの導入から初期設定、日常利用、ソフトウェア管理�
 
 確認日：2026年10月19日。以下のバージョン情報は、確認時に公式サイトへ掲載されていた内容です。購入・導入時にもダウンロードページとRelease Notesを読み直してください。
 
-Linux Mintは、デスクトップ / ノートPC向けに使いやすさを重視したLinuxディストリビューションです。現在の標準系列であるLinux Mint 22.xはUbuntu 24.04 LTS（Noble）を基盤とし、Linux Mint 22.3 “Zena” は2029年4月までサポートされます。公式にはCinnamon / MATE / Xfceの3エディションが提供され、CinnamonはLinux Mintの主力デスクトップ、MATEはクラシックな操作感、Xfceは比較的軽量な構成です。
+Linux Mintは、デスクトップ / ノートPC向けに使いやすさを重視したLinuxディストリビューションです。2026年12月18日に公開された [Linux Mint 27 “Adrien”](https://blog.linuxmint.com/?p=5131) はUbuntu Resoluteを基盤とし、2031年4月までサポートされます。従来のLinux Mint 22.xはUbuntu 24.04 LTS（Noble）を基盤とし、Linux Mint 22.3 “Zena” は2029年4月までサポートされます。公式にはCinnamon / MATE / Xfceの3エディションが提供され、CinnamonはLinux Mintの主力デスクトップ、MATEはクラシックな操作感、Xfceは比較的軽量な構成です。
 
 * [Linux Mint 公式サイト](https://linuxmint.com/)
-* [Linux Mint 22.3 ダウンロード](https://linuxmint.com/download.php)
+* [Linux Mint 最新版のダウンロード](https://linuxmint.com/download.php) （22.3 “Zena” を入手する場合は次の一覧で22.3のエディションを選択）
 * [Linux Mint 全バージョンとサポート期間](https://linuxmint.com/download_all.php)
 
 ## エディションの選び方
@@ -59,7 +59,7 @@ Linux初心者が一般的な現行PCへ導入する場合は、特別な事情�
 
 ## ハードウェア要件と実用上の目安
 
-Linux Mint 22.3の公式要件は、**2 GB RAM（快適利用には4 GB推奨） / 20 GBストレージ（100 GB推奨） / 1024×768以上の画面解像度**です。
+Linux Mint 22.3と27の公式リリース発表に記載された最低要件は、**2 GB RAM / 20 GBのディスク空き容量 / 1024×768の画面解像度**です。必要なメモリと空き容量は用途で変わります。RAM 4 GBは本ガイドでの目安です。 [公式インストールガイド](https://linuxmint-installation-guide.readthedocs.io/en/latest/install.html) では、手動でパーティションを作成する場合、ルートパーティション（`/`）に100 GB以上を割り当てることを勧めています。
 
 実際の快適性は用途で変わります。Webブラウザの多タブ利用、動画視聴、Office作業などを日常的に行うなら、RAM 8 GB以上とSSDを備えたPCの方が余裕があります。CPU、GPU、Wi-Fi、Bluetooth、USB、Webカメラ、指紋認証などは機種ごとにLinux対応状況が異なるため、購入前にメーカー情報やLinux Mint / Ubuntuでの実績を確認します。
 
@@ -329,7 +329,7 @@ Software Managerは配布形式そのものではなく、アプリを探して�
 
 カーネルはUpdate Managerの「View → Linux Kernels」で確認できます。通常の更新と、別のカーネル系列へ切り替える操作は区別してください。新しければ必ず互換性が高いとは限りません。旧カーネルで戻れることを確認する前に、正常に動いていたものを手動削除しないでください。
 
-メジャーバージョンの更新は日常の更新と別に、対象版の公式アップグレード手順を確認して行います。 [公式User Guideの更新案内](https://linuxmint-user-guide.readthedocs.io/en/latest/upgrade.html) から該当する経路を探します。
+メジャーバージョンの更新は日常の更新と別に、対象版の公式アップグレード手順を確認して行います。 [公式User Guideの更新案内](https://linuxmint-user-guide.readthedocs.io/en/latest/upgrade.html) から該当する経路を探します。22.3を使用中の場合は、 [22.3から27への公式アップグレード手順](https://linuxmint-user-guide.readthedocs.io/en/latest/upgrade-to-mint-27.html) を参照してください。
 
 ## Timeshiftとバックアップ
 
@@ -527,7 +527,7 @@ AdGuard Browser Extensionがブラウザ内の通信や要素非表示を中心�
 
 ## 情報の確認範囲と参考資料
 
-* **公式資料で確認した事項**：22.3の掲載、2029年4月までのサポート、システム要件、ISO検証、USB作成・導入手順、ドライバー確認、Timeshiftと個人ファイルの区別、旧カーネルでの起動、22.3のSystem Information・入力方法の変更。
+* **公式資料で確認した事項**：27と22.3の掲載、各版のサポート期限、システム要件、ISO検証、USB作成・導入手順、ドライバー確認、Timeshiftと個人ファイルの区別、旧カーネルでの起動、22.3のSystem Information・入力方法の変更。
 * **判断のための説明**：メーカーのUbuntu対応を候補選びに使うこと、構成照合とLiveテストを組み合わせること、バックアップの復元確認を先に行うことは、関連公式資料に基づく本ガイドの運用上の提案です。
 * **未確認事項**：Lenovo PD031426の機種別一覧本文、個別PCでのLinux Mint動作、全機能・長時間の電池持ち、ChromeOSだけでのメディア作成、暗号化や特殊構成での実機復元。既存のStar Labs説明についても、現行の全製品・構成で同じ条件となることまでは確認できていません。購入時にメーカーへ確認してください。
 
