@@ -3,6 +3,24 @@
 > 取得元: https://api.github.com/repos/AdguardTeam/AdguardForAndroid/releases?per_page=100
 > 公式GitHub Releasesから生成しています。新しいリリースから順に掲載します。
 
+## 4.16.4
+
+- 公開日時: 2026-12-29T15:19:15Z
+- リリース: https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v4.16.4
+
+In this technical update, we’ve fixed some bugs and made further improvements to app stability.
+
+## AdGuard for Android direct download links:
+
+- [Release channel](https://agrd.io/apk)
+- [Beta channel](https://agrd.io/apkb)
+- [Nightly channel](https://agrd.io/android_nightly)
+
+## AdGuard for Android TV direct download links:
+
+- [Release channel](https://agrd.io/tvapk)
+- [Beta channel](https://agrd.io/ag_android_tv_beta)
+
 ## 4.16.3
 
 - 公開日時: 2026-12-18T12:03:42Z
@@ -4642,81 +4660,3 @@ If you'd like to disable Compatibility Mode for any reason, it's very simple to 
 Yet another and hopefully the last fix before the fresh beta rolls out. Several domains have been added to SSL exceptions to fix compatibility issues with certain mobile carriers.
 
 * [Changed] The list of HTTPS exclusions has been updated
-
-## 3.4 Release
-
-- 公開日時: 2020-05-21T11:21:25Z
-- リリース: https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v3.4-release
-
-Meet AdGuard v3.4 for Android, it’s time for it to see the world! Having tested two betas, we feel confident to present this version to a wider audience. Spring is a time for renewal, and software is not an exception. We've fixed some old bugs, updated CoreLibs and made the app more compatible with Android TV.
-
-**[Fixed] AdGuard blocks Internet connection #2842**
-
-This bug was a hard nut to crack. For a long time it appeared randomly (at least, it seemed so) on devices of AdGuard users. Still, the symptoms matched: smartphones lost any network completely while AdGuard was turned on. Of course, it was crucial for us to solve this problem, and at last, we've managed to do it. It’s beyond words how relieved we feel afterwards, let alone the affected users!
-
-**[Fixed] Firewall's restrictions are ignored when WiFi gets enabled #3313**
-
-Another troublesome bug that deserves special attention. In the previous version 3.3, if you had specifically prohibited some apps from accessing the Internet via mobile data, the restrictions worked right up until you enabled Wi-Fi, which was not the intended behaviour.
-
-**[Enhancement] Integration with DnsLibs #3229**
-
-DnsLibs is a DNS proxy library that's required to provide DNS filtering. It supports all existing DNS protocols including DNS-over-TLS, DNS-over-HTTPS, and DNSCrypt. We developed it to replace the old DNSproxy, which had one serious flaw: it caused high battery resource consumption. DnsLibs is much better optimized and will ensure a longer lifespan for your phone's battery if you're using DNS filtering a lot.
-
-**[Enhancement] Improved functionality on Android TV #3238**
-
-AdGuard for Android is first and foremost an app for mobile phones and tablets, but it can be installed on other Android devices, such as smart TVs. We have made several improvements for this specific case, for example:
-
-- AdGuard now better works with lists
-- Better navigation between AG menus on smart TVs
-- Option to click on snackbars
-- Option to exit the promo screen
-- "Close" option for all dialogues
-
-Now AdGuard for Android will be much easier in use if you decide to install it on your smart TV. If you still encounter any bugs or inconsistent behaviour, please report it here.
-
-## Changelog
-
-- [Fixed] Application won’t start after the restart of the device #3286
-- [Fixed] Stealth mode preset changes after an update #3287
-- [Fixed] Locale change bug #3301
-- [Fixed] com.android.providers.downloads traffic isn't routed #3355
-- [Fixed] Filtering doesn’t work with AdGuard enabled on Android 11 #3377
-- [Fixed] Impossible to enable UDP through SOCKS5 proxy #3394
-- [Fixed] Impossible to create a hotspot without disabling DNS filtering #3187
-- [Fixed] "HTTPS filtering is off" Snackbar covers "Data Saved" stat on the Home screen #3292
-- [Fixed] The app crashes when switching from 4G to Wi-Fi in Local HTTP Proxy Mode #3431
-- [Fixed] 'Back' button on the Settings screen works incorrectly #3427
-- [Fixed] AdGuard doesn't launch #3430
-- [Enhancement] Custom adguard: scheme is now used for adding userscripts #3000
-- [Enhancement] "Cancel" button added to the "Add proxy" screen #3093
-- [Enhancement] stealth.enabled=false is now sent in query string if Stealth Mode is turned off when sending a report #3169
-- [Enhancement] Block ads in all apps parameter is now sent when sending a report #3350
-- [Enhancement] An option to suppress HTTPS filtering error notification #3225
-- [Enhancement] HTTPS filtering dialog has been improved #3284
-- [Enhancement] Romanian and Thai localizations have been added #3341
-- [Other] Acknowledgements page has been updated #82
-- [Other] Firefox Preview Nightly for developers has been added to the list of supported browsers #3333
-- [Other] Certificate installation sequence on Android 11 #3354
-- [Other] Cobra Browser has been added to the list of supported browsers #3357
-- [Other] Application crashes on Android 11 upon opening filtering log details #3366
-- [Other] Vivaldi Snapshot and Vivaldi Sopranos have been added to the list of supported browsers #3400
-- [Other] Add Brave Beta has been added to the list of supported browsers #3401
-- [Other] AdGuard crashes in local HTTP proxy mode #3416
-- [Other] HTTPS exclusions list has been updated #3419, #3425
-- [Other] Yuzu Browser Plus added to the list of supported browsers #3424
-- [Other] Brave Nightly added to the list of supported browsers #3432
-- [Other] The list of HTTPS exclusions has been updated
-- [Other] Translations have been updated
-
-## CoreLibs has been updated to v1.5.265
-
-- [Fixed] Cosmetic rules can be used as CSS rules #1293
-- [Fixed] Rules selection algorithm works not as intended when HTTPS filtering is disabled #1291
-- [Fixed] Rules with restricted domains do not match requests without referer #1286
-- [Fixed] "Failed to initialize protocol filters" error #1282
-- [Fixed] Incorrect extended CSS rule causes problems with JS rules #1147
-- [Fixed] 'Proceed anyway' option doesn't work correctly if website is blocked by a rule with `$all` modifier #1267
-
-## DnsLibs updated to v1.2.26
-
-- [Other] 'Unblock' button is not visible in Filtering Log details #3429

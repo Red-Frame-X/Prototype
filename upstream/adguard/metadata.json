@@ -4,8 +4,8 @@
       "product": "AdGuard Browser Extension",
       "source": "https://api.github.com/repos/AdguardTeam/AdguardBrowserExtension/releases/latest",
       "latest_version": "5.6.4",
-      "sha256": "5b78dff2861f4cf0ccfb1f694452d7931e2df8d6771fd6ada36c63b7b147aae2",
-      "checked_at": "2026-12-29T02:19:36+00:00",
+      "sha256": "65fdcc541002e9a6febbd1e4f7722c04ce7e490126362e6b255c5604d307586e",
+      "checked_at": "2026-12-30T00:26:28+00:00",
       "converter_relevant_entries": [
         "### How to install MV3 stable:",
         "### How to install MV3 beta:",
@@ -19,14 +19,14 @@
     {
       "product": "AdGuard for Android",
       "source": "https://api.github.com/repos/AdguardTeam/AdguardForAndroid/releases/latest",
-      "latest_version": "4.16.3",
-      "sha256": "10ecfbf12a56136c9ae001ba2ec1df1d543de36cc9e00ba97299198759f807b3",
-      "checked_at": "2026-12-29T02:19:36+00:00",
+      "latest_version": "4.16.4",
+      "sha256": "1fe6a2eb2da1a5998e9009a0af29f2d3ce780c1223b45ab95ae4019494539338",
+      "checked_at": "2026-12-30T00:26:28+00:00",
       "converter_relevant_entries": [],
       "automatic_code_changes": false,
       "review_policy": "リリースノートの文章は根拠資料であり、実行可能な仕様ではありません。フィルタリングエンジンの公式文書やソースコードを確認したうえで、対応機能プロファイルと回帰テストを更新してください。",
-      "release_url": "https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v4.16.3",
-      "published_at": "2026-12-18T12:03:42Z"
+      "release_url": "https://github.com/AdguardTeam/AdguardForAndroid/releases/tag/v4.16.4",
+      "published_at": "2026-12-29T15:19:15Z"
     }
   ]
 }
