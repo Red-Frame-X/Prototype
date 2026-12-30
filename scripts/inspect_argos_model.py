@@ -12,7 +12,8 @@ from argos_commit_translation import ROOT, archive_digest, model_archive
 
 def download_for_inspection(directory):
     path = directory / 'translate-en_ja-1_1.argosmodel'
-    # 両URLはArgos公式Indexに記載された同じen→ja Version 1.1の配布先。
+    # 同じen→ja Version 1.1の配布先。argos-net.comは固定したArgos公式Index（ff90de6）、
+    # DigitalOceanは旧Index（b7212b5）に記載。いずれもargosopentech/argospm-indexを参照。
     urls = (
         'https://argos-net.com/v1/translate-en_ja-1_1.argosmodel',
         'https://argosopentech.nyc3.digitaloceanspaces.com/argospm/translate-en_ja-1_1.argosmodel',
