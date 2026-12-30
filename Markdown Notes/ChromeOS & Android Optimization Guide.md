@@ -181,7 +181,7 @@ Chrome 138以降でViolentmonkeyを使用する場合は、`chrome://extensions`
 * **[ブックマークサイドバー](https://chromewebstore.google.com/detail/%E3%83%96%E3%83%83%E3%82%AF%E3%83%9E%E3%83%BC%E3%82%B5%E3%82%A4%E3%83%89%E3%83%90%E3%83%BC/jdbnofccmhefkmjbkkdkfiicjkgofkdh)**：ブラウザの端に切り替え可能なブックマークサイドバーを追加する。
 
 ### 特定サイト向け拡張
-* **[ChatGPT Ctrl + Enter Sender](https://chromewebstore.google.com/detail/chatgpt-ctrl+enter-sender/gbncgdhklmnckojlibfhdadpfbcdbnch?hl=ja)**：AIチャットにおいて、Enterキーを改行、Ctrl + Enterキーを送信に割り当て、誤送信を防ぐ。
+* **[Chat AI Ctrl+Enter Sender](https://chromewebstore.google.com/detail/chatgpt-ctrl+enter-sender/gbncgdhklmnckojlibfhdadpfbcdbnch?hl=ja)**：ChatGPTなどのAIチャットで、Enterキーを改行、Ctrl + Enterキー（MacではCmd + Enterキー）を送信に割り当て、誤送信を防ぐ。
 * **[Google Chatの改行・送信キー設定](https://chromewebstore.google.com/detail/google-chat%E3%81%AE%E6%94%B9%E8%A1%8C%E3%83%BB%E9%80%81%E4%BF%A1%E3%82%AD%E3%83%BC%E8%A8%AD%E5%AE%9A/kabocfciobpmopkcbiphmgdljpdlighk)**：Google Chatのキー設定をカスタマイズする。
 * **[GitHub UI Translator](https://chromewebstore.google.com/detail/github-ui-translator/igdplojdbbpfbedgoaokfcagpkofmngk)**：GitHubのWeb画面上のメニュー、ボタン、説明文などのUIを日本語に翻訳して表示する。
 * **[5CH STYLE FORMAT](https://chromewebstore.google.com/detail/5ch-style-format/aidnencnedgaflbgacmcbcokcpancdac?hl=ja)**：5chのスレッド記事の整形、URL直リンク化、画像・レスのPOP表示など。
@@ -210,7 +210,7 @@ Chrome 138以降でViolentmonkeyを使用する場合は、`chrome://extensions`
 * **[素晴らしい画面の並べ替えとスクリーンショット（Awesome Screenshot）](https://chromewebstore.google.com/detail/%E7%B4%A0%E6%99%B4%E3%82%89%E3%81%97%E3%81%84%E7%94%BB%E9%9D%A2%E3%81%AE%E4%B8%A6%E3%81%B9%E6%9B%BF%E3%81%88%E3%81%A8%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%BC%E3%83%B3%E3%82%B7%E3%83%A7%E3%83%83%E3%83%88/nlipoenfbbikpbjkfpfillcgkoblgpmj)**：画面の録画やスクリーンショットのキャプチャを容易にし、注釈追加も可能にする。
 
 ### 特殊用途
-* **[Chromebook リカバリ ユーティリティ](https://chromewebstore.google.com/detail/chromebook-%E3%83%AA%E3%82%AB%E3%83%90%E3%83%AA-%E3%83%A6%E3%83%BC%E3%83%86%E3%82%A3%E3%83%AA%E3%83%86%E3%82%A3/pocpnlppkickgojjlmhdmidojbmbodfm?hl=ja)**：リカバリメディアを作成するGoogle公式ツール。
+* **[デバイス リカバリ ユーティリティ](https://chromewebstore.google.com/detail/chromebook-%E3%83%AA%E3%82%AB%E3%83%90%E3%83%AA-%E3%83%A6%E3%83%BC%E3%83%86%E3%82%A3%E3%83%AA%E3%83%86%E3%82%A3/pocpnlppkickgojjlmhdmidojbmbodfm?hl=ja)**：ChromebookまたはGooglebookのリカバリメディアを作成するGoogle公式ツール。
   * **[ChromeOS Flex インストール ガイド](https://support.google.com/chromeosflex/answer/11552529?hl=ja)** （Google公式）
 
 **参考サイト**
@@ -1109,7 +1109,7 @@ Redditでは、ChatGPTを計画・整理、Codexを実装・検証に分け、`A
 5. 出力されたルールをユーザールールへ登録し、ページを再読み込みして確認します。対象が消えるだけでなく、ログイン、検索、再生、スクロール、リンク操作などが壊れていないかも確認します。
 6. 意図どおりでない場合は、実際の結果、コンソールエラー、追加のHTML、Network情報を同じチャットへ渡して修正を依頼します。ルールを一つずつ有効化・無効化すると原因を切り分けやすくなります。
 
-▶ 生成AIの出力は検証が必要です。一般の利用者にも影響する広告・トラッカー・迷惑要素は、再現手順とスクリーンショットを添えて [AdGuard Filters Issues](https://github.com/AdguardTeam/AdguardFilters/issues) または [AdGuard reporting tool](https://reports.adguard.com/) へ報告する方法が適しています。報告前にRepositoryのIssuesテンプレートとポリシーを確認してください。
+▶ 生成AIの出力は検証が必要です。一般の利用者にも影響する広告・トラッカー・迷惑要素は、再現手順とスクリーンショットを添えて [AdGuard Filters Issues](https://github.com/AdguardTeam/AdguardFilters/issues) または [AdGuard reporting tool](https://reports.adguard.com/ja/new_issue.html) へ報告する方法が適しています。報告前にRepositoryのIssuesテンプレートとポリシーを確認してください。
 
 ### 作成したAdGuardユーザールールの整理
 
@@ -1319,7 +1319,7 @@ SingleFileは保存時にHTMLやCSSを加工し、既定ではScriptも除去し
 
 以下では、自身の短評と公式資料に基づく機能・利用環境の説明をサービスごとにまとめています。公式資料に基づく確認時点は2026年11月です。提供機能は地域・プラン・アカウント・管理者設定・利用環境によって異なり、各サービスの性能を同一条件で測定した比較ではありません。
 
-### [ChatGPT](https://chat.openai.com/)
+### [ChatGPT](https://chatgpt.com/)
 
 **回答者の短評に自身の私見を追加**：汎用性が高い + 多様なモード。
 
@@ -1383,23 +1383,23 @@ Copilot cloud agent自身による承認・マージには公式に制約があ�
 
 **アカウントに関する体験・補足**
 
-* xAI Support Teamへの問い合わせ先 `support@x.ai` / [Contact: Get in Touch with xAI](https://x.ai/contact)
-* [xAIアカウントのMFA（多要素認証）を紛失してログイン不能 → xAIアカウント削除のために問い合わせ](https://docs.x.ai/console/faq/accounts#ive-forgotten-my-multi-factor-authentication-mfa-method-can-you-remove-it) てから5ヶ月後に [返信](https://imgur.com/a/rLKewye) がありました。
+* 当時のxAI Support Teamへの問い合わせ先は `support@x.ai` です。現在は [SpaceXSIの問い合わせページ](https://spacexsi.com/contact) の「Product support」から「Contact support」を選択します。
+* [xAIアカウントのMFA（多要素認証）を紛失してログイン不能 → xAIアカウント削除のために問い合わせ](https://docs.grok.com/console/faq/accounts#ive-forgotten-my-multi-factor-authentication-mfa-method-can-you-remove-it) てから5ヶ月後に [返信](https://imgur.com/a/rLKewye) がありました。
 * 問い合わせ用メールは下書きをGemini Proで推敲するも伝わらず、ChatGPT Plusに推敲させたものを再送しました。
-* **非アクティブアカウントの現行条件**： [利用規約（2026年10月27日更新、SpaceXSI）](https://x.ai/legal/terms-of-service#9-termination-suspension-discontinuation) は、120日を超える非アクティブ状態を、運営側がアカウントを終了・停止・削除できる条件の1つとしています。旧記述の「有料プラン未加入・1年以上（over a year）」を現行条件として使わず、120日経過後に必ず自動削除されるとも判断しません。MFA紛失時の復旧・削除依頼とは別の条件です。
-* アカウントや会話の削除を選択した場合、現行 [Privacy Policy（2026年10月27日更新）](https://x.ai/legal/privacy-policy) では、法律・コンプライアンス・安全上の保持が必要な場合を除き、30日以内にデータを削除すると説明しています。非アクティブ状態のまま待つことと、削除を依頼することは区別します。
+* **非アクティブアカウントの現行条件**： [利用規約（2026年10月27日更新、SpaceXSI）](https://spacexsi.com/legal/terms-of-service#9-termination-suspension-discontinuation) は、120日を超える非アクティブ状態を、運営側がアカウントを終了・停止・削除できる条件の1つとしています。旧記述の「有料プラン未加入・1年以上（over a year）」を現行条件として使わず、120日経過後に必ず自動削除されるとも判断しません。MFA紛失時の復旧・削除依頼とは別の条件です。
+* アカウントや会話の削除を選択した場合、現行 [Privacy Policy（2026年12月11日更新）](https://spacexsi.com/legal/privacy-policy) では、法律・コンプライアンス・安全上の保持が必要な場合を除き、30日以内にデータを削除すると説明しています。非アクティブ状態のまま待つことと、削除を依頼することは区別します。
 
 **参考リンク**
 
-* [X Search（xAI開発者ドキュメント）](https://docs.x.ai/developers/tools/x-search)
+* [X Search（SpaceXSI開発者ドキュメント）](https://docs.grok.com/developers/tools/x-search)
 
-### [SDXL](https://stablediffusionweb.com/)
+### [SDXL](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0)
 
 **回答者の短評に自身の私見を追加**：狙い撃ち・人物や複雑な構図の生成で優秀。
 
 **Stable Diffusion XL** は画像生成用のモデル系列であり、特定のWebサービスだけを指す名称ではありません。ローカル実行にはモデル本体に加え、対応する推論ソフトウェアや十分な計算資源が必要です。
 
-Web上の生成サービスはそれぞれ独自の利用規約・料金・機能を持ち、モデルをローカルで実行することとは異なります。人物や複雑な構図の生成結果は、Prompt・設定・追加モデル・実行環境に左右されます。
+旧リンク先の [stablediffusionweb.com](https://stablediffusionweb.com/) は、2026年12月30日の確認時点で画像・動画生成サービスのYeri AIに転送されます。Web上の生成サービスはそれぞれ独自の利用規約・料金・機能を持ち、モデルをローカルで実行することとは異なります。人物や複雑な構図の生成結果は、Prompt・設定・追加モデル・実行環境に左右されます。
 
 **参考リンク**
 
@@ -1468,7 +1468,7 @@ Imgur（imgur.com）のアップロード・削除申請、およびオンライ
 
 ### ネットワーク環境・ブラウザ性能の確認
 ネットワーク情報の確認、インターネット回線の通信速度・遅延の測定、ブラウザのJavaScript処理性能の比較に利用するツールです。
-* [確認君+（Plus）](https://env.b4iine.net/)
+* [確認君+（Plus）](https://env.b4iine.net/) （2026年12月30日の確認時はHTTP 404）
 * [Speedtest by Ookla](https://www.speedtest.net/ja)
 * [Octane 2.0 plus](https://octane.webmarks.info/ja/)
 
@@ -1637,7 +1637,7 @@ AdGuard公式FiltersRegistryの`main`（Commit `c35e4d48a6df093b3c6fdd644f6f104f
 * **カスタムフィルタ**
   * **[AdGuard Japanese filter Plus](https://github.com/Yuki2718/adblock2)**：Yuki2718氏自身がフィルタの監修をしています。AdGuard用moduleはサブリストとして自動的にincludeされるため、別途登録する必要はありません。
   * **[Peter Lowe](https://pgl.yoyo.org/adservers/)**：ChromeOSの広告・トラッカー対策に [Peter Lowe's Blocklist](https://filters.adtidy.org/extension/chromium/filters/204.txt) をカスタム購読します。MV3の枠を考慮した構成で、Online Malicious URL Blocklistと同等の代替品ではありません。 [公式Registryの定義](https://github.com/AdguardTeam/FiltersRegistry/blob/c35e4d48a6df093b3c6fdd644f6f104fc69a7a3c/filters/ThirdParty/filter_204_PeterLowesList/metadata.json) ではMV3組み込み対象外のため、動的枠の残量を確認します。過去の切替理由はOnline Malicious URL Blocklistの更新遅延・ルール肥大化でしたが、現在の更新状況やDNR件数を示す記録ではありません。
-  * **[フォーク版・自作のカスタムフィルタ](https://github.com/Red-Frame-X/AdGuard-Custom-Rules-UserScript-Regex)**：各フィルタ作者様のルールを参考にしたり、自作のルールと組み合わせたりして作成しています。
+  * **[フォーク版・自作のカスタムフィルタ](https://github.com/Red-Frame-X/Prototype)**：各フィルタ作者様のルールを参考にしたり、自作のルールと組み合わせたりして作成しています。
 
 **参考サイト**
 * [Yuki2718/adblock2 > AdGuard Japanese filter Plus](https://github.com/Yuki2718/adblock2)
@@ -1800,7 +1800,7 @@ uBlacklistに対応するモバイルブラウザでも、詐欺サイトなど�
 | --- | --- |
 | [Bare](https://github.com/BareBrowser/bare-browser) | [公式README](https://github.com/BareBrowser/bare-browser#what-you-can-do) にChrome Web Store・CRXファイル・展開済みフォルダからの拡張機能導入とuBlock Originの標準搭載の記載あり。uBlacklistは別の拡張機能であり、個別の動作は未検証です。 |
 | [Titanium](https://github.com/jqssun/android-titanium-browser) | [公式導入手順](https://github.com/jqssun/android-titanium-browser#installing-extensions) にChrome Web Storeからの拡張機能導入方法の記載あり。uBlacklist個別の動作は未検証です。 |
-| [Aerium](https://github.com/aerium-browser/aerium-browser-android) | [公式README](https://github.com/aerium-browser/aerium-browser-core#first-start) は、初回設定でuBlock Origin Liteを選べることと、Chrome Web Storeから拡張機能を追加できることを案内しています。uBlacklistは別の拡張機能であり、個別の動作は未検証です。 |
+| [Aerium](https://github.com/aerium-browser/aerium-browser-core) | [公式README](https://github.com/aerium-browser/aerium-browser-core#first-start) は、初回設定でuBlock Origin Liteを選べることと、Chrome Web Storeから拡張機能を追加できることを案内しています。uBlacklistは別の拡張機能であり、個別の動作は未検証です。 |
 
 拡張機能への対応だけで、すべての拡張機能や同期機能の動作が保証されるわけではありません。 [uBlacklistのサポート方針](https://github.com/iorate/ublacklist#browser-support-policy) でも、明記されたブラウザ以外の対応はコミュニティの貢献に依存します。導入後は、利用する検索エンジンで非表示と再表示が動作するか確認してください。
 
@@ -1956,6 +1956,8 @@ AdGuard for AndroidでHTTPS通信のネットワーク内容を検査・変更�
 
 **Bare・Titanium・Aeriumのログイン確認状況**
 
+以下のAeriumのIssue #92・#50・#128へのリンクと状態は当時の記録です。2026年12月30日の確認時点で同RepositoryのIssuesは無効になっており、各報告の現状は確認できません。新たな不具合の報告先は [Aerium公式README](https://github.com/aerium-browser/aerium-browser-core#found-a-bug) を参照してください。
+
 * **過去の問題**：3ブラウザとも、Webサイトでパスキーを使えない問題がありました。
 * **過去の確認結果**：自身の環境では、Web版Amazonでパスキーの入力を求めるオーバーレイは表示されず、パスワード入力後にGoogle Authenticatorの確認コードを使ってログインできました。
 * **Aeriumの検証記録（2026年11月1日・日本時間）**： [自身のIssue #92への報告](https://github.com/aerium-browser/aerium-browser-core/issues/92#issuecomment-6549518153) では、Pixel 10a / Android 17（CP3A.261005.005） / Aerium 155.0.8059.39でAmazon.co.jpにパスワードとGoogle Authenticatorの確認コードでログインできました。
@@ -2017,7 +2019,7 @@ https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/adblock/multi.txt
 DNSユーザーフィルタによる個別例外は維持します。以下のAdGuard DNS filter・派生版は、過去の不具合対処と参考情報です。HaGeZiとの同時有効化を現在の推奨構成には含めません。
 
 [AdGuard DNS filter](https://github.com/AdguardTeam/AdguardSDNSFilter) は、AdGuardのDNS保護が処理する問い合わせに対し、アプリをまたいでドメイン単位のブロックを行います。VPN対象外アプリ、別プロファイル、独自の暗号化DNSなど、処理経路を外れる通信まで必ず対象になるわけではありません（[公式：DNS保護](https://adguard.com/kb/adguard-for-android/features/protection/dns-protection/) / [公式：Private DNSとの互換性](https://adguard.com/kb/adguard-for-android/solving-problems/compatibility-issues/#private-dns) / [DNS書き換えの基本](https://writening.net/page?keELEF)）。
-過去に記録した、プライバシー関連のルールによる不具合（[Issues #217896](https://github.com/AdguardTeam/AdguardFilters/issues/217896) , [#220178](https://github.com/AdguardTeam/AdguardFilters/issues/220178)）を緩和する方法です。①②はAdGuard DNS filterの派生版、③は現在採用する別の統合リスト、④は継続する個別例外の運用です。
+過去に記録した、プライバシー関連のルールによる不具合（ [Issue #217896](https://github.com/AdguardTeam/AdguardFilters/issues/217896) は現在 [#219743](https://github.com/AdguardTeam/AdguardFilters/issues/219743) に転送、 [#220178](https://github.com/AdguardTeam/AdguardFilters/issues/220178) ）を緩和する方法です。①②はAdGuard DNS filterの派生版、③は現在採用する別の統合リスト、④は継続する個別例外の運用です。
 
 ① **[AdGuard DNS filter (without privacy filters)](https://github.com/kitadai31/AdGuardSDNSFilter_withoutPrivacyFilters)**
 
@@ -2299,7 +2301,7 @@ DNSサーバーをIPアドレスで指定する場合は、接続環境に合わ
 * **カスタマイズ性**：高い
 * **IPv4**：下記のフィルタを選ぶには、IPv4アドレスの代わりにフィルタ設定を含むFQDNを指定します。
 * **IPv6**：IPv6接続でも同じFQDNを指定します。
-* **FQDN（AndroidのプライベートDNS）**：[RethinkDNS Max](https://github.com/serverless-dns/serverless-dns#the-rethinkdns-resolver) はDoTに対応し、フィルタ付きの例として [HaGeZi Light + TIF](https://github.com/hagezi/dns-blocklists#-rethinkdns-free) の `1-aaeqacaeaa.max.rethinkdns.com` が公開されています。
+* **FQDN（AndroidのプライベートDNS）**： [RethinkDNS Max](https://github.com/serverless-dns/serverless-dns#the-rethinkdns-resolver) はDoTに対応し、フィルタ付きの例として [HaGeZi Light + TIF](https://github.com/hagezi/dns-blocklists#department_store-rethinkdns-free-) の `1-aaeqacaeaa.max.rethinkdns.com` が公開されています。
 * **注意点**：`max.rethinkdns.com` 単体は [フィルタなし](https://adguard-dns.io/kb/general/dns-providers/#rethinkdns) で、Androidの「プライベート DNS プロバイダのホスト名」には `tls://` を付けずにホスト名だけを入力します。
 
 #### 補足
