@@ -250,6 +250,7 @@ B	pseudo-element	擬似要素
 B	event listener	イベントリスナー
 B	user agent string	User-Agent文字列
 [Filtering]
+A	AdGuard DNS filter (Optimized)
 A	AdGuard DNS
 A	AdGuard Browser Extension
 A	AdGuard for Windows
