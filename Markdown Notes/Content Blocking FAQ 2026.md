@@ -68,6 +68,8 @@ uBOLはMV3の制約に合わせて宣言的に動作する別実装です。ブ�
 
 uBOLでは、サイト権限とフィルタリングモードを確認して使います。サイトを指定しない汎用の要素非表示ルール（generic cosmetic filtering）を適用するには、そのサイトでCompleteモードが必要です。
 
+[公式FAQの2026年6月の追記](https://github.com/uBlockOrigin/uBOL-home/wiki/Frequently-asked-questions-(FAQ)) では、カスタムフィルタの作成と外部フィルタリストの購読にも対応したと案内しています。購読できても、フル版uBO向けのすべての構文が同じように適用されるとは限りません。
+
 **参照**
 
 - [uBlockOrigin / uBOL-home](https://github.com/uBlockOrigin/uBOL-home)
