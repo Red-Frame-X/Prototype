@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612300812
+! Version: 202612311757
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -44,6 +44,12 @@
 ||3nmt.com/wp-content/plugins/h-analytics/assets/js/scroll-tracker.js^$script,domain=3nmt.com
 ! リンクカードのクリックを集計するScriptの読み込みをブロック
 ||3nmt.com/wp-content/plugins/pz-linkcard/js/click-counter.js?$script,domain=3nmt.com
+
+! adcolony.com
+! Source: https://adcolony.com/
+! 2026-12-31 JST 確認：Peter Lowe's Blocklist の ||adcolony.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページのナビゲーションの横並びを復元するため、同サイトの CSS 1件に限定して許可
+@@|https://adcolony.com/hubfs/hub_generated/template_assets/1/223317831695/1798620203767/template_main.min.css|$stylesheet,domain=adcolony.com
 
 ! ads-twitter.com
 ! かっぱ寿司アプリ（jp.kappasushi.app）限定でstatic.ads-twitter.comへの通信を許可
@@ -468,6 +474,12 @@ old.klz9.com##div:has(> .manga-reader-title + .list-comment)
 ! Optimizely（optimizely.comとそのサブドメイン）上から同じドメインへの通信だけを許可する例外
 ! Optimizely内からoptimizely.comとそのサブドメインへの通信を許可し、他サイトからの通信は許可対象に含めない
 @@||optimizely.com^$domain=optimizely.com
+
+! www.outbrain.com
+! Source: https://www.outbrain.com/
+! 2026-12-31 JST 確認：Peter Lowe's Blocklist の ||outbrain.com^ による表示崩れを Chromium と tsurlfilter で再現
+! トップページの見出しの文字サイズとナビゲーションの高さを復元するため、同サイトの CSS 1件に限定して許可
+@@|https://www.outbrain.com/style.css?version=7e22d5af653a|$stylesheet,domain=www.outbrain.com
 
 ! parsely.com
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
