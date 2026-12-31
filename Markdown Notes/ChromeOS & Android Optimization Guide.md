@@ -8,7 +8,7 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 | :--- | :--- |
 | **ホームページ** | [Red-Frame-X/Prototype](https://github.com/Red-Frame-X/Prototype) |
 | **ライセンス** | CC0-1.0 |
-| **Version** | 202612311441 |
+| **Version** | 202612311457 |
 
 ライセンス、第三者コンテンツの扱いおよび無保証については [`LICENSES.md`](../LICENSES.md) を参照してください。
 
@@ -1621,9 +1621,9 @@ SNSでは短期間で高収入を得られる副業や闇バイトの勧誘が�
 **DNSフィルタ**
 * AdGuard for Android：「DNS通信を保護 > DNSフィルタ」で`HaGeZi's Multi NORMAL - all-round protection`を登録し、`AdGuard DNS filter (Optimized)`は使用しません。従来の [AdGuard DNS filter](https://github.com/AdguardTeam/AdguardSDNSFilter) ・派生版の対処記録と、個別例外・TIF mediumの運用は [AndroidのDNS設定](#android-アプリ-有償版-adguard-for-androidandroid) を参照してください。
 
-* **Online Malicious URL Blocklist (AdGuard Home)**：URLhausの配布先をドメイン単位で遮断したい場合は、従来のOnline Malicious URL BlocklistをOFFにし、AdGuard Homeまたは [AdGuard for AndroidのDNSフィルタ](https://adguard.com/kb/adguard-for-android/features/protection/dns-protection/) で [Online Malicious URL Blocklist (AdGuard Home)](https://curbengh.github.io/malware-filter/urlhaus-filter-agh-online.txt) に切り替えて購読することを推奨します。
-  * [生成処理](https://gitlab.com/malware-filter/urlhaus-filter/-/blob/3147b2ff5d10ba7d706a7a9434925e6b6330940d/src/script.sh#L242-278) では両版でドメイン・IPアドレスの一覧を共有するため、重複購読は避けます。 [DNSルール](https://adguard-dns.io/kb/general/dns-filtering-syntax/) の `||example.org^` はサブドメインも対象とし、正常なページや機能まで遮断する場合があります。IPアドレスへの直接接続はDNSを経由せず、従来版のURLパス別の保護も引き継げません。
-  * AdGuard Browser Extension MV3とAdGuard for Androidのコンテンツフィルタでは、 [基本ルール](https://adguard.com/kb/general/ad-filtering/create-own-filters/) だけではアドレスバーからの直接アクセスを遮断できません。従来版の `$all` はChromium MV3では非対応です。 [MV3のカスタムフィルタ](https://adguard.com/kb/adguard-browser-extension/mv3-version/) は動的DNRルールの枠も消費するため、コンテンツフィルタとしての置き換えは推奨しません。
+* **Online Malicious URL Blocklist (AdGuard Home)**：URLhausの配布先をドメイン単位で遮断したい場合は、従来のOnline Malicious URL BlocklistをOFFにし、AdGuard Homeまたは [AdGuard for AndroidのDNSフィルタ](https://adguard.com/kb/adguard-for-android/features/protection/dns-protection/) で [Online Malicious URL Blocklist (AdGuard Home)](https://curbengh.github.io/malware-filter/urlhaus-filter-agh-online.txt) に切り替えて購読する方法があります。
+  * [生成処理](https://gitlab.com/malware-filter/urlhaus-filter/-/blob/3147b2ff5d10ba7d706a7a9434925e6b6330940d/src/script.sh#L242-278) では両版でドメイン・IPアドレスの一覧を共有するため、重複購読はお勧めしません。 [DNSルール](https://adguard-dns.io/kb/general/dns-filtering-syntax/) の `||example.org^` はサブドメインも対象とし、正常なページや機能まで遮断する場合があります。IPアドレスへの直接接続はDNSを経由せず、従来版のURLパス別の保護も引き継げません。
+  * AdGuard Browser Extension MV3とAdGuard for Androidのコンテンツフィルタでは、 [基本ルール](https://adguard.com/kb/general/ad-filtering/create-own-filters/) だけではアドレスバーからの直接アクセスを遮断できません。従来版の `$all` はChromium MV3では非対応です。 [MV3のカスタムフィルタ](https://adguard.com/kb/adguard-browser-extension/mv3-version/) は動的DNRルールの枠も消費するため、コンテンツフィルタとしての置き換えはお勧めしません。
 
 **コンテンツブロックフィルタの補足**
 
