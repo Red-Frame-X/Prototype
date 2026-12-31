@@ -1,6 +1,6 @@
 ! Title: uB-filter-by-kdroidwin (AdGuard Optimized)
 ! Description: 詐欺サイト・偽サイト・悪質なアフィリエイトサイト向けブロックリスト。
-! Version: 202612301948
+! Version: 202612312000
 ! Syntax: AdGuard
 ! Expires: 12 hours
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -939,6 +939,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||ameblo.jp/komochi333^$document
 ||ameblo.jp/korona-tsunagaru^$document
 ||ameblo.jp/kusowii^$document
+||ameblo.jp/lightyear-s^$document
 ||ameblo.jp/mangarawzip^$document
 ||ameblo.jp/masasan731^$document
 ||ameblo.jp/mgmgdiet23^$document
@@ -3085,6 +3086,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||dragon-quest.me^$document
 ||dragon-risinghigh2024.com^$document
 ||dragongame.jp^$document
+||dragonhosoi.com^$document
 ||drama-morningfun.com^$document
 ||drama-reel.com^$document
 ||dramabase-inc.com^$document
@@ -4735,6 +4737,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||harbingerfurniture.lt^$document
 ||hard-mode.net^$document
 ||hardboiled-wieneryakisoba.jp^$document
+||harehare-orange.com^$document
 ||harehare-style.com^$document
 ||haremarublog.com^$document
 ||harikastore.online^$document
@@ -6181,6 +6184,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||kokogakininaru.com^$document
 ||kokohorenyann.com^$document
 ||kokopyon.net^$document
+||kokostyle-hairandhealth.com^$document
 ||kokoza.com^$document
 ||koku-byakunews.com^$document
 ||kokunanmonomousu.com^$document
@@ -6470,6 +6474,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||lgti.me^$document
 ||lhig2z3.neurofaszia-therapie.de^$document
 ||lhscans-raws.energin.cfd^$document
+||li1.app^$document
 ||liamsj3c.watkd.pl^$document
 ||liberalu-mania.com^$document
 ||liberaluni.com^$document
@@ -6681,6 +6686,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||luxeelao.com^$document
 ||luxio-tarou.com^$document
 ||luxury-biz.com^$document
+||luxury-tarsier-683148.netlify.app^$document
 ||luxury.gyutora.jp^$document
 ||luxurymacdirect.com^$document
 ||luxweavecarpets.com^$document
@@ -7912,6 +7918,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||newsfantv.com^$document
 ||newshaps.com^$document
 ||newsinfomation.net^$document
+||newsjap.com^$document
 ||newslabo.inf^$document
 ||newslabo.info^$document
 ||newsletter.umino-ai.com^$document
@@ -10059,6 +10066,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||rhkmpul.shop^$document
 ||rhsupplier.com^$document
 ||rhythmcreate.com^$document
+||ria-hair.net^$document
 ||riablog08.com^$document
 ||riadou.com^$document
 ||riceds68.tpcljp.com^$document
@@ -10312,6 +10320,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||sale-cartoons.hatenablog.com^$document
 ||salecialadd.com^$document
 ||sales-copywriting.com^$document
+||salon-lightyear.com^$document
 ||salon-ray.net^$document
 ||salon.dragon-h.jp^$document
 ||salon.jp^$document
@@ -10431,6 +10440,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||search.google.sky4k.top^$document
 ||search.rakuten.co.jp/search/mall/%E3%82%A6%E3%82%A4%E3%83%AB%E3%82%B9%E3%83%90%E3%82%B9%E3%82%BF%E3%83%BC^$document
 ||search.rakuten.co.jp/search/mall/%E3%82%A8%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AD%E3%83%B3^$document
+||search.rakuten.co.jp/search/mall/%E3%83%8B%E3%83%8A%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%E3%82%B8%E3%83%A3%E3%83%9D%E3%83%B3^$document
 ||search.rakuten.co.jp/search/mall/%E3%83%AC%E3%83%97%E3%83%AD%E3%83%8A%E3%82%A4%E3%82%B6%E3%83%BC+4d+%E5%85%AC%E5%BC%8F^$document
 ||search.rakuten.co.jp/search/mall/IOBit^$document
 ||searcher.s--line.co.jp^$document
@@ -10641,6 +10651,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||shopping.tbs.co.jp^$document
 ||shopping.yahoo.co.jp/category/1/19247^$document
 ||shopping.yahoo.co.jp/category/1/29101/brand^$document
+||shopping.yahoo.co.jp/category/1/59787/brand^$document
 ||shoppingnet.online^$document
 ||short-net.org^$document
 ||short-sleeper.or.jp^$document
@@ -10929,6 +10940,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||spoilerplus.net^$document
 ||spoilerzz.com^$document
 ||spokebnh.easttopics.com^$document
+||spoo.me^$document
 ||sportouen.com^$document
 ||sports-brothers.com^$document
 ||sports-gate.blog.ss-blog.jp^$document
@@ -11841,6 +11853,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||travel-life-magazine.com^$document
 ||travel-sokuho.com^$document
 ||travel4thesoul.com^$document
+||travelforbetter.org^$document
 ||tre-memo-go.com^$document
 ||tre-monte.com^$document
 ||treeomkjadsenejpxrx.xyz^$document
@@ -12803,6 +12816,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||www.amiotsuka.com^$document
 ||www.amjad.xyz^$document
 ||www.amourinteriors.in^$document
+||www.amwaylive.com^$document
 ||www.analytiqs.io^$document
 ||www.andalyfe-cbd.jp^$document
 ||www.andbeans.jp^$document
@@ -13006,6 +13020,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||www.capt-pukumaru-koukaityo.com^$document
 ||www.cardealuae.com^$document
 ||www.careercoachnick.be^$document
+||www.caressemoi.com^$document
 ||www.carrapatocultural.com^$document
 ||www.carryup.mx^$document
 ||www.casfurniture.ie^$document
@@ -13985,6 +14000,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||www.nightlibletter.com^$document
 ||www.nijigen-mazoblog.com^$document
 ||www.niksonline.com^$document
+||www.ninapharm.co.jp^$document
 ||www.nishino-it-office.com^$document
 ||www.nishinomiya-city.jp^$document
 ||www.nitrokey.com^$document
@@ -14003,6 +14019,8 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||www.nuddlifetokyo.com^$document
 ||www.nukistream.com^$document
 ||www.nuplas-uae.com^$document
+||www.nuskin.com^$document
+||www.nuskincsr.jp^$document
 ||www.nyaa.eu^$document
 ||www.nyc-guitars.com^$document
 ||www.ocgracefulsmiles.com^$document
@@ -14053,6 +14071,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||www.parallels.cn^$document
 ||www.partnershare.cn^$document
 ||www.pasakos.org^$document
+||www.passlock.app^$document
 ||www.patchgang.com^$document
 ||www.path-pioneer.com^$document
 ||www.path2skills.com^$document
@@ -14071,6 +14090,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||www.pgauhhz.cn^$document
 ||www.pgyer.com^$document
 ||www.pharmacistagent.com^$document
+||www.pharmanexlifepak.jp^$document
 ||www.phatmansafterschool.com^$document
 ||www.phoenixresidences-okp.com^$document
 ||www.phonecasejapanshop.com^$document
@@ -14136,6 +14156,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||www.qimdcsg.cn^$document
 ||www.qjukvpc.cn^$document
 ||www.qole-oracle.jp^$document
+||www.qpee.jp^$document
 ||www.qqszz.net^$document
 ||www.qr-code-generator.com^$document
 ||www.qrcode-monkey.com^$document
@@ -14264,6 +14285,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||www.sanqasst.info^$document
 ||www.sanspo.com/article/20240723-VEGX4L3HHJOP3CWOBOTAWMWYVM^$document
 ||www.santamaria-hotel.com^$document
+||www.santeage.com^$document
 ||www.santodomingovalparaiso.cl^$document
 ||www.sanwo.me^$document
 ||www.sanyo-heights.jp^$document
@@ -14770,6 +14792,7 @@ ziperto.com##button[style*="background-color: rgb(0, 191, 230)"]
 ||xblockc*.workers.dev^
 ||xblocke*.netlify.app^$document
 ||xblockt*.netlify.app^$document
+||xblok*.workers.dev^$document
 ||xbof*.pages.dev$document
 ||xbof.pages.dev^$document
 ||xbuba.com^$document
