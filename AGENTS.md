@@ -62,6 +62,8 @@
 - GitHub APIなどHookが動かない編集では、最新Branchのファイル全文を取得し、ルールとVersionを同じ書き込みに含める。PR作成前にCommitの差分で両方の変更を確認する。
 - PR作成後は `AdGuardのVersion日時検査` の成功を確認する。後続CommitでVersionだけ更新しても、先行Commitの更新漏れは解消しない。検査を無効化して通さない。
 
+- 過去のCommitからの復元、コメント・Source・並び順の変更でも同じVersion更新要件を適用する。復元元のVersionや編集前のVersionを保持したまま自動更新に委ねない。書き込み前に候補内容のVersion更新を確認し、更新漏れがあればCommitを作成しない。
+
 ## GitHub APIでのAdGuard編集前検査
 
 - Git Data APIでCommitを作成する場合は、親Commitと候補Treeを固定し、Commit作成・Branch更新前に `python scripts/check_adguard_version_timestamp.py --base PARENT --tree TREE` と `python scripts/check_adguard_user_rule_edit.py --base-ref PARENT --tree TREE` を実行する。
