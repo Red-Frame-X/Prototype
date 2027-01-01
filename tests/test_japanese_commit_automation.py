@@ -209,7 +209,10 @@ class TranslationTests(unittest.TestCase):
                 self.assertEqual(automation.translate(source)['title'], '説明を更新')
             self.assertEqual(run.call_count, 2)
             torch, requirements = run.call_args_list
-            self.assertIn('torch==2.9.1+cpu', torch.args[0])
+            self.assertIn('torch==2.16.0+cpu', torch.args[0])
+            workflow = (Path(__file__).resolve().parents[1] / '.github' / 'workflows'
+                        / 'argos-translation-test.yml').read_text(encoding='utf-8')
+            self.assertIn(" 'torch==2.16.0+cpu' --index-url https://download.pytorch.org/whl/cpu", workflow)
             self.assertEqual(requirements.args[0][-2:], ['-r', 'requirements-translation.txt'])
             for call in (torch, requirements):
                 self.assertNotIn('GH_TOKEN', call.kwargs['env'])
