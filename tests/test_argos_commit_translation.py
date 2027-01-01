@@ -213,6 +213,19 @@ class ArgosTranslationTests(unittest.TestCase):
                          'Speedtest by Ooklaへのリンクを更新')
         engine.assert_called_once_with('Update link to ZXQ0000QXZ')
 
+    def test_pr875_japanese_body_preserves_chrome_for_testing(self):
+        body = ('Chrome for Testing 159 と AdGuard Browser Extension MV3 5.6.4.15 で'
+                ' DNR の登録と一致結果を確認しました。')
+        engine = Mock(side_effect=AssertionError('日本語本文を翻訳器に渡しました。'))
+        self.assertEqual(argos.translate_text(body, engine), body)
+        engine.assert_not_called()
+
+    def test_chrome_for_testing_keeps_surrounding_english_translatable(self):
+        engine = Mock(return_value='ZXQ0000QXZのサポートを確認')
+        self.assertEqual(argos.translate_text('Check support for Chrome for Testing', engine),
+                         'Chrome for Testingのサポートを確認')
+        engine.assert_called_once_with('Check support for ZXQ0000QXZ')
+
     def test_pr496_japanese_body_preserves_powered_by_asus(self):
         body = '- ark の Powered by ASUS バナーを画像リンクの段落ごと非表示にします。\n'
         engine = Mock(side_effect=AssertionError('日本語本文を翻訳器に渡しました。'))
