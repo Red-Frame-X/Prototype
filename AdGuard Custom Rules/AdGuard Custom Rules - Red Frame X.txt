@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202612311801
+! Version: 202701011225
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -47,7 +47,6 @@
 
 ! adcolony.com
 ! Source: https://adcolony.com/
-! 2026-12-31 JST 確認：Peter Lowe's Blocklist の ||adcolony.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのナビゲーションの横並びを復元するため、同サイトの CSS 1件に限定して許可
 @@|https://adcolony.com/hubfs/hub_generated/template_assets/1/223317831695/1798620203767/template_main.min.css|$stylesheet,domain=adcolony.com
 
@@ -61,7 +60,6 @@
 
 ! www.adswizz.com
 ! Source: https://www.adswizz.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||adswizz.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://www.adswizz.com/wp-content/cache/autoptimize/css/autoptimize_single_*.css^$stylesheet,domain=www.adswizz.com
 @@|https://www.adswizz.com/wp-content/plugins/siteorigin-panels/css/front-flex.min.css^$stylesheet,domain=www.adswizz.com
@@ -97,7 +95,6 @@ aimanavo.com###reading-sheet.reading-sheet[role="dialog"]
 
 ! www.applovin.com
 ! Source: https://www.applovin.com/en
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||applovin.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://www.applovin.com/_next/static/css/*.css|$stylesheet,domain=www.applovin.com
 
@@ -149,20 +146,17 @@ chunichi.co.jp##.cmp-hdg005:has(> .sub[href^="https://www.chunichi.co.jp/k/pr_ic
 ! www.cj.com
 ! Source: https://www.cj.com/
 ! Source: https://github.com/uBlockOrigin/uAssets/issues/22580
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||cj.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://www.cj.com/hubfs/hub_generated/module_assets/1/*.css|$stylesheet,domain=www.cj.com
 @@|https://www.cj.com/hubfs/hub_generated/template_assets/1/*.css|$stylesheet,domain=www.cj.com
 
 ! dashboard.ipstack.com
 ! Source: https://dashboard.ipstack.com/login
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||ipstack.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! ページのレイアウトを復元するため、指定した CSS のみ許可
 @@|https://dashboard.ipstack.com/css/dashboard.min.css^$stylesheet,domain=dashboard.ipstack.com
 
 ! developers.cj.com
 ! Source: https://developers.cj.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||cj.com^ による白画面を Chromium と tsurlfilter で再現
 ! 開発者向けページの白画面を解消するため、本文を描画する JS と CSS のみ許可
 @@|https://developers.cj.com/static/css/10.2ad2b143.chunk.css|$stylesheet,domain=developers.cj.com
 @@|https://developers.cj.com/static/css/main.d654f28a.chunk.css|$stylesheet,domain=developers.cj.com
@@ -180,13 +174,11 @@ diamond.jp##.sub-column:has(> #cx-recommend)
 
 ! docs.permutive.com
 ! Source: https://docs.permutive.com/introduction
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||permutive.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! ページのレイアウトを復元するため、指定した CSS のみ許可
 @@|https://docs.permutive.com/_mintlify/assets/index-B4HG8MQu.css^$stylesheet,domain=docs.permutive.com
 
 ! docs.tealium.com
 ! Source: https://docs.tealium.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||tealium.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! ページのレイアウトを復元するため、指定した CSS のみ許可
 @@|https://docs.tealium.com/dist/css/app.css|$stylesheet,domain=docs.tealium.com
 
@@ -200,7 +192,6 @@ eiga.com##div.adBox-a:has(> #div-gpt-ad-es-contents-1st_320x100)
 
 ! engineering.cj.com
 ! Source: https://github.com/uBlockOrigin/uAssets/issues/631
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||cj.com^ で CJ Engineering の本文が表示されない
 ! Chromium と tsurlfilter で再現。本文の描画とレイアウトに使う JS と CSS のみ許可。ファイル名変更時は再確認
 @@|https://engineering.cj.com/static/js/main.52170e95.js|$script,domain=engineering.cj.com
 @@|https://engineering.cj.com/static/css/main.e515defb.css|$stylesheet,domain=engineering.cj.com
@@ -275,13 +266,11 @@ hinatabokko0155.com#?#div:has(> h5:contains(この記事をシェアする)):has
 
 ! www.inmobi.com
 ! Source: https://www.inmobi.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||inmobi.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://www.inmobi.com/_next/static/css/*.css|$stylesheet,domain=www.inmobi.com
 
 ! ipstack.com
 ! Source: https://ipstack.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||ipstack.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://ipstack.com/wp-content/themes/hello-elementor-child/ipstack.css^$stylesheet,domain=ipstack.com
 @@|https://ipstack.com/wp-content/plugins/elementor/assets/css/*.css^$stylesheet,domain=ipstack.com
@@ -477,7 +466,6 @@ old.klz9.com##div:has(> .manga-reader-title + .list-comment)
 
 ! www.outbrain.com
 ! Source: https://www.outbrain.com/
-! 2026-12-31 JST 確認：Peter Lowe's Blocklist の ||outbrain.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページの見出しの文字サイズとナビゲーションの高さを復元するため、同サイトの CSS 1件に限定して許可
 @@|https://www.outbrain.com/style.css?version=7e22d5af653a|$stylesheet,domain=www.outbrain.com
 
@@ -516,7 +504,6 @@ printeezondemand.com##.printeez-consent__panel--banner
 
 ! www.pushengage.com
 ! Source: https://www.pushengage.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||pushengage.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://www.pushengage.com/wp-content/themes/pushengage-theme/dist/css/main.css^$stylesheet,domain=www.pushengage.com
 @@|https://www.pushengage.com/wp-content/plugins/searchwp-live-ajax-search/assets/styles/style.min.css^$stylesheet,domain=www.pushengage.com
@@ -566,7 +553,6 @@ sellmylaptops.com##div[style*="position:"][style*="fixed"][style*="bottom:"]:has
 ! www.smartlook.com
 ! Source: https://www.smartlook.com/
 ! Source: https://github.com/uBlockOrigin/uAssets/issues/1825
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||smartlook.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://www.smartlook.com/wp-content/themes/webite-smartlook/assets/css/acf-blocks/hp-header.css|$stylesheet,domain=www.smartlook.com
 @@|https://www.smartlook.com/wp-content/themes/webite-smartlook/assets/css/acf-blocks/zig-zag-text-img-darkblue.css|$stylesheet,domain=www.smartlook.com
@@ -581,14 +567,12 @@ sellmylaptops.com##div[style*="position:"][style*="fixed"][style*="bottom:"]:has
 
 ! sumo.com
 ! Source: https://sumo.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||sumo.com^ による白画面を Chromium と tsurlfilter で再現
 ! 白画面を解消するため、本文を描画する JS と CSS のみ許可
 @@|https://sumo.com/assets/main-Bmn0w8Un.css|$stylesheet,domain=sumo.com
 @@|https://sumo.com/assets/main-GDkEbpDa.js|$script,domain=sumo.com
 
 ! support.crazyegg.com
 ! Source: https://support.crazyegg.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||crazyegg.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! ページのレイアウトを復元するため、指定した CSS のみ許可
 @@|https://support.crazyegg.com/wp-content/themes/cesupport/assets/css/main.css^$stylesheet,domain=support.crazyegg.com
 @@|https://support.crazyegg.com/wp-content/plugins/ht-knowledge-base/css/hkb-style.css^$stylesheet,domain=support.crazyegg.com
@@ -603,7 +587,6 @@ taxtax.hatenablog.jp#?##top-editarea > p:has(> script:contains(TG-Affiliate Bann
 
 ! tealium.com
 ! Source: https://tealium.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||tealium.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://tealium.com/wp-content/themes/Jupiter-child/assets/build/*.css|$stylesheet,domain=tealium.com
 
@@ -668,14 +651,12 @@ news.web.nhk##div[role="region"]:has(img[src*="/appbanner/artworkImages/news_app
 
 ! wisepops.com
 ! Source: https://wisepops.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||wisepops.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://wisepops.com/_astro/url.C19SFVbJ.css|$stylesheet,domain=wisepops.com
 @@|https://wisepops.com/_astro/SliderReact.nSbVOCs7.css|$stylesheet,domain=wisepops.com
 
 ! www.woopra.com
 ! Source: https://www.woopra.com/
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||woopra.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://www.woopra.com/styles/site.css|$stylesheet,domain=www.woopra.com
 
@@ -779,6 +760,5 @@ www.youtube.com##ytd-watch-next-secondary-results-renderer ytd-compact-video-ren
 ! www.zaful.com
 ! Source: https://www.zaful.com/
 ! Source: https://github.com/uBlockOrigin/uAssets/issues/7664
-! 2026-12-30 JST 確認：Peter Lowe's Blocklist の ||logsss.com^ による表示崩れを Chromium と tsurlfilter で再現
 ! ページのレイアウトを復元するため、指定した CSS のみ許可
 @@|https://geshopcss.logsss.com/imagecache/geshop/statics/zf-pc/ZF-en/42077058a46aa3587504044a13c5cf77.css^$stylesheet,domain=www.zaful.com
