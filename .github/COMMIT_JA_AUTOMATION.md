@@ -8,7 +8,7 @@ mainに記録済みのCommitは書き換えません。PR作成後からマー�
 
 ## 初回設定
 
-1. Workflowの `translate-review-merge` Jobは、翻訳要否の判定用に先に `markdown-it-py` を導入し、翻訳エンジンが必要になった時点でCPU版`torch==2.9.1+cpu`と`requirements-translation.txt`のArgos TranslateをRunnerへ導入します。外部の有料翻訳APIは不要です。既存のSecret `OPENAI_API_KEY`は削除しません。
+1. Workflowの `translate-review-merge` Jobは、翻訳要否の判定用に先に `markdown-it-py` を導入し、翻訳エンジンが必要になった時点でCPU版`torch==2.16.0+cpu`と`requirements-translation.txt`のArgos TranslateをRunnerへ導入します。外部の有料翻訳APIは不要です。既存のSecret `OPENAI_API_KEY`は削除しません。
 2. Settings → Actions → Generalで、ActionsによるPRへの書き込みを許可します。`translate-review-merge` Jobは`contents: write`、`pull-requests: write`、`actions: write`、`checks: read`、`statuses: read`を使用します。Issueを扱う `maintenance-handoff` と `report-incident` の両Jobには、それぞれ `contents: read` と `issues: write` が設定されています。RepositoryやOrganizationの上位ポリシーで禁止されている場合は、その設定も確認してください。
 3. CodexのGitHub連携で、このRepositoryのCode Reviewを有効にします。`@codex review`への応答と利用枠が必要です。このWorkflow自体はCodexの接続・契約・利用枠を設定できません。
 4. GitHubでSquash mergeを許可します。GitHubのAuto-merge機能の有効化は不要です。Workflowが条件を確認して、期待するSHAを指定したMerge APIを呼び出します。Branch保護・Rulesetは変更も回避もしません。

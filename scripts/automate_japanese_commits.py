@@ -279,7 +279,7 @@ def install_translation_dependencies() -> bool:
     pip = [sys.executable, '-m', 'pip', 'install', '--disable-pip-version-check']
     try:
         torch = subprocess.run(
-            pip + ['torch==2.9.1+cpu', '--index-url', 'https://download.pytorch.org/whl/cpu'],
+            pip + ['torch==2.16.0+cpu', '--index-url', 'https://download.pytorch.org/whl/cpu'],
             env=env, check=False, timeout=240,
         )
         if torch.returncode:
