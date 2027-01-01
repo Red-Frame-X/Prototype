@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202701011242
+! Version: 202701011252
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -55,6 +55,17 @@
 ! Peter Lowe's Blocklist の ||adjust.com^ で縦に崩れるナビゲーションを復元するため、同サイトの CSS 1件のみ許可
 @@|https://www.adjust.com/_nuxt/entry.CmtCUwSE.css|$stylesheet,domain=www.adjust.com
 
+! www.admedia.com
+! Source: https://www.admedia.com/
+! Peter Lowe's Blocklist の ||admedia.com^ で崩れるヘッダーの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://www.admedia.com/assets/css/admedia-shell.css?v=1792520823|$stylesheet,domain=www.admedia.com
+
+! www.adpushup.com
+! Source: https://www.adpushup.com/
+! Peter Lowe's Blocklist の ||adpushup.com^ で崩れるヘッダーの配置を復元するため、同サイトの CSS 2件のみ許可
+@@|https://www.adpushup.com/wp-content/uploads/elementor/css/custom-frontend.min.css?ver=1798677241|$stylesheet,domain=www.adpushup.com
+@@|https://www.adpushup.com/wp-content/themes/thesaasx/assets/css/page.min.css?ver=1.1.4|$stylesheet,domain=www.adpushup.com
+
 ! ads-twitter.com
 ! かっぱ寿司アプリ（jp.kappasushi.app）限定でstatic.ads-twitter.comへの通信を許可
 @@||static.ads-twitter.com^$app=jp.kappasushi.app
@@ -73,6 +84,11 @@
 @@|https://www.adswizz.com/wp-content/plugins/ubermenu/pro/assets/css/ubermenu.min.css^$stylesheet,domain=www.adswizz.com
 @@|https://www.adswizz.com/wp-content/plugins/ubermenu/assets/fontawesome/css/all.min.css^$stylesheet,domain=www.adswizz.com
 @@|https://www.adswizz.com/wp-content/plugins/siteorigin-premium/css/animate.min.css^$stylesheet,domain=www.adswizz.com
+
+! adtraction.com
+! Source: https://adtraction.com/affiliate-future/
+! Peter Lowe's Blocklist の ||adtraction.com^ と AdGuard Base filter の同じルールで崩れるナビゲーションの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://adtraction.com/css/dist/master.min.css?v=b745ad69ac53b926d8d0269eb7a3cfdb|$stylesheet,domain=adtraction.com
 
 ! aimanavo.com
 ! 記事のPC用共有バーでX・Facebook・LINEのボタンを非表示
@@ -132,6 +148,11 @@ blog.hatena.ne.jp##.recommendList-wrapper
 ! サイドバーのスタッフおすすめ枠を非表示
 blog.hatena.ne.jp##aside.antenna-staffPicks
 
+! www.brightcom.com
+! Source: https://www.brightcom.com/
+! Peter Lowe's Blocklist の ||brightcom.com^ で崩れるナビゲーションの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://www.brightcom.com/wp-content/themes/dev-theme/style.css?ver=828953871|$stylesheet,domain=www.brightcom.com
+
 ! chartbeat.com
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
 ! Chartbeat（chartbeat.comとそのサブドメイン）上から、同じドメインへの通信だけを許可する例外
@@ -159,6 +180,28 @@ chunichi.co.jp##.cmp-hdg005:has(> .sub[href^="https://www.chunichi.co.jp/k/pr_ic
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://www.cj.com/hubfs/hub_generated/module_assets/1/*.css|$stylesheet,domain=www.cj.com
 @@|https://www.cj.com/hubfs/hub_generated/template_assets/1/*.css|$stylesheet,domain=www.cj.com
+
+! www.clickbank.com
+! Source: https://www.clickbank.com/
+! Peter Lowe's Blocklist の ||clickbank.com^ で崩れるナビゲーションの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://www.clickbank.com/_next/static/chunks/02cm-6ztk-ubx.css|$stylesheet,domain=www.clickbank.com
+
+! www.clickcease.com
+! Source: https://www.clickcease.com/
+! Peter Lowe's Blocklist の ||clickcease.com^ で崩れるナビゲーションの配置を復元するため、同サイトの CSS 2件のみ許可
+@@|https://www.clickcease.com/css/webflow.css|$stylesheet,domain=www.clickcease.com
+@@|https://www.clickcease.com/css/clickcease-main.webflow.css|$stylesheet,domain=www.clickcease.com
+
+! clickz.com
+! Source: https://clickz.com/
+! Peter Lowe's Blocklist の ||clickz.com^ で崩れる見出しの配置を復元するため、同サイトの CSS 2件のみ許可
+@@|https://clickz.com/wp-content/themes/clickz/css/bootstrap.min.css?ver=7.1.3|$stylesheet,domain=clickz.com
+@@|https://clickz.com/wp-content/themes/clickz/css/main.css?ver=1794430670|$stylesheet,domain=clickz.com
+
+! www.criteo.com
+! Source: https://www.criteo.com/
+! Peter Lowe's Blocklist の ||criteo.com^ で崩れる見出しの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://www.criteo.com/wp-content/themes/criteo2017/css/theme.min.css?ver=2026123150|$stylesheet,domain=www.criteo.com
 
 ! dashboard.ipstack.com
 ! Source: https://dashboard.ipstack.com/login
@@ -283,6 +326,17 @@ google.com#?#div[role="listitem"]:has(a:contains(ショート動画))
 ! 記事の共有欄を見出しとX・Facebookのボタンごと非表示
 hinatabokko0155.com#?#div:has(> h5:contains(この記事をシェアする)):has(a[href])
 
+! www.histats.com
+! Source: https://www.histats.com/
+! Peter Lowe's Blocklist の ||histats.com^ で崩れるナビゲーションの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://i.histats.com/vigomin/css_min/1f64ae3659f26d039e259d68adba1a01.static.css|$stylesheet,domain=www.histats.com
+
+! www.idevaffiliate.com
+! Source: https://www.idevaffiliate.com/
+! Peter Lowe's Blocklist の ||idevaffiliate.com^ で崩れるナビゲーションの配置を復元するため、同サイトの CSS 2件のみ許可
+@@|https://www.idevaffiliate.com/assets/css/idevaffiliate-min.pure.css?id=1838|$stylesheet,domain=www.idevaffiliate.com
+@@|https://www.idevaffiliate.com/assets/css/new_style_mobile_min.css?ver=1.1.2|$stylesheet,domain=www.idevaffiliate.com
+
 ! www.inmobi.com
 ! Source: https://www.inmobi.com/
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
@@ -362,6 +416,16 @@ m.youtube.com##ytm-pivot-bar-item-renderer:has(.pivot-shorts)
 m.youtube.com##ytm-rich-section-renderer
 ! 単独で大きく表示されるShortsカードを非表示
 m.youtube.com##ytm-video-with-context-renderer:has(.big-shorts-singleton)
+
+! www.mediasmart.io
+! Source: https://www.mediasmart.io/
+! Peter Lowe's Blocklist の ||mediasmart.io^ で崩れるヘッダーの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://www.mediasmart.io/hubfs/hub_generated/template_assets/1/228596154191/1797853059825/template_header-kinetic.min.css|$stylesheet,domain=www.mediasmart.io
+
+! www.mediavine.com
+! Source: https://www.mediavine.com/
+! Peter Lowe's Blocklist の ||mediavine.com^ で崩れるヘッダーの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://www.mediavine.com/wp-content/themes/core/dist/assets/theme.css?ver=e8e0848bc7a56f0dc493|$stylesheet,domain=www.mediavine.com
 
 ! misolalink.com
 ! 記事フッター内の共有欄を見出しとX・Facebook・LINEのボタンごと非表示
@@ -477,6 +541,11 @@ old.klz9.com,klto9.com,jestful.net##div:has(> div#show_new_comment)
 ! old.klz9.comで新着コメントの見出しと.list-commentを包む外枠を非表示
 old.klz9.com##div:has(> .manga-reader-title + .list-comment)
 
+! onaudience.com
+! Source: https://onaudience.com/
+! Peter Lowe's Blocklist の ||onaudience.com^ と AdGuard Base filter の同じルールで崩れるヘッダーの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://onaudience.com/wp-content/themes/onaudience/css/style.css?ver=1.29|$stylesheet,domain=onaudience.com
+
 ! optimizely.com
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
 ! Optimizely（optimizely.comとそのサブドメイン）上から同じドメインへの通信だけを許可する例外
@@ -520,6 +589,11 @@ pex.kantangame.com##.c-n-game-start__info
 ! printeezondemand.com
 ! プライバシー設定の案内バナーを非表示（同意・拒否の設定は変更しない）
 printeezondemand.com##.printeez-consent__panel--banner
+
+! propellerads.com
+! Source: https://propellerads.com/
+! Peter Lowe's Blocklist の ||propellerads.com^ と AdGuard Base filter の同じルールで崩れるヘッダーの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://propellerads.com/wp-content/plugins/sitepress-multilingual-cms/templates/language-switchers/legacy-dropdown/style.min.css?ver=520000|$stylesheet,domain=propellerads.com
 
 ! www.pushengage.com
 ! Source: https://www.pushengage.com/
@@ -565,6 +639,13 @@ rawkuma.net##iframe[src*="cbox.ws"]
 ! Redditの左サイドバーに表示されるログイン・会員登録案内のみを非表示
 reddit.com##div#left-sidebar-container > faceplate-tracker[source="xpromo"][action="view"][noun="static_left_rail_banner"]
 
+! www.richaudience.com
+! Source: https://www.richaudience.com/en/
+! Peter Lowe's Blocklist の ||richaudience.com^ で崩れる見出しの配置を復元するため、同サイトの CSS 3件のみ許可
+@@|https://www.richaudience.com/css/bootstrap4.min.css?v=1602233759|$stylesheet,domain=www.richaudience.com
+@@|https://www.richaudience.com/css/custom.css?v=1794850401|$stylesheet,domain=www.richaudience.com
+@@|https://www.richaudience.com/css/custom-extra.css?v=1794850401|$stylesheet,domain=www.richaudience.com
+
 ! sellmylaptops.com
 ! 画面下部に固定されたPrivacy Policyリンク付きCookieバナーを非表示
 sellmylaptops.com##div[style*="position:"][style*="fixed"][style*="bottom:"]:has(> p > a[href$="/privacy"])
@@ -576,6 +657,11 @@ sellmylaptops.com##div[style*="position:"][style*="fixed"][style*="bottom:"]:has
 @@|https://www.smartlook.com/wp-content/themes/webite-smartlook/assets/css/acf-blocks/hp-header.css|$stylesheet,domain=www.smartlook.com
 @@|https://www.smartlook.com/wp-content/themes/webite-smartlook/assets/css/acf-blocks/zig-zag-text-img-darkblue.css|$stylesheet,domain=www.smartlook.com
 @@|https://www.smartlook.com/wp-content/themes/webite-smartlook/assets/css/style.css^$stylesheet,domain=www.smartlook.com
+
+! www.sovrn.com
+! Source: https://www.sovrn.com/
+! Peter Lowe's Blocklist の ||sovrn.com^ で崩れるナビゲーションの配置を復元するため、同サイトの CSS 1件のみ許可
+@@|https://www.sovrn.com/wp-content/themes/wptheme-vellum2024/css/vellum-styles.css?v=1798774429|$stylesheet,domain=www.sovrn.com
 
 ! statcounter.com
 ! 利用環境：AdGuard Browser Extension MV3でrecommendedフィルタとPeter Lowe's Blocklistを併用
@@ -595,6 +681,14 @@ sellmylaptops.com##div[style*="position:"][style*="fixed"][style*="bottom:"]:has
 ! ページのレイアウトを復元するため、指定した CSS のみ許可
 @@|https://support.crazyegg.com/wp-content/themes/cesupport/assets/css/main.css^$stylesheet,domain=support.crazyegg.com
 @@|https://support.crazyegg.com/wp-content/plugins/ht-knowledge-base/css/hkb-style.css^$stylesheet,domain=support.crazyegg.com
+
+! www.taboola.com
+! Source: https://www.taboola.com/
+! Peter Lowe's Blocklist の ||taboola.com^ で崩れるフッターの配置を復元するため、CSS 2件のリダイレクト前後の URL のみ許可
+@@|https://www.taboola.com//wp-content/themes/taboola-neo/dist/css/main.min.css?ver=1798563293|$stylesheet,domain=www.taboola.com
+@@|https://www.taboola.com/wp-content/themes/taboola-neo/dist/css/main.min.css?ver=1798563293|$stylesheet,domain=www.taboola.com
+@@|https://www.taboola.com//wp-content/themes/taboola-neo/dist/css/front-page.min.css?ver=1798563293|$stylesheet,domain=www.taboola.com
+@@|https://www.taboola.com/wp-content/themes/taboola-neo/dist/css/front-page.min.css?ver=1798563293|$stylesheet,domain=www.taboola.com
 
 ! taxtax.hatenablog.jp
 ! サイドバーで見出しが[AD]の広告枠を見出しごと非表示
