@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202701011253
+! Version: 202701011740
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -732,6 +732,11 @@ translate.google.com##[role="tab"][data-language-code="ko"]
 ! twitter.com
 ! 公式𝕏アプリでads.twitter.comへの通信を許可し、通信エラーを回避
 @@||ads.twitter.com^$app=com.twitter.android
+
+! weathernews.jp
+! OneboxのPC向け天気予報で広告非表示後も残る高さ100pxの余白を、広告枠だけを含むsectionに限って非表示
+! 保存HTMLで確認。AdGuard Browser Extension MV3とAdGuard for Androidの実機では未検証
+weathernews.jp##section.pc[style*="min-height:100px"]:has(> div.ad-box[id^="div-gpt-ad-"]:only-child)
 
 ! web.nhk
 ! NHK ONEの登録案内と利用同意・地域選択ポップアップの抑止
