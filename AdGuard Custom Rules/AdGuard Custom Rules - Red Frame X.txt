@@ -1,6 +1,6 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202701011227
+! Version: 202701011240
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
@@ -50,6 +50,11 @@
 ! トップページのナビゲーションの横並びを復元するため、同サイトの CSS 1件に限定して許可
 @@|https://adcolony.com/hubfs/hub_generated/template_assets/1/223317831695/1798620203767/template_main.min.css|$stylesheet,domain=adcolony.com
 
+! www.adjust.com
+! Source: https://www.adjust.com/
+! Peter Lowe's Blocklist の ||adjust.com^ で縦に崩れるナビゲーションを復元するため、同サイトの CSS 1件のみ許可
+@@|https://www.adjust.com/_nuxt/entry.CmtCUwSE.css|$stylesheet,domain=www.adjust.com
+
 ! ads-twitter.com
 ! かっぱ寿司アプリ（jp.kappasushi.app）限定でstatic.ads-twitter.comへの通信を許可
 @@||static.ads-twitter.com^$app=jp.kappasushi.app
@@ -97,6 +102,11 @@ aimanavo.com###reading-sheet.reading-sheet[role="dialog"]
 ! Source: https://www.applovin.com/en
 ! トップページのレイアウトを復元するため、同サイトの CSS に限定して許可
 @@|https://www.applovin.com/_next/static/css/*.css|$stylesheet,domain=www.applovin.com
+
+! www.appsflyer.com
+! Source: https://www.appsflyer.com/
+! Peter Lowe's Blocklist の ||appsflyer.com^ で縦に崩れるナビゲーションを復元するため、同サイトの CSS 1件のみ許可
+@@|https://www.appsflyer.com/wp-content/themes/AF2020/assets/css/main.min.css?ver=2.200|$stylesheet,domain=www.appsflyer.com
 
 ! aya-aiba.com
 ! 記事末尾のFacebook・X（Twitter）・Pinterest共有ボタンを非表示
@@ -176,6 +186,8 @@ diamond.jp##.sub-column:has(> #cx-recommend)
 ! Source: https://docs.permutive.com/introduction
 ! ページのレイアウトを復元するため、指定した CSS のみ許可
 @@|https://docs.permutive.com/_mintlify/assets/index-B4HG8MQu.css^$stylesheet,domain=docs.permutive.com
+! Peter Lowe's Blocklist の ||permutive.com^ で崩れるヘッダーと本文の配置を復元するため、同サイトの現行 CSS 1件のみ許可
+@@|https://docs.permutive.com/_mintlify/assets/index-C9A6HOIl.css?dpl=dpl_DS5aYDaxP22mKdjAotZNj8HhuvVC|$stylesheet,domain=docs.permutive.com
 
 ! docs.tealium.com
 ! Source: https://docs.tealium.com/
@@ -185,6 +197,13 @@ diamond.jp##.sub-column:has(> #cx-recommend)
 ! doubleclick.net
 ! かっぱ寿司アプリ（jp.kappasushi.app）限定でstats.g.doubleclick.netへの通信を許可
 @@||stats.g.doubleclick.net^$app=jp.kappasushi.app
+
+! doubleverify.com
+! Source: https://doubleverify.com/
+! Peter Lowe's Blocklist の ||doubleverify.com^ で崩れるヘッダーと本文の配置を復元するため、同サイトの CSS 3件のみ許可
+@@|https://doubleverify.com/hubfs/hub_generated/template_assets/1/185471244043/1796932832471/template_fwds_styles--mobile.min.css|$stylesheet,domain=doubleverify.com
+@@|https://doubleverify.com/hubfs/hub_generated/template_assets/1/185469505447/1796932830070/template_fwds_styles--desktop.min.css|$stylesheet,domain=doubleverify.com
+@@|https://doubleverify.com/hs/hsstatic/cos-LanguageSwitcher/static-1.336/sass/LanguageSwitcher.css|$stylesheet,domain=doubleverify.com
 
 ! eiga.com
 ! ヘッダーの広告枠を外側のコンテナごと非表示にして余白を詰める
