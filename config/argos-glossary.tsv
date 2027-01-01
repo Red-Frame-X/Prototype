@@ -3,6 +3,7 @@ A	Git
 A	Git LFS
 A	Detached HEAD
 A	Commit SHA
+A	Git blob SHA
 A	Git hook
 A	Git hooks
 A	pre-commit hook

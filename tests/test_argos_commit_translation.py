@@ -15,6 +15,12 @@ import argos_commit_translation as argos
 
 
 class ArgosTranslationTests(unittest.TestCase):
+    def test_pr881_preserves_git_blob_sha_without_code_span(self):
+        source = '- 変更前4ファイルの Git blob SHA を照合し、候補Tree全体で指定4ファイルのみ変わったことを確認済み。'
+        engine = Mock(side_effect=AssertionError('日本語の検証記録を翻訳しています。'))
+        self.assertEqual(argos.translate_text(source, engine), source)
+        engine.assert_not_called()
+
     def test_pr825_preserves_digit_leading_identifier(self):
         engine = Mock(side_effect=AssertionError('日本語の識別子を翻訳しています。'))
         for source in ('AdGuard Custom Rules に7mmtvの要素非表示ルールを追加',
