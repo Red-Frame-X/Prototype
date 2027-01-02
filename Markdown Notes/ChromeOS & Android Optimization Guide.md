@@ -66,38 +66,43 @@ ChromeOSとAndroidを中心に、ブラウザ、コンテンツブロック、�
 
 ### Google One メンバーシップ・不具合（個人の記録）
 
-下記の購入特典と有料プランにおいて、システム上で重複適用できてしまう不具合がありました。
+#### 発生状況
+
+自身の環境では、以下の購入特典と有料プランを重複適用できました。
 
 1. Chromebook Plusの購入特典（Google AI Pro 2 TB 1年間無料）
 2. docomo 爆アゲ セレクション Google One ベーシック（100 GB）（月額）
 3. Google AI Pro 2 TB（年額）
 
-自身の環境では、これらを重複適用した後、Google OneのWebサイトでストレージ容量を正確に取得できず、コンテンツを確認できなくなるエラーが発生しました。契約の重複が同じエラーを必ず引き起こすという公式仕様や、原因の確定を示すものではありません。
+#### 不具合の症状
+
+重複適用後、Google OneのWebサイトでストレージ容量を正確に取得できず、コンテンツを確認できなくなるエラーが発生しました。Androidアプリでもロック状態が確認されました。契約の重複と不具合の因果関係は確認できていません。
+
 * [エラー画像 1](https://imgur.com/CNjeA2d)
 * [エラー画像 2（500エラー）](https://imgur.com/cIa8AJt)
 * [エラー画像 3（Androidアプリ ロック状態）](https://imgur.com/a/u9f38dX#3dKWbMC)
 
-> **※ 以下2つの記述は未検証の仮説です**
-> 1. Google One メンバーシップ プランの管理権限が、Googleからdocomoの月額プランへ一時的に移管されます。
-> 2. dポイントが付与される代わりに、Google公式のAIプラン（Google AI Plus 200 GB〜）が選択できなくなります。（[参考URL](https://one.google.com/about/plans?hl=ja-JP&g1_landing_page=0)）
+#### 対処方法
 
-不具合の内容をコピー＆ペーストできるようメモにまとめ、お問い合わせ方法からチャットを選択します。
-* **[Google One ヘルプ > お問い合わせ](https://support.google.com/googleone/gethelp)**
+* 契約中のプラン、購入経路、不具合の内容を整理し、コピー＆ペーストできるようメモにまとめます。
+* [Google One ヘルプ > お問い合わせ](https://support.google.com/googleone/gethelp) からチャットを選択します。
+* docomo経由の契約については、 [docomo｜ご意見・ご要望](https://www.docomo.ne.jp/support/inquiry/feedback/?hl=ja-JP) の「ご意見・ご要望はこちら 開く+」から問い合わせることもできます。
+* ahamoの問い合わせは専用チャットが中心です。ドコモショップなどで受けられる支援は手続きやサービスによって異なるため、対応範囲を個別に確認してください（ [ahamo公式：問い合わせ・相談窓口](https://faq.ahamo.com/faq/show/42?category_id=16&site_domain=default) ）。
 
-なお、ahamoは専用チャットを中心に問い合わせを受け付けています。ドコモショップなどで受けられる支援は、手続きやサービスによって異なります（[ahamo公式：問い合わせ・相談窓口](https://faq.ahamo.com/faq/show/42?category_id=16&site_domain=default)）。ここで記録したGoogle Oneの不具合が各窓口の対応範囲に含まれるかは、個別に確認する必要があります。
-* **[docomo｜ご意見・ご要望](https://www.docomo.ne.jp/support/inquiry/feedback/?hl=ja-JP)** > 「ご意見・ご要望はこちら 開く+」をクリックする。
+自身の事例では、Googleとdocomoの双方に問い合わせ、Google One ヘルプへ週に1回程度進捗を確認しましたが、定型的な回答や窓口間の案内が続き、問題の解決には至りませんでした。
 
-過去に同様の不具合がなかったかRedditで検索したところ、既存の有料プランにGoogle Pixelの購入特典を重複適用した結果、Google One メンバーシップに問題が発生したという報告も見つかりました。
+#### 注意事項・再発防止
 
-* **[GoogleのPremium AI無料体験に関する詐欺の指摘](https://www.reddit.com/r/GoogleOne/comments/1dqzsrv/google_free_trial_premium_ai_scam/)**
-  * 2TBの年額プランを契約中のユーザーが、Pixel 8 Pro購入特典の4ヶ月無料トライアルを有効化した事例です。
-  * 元のプランが上位プランに強制変換された結果、支払い済みの契約期間が大幅短縮され、元のプランの権利が失われたと報告されています。
+* 新しい購入特典の適用や購入経路の変更前に、既存契約からの移行条件を公式窓口で確認してください。
+* 自身の運用では、再発を避けるため、Google One メンバーシップに適用する購入特典や有料プランを1つに限定しています。これは個人の運用方針であり、再発防止の効果や重複整理後の復旧は確認できていません。
 
-問題が長期化し、週に1回程度のペースでGoogle One ヘルプに進捗確認を求めても、定型文の返答しか得られないことがあります。GoogleとdocomoにGoogle Oneの不具合を問い合わせても、たらい回しにされるばかりで、問題が解決する見込みがありませんでした。
+#### 参考情報
 
-複数の契約がGoogle One メンバーシップ上で重複し、システムが矛盾した状態に陥った可能性を考えています。ただし、公式に原因を確認できたわけではなく、他の不具合にも共通する原因とは断定できません。Google One メンバーシップの重複を整理した後、時間の経過をおいても、それで全ての不具合が直るかどうかは分かりません。
+* [Google One プラン一覧](https://one.google.com/about/plans?hl=ja-JP&g1_landing_page=0)
+* [GoogleのPremium AI無料体験に関する詐欺の指摘（Redditのユーザー報告）](https://www.reddit.com/r/GoogleOne/comments/1dqzsrv/google_free_trial_premium_ai_scam/)
+  * 2 TBの年額プランを契約中のユーザーが、Pixel 8 Pro購入特典の4か月無料トライアルを有効化した後、上位プランへの変更に伴い、支払い済みの契約期間が短縮され、元のプランの権利が失われたと報告しています。
+  * 個人による報告であり、公式に確認された不具合や自身の事例と同一の原因を示すものではありません。
 
-**❗️再発を避けるため、Google One メンバーシップに適用する購入特典や有料プランを1つに限定しています。** これは個人の運用方針です。新しい特典の適用や購入経路の変更前に、既存契約からの移行条件を公式窓口で確認してください。
 
 ### Google Oneサービスの削除（契約・データへの影響あり）
 
