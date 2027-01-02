@@ -1,10 +1,11 @@
 ! Title: uB-filter-by-kdroidwin (AdGuard Optimized)
 ! Description: 詐欺サイト・偽サイト・悪質なアフィリエイトサイト向けブロックリスト。
-! Version: 202701020642
+! Version: 202701021355
 ! Syntax: AdGuard
 ! Expires: 12 hours
 ! Homepage: https://github.com/Red-Frame-X/Prototype
 ! License: GPL-3.0
+! License Text: https://raw.githubusercontent.com/Red-Frame-X/Prototype/main/GPL-3.0.LICENSE
 ! Original Source: https://github.com/Kdroidwin/uB-filter-by-kdroidwin
 ! Note: このフィルタは、AdGuard Browser Extension MV3 向けに最適化した非公式フォークです。
 ! Compatibility: AdGuard for Androidはベストエフォート対応。CoreLibs固有機能は省略される場合があります。
