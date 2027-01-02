@@ -1381,13 +1381,13 @@ Copilot cloud agent自身による承認・マージには公式に制約があ�
 
 𝕏の投稿を検索・要約できることは、投稿内容の真偽を独立して保証することではありません。投稿の一次資料・日時・他の独立した情報源を照合する必要があります。
 
-**アカウントに関する体験・補足**
+**アカウントに関する補足**
 
-* 当時のxAI Support Teamへの問い合わせ先は `support@x.ai` です。現在は [SpaceXSIの問い合わせページ](https://spacexsi.com/contact) の「Product support」から「Contact support」を選択します。
-* [xAIアカウントのMFA（多要素認証）を紛失してログイン不能 → xAIアカウント削除のために問い合わせ](https://docs.grok.com/console/faq/accounts#ive-forgotten-my-multi-factor-authentication-mfa-method-can-you-remove-it) てから5ヶ月後に [返信](https://imgur.com/a/rLKewye) がありました。
-* 問い合わせ用メールは下書きをGemini Proで推敲するも伝わらず、ChatGPT Plusに推敲させたものを再送しました。
-* **非アクティブアカウントの現行条件**： [利用規約（2026年10月27日更新、SpaceXSI）](https://spacexsi.com/legal/terms-of-service#9-termination-suspension-discontinuation) は、120日を超える非アクティブ状態を、運営側がアカウントを終了・停止・削除できる条件の1つとしています。旧記述の「有料プラン未加入・1年以上（over a year）」を現行条件として使わず、120日経過後に必ず自動削除されるとも判断しません。MFA紛失時の復旧・削除依頼とは別の条件です。
-* アカウントや会話の削除を選択した場合、現行 [Privacy Policy（2026年12月11日更新）](https://spacexsi.com/legal/privacy-policy) では、法律・コンプライアンス・安全上の保持が必要な場合を除き、30日以内にデータを削除すると説明しています。非アクティブ状態のまま待つことと、削除を依頼することは区別します。
+* **問い合わせ先**： [SpaceXSIの問い合わせページ](https://spacexsi.com/contact) の「Product support」から「Contact support」を選択します。
+* **MFA（多要素認証）**： [公式FAQ](https://docs.grok.com/console/faq/accounts#ive-forgotten-my-multi-factor-authentication-mfa-method-can-you-remove-it) によると、リカバリーコードがない場合、セキュリティ上の理由からMFAの解除・リセットはできません。リカバリーコードは [SpaceXSI Accounts](https://accounts.x.ai/) のSecurityページで生成できます。アカウントの削除を希望する場合はサポートに問い合わせます。
+* **非アクティブアカウント**： [利用規約（2026年10月27日更新、SpaceXSI）](https://spacexsi.com/legal/terms-of-service#9-termination-suspension-discontinuation) 第9条では、120日を超える非アクティブ状態を理由として、運営側の裁量により事前通知なしでサービスへのアクセスの終了・停止、契約・アカウントの解約、アカウントの削除を行えると定めています。
+* **アカウントの削除**： [公式FAQ](https://docs.grok.com/console/faq/accounts#how-do-i-delete-my-spacexsi-account) によると、SpaceXSI Accountsから削除手続きができ、30日以内であれば再ログインして復元を確定することで削除を取り消せます。
+* **データの削除**： [Privacy Policy（2026年12月11日更新）](https://spacexsi.com/legal/privacy-policy) 第5条では、アカウントや会話の削除を選択した場合、法律・コンプライアンス・安全上の理由で保持が必要な場合を除き、30日以内に対象データを削除すると定めています。同Policyは𝕏上のGrokやAPIの業務向けデータ処理には適用されません。
 
 **参考リンク**
 
