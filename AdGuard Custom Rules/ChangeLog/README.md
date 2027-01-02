@@ -25,12 +25,14 @@
 
 更新処理では、公式情報を取得したあとにテストを実行し、対象ファイルに実際の変更がある場合だけCommit・pushします。
 
-[更新Script](../../scripts/update_adguard_changelogs.py) は、各製品の変更履歴のバイト列、区切りのNUL 1バイト、GitHub Releases APIの `/releases/latest` のレスポンス本文をこの順に連結し、 [Metadata](../../upstream/adguard/metadata.json) の `sha256` を計算します。配布ファイルのダウンロード数だけが変わっても値が変わるため、変更履歴の更新有無は本文の差分で確認してください。
+[更新Script](../../scripts/update_adguard_changelogs.py) は、Gitに保存する前の各製品の変更履歴のバイト列、区切りのNUL 1バイト、GitHub Releases APIの `/releases/latest` のレスポンス本文をこの順に連結し、 [Metadata](../../upstream/adguard/metadata.json) の `sha256` を計算します。配布ファイルのダウンロード数だけが変わっても値が変わるため、変更履歴の更新有無は本文の差分で確認してください。
+
+Androidのリリース本文に含まれるCRLFは、Gitへの登録時に [改行設定](../../.gitattributes) に従ってLFに正規化されます。この場合、同じAPI応答を使っても、Repositoryに保存された変更履歴から計算した値は生成時の `sha256` と一致しません。`sha256` が前回と同じ場合は `checked_at` も前回の値を引き継ぐため、直近の実行日時はGitHub Actionsの履歴で確認してください。
 
 取得・生成対象は次のとおりです。
 
 - **AdGuard Browser Extension**：公式Repositoryの`CHANGELOG.md`
-- **AdGuard for Android**：公式GitHub Releases
+- **AdGuard for Android**：公式GitHub Releasesの一覧の先頭1ページ（最大100件）。プレリリースも含むため、最新安定版の情報は一覧の先頭で判断せず、別途 `/releases/latest` から取得します。
 - **付随するMetadataと互換性レビュー候補**：`upstream/adguard/`
 
 > [!NOTE]
