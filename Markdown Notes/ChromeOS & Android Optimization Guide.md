@@ -2612,7 +2612,7 @@ YouTubeの表示を変える場合は、目的の機能を持つPatchから、�
 
 **補足・Auto Builder**
 * [anddea Patch（RVXフォーク）](https://github.com/anddea/revanced-patches/releases) は [v5.0.0-dev.1](https://github.com/anddea/revanced-patches/releases/tag/v5.0.0-dev.1) でReseam向けの `.reseam` に移行しました。従来のMorphe向け `.mpp` を使う構成では、旧Releaseの配布形式を確認してください。
-* [バンドル検索](https://revanced-external-bundles.brosssh.com/)
+* [バンドル検索](https://revanced-external-bundles.brosssh.com/) は ReVanced 公式とは独立したコミュニティのサービスです。2027年1月2日時点で [開発元のRepository](https://github.com/brosssh/revanced-external-bundles) はアーカイブ済みです。検索サービスの稼働状況は未確認です。
 * [Morphe Patches Auto Builder](https://github.com/monsivamon/morpheapp-apk)
 * [RVX（anddea版）Auto Builder](https://github.com/monsivamon/revanced_extended_anddea-apk)
 
