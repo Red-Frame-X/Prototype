@@ -203,7 +203,7 @@
         try {
           const doc = new DOMParser().parseFromString(res.responseText, 'text/html');
 
-          let summaryScore = doc.querySelector('.item-rating span')?.textContent.match(/(\d{1,3})%/)?.[1];
+          let summaryScore = doc.querySelector('.item-rating span')?.textContent.match(/\d{1,3}%/)?.[0];
           if (!summaryScore) {
             summaryScore = extractTotalScoreFromLv(doc) || decodeSummaryScoreFromScript(doc) || '？';
           }
@@ -276,6 +276,7 @@
   const observer = new MutationObserver(onPageChangeDebounced);
   observer.observe(observerTarget, { childList: true, subtree: true });
   window.addEventListener('load', onPageChangeDebounced);
+  if (document.readyState === "complete") onPageChangeDebounced();
 })();
 
 /*
