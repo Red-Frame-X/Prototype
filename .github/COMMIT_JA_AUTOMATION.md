@@ -31,7 +31,7 @@ Version 1.1に同梱されたStanzaの重みは、現在のStanzaとの互換性
 
 ## 処理の流れ
 
-1. 5分ごとの定期実行、品質検査完了、または手動実行で開いているPRを確認します。定期実行の開始時刻はGitHubの混雑で遅れることがあります。
+1. 5分間隔に設定した定期実行、品質検査完了、または手動実行で開いているPRを確認します。定期実行の開始時刻はGitHubの混雑で遅れることがあります。
 2. 同じRepository内にあり、作成者が書き込み権限を持ち、mainを対象とする通常のPRを選びます。Fork、Draft、Bot作成のPR、main自体は対象外です。
 3. PRの全Commit messageとPR title/bodyの英語の一般説明をRunner内のArgos Translateで日本語へ翻訳します。日本語、登録済みの正式な製品名・技術用語、固有名詞とみられる表記、識別子、Version、URL、Issue参照、コードを一時識別子に置き換え、文全体の文脈を保ったまま翻訳してから原表記を復元します。識別子の欠落・重複・変更、未翻訳の一般説明、未完結のコードブロックは停止条件です。Markdownの行構造・引用とConventional Commitsのprefixも保持します。未知の名前の判別や全文章の意味の正確性を機械検査だけでは保証できないため、適用後の翻訳前後の記録を確認します。判別しづらい製品名・識別子はCode spanにしてください。本文・差分・Secretを外部の翻訳APIへ送りません。
 4. Markdownのコード範囲はVersionを固定した`markdown-it-py`のCommonMarkパーサーで判定します。リスト内のフェンスと、リスト外の字下げ付きコードを区別し、Task listの`[x]` / `[X]` / `[ ]`も原表記のまま保持します。翻訳対象のSHAと件数、titleの表記、URL・Issue参照・Code spanを照合します。Git objectだけを処理し、PR側のコード・Hook・Artifactを特権Jobで実行しません。
@@ -280,7 +280,7 @@ PyTorchとArgos Translateの依存関係は、実際に翻訳が必要な文が�
 
 既存の上限付きRetry・最新SHAの再評価・Review・CI・翻訳承認・マージ条件は維持します。公開Repositoryの標準`ubuntu-latest` Runnerだけに、新しい観測Jobと保守引き継ぎJobを追加します。新しいJobは非公開Repositoryでは起動しません。有料AI API・追加Runner・外部の定期実行サービスは使わず、新しいモデルCacheやArtifactも作りません。既存の翻訳Cacheと7日間の診断Artifactは維持します。既存機能の利用分やアカウント全体の請求額がゼロになることを保証するものではありません。
 
-`observe-schedule` Jobは毎回、最新100件以内の自然な`schedule` Runを取得し、直近24時間の実測をJob Summaryへ記録します。手動起動、再実行、別Workflow、別Branchは対象外です。Run ID・SHA・実行結果・起動間隔・最新Runからの経過時間・履歴の取得範囲を残します。3件未満は`INSUFFICIENT_SAMPLES`、10分超の間隔または最新Runの遅延は`DELAYED`と警告します。`OBSERVED`はこの観測条件を満たす意味であり、厳密な5分間隔や復旧・翻訳・マージの成功を意味しません。API失敗は観測不足へ置き換えずJobを失敗させます。Workflow自体が起動しなければ観測Jobも動かないため、外部監視の代替にはなりません。
+公開Repositoryの `observe-schedule` Jobは毎回、最新100件以内の自然な`schedule` Runを取得し、直近24時間の実測をJob Summaryへ記録します。手動起動、再実行、別Workflow、別Branchは対象外です。Run ID・SHA・実行結果・Runの作成間隔・最新Runの作成からの経過時間・履歴の取得範囲を残します。最新Runの作成から10分を超えていれば、1件でも `DELAYED` と警告します。それ以外では、3件未満なら `INSUFFICIENT_SAMPLES`、3件以上で作成間隔が一度でも10分を超えたら `DELAYED` と警告します。判定にはRunの作成日時（`created_at`）を使い、Jobの開始待ち時間は測定しません。`OBSERVED`はこの観測条件を満たす意味であり、厳密な5分間隔や復旧・翻訳・マージの成功を意味しません。API失敗は観測不足へ置き換えずJobを失敗させます。Workflow自体が起動しなければ観測Jobも動かないため、外部監視の代替にはなりません。
 
 公開Repositoryで最初のRun attemptの `translate-review-merge` Jobが失敗し、Runがキャンセルされず、既存の保守診断で `source_sha` が得られた場合に、`maintenance-handoff` Jobが修復用Issueの作成処理を実行します。Issueには元のRunへのリンク、実際に診断する既定BranchのSHA、診断結果、再現手順、安全な修復手順を記録します。診断失敗をコード不具合と断定しません。実装・Workflow・依存定義・モデル定義のhashに対応するBotのIssueをClosedも含めて確認し、同じ実装では再投稿しません。API一覧の取得失敗時は投稿せず、POSTの応答喪失後も自動再送しません。Workflow全体の既存の`concurrency`で並行投稿を防ぎます。Issue権限がない場合はJobの失敗として報告します。
 
