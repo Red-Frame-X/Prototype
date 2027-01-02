@@ -1,11 +1,14 @@
 ! Title: AdGuard Custom Rules - Red Frame X
 ! Description: 個人用のAdGuard Custom Rules.
-! Version: 202701011743
+! Version: 202701021350
 ! Syntax: AdGuard
 ! Expires: 1 day
 ! Homepage: https://github.com/Red-Frame-X/Prototype
 ! License: CC0-1.0
 ! Note: 日本のコミュニティ主導ルールと自作ルールを組み合わせたものです。
+! License Scope: CC0-1.0はRed Frame Xの独自作成部分にのみ適用されます。
+! 第三者のコンテンツには元のライセンスが適用されます。
+! License Details: https://github.com/Red-Frame-X/Prototype/blob/main/LICENSES.md
 
 ! Global
 ! 全サイトで画面右下のreCAPTCHA v3バッジ（.grecaptcha-badge、プライバシーポリシー・利用規約へのリンク）を非表示
