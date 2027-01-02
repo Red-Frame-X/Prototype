@@ -15,6 +15,21 @@ import argos_commit_translation as argos
 
 
 class ArgosTranslationTests(unittest.TestCase):
+    def test_pr887_preserves_script_labels_before_japanese_particles(self):
+        source = ('- 再起動後に既存の対照Script A と新規の B がどちらもオン表示のまま、'
+                  'A だけに警告が出て B だけが印を付けました。次の再起動後は両方とも警告が出て印なしでした。')
+        engine = Mock(side_effect=AssertionError('対照Scriptの識別子を翻訳しています。'))
+        self.assertEqual(argos.translate_text(source, engine), source)
+        engine.assert_not_called()
+
+    def test_pr887_keeps_english_article_in_translation_input(self):
+        for prefix in ('', '対照Script A と B を比較。 '):
+            with self.subTest(prefix=prefix):
+                engine = Mock(side_effect=lambda text: text.replace('A simple example.', '簡単な例です。'))
+                self.assertEqual(argos.translate_text(prefix + 'A simple example.', engine),
+                                 prefix + '簡単な例です。')
+                engine.assert_called_once()
+
     def test_pr881_preserves_git_blob_sha_without_code_span(self):
         source = '- 変更前4ファイルの Git blob SHA を照合し、候補Tree全体で指定4ファイルのみ変わったことを確認済み。'
         engine = Mock(side_effect=AssertionError('日本語の検証記録を翻訳しています。'))
